@@ -1,0 +1,27 @@
+{
+	"manifest_version": 3,
+	"name": "Prisharp - See what any site is built with",
+	"description": "See every framework, library and host, with proof.",
+	"version": "1.4.0",
+	"homepage_url": "https://prisharp.com",
+	"action": {
+		"default_popup": "src/popup/popup.html",
+		"default_title": "Prisharp",
+		"default_icon": {
+			"16": "assets/icons/action/light-16.png",
+			"32": "assets/icons/action/light-32.png"
+		}
+	},
+	"permissions": ["activeTab", "scripting", "offscreen"],
+	"optional_host_permissions": ["<all_urls>"],
+	"icons": {
+		"16": "assets/icons/16.png",
+		"32": "assets/icons/32.png",
+		"48": "assets/icons/48.png",
+		"128": "assets/icons/128.png"
+	},
+	"background": {
+		"service_worker": "src/background/background.js",
+		"type": "module"
+	}
+}

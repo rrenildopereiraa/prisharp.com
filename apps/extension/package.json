@@ -1,0 +1,38 @@
+{
+	"name": "extension",
+	"version": "0.1.0",
+	"private": true,
+	"description": "See what any site is built with, and the evidence for each.",
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		"./technologies": "./src/catalog/catalog.js",
+		"./detect": "./src/engine/detect.js",
+		"./icons": "./src/catalog/icons.js",
+		"./symbols": "./src/popup/symbols.js",
+		"./firefox": "./scripts/firefox.mjs",
+		"./icons/*": "./assets/icons/tech/*"
+	},
+	"scripts": {
+		"build": "stylecent build",
+		"watch": "stylecent watch",
+		"validate": "stylecent lint",
+		"icons": "node scripts/icons.mjs",
+		"catalog": "node scripts/catalog.mjs",
+		"test": "vp test run",
+		"zip": "stylecent build && node scripts/zip.mjs",
+		"readme": "node scripts/readme.mjs",
+		"bench": "node scripts/bench.mjs",
+		"crawl": "node scripts/crawl.mjs"
+	},
+	"devDependencies": {
+		"@ridemountainpig/svgl-react": "^1.0.18",
+		"fflate": "^0.8.3",
+		"playwright": "1.63.0",
+		"react": "^19.2.0",
+		"react-dom": "^19.2.0",
+		"simple-icons": "^16.35.0",
+		"stylecentcss": "^1.0.0",
+		"vite-plus": "catalog:"
+	}
+}

@@ -1,0 +1,40 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"framework": "vite",
+	"buildCommand": "pnpm run build",
+	"outputDirectory": "dist",
+	"headers": [
+		{
+			"source": "/(prisharp.*\\.zip)",
+			"headers": [
+				{
+					"key": "Cache-Control",
+					"value": "no-cache"
+				}
+			]
+		}
+	],
+	"rewrites": [
+		{
+			"source": "/media/:file+",
+			"destination": "https://media.renildo.dev/prisharp/:file+"
+		}
+	],
+	"redirects": [
+		{
+			"source": "/chrome",
+			"destination": "https://chromewebstore.google.com/detail/prisharp-see-what-any-sit/ahjcmijihodolfhcdeapnbmpihkoolhn",
+			"permanent": false
+		},
+		{
+			"source": "/edge",
+			"destination": "https://microsoftedge.microsoft.com/addons/detail/prisharp-see-what-any-s/pbmfokoejgpogfeofapndfgamjbldfbf",
+			"permanent": false
+		},
+		{
+			"source": "/get",
+			"destination": "https://chromewebstore.google.com/detail/prisharp-see-what-any-sit/ahjcmijihodolfhcdeapnbmpihkoolhn",
+			"permanent": false
+		}
+	]
+}

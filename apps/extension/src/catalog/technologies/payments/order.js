@@ -1,0 +1,23 @@
+// The order the popup lists Payments in, when a site uses more than one.
+export default [
+	"stripe",
+	"paypal",
+	"venmo",
+	"lemon-squeezy",
+	"paddle",
+	"polar",
+	"gumroad",
+	"braintree",
+	"adyen",
+	"square",
+	"razorpay",
+	"klarna",
+	"affirm",
+	"afterpay",
+	"sezzle",
+	"recharge",
+	"chargebee",
+	"shop-pay",
+	"apple-pay",
+	"fundraise-up",
+];
