@@ -129,6 +129,9 @@
 					"version": "3.6.5"
 				},
 				{
+					"name": "Google Analytics"
+				},
+				{
 					"name": "Next.js",
 					"version": "14.2.32"
 				},
@@ -258,6 +261,15 @@
 				}
 			],
 			"wappalyzer": [
+				{
+					"name": "Amazon S3"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "GitHub Pages"
+				},
 				{
 					"name": "GSAP"
 				},
@@ -490,6 +502,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Emotion"
 				},
 				{
@@ -499,7 +517,10 @@
 					"name": "Google Sign-in"
 				},
 				{
-					"name": "Microsoft Advertising"
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Netlify"
 				},
 				{
 					"name": "Next.js",
@@ -2132,6 +2153,9 @@
 					"name": "Microsoft Advertising"
 				},
 				{
+					"name": "Google Ads"
+				},
+				{
 					"name": "Pinterest Tag"
 				},
 				{
@@ -2165,9 +2189,6 @@
 				},
 				{
 					"name": "Amazon Advertising"
-				},
-				{
-					"name": "Amazon Web Services"
 				},
 				{
 					"name": "Amazon Webstore"
@@ -2494,9 +2515,6 @@
 					"name": "comScore"
 				},
 				{
-					"name": "Concert"
-				},
-				{
 					"name": "core-js",
 					"version": "3.36.1"
 				},
@@ -2565,6 +2583,9 @@
 					"name": "Priority Hints"
 				},
 				{
+					"name": "PubMatic"
+				},
+				{
 					"name": "React"
 				},
 				{
@@ -2595,9 +2616,6 @@
 					"name": "TripleLift"
 				},
 				{
-					"name": "Turbopack"
-				},
-				{
 					"name": "Twitter Ads"
 				},
 				{
@@ -2605,9 +2623,6 @@
 				},
 				{
 					"name": "WordPress"
-				},
-				{
-					"name": "WordPress Multisite"
 				},
 				{
 					"name": "YouTube"
@@ -2713,6 +2728,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "AdRoll"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Bootstrap"
 				},
 				{
@@ -2789,6 +2810,9 @@
 				{
 					"name": "RequireJS",
 					"version": "2.0.5"
+				},
+				{
+					"name": "Shopify"
 				},
 				{
 					"name": "SpeedCurve",
@@ -2931,7 +2955,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"version": "0.8.84-beta"
 				},
 				{
 					"name": "HubSpot Analytics"
@@ -3055,8 +3079,7 @@
 					"name": "LiveIntent"
 				},
 				{
-					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"name": "Microsoft Clarity"
 				},
 				{
 					"name": "MySQL"
@@ -3090,9 +3113,6 @@
 				},
 				{
 					"name": "Sailthru"
-				},
-				{
-					"name": "Shopify"
 				},
 				{
 					"name": "Twitter Emoji (Twemoji)"
@@ -3349,6 +3369,9 @@
 				},
 				{
 					"name": "Open Graph"
+				},
+				{
+					"name": "OpenX"
 				},
 				{
 					"name": "parcel"
@@ -3795,9 +3818,6 @@
 				},
 				{
 					"name": "Mixpanel"
-				},
-				{
-					"name": "Segment"
 				},
 				{
 					"name": "LaunchDarkly"
