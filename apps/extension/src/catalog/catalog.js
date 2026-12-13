@@ -2840,7 +2840,8 @@ export const technologies = [
 		website: "https://www.embla-carousel.com",
 		npm: "embla-carousel",
 		category: "UI widget",
-		signals: [{ js: "EmblaCarousel.globalOptions" }],
+		// the function its script sets on the page
+		signals: [{ js: "EmblaCarousel" }],
 	},
 	{
 		id: "awesomplete",
@@ -3825,7 +3826,10 @@ export const technologies = [
 		name: "CDNFonts",
 		website: "https://www.cdnfonts.com",
 		category: "Font service",
-		signals: [{ resource: /\/\/fonts\.cdnfonts\.com\/(?:css|s)\// }],
+		// its fonts and their stylesheets, less the copy of Font Awesome it serves
+		signals: [
+			{ resource: /\/\/fonts\.cdnfonts\.com\/(?:css\/(?!font-?awesome)|s\/)/ },
+		],
 	},
 	// Build tool
 	{

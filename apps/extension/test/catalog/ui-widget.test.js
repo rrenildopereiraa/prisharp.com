@@ -255,7 +255,7 @@ test("3 technologies from the crawl of the top 10,000 sites, from what one of th
 	finds([
 		{
 			name: "Embla Carousel",
-			page: { js: { "EmblaCarousel.globalOptions": null } },
+			page: { js: { EmblaCarousel: true } },
 		},
 		{ name: "Awesomplete", page: { js: { "Awesomplete.all": true } } },
 		{

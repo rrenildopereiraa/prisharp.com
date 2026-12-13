@@ -4,5 +4,6 @@ export default {
 	website: "https://www.embla-carousel.com",
 	npm: "embla-carousel",
 	category: "UI widget",
-	signals: [{ js: "EmblaCarousel.globalOptions" }],
+	// the function its script sets on the page
+	signals: [{ js: "EmblaCarousel" }],
 };
