@@ -85,4 +85,6 @@ export default [
 	"smartocto",
 	"knotch",
 	"adjust",
+	"algolia-insights",
+	"cnzz",
 ];

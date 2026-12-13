@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { names, page } from "../helpers.js";
+import { names, page, finds } from "../helpers.js";
 
 test("ten hosts and servers, from the headers they send", () => {
 	const found = (headers) => names(detect(page({ headers }), technologies));
@@ -56,4 +56,15 @@ test("Caddy, from the server and proxy headers it sends", () => {
 	// a server or proxy that only has the word in another name
 	assert.deepEqual(found({ server: "caddyshack" }), []);
 	assert.deepEqual(found({ via: "1.1 Caddyshack-proxy" }), []);
+});
+
+test("2 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "OpenResty",
+			version: "1.27.1.2",
+			page: { headers: { server: "openresty/1.27.1.2" } },
+		},
+		{ name: "Tengine", page: { headers: { server: "Tengine" } } },
+	]);
 });

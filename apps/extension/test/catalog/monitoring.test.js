@@ -239,3 +239,12 @@ test("Zipkin is not found from another trace header or a file named after it", (
 	);
 	assert.ok(!found.includes("Zipkin"), found.join(", "));
 });
+
+test("Application Insights from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Application Insights",
+			page: { js: { "appInsights.startTrackEvent": true } },
+		},
+	]);
+});

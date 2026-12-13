@@ -25,4 +25,5 @@ export default [
 	"hygraph",
 	"emdash",
 	"wordpress-multisite",
+	"arc-xp",
 ];

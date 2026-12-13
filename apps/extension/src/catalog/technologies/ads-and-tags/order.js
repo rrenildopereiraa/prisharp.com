@@ -82,4 +82,8 @@ export default [
 	"applovin",
 	"smartnews-ads",
 	"simplifi",
+	"revive-adserver",
+	"tagcommander",
+	"trafficstars",
+	"google-csa",
 ];

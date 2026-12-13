@@ -17,7 +17,8 @@
 		"EmDash": "right",
 		"Linkedin Ads": "wrong",
 		"Linkedin Insight Tag": "wrong",
-		"Vite": "right"
+		"Vite": "right",
+		"Zod": "right"
 	},
 	"https://bolt.new/": {
 		"Base UI": "right",
@@ -28,6 +29,7 @@
 		"LaunchDarkly": "right",
 		"Motion": "right",
 		"Segment": "wrong",
+		"Shopify": "wrong",
 		"Supabase": "wrong",
 		"Webpack": "right"
 	},
@@ -39,7 +41,8 @@
 		"Motion": "right",
 		"Next.js App Router": "right",
 		"Vercel": "right",
-		"Vercel Speed Insights": "right"
+		"Vercel Speed Insights": "right",
+		"Zod": "right"
 	},
 	"https://developer.mozilla.org/": {
 		"Fastly": "right",
@@ -70,11 +73,13 @@
 		"daisyUI": "wrong",
 		"GitHub Pages": "wrong",
 		"GSAP": "right",
-		"Tailwind": "wrong"
+		"Tailwind": "wrong",
+		"Zod": "right"
 	},
 	"https://kyliecosmetics.com/": {
 		"AB Tasty": "right",
 		"Afterpay": "right",
+		"Algolia Insights": "right",
 		"Amazon S3": "right",
 		"Amazon Web Services": "right",
 		"Apple Pay": "right",
@@ -114,7 +119,8 @@
 		"Linkedin Insight Tag": "wrong",
 		"Motion": "right",
 		"PostHog": "right",
-		"Sanity": "wrong"
+		"Sanity": "wrong",
+		"Zod": "right"
 	},
 	"https://lovable.dev/": {
 		"AngularJS": "wrong"
@@ -158,7 +164,8 @@
 		"Snowplow": "wrong",
 		"Tailwind": "right",
 		"Three.js": "right",
-		"Vercel": "right"
+		"Vercel": "right",
+		"Zod": "right"
 	},
 	"https://stripe.com/": {
 		"Amazon S3": "wrong",
@@ -206,6 +213,7 @@
 		"GumGum": "ignore",
 		"HubSpot Forms": "right",
 		"HUMAN": "right",
+		"iframe-resizer": "right",
 		"Index Exchange": "ignore",
 		"LiveIntent": "ignore",
 		"Magnite": "ignore",
@@ -226,11 +234,13 @@
 		"Amazon Web Services": "wrong",
 		"Base UI": "right",
 		"cmdk": "right",
+		"DOMPurify": "right",
 		"KaTeX": "right",
 		"Motion": "right",
 		"Next.js App Router": "right",
 		"Pusher": "right",
-		"Vercel Speed Insights": "right"
+		"Vercel Speed Insights": "right",
+		"Zod": "right"
 	},
 	"https://vercel.com/": {
 		"Base UI": "right",
@@ -258,6 +268,7 @@
 		"Clay": "right",
 		"Clearbit": "right",
 		"Common Room": "right",
+		"Datadog": "right",
 		"Google Ads": "right",
 		"Intellimize": "right",
 		"Jetboost": "right",
@@ -279,7 +290,8 @@
 		"React": "right",
 		"Shop Pay": "right",
 		"Vite": "right",
-		"Webpack": "right"
+		"Webpack": "right",
+		"Zod": "right"
 	},
 	"https://www.bbc.com/": {
 		"AdRoll": "wrong",
@@ -310,13 +322,14 @@
 		"Amazon CloudFront": "right",
 		"Amazon Web Services": "right",
 		"Day.js": "right",
+		"JSON3": "right",
 		"Microsoft Advertising": "right",
 		"Motion": "right",
 		"Netlify": "right",
 		"Next.js App Router": "right",
 		"RxJS": "right",
-		"Statsig": "right",
 		"Sign in with Google": "right",
+		"Statsig": "right",
 		"Vimeo": "right",
 		"Webpack": "right"
 	},
@@ -329,6 +342,7 @@
 	},
 	"https://www.gymshark.com/": {
 		"Afterpay": "right",
+		"Algolia Insights": "right",
 		"Amazon CloudFront": "right",
 		"Amazon Web Services": "right",
 		"Contentful": "right",
@@ -342,6 +356,8 @@
 		"Webpack": "right"
 	},
 	"https://www.ikea.com/": {
+		"focus-visible": "right",
+		"js-xss": "right",
 		"Rolldown": "right",
 		"Vite": "right"
 	},
@@ -385,7 +401,9 @@
 		"Vercel Speed Insights": "right"
 	},
 	"https://www.nytimes.com/": {
-		"Fastly": "right"
+		"Envoy": "right",
+		"Fastly": "right",
+		"Zipkin": "right"
 	},
 	"https://www.smashingmagazine.com/": {
 		"React": "right",
@@ -396,7 +414,8 @@
 		"Day.js": "right",
 		"Polyfill": "right",
 		"Sourcepoint": "right",
-		"Webpack": "right"
+		"Webpack": "right",
+		"Zod": "right"
 	},
 	"https://www.theverge.com/": {
 		"33Across": "right",
@@ -444,8 +463,10 @@
 		"FingerprintJS": "right",
 		"Firework": "right",
 		"Google Ads": "right",
+		"Google API Client": "right",
 		"Google Fonts": "right",
 		"Index Exchange": "ignore",
+		"JSON3": "right",
 		"Magnite": "ignore",
 		"OpenX": "ignore",
 		"PubMatic": "ignore",

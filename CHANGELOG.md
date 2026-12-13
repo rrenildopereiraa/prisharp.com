@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 51 more technologies from what the top 10,000 sites show that no technology in the catalog claims, each found on at least 13 of the sites from a name it gives itself, and 5 of them, picked at random, checked live:
+  - JS libraries: js-cookie, Zod, vanilla-lazyload, DOMPurify, Waypoints, iframe-resizer, Picturefill, CryptoJS, js-xss, JSON3, Lottie, hls.js, Axios, Mustache.js, sprintf.js, PubSubJS, UAParser.js, FileSaver.js, IMask, Mousetrap, Lenis, Micromodal.js, SweetAlert2, MathJax, ScrollMagic, Autosize, Nano Stores, detectIncognito, webcomponents.js, Punycode.js, Google API Client, js-sha256, focus-visible, loadCSS, QRCode.js, SystemJS, js-base64 and Lozad.js.
+  - Ads & tags: Revive Adserver, Commanders Act, TrafficStars and AdSense for Search.
+  - Analytics and monitoring: Algolia Insights, CNZZ and Application Insights.
+  - Servers and hosting: OpenResty, Tengine, DDoS-Guard and Arc XP.
+  - Also Splide and Programmable Search Engine.
 - Prisharp is on Microsoft Edge Add-ons. Edge visitors to prisharp.com are sent there, the browsers page has an Edge Add-ons button, and prisharp.com/edge opens the listing.
 - 5 more technologies that Wappalyzer found and Prisharp missed in the head-to-head, each checked on the site it was found on: Adjust, ip-api, Loop Returns, Zipkin and WordPress Multisite.
 - Afterpay is also found from the Afterpay logo a shop lists among its ways to pay, Criteo from the ids it shares through Google Ad Manager, and Boomerang from its loader before the script arrives.

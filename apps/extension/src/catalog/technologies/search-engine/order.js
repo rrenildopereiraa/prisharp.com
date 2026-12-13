@@ -12,4 +12,5 @@ export default [
 	"boost-commerce",
 	"unbxd",
 	"queryly",
+	"google-programmable-search",
 ];
