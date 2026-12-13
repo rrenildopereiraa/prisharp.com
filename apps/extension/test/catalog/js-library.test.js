@@ -319,3 +319,103 @@ test("Polyfill.io from its path, on a site's own copy too, and its banner", () =
 	);
 	assert.ok(!found.some((name) => name.startsWith("Polyfill.io")));
 });
+
+test("38 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{ name: "js-cookie", page: { js: { "Cookies.withConverter": true } } },
+		{ name: "Zod", page: { js: { __zod_globalRegistry: true } } },
+		{
+			name: "vanilla-lazyload",
+			page: { js: { "LazyLoad.resetStatus": true } },
+		},
+		{
+			name: "DOMPurify",
+			version: "3.3.3",
+			page: { js: { "DOMPurify.removed": true, "DOMPurify.version": "3.3.3" } },
+		},
+		{ name: "Waypoints", page: { js: { "Waypoint.invokeAll": true } } },
+		{ name: "iframe-resizer", page: { js: { iFrameResize: true } } },
+		{ name: "Picturefill", page: { js: { "picturefill._.supSrcset": true } } },
+		{ name: "CryptoJS", page: { js: { "CryptoJS.lib.WordArray": true } } },
+		{ name: "js-xss", page: { js: { "filterXSS.whiteList": true } } },
+		{ name: "JSON3", page: { js: { "JSON3.runInContext": true } } },
+		{ name: "Lottie", page: { js: { "lottie.loadAnimation": true } } },
+		{
+			name: "hls.js",
+			version: "1.6.15",
+			page: {
+				js: {
+					"Hls.Events.MEDIA_ATTACHED": "hlsMediaAttached",
+					"Hls.version": "1.6.15",
+				},
+			},
+		},
+		{
+			name: "Axios",
+			page: { js: { "axios.defaults.transformRequest": true } },
+		},
+		{
+			name: "Mustache.js",
+			version: "4.2.0",
+			page: { js: { "Mustache.tags": true, "Mustache.version": "4.2.0" } },
+		},
+		{ name: "sprintf.js", page: { js: { sprintf: true, vsprintf: true } } },
+		{ name: "PubSubJS", page: { js: { "PubSub.subscribeOnce": true } } },
+		{
+			name: "UAParser.js",
+			version: "1.0.36",
+			page: {
+				js: { "UAParser.BROWSER.NAME": "name", "UAParser.VERSION": "1.0.36" },
+			},
+		},
+		{ name: "FileSaver.js", page: { js: { "saveAs.saveAs": true } } },
+		{ name: "IMask", page: { js: { "IMask.Masked": true } } },
+		{ name: "Mousetrap", page: { js: { "Mousetrap.stopCallback": true } } },
+		{
+			name: "Lenis",
+			version: "1.3.26",
+			page: { js: { lenisVersion: "1.3.26" } },
+		},
+		{ name: "Micromodal.js", page: { js: { "MicroModal.show": true } } },
+		{ name: "SweetAlert2", page: { js: { "swal.clickConfirm": true } } },
+		{
+			name: "MathJax",
+			version: "3.2.2",
+			page: { js: { "MathJax.version": "3.2.2" } },
+		},
+		{
+			name: "ScrollMagic",
+			version: "2.0.8",
+			page: {
+				js: { "ScrollMagic.Controller": true, "ScrollMagic.version": "2.0.8" },
+			},
+		},
+		{ name: "Autosize", page: { js: { "autosize.destroy": true } } },
+		{ name: "Nano Stores", page: { js: { "nanostoresGlobal.epoch": 6 } } },
+		{ name: "detectIncognito", page: { js: { detectIncognito: true } } },
+		{
+			name: "webcomponents.js",
+			page: { js: { "WebComponents.waitFor": true } },
+		},
+		{
+			name: "Punycode.js",
+			version: "1.3.2",
+			page: { js: { "punycode.toASCII": true, "punycode.version": "1.3.2" } },
+		},
+		{ name: "Google API Client", page: { js: { "gapi.load": true } } },
+		{ name: "js-sha256", page: { js: { "sha256.sha224.hmac": true } } },
+		{
+			name: "focus-visible",
+			page: { js: { applyFocusVisiblePolyfill: true } },
+		},
+		{ name: "loadCSS", page: { js: { "loadCSS.relpreload": true } } },
+		{ name: "QRCode.js", page: { js: { "QRCode.CorrectLevel.H": 2 } } },
+		{ name: "SystemJS", page: { js: { "System.prepareImport": true } } },
+		{
+			name: "js-base64",
+			version: "2.6.4",
+			page: { js: { "Base64.extendString": true, "Base64.VERSION": "2.6.4" } },
+		},
+		{ name: "Lozad.js", page: { js: { lozad: true } } },
+	]);
+});

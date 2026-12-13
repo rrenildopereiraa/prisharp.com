@@ -7,4 +7,6 @@ export default [
 	"litespeed",
 	"iis",
 	"varnish",
+	"openresty",
+	"tengine",
 ];

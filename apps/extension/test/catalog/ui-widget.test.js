@@ -246,3 +246,7 @@ test("Instagram Embed is not found from its own site, or another file on its hos
 	);
 	assert.ok(!found.includes("Instagram Embed"), found.join(", "));
 });
+
+test("Splide from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([{ name: "Splide", page: { js: { "Splide.STATES": true } } }]);
+});

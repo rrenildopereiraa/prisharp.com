@@ -1012,3 +1012,15 @@ test("Criteo, from the ids it shares through Google Ad Manager", () => {
 		},
 	]);
 });
+
+test("4 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{ name: "Revive Adserver", page: { js: { reviveAsync: true } } },
+		{ name: "Commanders Act", page: { js: { tc_vars: true } } },
+		{
+			name: "TrafficStars",
+			page: { resources: ["https://cdn.tsyndicate.com/sdk/v1/bi.js"] },
+		},
+		{ name: "AdSense for Search", page: { js: { _googCsa: true } } },
+	]);
+});

@@ -488,3 +488,7 @@ test("one WordPress site's uploads are not WordPress Multisite", () => {
 	assert.ok(found.includes("WordPress"), found.join(", "));
 	assert.ok(!found.includes("WordPress Multisite"), found.join(", "));
 });
+
+test("Arc XP from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([{ name: "Arc XP", page: { headers: { "x-arc-request-id": "abc" } } }]);
+});

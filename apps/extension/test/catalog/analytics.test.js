@@ -1047,3 +1047,16 @@ test("Adjust is not found from a link to its own site", () => {
 	);
 	assert.ok(!found.includes("Adjust"), found.join(", "));
 });
+
+test("2 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Algolia Insights",
+			page: { js: { AlgoliaAnalyticsObject: "aa" } },
+		},
+		{
+			name: "CNZZ",
+			page: { resources: ["https://s9.cnzz.com/z_stat.php?id=1"] },
+		},
+	]);
+});

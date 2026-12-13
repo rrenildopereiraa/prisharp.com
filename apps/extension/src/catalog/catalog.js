@@ -1043,6 +1043,17 @@ export const technologies = [
 		// each site in a network keeps its uploads under its number
 		signals: [{ resource: /\/wp-content\/uploads\/sites\/\d+\// }],
 	},
+	{
+		id: "arc-xp",
+		name: "Arc XP",
+		website: "https://www.arcxp.com",
+		category: "CMS",
+		signals: [
+			// the headers its delivery network adds to every page
+			{ header: ["x-arc-request-id", /./] },
+			{ header: ["x-arc-edgecontroller", /./] },
+		],
+	},
 	// E-commerce
 	{
 		id: "shopify",
@@ -2054,6 +2065,357 @@ export const technologies = [
 			{ script: /\* Polyfill service v(\d+\.\d+\.\d+)/ },
 		],
 	},
+	{
+		id: "js-cookie",
+		name: "js-cookie",
+		website: "https://github.com/js-cookie/js-cookie",
+		npm: "js-cookie",
+		category: "JS library",
+		signals: [{ js: "Cookies.withConverter" }],
+	},
+	{
+		id: "zod",
+		name: "Zod",
+		website: "https://zod.dev",
+		npm: "zod",
+		category: "JS library",
+		signals: [
+			// the registry and config v4 keeps on the page, shared by every copy
+			{ js: "__zod_globalRegistry" },
+			{ js: "__zod_globalConfig" },
+		],
+	},
+	{
+		id: "vanilla-lazyload",
+		name: "vanilla-lazyload",
+		website: "https://github.com/verlok/vanilla-lazyload",
+		npm: "vanilla-lazyload",
+		category: "JS library",
+		signals: [{ js: "LazyLoad.resetStatus" }],
+	},
+	{
+		id: "dompurify",
+		name: "DOMPurify",
+		website: "https://github.com/cure53/DOMPurify",
+		npm: "dompurify",
+		category: "JS library",
+		signals: [
+			{ js: "DOMPurify.removed" },
+			{ js: "DOMPurify.version", version: true },
+		],
+	},
+	{
+		id: "waypoints",
+		name: "Waypoints",
+		website: "http://imakewebthings.com/waypoints/",
+		npm: "waypoints",
+		category: "JS library",
+		signals: [{ js: "Waypoint.invokeAll" }],
+	},
+	{
+		id: "iframe-resizer",
+		name: "iframe-resizer",
+		website: "https://iframe-resizer.com",
+		npm: "iframe-resizer",
+		category: "JS library",
+		signals: [{ js: "iFrameResize" }],
+	},
+	{
+		id: "picturefill",
+		name: "Picturefill",
+		website: "https://scottjehl.github.io/picturefill/",
+		npm: "picturefill",
+		category: "JS library",
+		signals: [{ js: "picturefill._.supSrcset" }],
+	},
+	{
+		id: "crypto-js",
+		name: "CryptoJS",
+		website: "https://github.com/brix/crypto-js",
+		npm: "crypto-js",
+		category: "JS library",
+		signals: [{ js: "CryptoJS.lib.WordArray" }],
+	},
+	{
+		id: "js-xss",
+		name: "js-xss",
+		website: "https://jsxss.com",
+		npm: "xss",
+		category: "JS library",
+		signals: [{ js: "filterXSS.whiteList" }],
+	},
+	{
+		id: "json3",
+		name: "JSON3",
+		website: "https://bestiejs.github.io/json3/",
+		npm: "json3",
+		category: "JS library",
+		signals: [{ js: "JSON3.runInContext" }],
+	},
+	{
+		id: "lottie",
+		name: "Lottie",
+		website: "https://airbnb.io/lottie/",
+		npm: "lottie-web",
+		category: "JS library",
+		signals: [
+			{ js: "lottie.loadAnimation" },
+			// the name it had before Lottie, which it still sets
+			{ js: "bodymovin.loadAnimation" },
+		],
+	},
+	{
+		id: "hls-js",
+		name: "hls.js",
+		website: "https://github.com/video-dev/hls.js",
+		npm: "hls.js",
+		category: "JS library",
+		signals: [
+			{ js: "Hls.Events.MEDIA_ATTACHED" },
+			{ js: "Hls.version", version: true },
+		],
+	},
+	{
+		id: "axios",
+		name: "Axios",
+		website: "https://axios-http.com",
+		npm: "axios",
+		category: "JS library",
+		signals: [{ js: "axios.defaults.transformRequest" }],
+	},
+	{
+		id: "mustache",
+		name: "Mustache.js",
+		website: "https://github.com/janl/mustache.js",
+		npm: "mustache",
+		category: "JS library",
+		signals: [{ js: "Mustache.tags" }, { js: "Mustache.version", version: true }],
+	},
+	{
+		id: "sprintf-js",
+		name: "sprintf.js",
+		website: "https://github.com/alexei/sprintf.js",
+		npm: "sprintf-js",
+		category: "JS library",
+		signals: [
+			// the two functions it sets, each a common name alone
+			{ js: "sprintf", weight: 50 },
+			{ js: "vsprintf", weight: 50 },
+		],
+	},
+	{
+		id: "pubsubjs",
+		name: "PubSubJS",
+		website: "https://github.com/mroderick/PubSubJS",
+		npm: "pubsub-js",
+		category: "JS library",
+		signals: [{ js: "PubSub.subscribeOnce" }],
+	},
+	{
+		id: "ua-parser-js",
+		name: "UAParser.js",
+		website: "https://uaparser.dev",
+		npm: "ua-parser-js",
+		category: "JS library",
+		signals: [
+			{ js: "UAParser.BROWSER.NAME" },
+			{ js: "UAParser.VERSION", version: true },
+		],
+	},
+	{
+		id: "filesaver",
+		name: "FileSaver.js",
+		website: "https://github.com/eligrey/FileSaver.js",
+		npm: "file-saver",
+		category: "JS library",
+		signals: [
+			// the function it sets, which carries itself as a property
+			{ js: "saveAs.saveAs" },
+		],
+	},
+	{
+		id: "imask",
+		name: "IMask",
+		website: "https://imask.js.org",
+		npm: "imask",
+		category: "JS library",
+		signals: [{ js: "IMask.Masked" }],
+	},
+	{
+		id: "mousetrap",
+		name: "Mousetrap",
+		website: "https://craig.is/killing/mice",
+		npm: "mousetrap",
+		category: "JS library",
+		signals: [{ js: "Mousetrap.stopCallback" }],
+	},
+	{
+		id: "lenis",
+		name: "Lenis",
+		website: "https://lenis.darkroom.engineering",
+		npm: "lenis",
+		category: "JS library",
+		signals: [{ js: "lenisVersion", version: true }],
+	},
+	{
+		id: "micromodal",
+		name: "Micromodal.js",
+		website: "https://micromodal.vercel.app",
+		npm: "micromodal",
+		category: "JS library",
+		signals: [{ js: "MicroModal.show" }],
+	},
+	{
+		id: "sweetalert2",
+		name: "SweetAlert2",
+		website: "https://sweetalert2.github.io",
+		npm: "sweetalert2",
+		category: "JS library",
+		signals: [
+			{ js: "Swal.clickConfirm" },
+			// the older name it also sets
+			{ js: "swal.clickConfirm" },
+		],
+	},
+	{
+		id: "mathjax",
+		name: "MathJax",
+		website: "https://www.mathjax.org",
+		npm: "mathjax",
+		category: "JS library",
+		signals: [
+			{ js: "MathJax.version", version: true },
+			// v2, before MathJax.version
+			{ js: "MathJax.Hub" },
+		],
+	},
+	{
+		id: "scrollmagic",
+		name: "ScrollMagic",
+		website: "https://scrollmagic.io",
+		npm: "scrollmagic",
+		category: "JS library",
+		signals: [
+			{ js: "ScrollMagic.Controller" },
+			{ js: "ScrollMagic.version", version: true },
+		],
+	},
+	{
+		id: "autosize",
+		name: "Autosize",
+		website: "https://www.jacklmoore.com/autosize/",
+		npm: "autosize",
+		category: "JS library",
+		signals: [{ js: "autosize.destroy" }],
+	},
+	{
+		id: "nanostores",
+		name: "Nano Stores",
+		website: "https://github.com/nanostores/nanostores",
+		npm: "nanostores",
+		category: "JS library",
+		signals: [{ js: "nanostoresGlobal.epoch" }],
+	},
+	{
+		id: "detectincognito",
+		name: "detectIncognito",
+		website: "https://github.com/Joe12387/detectIncognito",
+		npm: "detectincognitojs",
+		category: "JS library",
+		signals: [{ js: "detectIncognito" }],
+	},
+	{
+		id: "webcomponentsjs",
+		name: "webcomponents.js",
+		website: "https://github.com/webcomponents/polyfills",
+		npm: "@webcomponents/webcomponentsjs",
+		category: "JS library",
+		signals: [{ js: "WebComponents.waitFor" }],
+	},
+	{
+		id: "punycode",
+		name: "Punycode.js",
+		website: "https://github.com/mathiasbynens/punycode.js",
+		npm: "punycode",
+		category: "JS library",
+		signals: [
+			{ js: "punycode.toASCII" },
+			{ js: "punycode.version", version: true },
+		],
+	},
+	{
+		id: "gapi",
+		name: "Google API Client",
+		website: "https://github.com/google/google-api-javascript-client",
+		category: "JS library",
+		brand: "google",
+		icon: "google",
+		signals: [{ js: "gapi.load" }],
+	},
+	{
+		id: "js-sha256",
+		name: "js-sha256",
+		website: "https://github.com/emn178/js-sha256",
+		npm: "js-sha256",
+		category: "JS library",
+		signals: [
+			// sha256, with the sha224 it also sets hung on it
+			{ js: "sha256.sha224.hmac" },
+		],
+	},
+	{
+		id: "focus-visible",
+		name: "focus-visible",
+		website: "https://github.com/WICG/focus-visible",
+		npm: "focus-visible",
+		category: "JS library",
+		signals: [{ js: "applyFocusVisiblePolyfill" }],
+	},
+	{
+		id: "loadcss",
+		name: "loadCSS",
+		website: "https://github.com/filamentgroup/loadCSS",
+		npm: "fg-loadcss",
+		category: "JS library",
+		signals: [{ js: "loadCSS.relpreload" }],
+	},
+	{
+		id: "qrcodejs",
+		name: "QRCode.js",
+		website: "https://davidshimjs.github.io/qrcodejs/",
+		category: "JS library",
+		signals: [
+			// its error-correction levels, which it keeps on the constructor
+			{ js: "QRCode.CorrectLevel.H" },
+		],
+	},
+	{
+		id: "systemjs",
+		name: "SystemJS",
+		website: "https://github.com/systemjs/systemjs",
+		npm: "systemjs",
+		category: "JS library",
+		signals: [{ js: "System.prepareImport" }],
+	},
+	{
+		id: "js-base64",
+		name: "js-base64",
+		website: "https://github.com/dankogai/js-base64",
+		npm: "js-base64",
+		category: "JS library",
+		signals: [
+			{ js: "Base64.extendString" },
+			{ js: "Base64.VERSION", version: true },
+		],
+	},
+	{
+		id: "lozad",
+		name: "Lozad.js",
+		website: "https://apoorv.pro/lozad.js/",
+		npm: "lozad",
+		category: "JS library",
+		signals: [{ js: "lozad" }],
+	},
 	// UI widget
 	{
 		id: "jquery-ui",
@@ -2318,6 +2680,18 @@ export const technologies = [
 		category: "UI widget",
 		// the script that draws embedded Instagram posts
 		signals: [{ resource: /\/\/www\.instagram\.com\/embed\.js/ }],
+	},
+	{
+		id: "splide",
+		name: "Splide",
+		website: "https://splidejs.com",
+		npm: "@splidejs/splide",
+		category: "UI widget",
+		signals: [
+			{ js: "Splide.STATES" },
+			// the classes it gives its slider
+			{ dom: ".splide__track > .splide__list" },
+		],
 	},
 	// Code editor
 	{
@@ -3671,6 +4045,13 @@ export const technologies = [
 			{ header: ["x-iinfo", /./] },
 		],
 	},
+	{
+		id: "ddos-guard",
+		name: "DDoS-Guard",
+		website: "https://ddos-guard.net",
+		category: "CDN",
+		signals: [{ header: ["server", /^ddos-guard/i] }],
+	},
 	// Web server
 	{
 		id: "nginx",
@@ -3749,6 +4130,20 @@ export const technologies = [
 			// the id of the request, and of the one that filled the cache
 			{ header: ["x-varnish", /^\d+(?: \d+)?$/] },
 		],
+	},
+	{
+		id: "openresty",
+		name: "OpenResty",
+		website: "https://openresty.org",
+		category: "Web server",
+		signals: [{ header: ["server", /^openresty(?:\/([\d.]+))?/i] }],
+	},
+	{
+		id: "tengine",
+		name: "Tengine",
+		website: "https://tengine.taobao.org",
+		category: "Web server",
+		signals: [{ header: ["server", /^Tengine(?:\/([\d.]+))?/i] }],
 	},
 	// Backend
 	{
@@ -5092,6 +5487,26 @@ export const technologies = [
 			{ js: "Adjust.initSdk" },
 		],
 	},
+	{
+		id: "algolia-insights",
+		name: "Algolia Insights",
+		website: "https://www.algolia.com/doc/guides/sending-events/getting-started/",
+		category: "Analytics",
+		brand: "algolia",
+		icon: "algolia",
+		signals: [
+			// the name its loader stores its function under
+			{ js: "AlgoliaAnalyticsObject" },
+			{ resource: /\/search-insights@(\d+\.\d+\.\d+)\// },
+		],
+	},
+	{
+		id: "cnzz",
+		name: "CNZZ",
+		website: "https://www.umeng.com",
+		category: "Analytics",
+		signals: [{ js: "_czc" }, { resource: /\/\/(?:[\w-]+\.)*cnzz\.com\// }],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -5505,6 +5920,20 @@ export const technologies = [
 			{ header: ["x-b3-traceid", /^[\da-f]{16}(?:[\da-f]{16})?$/i] },
 			// its JavaScript client, split into a chunk of its own
 			{ resource: /\/npm\.zipkin\.[^/]*\.js/ },
+		],
+	},
+	{
+		id: "application-insights",
+		name: "Application Insights",
+		website:
+			"https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview",
+		category: "Monitoring",
+		brand: "microsoft",
+		icon: "azure",
+		signals: [
+			{ js: "appInsights.startTrackEvent" },
+			{ js: "appInsights.config.instrumentationKey" },
+			{ resource: /js\.monitor\.azure\.com\/scripts\/b\/ai\./ },
 		],
 	},
 	// Ads & tags
@@ -6372,6 +6801,49 @@ export const technologies = [
 		// its tag, from a path with the site's id
 		signals: [{ resource: /\/\/tag\.simpli\.fi\/sifitag\// }],
 	},
+	{
+		id: "revive-adserver",
+		name: "Revive Adserver",
+		website: "https://www.revive-adserver.com",
+		category: "Ads & tags",
+		signals: [
+			{ js: "reviveAsync" },
+			// its async tag, named for the site's own copy of Revive
+			{ dom: "ins[data-revive-zoneid]" },
+		],
+	},
+	{
+		id: "tagcommander",
+		name: "Commanders Act",
+		website: "https://www.commandersact.com",
+		category: "Ads & tags",
+		signals: [
+			// TagCommander's data layer
+			{ js: "tc_vars" },
+			{ resource: /\/\/cdn\.tagcommander\.com\// },
+		],
+	},
+	{
+		id: "trafficstars",
+		name: "TrafficStars",
+		website: "https://trafficstars.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/(?:[\w-]+\.)*tsyndicate\.com\// }],
+	},
+	{
+		id: "google-csa",
+		name: "AdSense for Search",
+		website: "https://support.google.com/adsense/answer/9879",
+		category: "Ads & tags",
+		brand: "google",
+		icon: "googleadsense",
+		signals: [
+			{ js: "_googCsa" },
+			{
+				resource: /\/\/www\.google\.com\/adsense\/search\/(?:ads|async-ads)\.js/,
+			},
+		],
+	},
 	// Paywall
 	{
 		id: "piano",
@@ -6580,6 +7052,18 @@ export const technologies = [
 		category: "Search engine",
 		// its search script
 		signals: [{ resource: /\/\/www\.queryly\.com\/js\/queryly\./ }],
+	},
+	{
+		id: "google-programmable-search",
+		name: "Programmable Search Engine",
+		website: "https://programmablesearchengine.google.com",
+		category: "Search engine",
+		brand: "google",
+		icon: "google",
+		signals: [
+			{ js: "module$exports$cse$search" },
+			{ resource: /\/\/cse\.google\.com\/cse\.js/ },
+		],
 	},
 	// Video player
 	{

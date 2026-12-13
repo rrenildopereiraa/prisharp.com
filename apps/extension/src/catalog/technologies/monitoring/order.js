@@ -20,4 +20,5 @@ export default [
 	"rollbar",
 	"pingdom-rum",
 	"zipkin",
+	"application-insights",
 ];

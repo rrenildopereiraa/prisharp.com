@@ -19,4 +19,5 @@ export default [
 	"sharethis",
 	"vk-open-api",
 	"instagram-embed",
+	"splide",
 ];

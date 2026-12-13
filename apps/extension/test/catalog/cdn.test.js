@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { names, page } from "../helpers.js";
+import { names, page, finds } from "../helpers.js";
 
 test("servers and CDNs, from the headers they send", () => {
 	const found = (headers) => names(detect(page({ headers }), technologies));
@@ -109,4 +109,8 @@ test("Fastly and Varnish, from headers that list each cache or carry no version"
 		detect(page({ headers: { via: "1.1 varnish" } }), technologies),
 	);
 	assert.ok(varnish.includes("Varnish"), varnish.join(", "));
+});
+
+test("DDoS-Guard from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([{ name: "DDoS-Guard", page: { headers: { server: "ddos-guard" } } }]);
 });

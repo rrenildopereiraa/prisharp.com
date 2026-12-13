@@ -331,3 +331,12 @@ test("Queryly is not found from its own site, or another file on its hosts", () 
 	);
 	assert.ok(!found.includes("Queryly"), found.join(", "));
 });
+
+test("Programmable Search Engine from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Programmable Search Engine",
+			page: { js: { module$exports$cse$search: true } },
+		},
+	]);
+});

@@ -256,6 +256,10 @@ const marks = {
 	yoast: "siYoast",
 	youtube: "siYoutube",
 	zendesk: "siZendesk",
+	zod: "siZod",
+	axios: "siAxios",
+	nanostores: "siNanostores",
+	webcomponentsjs: "siWebcomponentsdotorg",
 	zoho: "siZoho",
 };
 
@@ -513,7 +517,65 @@ const icons = {
 //   file in the panel's ink. LINE Tag and AdRoll come from Simple Icons.
 // - Preline: the mark of the logo preline.co shows, without the word, in
 //   its blue.
+// - Found by listing what the crawl of the top 10,000 sites shows that no
+//   technology claims: each one's own site icon, the largest it serves, cut
+//   to 128px, for MathJax, SweetAlert2, Lenis, ScrollMagic, Splide,
+//   UAParser.js, Arc XP, TrafficStars and Commanders Act. OpenResty,
+//   Micromodal.js, iframe-resizer and DDoS-Guard serve only small icons, used
+//   as they are. CNZZ shows the icon of Umeng, which runs it. Zod, Axios,
+//   Nano Stores and webcomponents.js come from Simple Icons; the Google API
+//   Client, AdSense for Search and Programmable Search Engine show Google's
+//   marks, Algolia Insights Algolia's and Application Insights Azure's. The
+//   rest have never published a logo, or their sites serve no icon, so each
+//   is its initial, in the panel's ink: js-cookie, vanilla-lazyload,
+//   DOMPurify, Waypoints, Picturefill, CryptoJS, js-xss, JSON3, hls.js,
+//   Mustache.js, sprintf.js, PubSubJS, FileSaver.js, Mousetrap, Autosize,
+//   detectIncognito, Punycode.js, js-sha256, focus-visible, loadCSS,
+//   QRCode.js, SystemJS, js-base64, Lottie, Tengine, IMask, Lozad.js and
+//   Revive Adserver.
 const local = {
+	"js-cookie": true,
+	"vanilla-lazyload": true,
+	dompurify: true,
+	waypoints: true,
+	picturefill: true,
+	"crypto-js": true,
+	"js-xss": true,
+	json3: true,
+	"hls-js": true,
+	mustache: true,
+	"sprintf-js": true,
+	pubsubjs: true,
+	filesaver: true,
+	mousetrap: true,
+	autosize: true,
+	detectincognito: true,
+	punycode: true,
+	"js-sha256": true,
+	"focus-visible": true,
+	loadcss: true,
+	qrcodejs: true,
+	systemjs: true,
+	"js-base64": true,
+	lottie: true,
+	tengine: true,
+	imask: true,
+	lozad: true,
+	"revive-adserver": true,
+	mathjax: false,
+	sweetalert2: false,
+	lenis: false,
+	scrollmagic: false,
+	openresty: false,
+	splide: false,
+	micromodal: false,
+	"ua-parser-js": false,
+	"iframe-resizer": false,
+	"ddos-guard": false,
+	"arc-xp": false,
+	cnzz: false,
+	trafficstars: false,
+	tagcommander: false,
 	adjust: true,
 	"ip-api": true,
 	"loop-returns": false,
