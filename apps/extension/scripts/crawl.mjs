@@ -11,6 +11,18 @@
 //   pnpm crawl --report           run the catalog on every saved site, offline, and
 //                                 write how many sites show each technology
 //   pnpm crawl --report <id>      the sites that show one technology, with evidence
+//   pnpm crawl --unknown          list what the saved sites load that no technology
+//                                 claims, on 2 or more sites, most sites first:
+//                                 third-party hosts, CDN packages, WordPress
+//                                 plugins, generators, headers and globals
+//         --min <n>               only what shows on n or more sites
+//         --again                 rank again from what the last run read,
+//                                 without reading every site
+//   pnpm crawl --check <id>       the checks a new technology passes before it's
+//                                 added: 2 sites other than its own, found from a
+//                                 name it gives itself, and no file another
+//                                 technology already claims. Give several ids,
+//                                 as a,b, to check a batch in one pass
 //
 // The sites are the top of a Tranco list, a public ranking kept in the
 // repository so every crawl visits the same ones. Each is visited once, as an
@@ -42,6 +54,7 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { collect } from "../src/page/collect.js";
 import { detect, probes } from "../src/engine/detect.js";
 import { categories, technologies } from "../src/catalog/catalog.js";
+import { claims, rank, unclaimed, verdict } from "./candidates.mjs";
 
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));
 const json = (path) => JSON.parse(readFileSync(at(path), "utf8"));
@@ -588,25 +601,7 @@ function share(hosts, sources, only) {
 // Each regex in one pass over the saved sites, as reading them is the slow
 // part, shared out across the machine's cores.
 async function find(sources, only) {
-	const hosts = saved();
-	const workers = Math.max(1, availableParallelism());
-	const shares = await Promise.all(
-		Array.from(
-			{ length: workers },
-			(_, worker) =>
-				new Promise((resolve, reject) => {
-					const thread = new Worker(new URL(import.meta.url), {
-						workerData: {
-							hosts: hosts.filter((_, index) => index % workers === worker),
-							sources,
-							only,
-						},
-					});
-					thread.once("message", resolve);
-					thread.once("error", reject);
-				}),
-		),
-	);
+	const shares = await shared({ sources, only });
 	const found = shares
 		.flatMap((one) => one.found)
 		.sort((a, b) => a.host.localeCompare(b.host) || a.index - b.index);
@@ -621,9 +616,227 @@ async function find(sources, only) {
 		);
 }
 
+// One share of the saved sites, with what each shows that nothing claims.
+function unknownShare(hosts) {
+	const index = claims(technologies);
+	const wanted = probes(technologies);
+	const perSite = [];
+	for (const host of hosts) {
+		const record = load(host);
+		if (record.error) continue;
+		// what's found without reading the page's elements, which needs a browser
+		const ids = detect(rebuild(record, wanted), technologies).map(
+			(tech) => tech.id,
+		);
+		perSite.push({ host, found: unclaimed(record, index), ids });
+	}
+	return perSite;
+}
+
+// Reading every saved site is the slow part: shared out across the cores.
+async function shared(data) {
+	const hosts = saved();
+	const workers = Math.max(1, availableParallelism());
+	return Promise.all(
+		Array.from(
+			{ length: workers },
+			(_, worker) =>
+				new Promise((resolve, reject) => {
+					const thread = new Worker(new URL(import.meta.url), {
+						workerData: {
+							...data,
+							hosts: hosts.filter((_, index) => index % workers === worker),
+						},
+					});
+					thread.once("message", resolve);
+					thread.once("error", reject);
+				}),
+		),
+	);
+}
+
+export const UNKNOWN = at("../node_modules/.cache/crawl-unknown.md");
+const UNKNOWN_SITES = at("../node_modules/.cache/crawl-unknown.json");
+
+async function unknown(min, again) {
+	// what each site shows, kept so the ranking can be tried again without
+	// reading every site: `--unknown --again`
+	const perSite =
+		again && existsSync(UNKNOWN_SITES)
+			? JSON.parse(readFileSync(UNKNOWN_SITES, "utf8"))
+			: (await shared({ task: "unknown" })).flat();
+	mkdirSync(at("../node_modules/.cache/"), { recursive: true });
+	writeFileSync(UNKNOWN_SITES, JSON.stringify(perSite));
+	const rows = rank(perSite, { min });
+	const named = new Map(technologies.map((tech) => [tech.id, tech.name]));
+	const cell = (text) =>
+		String(text).slice(0, 100).replaceAll("|", "\\|").replaceAll("`", "'");
+	const table = (list, withColumn) => [
+		`| Sites | Kind | Name |${withColumn ? " With |" : ""} Seen on |`,
+		`| --- | --- | --- |${withColumn ? " --- |" : ""} --- |`,
+		...list.map(
+			(row) =>
+				`| ${row.sites.length} | ${row.kind} | ${cell(row.name)} |${withColumn ? ` ${named.get(row.with)} |` : ""} ${row.examples
+					.map(({ host, example }) => `${host}: \`${cell(example)}\``)
+					.join("<br>")} |`,
+		),
+	];
+	const fresh = rows.filter((row) => !row.with);
+	const known = rows.filter((row) => row.with);
+	const lines = [
+		"# What no technology claims",
+		"",
+		`Written by \`pnpm crawl --unknown\` from ${perSite.length} saved sites: what ${min} or more of them load or show that no technology in the catalog matches.`,
+		"",
+		`## Candidates for new technologies: ${fresh.length}`,
+		"",
+		...table(fresh, false),
+		"",
+		`## Seen with a technology already found: ${known.length}`,
+		"",
+		"Nearly always on the same sites as one technology the catalog already finds, so likely that technology's own: a new signal for it, not a new technology.",
+		"",
+		...table(known, true),
+		"",
+	];
+	mkdirSync(at("../node_modules/.cache/"), { recursive: true });
+	writeFileSync(UNKNOWN, lines.join("\n"));
+	for (const { kind, name, sites } of fresh.slice(0, 40))
+		console.log(
+			`${String(sites.length).padStart(5)}  ${kind.padEnd(16)} ${name}`,
+		);
+	console.log(
+		`${fresh.length} candidates on ${min} or more of ${perSite.length} sites, and ${known.length} more seen with a technology already found, written to ${UNKNOWN}.`,
+	);
+}
+
+// The technology as one signal, so a single signal can be asked whether it
+// matched, whatever weight it has in the whole.
+const alone = (tech, signal) => ({
+	id: tech.id,
+	name: tech.name,
+	category: tech.category,
+	signals: [{ ...signal, weight: 100 }],
+});
+
+// One share of the saved sites, checked for each technology in `ids`: on
+// which sites it's found, from which of its signals, and from which files.
+async function checkShare(hosts, ids) {
+	const targets = technologies.filter((tech) => ids.includes(tech.id));
+	// they, and the technologies they need found before they can be
+	const needed = new Set(
+		targets.flatMap((tech) => [
+			tech.id,
+			...(tech.requires ?? []),
+			...tech.signals.flatMap((signal) => signal.found ?? []),
+		]),
+	);
+	const subset = technologies.filter((tech) => needed.has(tech.id));
+	const wanted = probes(subset);
+	const offline = wanted.dom.length
+		? await reader((await import("playwright")).chromium)
+		: undefined;
+	const hits = Object.fromEntries(ids.map((id) => [id, []]));
+	let opened = 0;
+	for (const host of hosts) {
+		const record = load(host);
+		if (record.error) continue;
+		opened++;
+		const dom = offline
+			? await selectors(offline, record.html ?? "", wanted)
+			: {};
+		const page = rebuild(record, wanted, dom);
+		const found = detect(page, subset, categories);
+		for (const tech of targets) {
+			const one = found.find((item) => item.id === tech.id);
+			if (!one) continue;
+			const signals = tech.signals.flatMap((signal, index) =>
+				!signal.found && detect(page, [alone(tech, signal)]).length > 0
+					? [index]
+					: [],
+			);
+			const resources = record.resources ?? [];
+			hits[tech.id].push({
+				host,
+				signals,
+				urls: resources.filter((url) =>
+					signals.some((index) => tech.signals[index].resource?.test(url)),
+				),
+				resources,
+				evidence: one.evidence.map(({ kind, text }) => ({ kind, text })),
+			});
+		}
+	}
+	await offline?.browser.close();
+	return { opened, hits };
+}
+
+async function check(ids) {
+	const missing = ids.filter(
+		(id) => !technologies.some((tech) => tech.id === id),
+	);
+	if (missing.length) {
+		console.log(
+			`No technology with the id ${missing.map((id) => `"${id}"`).join(", ")}. Run pnpm catalog first.`,
+		);
+		process.exitCode = 1;
+		return;
+	}
+	const shares = await shared({ task: "check", ids });
+	const opened = shares.reduce((total, one) => total + one.opened, 0);
+	const failed = [];
+	for (const id of ids) {
+		const tech = technologies.find((one) => one.id === id);
+		const hits = shares
+			.flatMap((one) => one.hits[id])
+			.sort((a, b) => a.host.localeCompare(b.host))
+			.map((hit) => ({
+				...hit,
+				signals: hit.signals.map((index) => tech.signals[index]),
+			}));
+		const result = verdict(tech, hits, technologies);
+		console.log(`\n${tech.name} (${id})`);
+		for (const site of result.sites) {
+			const hit = hits.find((one) => one.host === site.host);
+			const note = site.own
+				? " (its own site)"
+				: site.confirmed
+					? ""
+					: " (only from text: check live)";
+			console.log(
+				`  ${site.host}${note}: ${hit.evidence
+					.map(({ kind, text }) => `${kind}: ${text}`)
+					.join("; ")}`,
+			);
+		}
+		for (const { host, url, with: other } of result.overlaps)
+			console.log(`  ${host}: ${url} is also ${other}'s`);
+		console.log(
+			`  Found on ${hits.length} of ${opened} sites, ${result.confirmed} of them other than its own and from a name it gives itself.`,
+		);
+		if (result.pass) console.log("  Passes.");
+		else {
+			failed.push(tech.name);
+			for (const problem of result.problems)
+				console.log(`  Fails: ${problem}.`);
+		}
+	}
+	if (ids.length > 1)
+		console.log(
+			`\n${ids.length - failed.length} of ${ids.length} pass.${failed.length ? ` Not yet: ${failed.join(", ")}.` : ""}`,
+		);
+	if (failed.length) process.exitCode = 1;
+}
+
 if (!isMainThread) {
-	const { hosts, sources, only } = workerData;
-	parentPort.postMessage(share(hosts, sources, only));
+	const { task, hosts, sources, only, ids } = workerData;
+	parentPort.postMessage(
+		task === "unknown"
+			? unknownShare(hosts)
+			: task === "check"
+				? await checkShare(hosts, ids)
+				: share(hosts, sources, only),
+	);
 }
 
 // run as a command, not as a search's worker or from a test
@@ -638,6 +851,16 @@ if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
 			arg === "--search" ? [args[index + 1]] : [],
 		);
 		await find(sources, option("--in")?.split(","));
+	} else if (args.includes("--unknown")) {
+		await unknown(Number(option("--min")) || 2, args.includes("--again"));
+	} else if (args.includes("--check")) {
+		// several at once, as reading the saved sites is the slow part:
+		// --check a,b or --check a --check b
+		await check(
+			args.flatMap((arg, index) =>
+				arg === "--check" ? args[index + 1].split(",").filter(Boolean) : [],
+			),
+		);
 	} else if (args.includes("--report")) {
 		const id = option("--report");
 		await report(id && !id.startsWith("--") ? id : undefined);
