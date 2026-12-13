@@ -4,11 +4,11 @@ import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
 import { finds, names, page } from "../helpers.js";
 
-test("Tailwind CSS reads its version from the banner", () => {
+test("Tailwind reads its version from the banner", () => {
 	const css =
 		"/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */";
 	assert.deepEqual(names(detect(page({ css }), technologies)), [
-		"Tailwind CSS 4.3.3",
+		"Tailwind 4.3.3",
 	]);
 });
 
@@ -29,17 +29,17 @@ test("Stylecent shows from its config on a dev server", () => {
 	assert.deepEqual(found, ["Stylecent"]);
 });
 
-test("Tailwind CSS shows without its banner", () => {
+test("Tailwind shows without its banner", () => {
 	// as Next.js minifies Tailwind v4, and as Tailwind v3 resets its variables
 	const v4 =
 		'@layer properties{@supports ((-webkit-hyphens:none)){*{--tw-font-weight:initial;--tw-shadow:0 0 #0000}}}@property --tw-shadow{syntax:"*";inherits:false}';
 	const v3 =
 		"*,:after,:before{--tw-border-spacing-x:0;--tw-ring-offset-shadow:0 0 #0000}";
 	assert.deepEqual(names(detect(page({ css: v4 }), technologies)), [
-		"Tailwind CSS",
+		"Tailwind",
 	]);
 	assert.deepEqual(names(detect(page({ css: v3 }), technologies)), [
-		"Tailwind CSS",
+		"Tailwind",
 	]);
 });
 
@@ -110,16 +110,16 @@ test("Bootstrap's stylesheet by name, but not a file of the site's own called bo
 	}
 });
 
-test("Tailwind CSS v3 from its reset, with its banner gone", () => {
+test("Tailwind v3 from its reset, with its banner gone", () => {
 	const on = (css) => names(detect(page({ css }), technologies));
 	assert.ok(
 		on(
 			'*,:before,:after{box-sizing:border-box;border:0 solid}:before,:after{--tw-content:""}',
-		).includes("Tailwind CSS"),
+		).includes("Tailwind"),
 	);
-	assert.ok(on("::before,::after{--tw-content:''}").includes("Tailwind CSS"));
+	assert.ok(on("::before,::after{--tw-content:''}").includes("Tailwind"));
 	// a site's own variable of that name, set to something else
-	assert.ok(!on(".x{--tw-content:none}").includes("Tailwind CSS"));
+	assert.ok(!on(".x{--tw-content:none}").includes("Tailwind"));
 });
 
 // uwaterloo.ca's stylesheet carries its variables

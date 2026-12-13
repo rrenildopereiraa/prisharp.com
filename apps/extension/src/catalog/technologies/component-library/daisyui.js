@@ -4,7 +4,7 @@ export default {
 	website: "https://daisyui.com",
 	npm: "daisyui",
 	category: "Component library",
-	implies: ["tailwindcss"],
+	implies: ["tailwind"],
 	signals: [
 		{ css: /daisyUI ([\d.]+)/ },
 		// a theme variable only daisyUI defines

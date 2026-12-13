@@ -51,7 +51,7 @@ Some of the evidence the fingerprints use, all checked against the packages' own
 | Astro                       | `<meta name="generator" content="Astro v…">`, `astro-island`, `/_astro/`                                      |
 | Vite                        | its modulepreload polyfill at the top of the entry chunk                                                      |
 | Rolldown                    | the same polyfill written with template literals, as Vite 8 builds with Rolldown and minifies with Oxc        |
-| Tailwind CSS                | `/*! tailwindcss v4.3.3 \| MIT License */` at the top of its CSS                                              |
+| Tailwind                    | `/*! tailwindcss v4.3.3 \| MIT License */` at the top of its CSS                                              |
 | Tailwind Plus               | the `<el-dropdown>`, `<el-dialog>`, `<el-menu>`… elements from `@tailwindplus/elements`                       |
 | Stylecent                   | `.d\:f{display:flex}` in the stylesheet, or `d:f`, `ai:c`, `jc:sb` in the DOM                                 |
 | Lucide, Tabler Icons        | the `lucide` and `tabler-icon` classes their components write on each `<svg>`                                 |

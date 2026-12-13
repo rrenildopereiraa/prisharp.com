@@ -580,7 +580,7 @@ export const icons = {
 	"supabase": false,
 	"svelte": false,
 	"swiper": false,
-	"tailwindcss": false,
+	"tailwind": false,
 	"tanstack": true,
 	"threejs": true,
 	"tiktok": true,

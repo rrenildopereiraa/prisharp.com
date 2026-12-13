@@ -53,7 +53,7 @@ test("the list copies as Markdown, in the popup's order, linked, with versions",
 	);
 	assert.ok(
 		lines.includes(
-			"- CSS framework: [Tailwind CSS](https://tailwindcss.com) 4.3.5",
+			"- CSS framework: [Tailwind](https://tailwindcss.com) 4.3.5",
 		),
 	);
 });

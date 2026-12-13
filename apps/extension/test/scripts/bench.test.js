@@ -5,10 +5,7 @@ import { judge, key, score } from "../../scripts/bench.mjs";
 const results = {
 	sites: {
 		"https://a.example/": {
-			prisharp: [
-				{ name: "Next.js", version: "15.0.0" },
-				{ name: "Tailwind CSS" },
-			],
+			prisharp: [{ name: "Next.js", version: "15.0.0" }, { name: "Tailwind" }],
 			wappalyzer: [{ name: "Nextjs" }, { name: "HTTP/3" }, { name: "jQuery" }],
 		},
 		"https://b.example/": { error: "timed out" },
@@ -40,7 +37,7 @@ test("what only one tool found waits for a verdict, and the score leaves it out"
 test("verdicts score each tool's right, wrong and missed", () => {
 	const verdicts = {
 		"https://a.example/": {
-			"Tailwind CSS": "right",
+			Tailwind: "right",
 			"HTTP/3": "ignore",
 			jQuery: "wrong",
 		},

@@ -113,7 +113,7 @@ export const brands = [
 	{ id: "phoenix", name: "Phoenix", icon: "phoenixframework" },
 	{ id: "bootstrap", name: "Bootstrap", icon: "bootstrap" },
 	{ id: "radix", name: "Radix", icon: "radix" },
-	{ id: "tailwind", name: "Tailwind", icon: "tailwindcss" },
+	{ id: "tailwind", name: "Tailwind", icon: "tailwind" },
 	{ id: "angular", name: "Angular", icon: "angular" },
 	{ id: "algolia", name: "Algolia", icon: "algolia" },
 	{ id: "apple", name: "Apple", icon: "apple" },
@@ -2398,8 +2398,8 @@ export const technologies = [
 		website: "https://tailwindcss.com/plus",
 		category: "Component library",
 		brand: "tailwind",
-		icon: "tailwindcss",
-		implies: ["tailwindcss"],
+		icon: "tailwind",
+		implies: ["tailwind"],
 		signals: [
 			{
 				dom: "el-dropdown, el-menu, el-dialog, el-popover, el-tab-group, el-select, el-autocomplete, el-command-palette, el-disclosure, el-copyable",
@@ -2465,7 +2465,7 @@ export const technologies = [
 		name: "shadcn/ui",
 		website: "https://ui.shadcn.com",
 		category: "Component library",
-		requires: ["tailwindcss"],
+		requires: ["tailwind"],
 		signals: [
 			// slot names only shadcn/ui writes
 			{
@@ -2658,7 +2658,7 @@ export const technologies = [
 		website: "https://daisyui.com",
 		npm: "daisyui",
 		category: "Component library",
-		implies: ["tailwindcss"],
+		implies: ["tailwind"],
 		signals: [
 			{ css: /daisyUI ([\d.]+)/ },
 			// a theme variable only daisyUI defines
@@ -2898,8 +2898,8 @@ export const technologies = [
 		],
 	},
 	{
-		id: "tailwindcss",
-		name: "Tailwind CSS",
+		id: "tailwind",
+		name: "Tailwind",
 		website: "https://tailwindcss.com",
 		npm: "tailwindcss",
 		category: "CSS framework",

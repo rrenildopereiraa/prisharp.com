@@ -28,7 +28,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Base UI            | ✓               | ✓          | right   |
 | Radix UI           | ✓               | ✓          | right   |
 | React Aria         | ✓               | ✓          | right   |
-| Tailwind CSS       | ✓               | ✓          | right   |
+| Tailwind           | ✓               | ✓          | right   |
 | Vercel             | ✓               | ✓          | right   |
 | Vercel Analytics   | ✓               | ✓          | right   |
 | Sentry             | ✓               | ✓          | right   |
@@ -99,7 +99,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | React                 | ✓        | ✓          | right   |
 | core-js               | 3.32.2   | 3.32.2     | right   |
 | Base UI               | ✓        | ✓          | right   |
-| Tailwind CSS          | ✓        | ✓          | right   |
+| Tailwind              | ✓        | ✓          | right   |
 | Turbopack             | ✓        | ✓          | right   |
 | Vercel                | ✓        | ✓          | right   |
 | Cloudflare            | ✓        | ✓          | right   |
@@ -165,7 +165,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Radix UI              | ✓        | ✓          | right   |
 | shadcn/ui             | ✓        | ✓          | right   |
 | React Aria            | ✓        |            | right   |
-| Tailwind CSS          | 4.2.4    | ✓          | right   |
+| Tailwind              | 4.2.4    | ✓          | right   |
 | Lucide                | ✓        | ✓          | right   |
 | Webpack               | ✓        |            | right   |
 | Vercel                | ✓        | ✓          | right   |
@@ -195,7 +195,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Prism           | ✓        | ✓          | right   |
 | Day.js          | ✓        |            | right   |
 | Radix UI        | ✓        | ✓          | right   |
-| Tailwind CSS    | 3.4.17   | ✓          | right   |
+| Tailwind        | 3.4.17   | ✓          | right   |
 | Webpack         | ✓        | ✓          | right   |
 | Vercel          | ✓        | ✓          | right   |
 | Cloudinary      | ✓        | ✓          | right   |
@@ -217,7 +217,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Motion                | ✓        | ✓          | right   |
 | Radix UI              | ✓        | ✓          | right   |
 | React Aria            | ✓        | ✓          | right   |
-| Tailwind CSS          | ✓        | ✓          | right   |
+| Tailwind              | ✓        | ✓          | right   |
 | Turbopack             | ✓        | ✓          | right   |
 | Vercel                | ✓        |            | right   |
 | Clerk                 | 6.50.1   | ✓          | right   |
@@ -250,7 +250,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | cmdk               | ✓        |            | right   |
 | Base UI            | ✓        |            | right   |
 | Radix UI           | ✓        |            | right   |
-| Tailwind CSS       | ✓        | ✓          | right   |
+| Tailwind           | ✓        | ✓          | right   |
 | Turbopack          | ✓        | ✓          | right   |
 | Vercel             | ✓        |            | right   |
 | PostHog            | ✓        | ✓          | right   |
@@ -267,7 +267,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Next.js            | 15.1.12  | 15.1.12    | right   |
 | React              | ✓        | ✓          | right   |
 | Radix UI           | ✓        |            | right   |
-| Tailwind CSS       | 3.4.1    | ✓          | right   |
+| Tailwind           | 3.4.1    | ✓          | right   |
 | Webpack            | ✓        |            | right   |
 | Vercel             | ✓        | ✓          | right   |
 | Google Analytics   | ✓        | GA4        | right   |
@@ -290,7 +290,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Radix UI           | ✓               | ✓          | right   |
 | shadcn/ui          | ✓               |            | right   |
 | React Aria         | ✓               | ✓          | right   |
-| Tailwind CSS       | ✓               | ✓          | right   |
+| Tailwind           | ✓               | ✓          | right   |
 | Turbopack          | ✓               | ✓          | right   |
 | Vercel             | ✓               | ✓          | right   |
 | Vercel Analytics   | ✓               | ✓          | right   |
@@ -322,7 +322,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | React              | ✓        | ✓          | right   |
 | Motion             | ✓        | ✓          | right   |
 | Headless UI        | ✓        | ✓          | right   |
-| Tailwind CSS       | ✓        | ✓          | right   |
+| Tailwind           | ✓        | ✓          | right   |
 | Turbopack          | ✓        | ✓          | right   |
 | Vercel             | ✓        | ✓          | right   |
 | Cloudflare         | ✓        | ✓          | right   |
@@ -342,7 +342,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | ----------------- | -------- | ---------- | ------- |
 | VitePress         | 2.0.0    | ✓          | right   |
 | Vue               | ✓        | ✓          | right   |
-| Tailwind CSS      | ✓        | ✓          | right   |
+| Tailwind          | ✓        | ✓          | right   |
 | Vite              | ✓        | ✓          | right   |
 | Netlify           | ✓        | ✓          | right   |
 | Algolia           | ✓        |            | right   |
@@ -401,7 +401,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Motion             | ✓        | ✓          | right   |
 | core-js            | 2.6.12   | 2.6.12     | right   |
 | Swiper             | ✓        | ✓          | right   |
-| Tailwind CSS       | ✓        | ✓          | right   |
+| Tailwind           | ✓        | ✓          | right   |
 | Google Fonts       | ✓        | ✓          | right   |
 | Vite               | ✓        |            | right   |
 | Webpack            | ✓        |            | right   |
@@ -581,7 +581,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | core-js              | 3.9.1    | 3.9.1      | right   |
 | PhotoSwipe           | ✓        |            | right   |
 | Headless UI          | ✓        | ✓          | right   |
-| Tailwind CSS         | ✓        | ✓          | right   |
+| Tailwind             | ✓        | ✓          | right   |
 | Turbopack            | ✓        | ✓          | right   |
 | Webpack              | ✓        |            | right   |
 | Fastly               | ✓        | ✓          | right   |
@@ -837,7 +837,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | -------------------- | -------- | ---------- | ------- |
 | Hugo                 | 0.119.0  | 0.119.0    | right   |
 | Alpine.js            | 3.10.0   | 3.10.0     | right   |
-| Tailwind CSS         | 4.3.5    | ✓          | right   |
+| Tailwind             | 4.3.5    | ✓          | right   |
 | Netlify              | ✓        | ✓          | right   |
 | Plausible            | ✓        | ✓          | right   |
 | Ahrefs Web Analytics | ✓        |            | right   |
@@ -852,7 +852,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | EmDash                   | ✓        | ✓          | right   |
 | React                    | ✓        | ✓          | right   |
 | Radix UI                 | ✓        | ✓          | right   |
-| Tailwind CSS             | 4.3.3    | ✓          | right   |
+| Tailwind                 | 4.3.3    | ✓          | right   |
 | Vite                     | ✓        |            | right   |
 | Cloudflare               | ✓        | ✓          | right   |
 | Cloudflare Web Analytics | ✓        | ✓          | right   |
@@ -871,7 +871,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Next.js            | 15.4.0-canary.23 | ✓          | right   |
 | Next.js App Router | ✓                |            | right   |
 | React              | ✓                | ✓          | right   |
-| Tailwind CSS       | 3.3.5            | ✓          | right   |
+| Tailwind           | 3.3.5            | ✓          | right   |
 | Webpack            | ✓                |            | right   |
 | Cloudflare         | ✓                | ✓          | right   |
 | Plausible          | ✓                | ✓          | right   |
@@ -954,7 +954,7 @@ Run on 2026-12-06, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Base UI               | ✓               |            | right   |
 | Radix UI              | ✓               | ✓          | right   |
 | shadcn/ui             | ✓               | ✓          | right   |
-| Tailwind CSS          | ✓               | ✓          | right   |
+| Tailwind              | ✓               | ✓          | right   |
 | Turbopack             | ✓               | ✓          | right   |
 | Vercel                | ✓               | ✓          | right   |
 | Pusher                | 7.0.3           | ✓          | right   |
