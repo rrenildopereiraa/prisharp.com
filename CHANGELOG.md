@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 51 more technologies from what the top 10,000 sites show that no technology in the catalog claims, each found on at least 5 of the sites, and 5 of them, picked at random, checked live:
+  - JS libraries: Howler.js, YUI, JSZip, jsrsasign, ES6-Promise, ES Module Shims, JsBarcode, JSEncrypt, Google Code Prettify, browser-update.org, pako, Marked and hotkeys-js.
+  - Analytics and A/B testing: Convert, Insider, Zoho PageSense, Maze, Mapp Intelligence, Jentis and ProfitWell.
+  - Ads & tags: AdOcean, JuicyAds, Smaato and i-mobile.
+  - Servers, CDNs and build tools: Angie, Kestrel, Apache Traffic Server, Kong, Speed Kit, Tencent EdgeOne and Rspack.
+  - UI widgets: Embla Carousel, Awesomplete and intl-tel-input.
+  - Cookie consent and fonts: Cookie-Script, Securiti, Monotype Fonts and CDNFonts.
+  - Also TYPO3, Tilda, SAP Customer Data Cloud, Cludo, Ada, Freshchat, UsableNet, Dailymotion, Capacitor, Coralogix, Statuspage, ipapi and GeoJS.
+SIGNALS
 - 51 more technologies from what the top 10,000 sites show that no technology in the catalog claims, each found on at least 13 of the sites from a name it gives itself, and 5 of them, picked at random, checked live:
   - JS libraries: js-cookie, Zod, vanilla-lazyload, DOMPurify, Waypoints, iframe-resizer, Picturefill, CryptoJS, js-xss, JSON3, Lottie, hls.js, Axios, Mustache.js, sprintf.js, PubSubJS, UAParser.js, FileSaver.js, IMask, Mousetrap, Lenis, Micromodal.js, SweetAlert2, MathJax, ScrollMagic, Autosize, Nano Stores, detectIncognito, webcomponents.js, Punycode.js, Google API Client, js-sha256, focus-visible, loadCSS, QRCode.js, SystemJS, js-base64 and Lozad.js.
   - Ads & tags: Revive Adserver, Commanders Act, TrafficStars and AdSense for Search.
@@ -119,6 +128,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- CNZZ is no longer shown on sites that run Convert, an A/B testing tool. Convert's script sets the name CNZZ's script uses, `_czc`, on every page, so CNZZ is now found only from its own script.
 - The Stylecent and Hydrogen logos show whole. Their frames were set smaller than their drawings, which cut off part of each: the left and bottom edges of Stylecent's mark, and the top of Hydrogen's.
 
 ## [1.4.0] - 2026-11-30
