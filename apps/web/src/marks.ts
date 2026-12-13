@@ -92,7 +92,7 @@ export const icons: Record<string, Icon> = {
 	radix: siRadixui,
 	headlessui: siHeadlessui,
 	shadcn: siShadcnui,
-	tailwindcss: siTailwindcss,
+	tailwind: siTailwindcss,
 	bootstrap: siBootstrap,
 	vite: siVite,
 	rolldown: siRolldown,

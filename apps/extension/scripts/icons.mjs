@@ -223,7 +223,7 @@ const marks = {
 	supabase: "siSupabase",
 	svelte: "siSvelte",
 	swiper: "siSwiper",
-	tailwindcss: "siTailwindcss",
+	tailwind: "siTailwindcss",
 	tanstack: "siTanstack",
 	threejs: "siThreedotjs",
 	tiktok: "siTiktok",

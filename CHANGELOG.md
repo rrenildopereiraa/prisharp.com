@@ -89,6 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Tailwind CSS is now named Tailwind, in the popup, in what "Copy as" writes and on prisharp.com. Its npm package is still `tailwindcss`.
 - The Prisharp logotype heads every page of the popup: a technology's evidence, Site checks and the settings, as well as the list. The way back moved to the line under it.
 - The browsers page on prisharp.com shows three tall cards side by side on wider screens: Chrome and Chromium, Firefox, and one card for what isn't supported (phones and tablets, Safari, Ladybird). Each card draws its browsers' marks large in the middle. Below 1024 pixels wide they stack, one per row.
 - The popup shows the Prisharp mark and name in its top row, as on prisharp.com, so a screenshot of it says which extension it is. The site's address moved to the line under it.

@@ -18,7 +18,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Google Fonts                      | Font service       | 1524  |
 | Nginx                             | Web server         | 1018  |
 | Facebook Pixel                    | Ads & tags         | 1014  |
-| Tailwind CSS                      | CSS framework      | 941   |
+| Tailwind                          | CSS framework      | 941   |
 | Google Ads                        | Ads & tags         | 927   |
 | Cloudflare Web Analytics          | Analytics          | 909   |
 | Amazon Web Services               | Hosting platform   | 900   |

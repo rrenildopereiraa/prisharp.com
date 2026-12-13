@@ -70,7 +70,7 @@
 		"daisyUI": "wrong",
 		"GitHub Pages": "wrong",
 		"GSAP": "right",
-		"Tailwind CSS": "wrong"
+		"Tailwind": "wrong"
 	},
 	"https://kyliecosmetics.com/": {
 		"AB Tasty": "right",
@@ -156,7 +156,7 @@
 		"React Aria": "right",
 		"RxJS": "wrong",
 		"Snowplow": "wrong",
-		"Tailwind CSS": "right",
+		"Tailwind": "right",
 		"Three.js": "right",
 		"Vercel": "right"
 	},
@@ -379,7 +379,7 @@
 		"OpenAI Ads Measurement Pixel": "right",
 		"PyScript": "wrong",
 		"Statsig": "right",
-		"Tailwind CSS": "right",
+		"Tailwind": "right",
 		"Transcend": "right",
 		"Vercel": "right",
 		"Vercel Speed Insights": "right"
@@ -425,7 +425,7 @@
 		"Sailthru": "right",
 		"SHE Media": "wrong",
 		"Shopify": "wrong",
-		"Tailwind CSS": "right",
+		"Tailwind": "right",
 		"Tapad": "ignore",
 		"The Trade Desk": "ignore",
 		"TripleLift": "ignore",

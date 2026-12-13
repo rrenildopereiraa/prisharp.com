@@ -13,7 +13,7 @@ const NAMES = [
 	"Google Analytics",
 	"jQuery",
 	"Next.js",
-	"Tailwind CSS",
+	"Tailwind",
 	"Vercel",
 	"WordPress",
 	"Shopify",

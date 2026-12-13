@@ -1,6 +1,6 @@
 export default {
-	id: "tailwindcss",
-	name: "Tailwind CSS",
+	id: "tailwind",
+	name: "Tailwind",
 	website: "https://tailwindcss.com",
 	npm: "tailwindcss",
 	category: "CSS framework",
