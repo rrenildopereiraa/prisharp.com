@@ -110,7 +110,7 @@ export const brands = [
 	{ id: "phoenix", name: "Phoenix", icon: "phoenixframework" },
 	{ id: "bootstrap", name: "Bootstrap", icon: "bootstrap" },
 	{ id: "radix", name: "Radix", icon: "radix" },
-	{ id: "tailwind", name: "Tailwind", icon: "tailwindcss" },
+	{ id: "tailwind", name: "Tailwind", icon: "tailwind" },
 	{ id: "angular", name: "Angular", icon: "angular" },
 	{ id: "algolia", name: "Algolia", icon: "algolia" },
 	{ id: "apple", name: "Apple", icon: "apple" },

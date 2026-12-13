@@ -5,7 +5,7 @@
 const FAMOUS = [
 	"react",
 	"nextjs",
-	"tailwindcss",
+	"tailwind",
 	"vue",
 	"wordpress",
 	"shopify",

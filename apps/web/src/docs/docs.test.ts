@@ -29,8 +29,8 @@ it("says what every permission in the manifest is for", () => {
 it("finds a technology however its name is typed", () => {
 	expect(matches("Next.js", "nextjs")).toBe(true);
 	expect(matches("Next.js", "NEXT")).toBe(true);
-	expect(matches("Tailwind CSS", "tail wind")).toBe(true);
-	expect(matches("Tailwind CSS", "")).toBe(true);
+	expect(matches("Tailwind", "tail wind")).toBe(true);
+	expect(matches("Tailwind", "")).toBe(true);
 	expect(matches("React", "vue")).toBe(false);
 });
 
@@ -39,7 +39,7 @@ it("predicts the rest of a name, the full name first", () => {
 		{ name: "Next.js App Router" },
 		{ name: "Next.js" },
 		{ name: "Nextra" },
-		{ name: "Tailwind CSS" },
+		{ name: "Tailwind" },
 	];
 	const names = (query: string) =>
 		predict(list, query).map(({ tech, rest }) => [tech.name, rest]);
@@ -53,7 +53,7 @@ it("predicts the rest of a name, the full name first", () => {
 		["Next.js", "js"],
 		["Nextra", null],
 	]);
-	expect(names("wind")).toEqual([["Tailwind CSS", null]]);
+	expect(names("wind")).toEqual([["Tailwind", null]]);
 	expect(names("  ")).toEqual([]);
 });
 

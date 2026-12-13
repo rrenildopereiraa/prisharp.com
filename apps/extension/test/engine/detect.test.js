@@ -70,7 +70,7 @@ test("evidence says where it came from, with the text around it", () => {
 	);
 	const where = (id) =>
 		found.find((tech) => tech.id === id)?.evidence.map((item) => item.where);
-	const tailwind = where("tailwindcss")[0];
+	const tailwind = where("tailwind")[0];
 	assert.equal(tailwind.from, "https://example.com/app.css");
 	assert.match(tailwind.match, /tailwindcss/);
 	assert.ok(
@@ -155,9 +155,7 @@ test("a version drops its build metadata", () => {
 test("a 0.0.0 banner from a build from source is no version", () => {
 	const css =
 		"/*! tailwindcss v0.0.0 | MIT License | https://tailwindcss.com */";
-	assert.deepEqual(names(detect(page({ css }), technologies)), [
-		"Tailwind CSS",
-	]);
+	assert.deepEqual(names(detect(page({ css }), technologies)), ["Tailwind"]);
 });
 
 // a custom jQuery build lists the modules it leaves out after its version

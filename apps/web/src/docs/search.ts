@@ -7,7 +7,7 @@ const fold = (text: string) =>
 
 /**
  * Whether a technology's name matches what was typed, ignoring case, spaces
- * and punctuation, so "nextjs" finds Next.js and "tail wind" Tailwind CSS.
+ * and punctuation, so "nextjs" finds Next.js and "tail wind" Tailwind.
  * An empty query matches everything.
  */
 export const matches = (name: string, query: string) =>

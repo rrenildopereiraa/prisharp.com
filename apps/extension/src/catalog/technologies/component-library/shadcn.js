@@ -3,7 +3,7 @@ export default {
 	name: "shadcn/ui",
 	website: "https://ui.shadcn.com",
 	category: "Component library",
-	requires: ["tailwindcss"],
+	requires: ["tailwind"],
 	signals: [
 		// slot names only shadcn/ui writes
 		{
