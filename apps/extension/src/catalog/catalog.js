@@ -396,6 +396,14 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "capacitor",
+		name: "Capacitor",
+		website: "https://capacitorjs.com",
+		npm: "@capacitor/core",
+		category: "App framework",
+		signals: [{ js: "Capacitor.isNativePlatform" }],
+	},
 	// Site generator
 	{
 		id: "starlight",
@@ -727,6 +735,16 @@ export const technologies = [
 			{ header: ["x-mintlify-client-version", /./] },
 		],
 	},
+	{
+		id: "tilda",
+		name: "Tilda",
+		website: "https://tilda.cc",
+		category: "Website builder",
+		signals: [
+			{ resource: /\/\/(?:static|stat|geo)\.tilda(?:cdn|api)\.(?:com|net)\// },
+			{ js: "Tilda.sendEventToStatistics" },
+		],
+	},
 	// CMS
 	{
 		id: "wordpress",
@@ -1052,6 +1070,16 @@ export const technologies = [
 			// the headers its delivery network adds to every page
 			{ header: ["x-arc-request-id", /./] },
 			{ header: ["x-arc-edgecontroller", /./] },
+		],
+	},
+	{
+		id: "typo3",
+		name: "TYPO3",
+		website: "https://typo3.org",
+		category: "CMS",
+		signals: [
+			{ meta: ["generator", /^TYPO3 (?:CMS|([\d.]+))/] },
+			{ resource: /\/typo3(?:conf|temp)\// },
 		],
 	},
 	// E-commerce
@@ -2416,6 +2444,118 @@ export const technologies = [
 		category: "JS library",
 		signals: [{ js: "lozad" }],
 	},
+	{
+		id: "howler",
+		name: "Howler.js",
+		website: "https://howlerjs.com",
+		npm: "howler",
+		category: "JS library",
+		signals: [{ js: "Howler._html5AudioPool" }],
+	},
+	{
+		id: "yui",
+		name: "YUI",
+		website: "https://yuilibrary.com",
+		npm: "yui",
+		category: "JS library",
+		signals: [{ js: "YUI.applyConfig" }, { js: "YUI.version", version: true }],
+	},
+	{
+		id: "jszip",
+		name: "JSZip",
+		website: "https://stuk.github.io/jszip/",
+		npm: "jszip",
+		category: "JS library",
+		signals: [{ js: "JSZip.support" }, { js: "JSZip.version", version: true }],
+	},
+	{
+		id: "jsrsasign",
+		name: "jsrsasign",
+		website: "https://kjur.github.io/jsrsasign/",
+		npm: "jsrsasign",
+		category: "JS library",
+		signals: [{ js: "KJUR.asn1" }],
+	},
+	{
+		id: "es6-promise",
+		name: "ES6-Promise",
+		website: "https://github.com/stefanpenner/es6-promise",
+		npm: "es6-promise",
+		category: "JS library",
+		signals: [{ js: "ES6Promise.polyfill" }],
+	},
+	{
+		id: "es-module-shims",
+		name: "ES Module Shims",
+		website: "https://github.com/guybedford/es-module-shims",
+		npm: "es-module-shims",
+		category: "JS library",
+		signals: [{ js: "importShim.addImportMap" }],
+	},
+	{
+		id: "jsbarcode",
+		name: "JsBarcode",
+		website: "https://lindell.me/JsBarcode/",
+		npm: "jsbarcode",
+		category: "JS library",
+		signals: [{ js: "JsBarcode.getModule" }],
+	},
+	{
+		id: "jsencrypt",
+		name: "JSEncrypt",
+		website: "https://github.com/travist/jsencrypt",
+		npm: "jsencrypt",
+		category: "JS library",
+		signals: [
+			{ js: "JSEncrypt.version", version: true },
+			{ js: "JSEncryptExports" },
+		],
+	},
+	{
+		id: "google-code-prettify",
+		name: "Google Code Prettify",
+		website: "https://github.com/googlearchive/code-prettify",
+		npm: "code-prettify",
+		category: "JS library",
+		icon: "google",
+		brand: "google",
+		signals: [{ js: "PR_SHOULD_USE_CONTINUATION" }],
+	},
+	{
+		id: "browser-update",
+		name: "browser-update.org",
+		website: "https://browser-update.org",
+		npm: "browser-update",
+		category: "JS library",
+		signals: [
+			// the settings a page gives the notice before it loads
+			{ js: "$buoop" },
+		],
+	},
+	{
+		id: "pako",
+		name: "pako",
+		website: "https://github.com/nodeca/pako",
+		npm: "pako",
+		category: "JS library",
+		signals: [{ js: "pako.Deflate" }],
+	},
+	{
+		id: "marked",
+		name: "Marked",
+		website: "https://marked.js.org",
+		npm: "marked",
+		category: "JS library",
+		signals: [{ js: "marked.setOptions" }],
+	},
+	{
+		id: "hotkeys-js",
+		name: "hotkeys-js",
+		website: "https://github.com/jaywcjlove/hotkeys-js",
+		npm: "hotkeys-js",
+		category: "JS library",
+		signals: [{ js: "hotkeys.getPressedKeyCodes" }],
+	},
 	// UI widget
 	{
 		id: "jquery-ui",
@@ -2456,6 +2596,7 @@ export const technologies = [
 			{ dom: ".swiper-initialized, .swiper-container-initialized" },
 			// Swiper Element, its web component
 			{ dom: "swiper-container" },
+			{ js: "Swiper.extendDefaults" },
 		],
 	},
 	{
@@ -2692,6 +2833,31 @@ export const technologies = [
 			// the classes it gives its slider
 			{ dom: ".splide__track > .splide__list" },
 		],
+	},
+	{
+		id: "embla-carousel",
+		name: "Embla Carousel",
+		website: "https://www.embla-carousel.com",
+		npm: "embla-carousel",
+		category: "UI widget",
+		// the function its script sets on the page
+		signals: [{ js: "EmblaCarousel" }],
+	},
+	{
+		id: "awesomplete",
+		name: "Awesomplete",
+		website: "https://projects.verou.me/awesomplete/",
+		npm: "awesomplete",
+		category: "UI widget",
+		signals: [{ js: "Awesomplete.all" }],
+	},
+	{
+		id: "intl-tel-input",
+		name: "intl-tel-input",
+		website: "https://intl-tel-input.com",
+		npm: "intl-tel-input",
+		category: "UI widget",
+		signals: [{ js: "intlTelInputGlobals.getCountryData" }],
 	},
 	// Code editor
 	{
@@ -3644,6 +3810,27 @@ export const technologies = [
 		// the stylesheet a site asks for its fonts, and the font files
 		signals: [{ resource: /\/\/(?:api|cdn)\.fontshare\.com\/v2\// }],
 	},
+	{
+		id: "monotype-fonts",
+		name: "Monotype Fonts",
+		website: "https://www.monotype.com/fonts",
+		category: "Font service",
+		signals: [
+			// Fonts.com projects, and the newer kits
+			{ resource: /\/\/fast\.fonts\.net\/(?:t|jsapi)\// },
+			{ resource: /\/\/cdn\.fonts\.net\/kit\// },
+		],
+	},
+	{
+		id: "cdnfonts",
+		name: "CDNFonts",
+		website: "https://www.cdnfonts.com",
+		category: "Font service",
+		// its fonts and their stylesheets, less the copy of Font Awesome it serves
+		signals: [
+			{ resource: /\/\/fonts\.cdnfonts\.com\/(?:css\/(?!font-?awesome)|s\/)/ },
+		],
+	},
 	// Build tool
 	{
 		id: "vite",
@@ -3698,6 +3885,14 @@ export const technologies = [
 		npm: "webpack",
 		category: "Build tool",
 		signals: [{ jsPrefix: "webpackChunk" }, { js: "webpackJsonp" }],
+	},
+	{
+		id: "rspack",
+		name: "Rspack",
+		website: "https://rspack.rs",
+		npm: "@rspack/core",
+		category: "Build tool",
+		signals: [{ jsPrefix: "rspackChunk" }],
 	},
 	{
 		id: "parcel",
@@ -4052,6 +4247,23 @@ export const technologies = [
 		category: "CDN",
 		signals: [{ header: ["server", /^ddos-guard/i] }],
 	},
+	{
+		id: "speed-kit",
+		name: "Speed Kit",
+		website: "https://www.speedkit.com",
+		category: "CDN",
+		signals: [{ resource: /\/\/[\w-]+\.app\.baqend\.com\/v1\/speedkit\// }],
+	},
+	{
+		id: "tencent-edgeone",
+		name: "Tencent EdgeOne",
+		website: "https://edgeone.ai",
+		category: "CDN",
+		signals: [
+			{ header: ["eo-log-uuid", /./] },
+			{ header: ["eo-cache-status", /./] },
+		],
+	},
 	// Web server
 	{
 		id: "nginx",
@@ -4145,6 +4357,42 @@ export const technologies = [
 		category: "Web server",
 		signals: [{ header: ["server", /^Tengine(?:\/([\d.]+))?/i] }],
 	},
+	{
+		id: "angie",
+		name: "Angie",
+		website: "https://angie.software",
+		category: "Web server",
+		signals: [{ header: ["server", /^Angie(?:\/([\d.]+))?/] }],
+	},
+	{
+		id: "kestrel",
+		name: "Kestrel",
+		website:
+			"https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel",
+		category: "Web server",
+		icon: "dotnet",
+		brand: "microsoft",
+		signals: [{ header: ["server", /^Kestrel$/] }],
+	},
+	{
+		id: "apache-traffic-server",
+		name: "Apache Traffic Server",
+		website: "https://trafficserver.apache.org",
+		category: "Web server",
+		icon: "apache",
+		signals: [{ header: ["server", /^ATS(?:\/([\d.]+))?$/] }],
+	},
+	{
+		id: "kong",
+		name: "Kong",
+		website: "https://konghq.com",
+		category: "Web server",
+		signals: [
+			// the gateway's own timing, on each answer it passes on
+			{ header: ["x-kong-proxy-latency", /^\d+$/] },
+			{ header: ["x-kong-upstream-latency", /^\d+$/] },
+		],
+	},
 	// Backend
 	{
 		id: "supabase",
@@ -4188,6 +4436,26 @@ export const technologies = [
 		category: "Backend",
 		// the lookup a page makes to place its visitor by IP address
 		signals: [{ resource: /\/\/(?:pro\.)?ip-api\.com\/json/ }],
+	},
+	{
+		id: "ipapi",
+		name: "ipapi",
+		website: "https://ipapi.co",
+		category: "Backend",
+		signals: [
+			// the lookup a page makes to place its visitor by IP address
+			{ resource: /\/\/ipapi\.co\/(?:[\d.:a-f]+\/)?json/ },
+		],
+	},
+	{
+		id: "geojs",
+		name: "GeoJS",
+		website: "https://www.geojs.io",
+		category: "Backend",
+		signals: [
+			// the lookup a page makes to place its visitor by IP address
+			{ resource: /\/\/get\.geojs\.io\/v1\/ip\// },
+		],
 	},
 	// Authentication
 	{
@@ -4268,7 +4536,11 @@ export const technologies = [
 		category: "Authentication",
 		brand: "google",
 		icon: "googlesignin",
-		signals: [{ resource: /accounts\.google\.com\/gsi\/client/ }],
+		signals: [
+			{ resource: /accounts\.google\.com\/gsi\/client/ },
+			// the library its client script loads
+			{ js: "default_gsi" },
+		],
 	},
 	{
 		id: "apple-sign-in",
@@ -4350,6 +4622,17 @@ export const technologies = [
 				resource:
 					/\/\/(?:www|static)\.ageverif\.com\/(?:checker\.js|checker-script\/)/,
 			},
+		],
+	},
+	{
+		id: "gigya",
+		name: "SAP Customer Data Cloud",
+		website: "https://www.sap.com/products/crm/customer-data-management.html",
+		category: "Authentication",
+		signals: [
+			// once Gigya, whose name it still uses
+			{ resource: /\/\/cdns(?:\.\w+)?\.gigya\.com\/js\/gigya\.js/ },
+			{ js: "gigya.isGigya" },
 		],
 	},
 	// Payments
@@ -4581,6 +4864,8 @@ export const technologies = [
 			// the classes that name its custom events, kept when its script is
 			// served from the site's own domain
 			{ dom: "[class*='plausible-event-name=']" },
+			// the flag its script sets once it has loaded
+			{ js: "plausible.l" },
 		],
 	},
 	{
@@ -4651,6 +4936,8 @@ export const technologies = [
 			// the tag, then the script it loads, under a folder named for its version
 			{ resource: /www\.clarity\.ms\/tag\// },
 			{ resource: /scripts\.clarity\.ms\/(\d+\.\d+\.\d+[\w.-]*)\/clarity\.js/ },
+			// the version its script keeps on the page
+			{ js: "clarity.v", version: true },
 		],
 	},
 	{
@@ -4750,6 +5037,9 @@ export const technologies = [
 				resource:
 					/cdn\.amplitude\.com\/(?:libs|script)\/|\/\/api(?:2|\.eu)?\.amplitude\.com\//,
 			},
+			// the stores its SDKs and Experiment share on the page
+			{ js: "analyticsConnectorInstances" },
+			{ js: "experimentInstances" },
 		],
 	},
 	{
@@ -4934,6 +5224,7 @@ export const technologies = [
 			{ resource: /\/\/sb\.scorecardresearch\.com\/(?:cs\/\d+\/)?beacon\.js/ },
 			// the beacon it sends, with the publisher's id as c2
 			{ resource: /\/\/sb\.scorecardresearch\.com\/b2?\?c1=\d+&c2=\d+/ },
+			{ js: "COMSCORE.beacon" },
 		],
 	},
 	{
@@ -4966,6 +5257,11 @@ export const technologies = [
 			{
 				resource: /\/\/cdn\.segment\.com\/(?:analytics\.js\/v1|v1\/projects)\//,
 			},
+			// the chunks of its own build of analytics.js, also when a site serves it
+			// from its own domain. Not `__SEGMENT_INSPECTOR__` or
+			// `analytics.addIntegrationMiddleware`: Customer.io's copy of
+			// analytics.js sets those too
+			{ js: "webpackChunk_segment_analytics_next" },
 		],
 	},
 	{
@@ -5243,6 +5539,10 @@ export const technologies = [
 				resource:
 					/\/\/tag\.aticdn\.net\/(?:piano-analytics\.js|[\w-]+\/smarttag\.js)/,
 			},
+			{ js: "pianoAnalytics.pianoAnalytics" },
+			{ js: "pianoAnalytics.setConfiguration" },
+			// AT Internet's own tracker
+			{ js: "ATInternet.Tracker" },
 		],
 	},
 	{
@@ -5419,6 +5719,7 @@ export const technologies = [
 				resource:
 					/\/\/websdk\.appsflyer(?:sdk)?\.com\/|\/\/onelinksmartscript\.appsflyer\.com\//,
 			},
+			{ js: "AF_SMART_SCRIPT.generateOneLinkURL" },
 		],
 	},
 	{
@@ -5505,7 +5806,44 @@ export const technologies = [
 		name: "CNZZ",
 		website: "https://www.umeng.com",
 		category: "Analytics",
-		signals: [{ js: "_czc" }, { resource: /\/\/(?:[\w-]+\.)*cnzz\.com\// }],
+		// its script; `_czc`, its queue, is also one of the names Convert's script
+		// sets on every page, so it isn't read
+		signals: [{ resource: /\/\/(?:[\w-]+\.)*cnzz\.com\// }],
+	},
+	{
+		id: "maze",
+		name: "Maze",
+		website: "https://maze.co",
+		category: "Analytics",
+		signals: [{ resource: /\/\/snippet\.maze\.co\/maze-universal-loader\.js/ }],
+	},
+	{
+		id: "mapp-intelligence",
+		name: "Mapp Intelligence",
+		website: "https://mapp.com/mapp-intelligence/",
+		category: "Analytics",
+		signals: [
+			// once Webtrekk, whose names its tag still sets
+			{ js: "webtrekkConfig" },
+			{ js: "webtrekkLinktrackObjects" },
+		],
+	},
+	{
+		id: "jentis",
+		name: "Jentis",
+		website: "https://www.jentis.com",
+		category: "Analytics",
+		signals: [{ js: "jentisApp.initialized" }],
+	},
+	{
+		id: "profitwell",
+		name: "ProfitWell",
+		website: "https://www.paddle.com/profitwell-metrics",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/public\.profitwell\.com\/js\/profitwell\.js/ },
+			{ js: "profitwell.isLoaded" },
+		],
 	},
 	// A/B testing
 	{
@@ -5670,6 +6008,34 @@ export const technologies = [
 		// the global its JavaScript SDK registers itself on, by one of its methods
 		signals: [{ js: "flagsmith.getFlags" }],
 	},
+	{
+		id: "convert",
+		name: "Convert",
+		website: "https://www.convert.com",
+		category: "A/B testing",
+		signals: [
+			{ resource: /\/\/cdn-\d+\.convertexperiments\.com\/(?:v1\/)?js\// },
+			{ js: "convert.executeExperiment" },
+		],
+	},
+	{
+		id: "insider",
+		name: "Insider",
+		website: "https://useinsider.com",
+		category: "A/B testing",
+		signals: [
+			{ resource: /\/\/[\w-]+\.api\.useinsider\.com\/ins\.js/ },
+			{ js: "Insider.__external" },
+		],
+	},
+	{
+		id: "zoho-pagesense",
+		name: "Zoho PageSense",
+		website: "https://www.zoho.com/pagesense/",
+		category: "A/B testing",
+		icon: "zoho",
+		signals: [{ resource: /\/\/cdn(?:-\w+)?\.pagesense\.io\/js\// }],
+	},
 	// Monitoring
 	{
 		id: "sentry",
@@ -5679,6 +6045,10 @@ export const technologies = [
 		signals: [
 			{ js: "__SENTRY__" },
 			{ resource: /browser\.sentry-cdn\.com|\.ingest\.(?:\w+\.)?sentry\.io/ },
+			// what its build plugins and SDK leave on the page
+			{ js: "_sentryDebugIds" },
+			{ js: "SENTRY_RELEASE.id" },
+			{ js: "_sentryModuleMetadata" },
 		],
 	},
 	{
@@ -5891,6 +6261,7 @@ export const technologies = [
 					/\/\/cdn\.rollbar\.com\/rollbarjs\/refs\/tags\/v(\d+\.\d+\.\d+)\/rollbar/,
 			},
 			{ resource: /\/\/api\.rollbar\.com\/api\/1\/item\// },
+			{ js: "_rollbarDidLoad" },
 		],
 	},
 	{
@@ -5934,6 +6305,26 @@ export const technologies = [
 			{ js: "appInsights.startTrackEvent" },
 			{ js: "appInsights.config.instrumentationKey" },
 			{ resource: /js\.monitor\.azure\.com\/scripts\/b\/ai\./ },
+		],
+	},
+	{
+		id: "coralogix",
+		name: "Coralogix",
+		website: "https://coralogix.com",
+		category: "Monitoring",
+		signals: [
+			// its browser SDK for real user monitoring
+			{ js: "CoralogixRum.captureError" },
+		],
+	},
+	{
+		id: "statuspage",
+		name: "Statuspage",
+		website: "https://www.atlassian.com/software/statuspage",
+		category: "Monitoring",
+		signals: [
+			// a page asking its own status page whether all is well
+			{ resource: /\/\/\w+\.statuspage\.io\/api\/v2\// },
 		],
 	},
 	// Ads & tags
@@ -5997,7 +6388,11 @@ export const technologies = [
 		website: "https://advertising.amazon.com",
 		category: "Ads & tags",
 		brand: "amazon",
-		signals: [{ resource: /c\.amazon-adsystem\.com\// }],
+		signals: [
+			{ resource: /c\.amazon-adsystem\.com\// },
+			// the tag of its Publisher Services
+			{ js: "apstag.fetchBids" },
+		],
 	},
 	{
 		id: "facebook-pixel",
@@ -6066,6 +6461,7 @@ export const technologies = [
 					/\/\/(?:static\.criteo\.net|dynamic\.criteo\.com)\/js\/ld\/(?:ld|publishertag\.ids)\.js/,
 			},
 			{ js: "criteo_q" },
+			{ js: "Criteo.DisplayAd" },
 		],
 	},
 	{
@@ -6173,6 +6569,8 @@ export const technologies = [
 			// utag.js, from the site's account on Tealium's CDN
 			{ resource: /\/\/tags\.tiqcdn\.com\/utag\// },
 			{ js: "utag.cfg.v" },
+			// the data layer a site fills for utag.js
+			{ js: "utag_data" },
 		],
 	},
 	{
@@ -6182,7 +6580,10 @@ export const technologies = [
 			"https://business.x.com/en/help/campaign-measurement-and-analytics/conversion-tracking-for-websites",
 		category: "Ads & tags",
 		icon: "x",
-		signals: [{ resource: /\/\/static\.ads-twitter\.com\/uwt\.js/ }],
+		signals: [
+			{ resource: /\/\/static\.ads-twitter\.com\/uwt\.js/ },
+			{ js: "twq.queue" },
+		],
 	},
 	{
 		id: "outbrain",
@@ -6844,6 +7245,37 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "adocean",
+		name: "AdOcean",
+		website: "https://adocean-global.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/[\w-]+\.adocean\.pl\/files\/js\/ado\.js/ }],
+	},
+	{
+		id: "juicyads",
+		name: "JuicyAds",
+		website: "https://www.juicyads.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/poweredby\.jads\.co\/js\/jads\.js/ },
+			{ js: "adsbyjuicy" },
+		],
+	},
+	{
+		id: "smaato",
+		name: "Smaato",
+		website: "https://www.smaato.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/[\w.-]+\.smaato\.net\// }],
+	},
+	{
+		id: "i-mobile",
+		name: "i-mobile",
+		website: "https://www.i-mobile.co.jp",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/[\w-]+\.i-mobile\.co\.jp\// }],
+	},
 	// Paywall
 	{
 		id: "piano",
@@ -7065,6 +7497,16 @@ export const technologies = [
 			{ resource: /\/\/cse\.google\.com\/cse\.js/ },
 		],
 	},
+	{
+		id: "cludo",
+		name: "Cludo",
+		website: "https://www.cludo.com",
+		category: "Search engine",
+		signals: [
+			{ resource: /\/\/customer\.cludo\.com\// },
+			{ js: "Cludo.getPublicSettings" },
+		],
+	},
 	// Video player
 	{
 		id: "youtube",
@@ -7129,6 +7571,8 @@ export const technologies = [
 		signals: [
 			{ js: "Wistia.api" },
 			{ resource: /fast\.wistia\.(?:com|net)\/(?:assets\/external|embed)\// },
+			// the queue its embeds read
+			{ js: "_wq" },
 		],
 	},
 	{
@@ -7224,6 +7668,16 @@ export const technologies = [
 				resource: /\/\/customer-[a-z0-9]+\.cloudflarestream\.com\/[0-9a-f]{32}\//,
 			},
 			{ resource: /\/\/(?:iframe\.)?videodelivery\.net\/[0-9a-f]{32}\b/ },
+		],
+	},
+	{
+		id: "dailymotion",
+		name: "Dailymotion",
+		website: "https://www.dailymotion.com",
+		category: "Video player",
+		signals: [
+			{ resource: /\/\/geo\.dailymotion\.com\/(?:player|libs\/player|static)\// },
+			{ resource: /\/\/www\.dailymotion\.com\/embed\/video\// },
 		],
 	},
 	// Maps
@@ -7407,7 +7861,11 @@ export const technologies = [
 		website: "https://fingerprint.com",
 		category: "Bot protection",
 		// the page-view id and the flags its agent keeps on window
-		signals: [{ jsPrefix: "__fpjs_" }],
+		signals: [
+			{ jsPrefix: "__fpjs_" },
+			// the open-source library before version 3
+			{ js: "Fingerprint2.VERSION", version: true },
+		],
 	},
 	{
 		id: "clickcease",
@@ -7425,6 +7883,8 @@ export const technologies = [
 		category: "Cookie consent",
 		signals: [
 			{ resource: /cdn\.cookielaw\.org\/|otSDKStub\.js|otBannerSdk\.js/ },
+			// the function OneTrust calls once a visitor chooses
+			{ js: "OptanonWrapper" },
 		],
 	},
 	{
@@ -7649,6 +8109,26 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "cookie-script",
+		name: "Cookie-Script",
+		website: "https://cookie-script.com",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/cdn\.cookie-script\.com\/s\// },
+			{ js: "CookieScript.instance" },
+		],
+	},
+	{
+		id: "securiti",
+		name: "Securiti",
+		website: "https://securiti.ai",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/cdn-prod\.securiti\.ai\/consent\// },
+			{ js: "SecuritiSDK" },
+		],
+	},
 	// Customer support
 	{
 		id: "help-scout",
@@ -7838,6 +8318,23 @@ export const technologies = [
 				resource:
 					/\/\/apps\.(?:[\w-]+\.)?(?:pure\.cloud|mypurecloud\.(?:com|ie|de|jp)(?:\.au)?)\/genesys-bootstrap\//,
 			},
+		],
+	},
+	{
+		id: "ada",
+		name: "Ada",
+		website: "https://www.ada.cx",
+		category: "Customer support",
+		signals: [{ resource: /\/\/static\.ada\.support\/embed2?\.js/ }],
+	},
+	{
+		id: "freshchat",
+		name: "Freshchat",
+		website: "https://www.freshworks.com/live-chat-software/",
+		category: "Customer support",
+		signals: [
+			{ resource: /\/\/[\w-]+\.freshchat\.com\/js\/widget\.js/ },
+			{ js: "fcWidget.isInitialized" },
 		],
 	},
 	// Comments
@@ -8612,5 +9109,15 @@ export const technologies = [
 		category: "Accessibility",
 		// its widget, which translates a page into Brazilian Sign Language
 		signals: [{ resource: /\/\/vlibras\.gov\.br\/app\/vlibras-plugin\.js/ }],
+	},
+	{
+		id: "usablenet",
+		name: "UsableNet",
+		website: "https://usablenet.com",
+		category: "Accessibility",
+		signals: [
+			{ resource: /\/\/\w+\.usablenet\.com\/pt\// },
+			{ js: "usableNetAssistiveLoaded" },
+		],
 	},
 ];

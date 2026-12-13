@@ -123,3 +123,12 @@ test("VLibras is not found from its own site, or another file on its hosts", () 
 	);
 	assert.ok(!found.includes("VLibras"), found.join(", "));
 });
+
+test("UsableNet from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "UsableNet",
+			page: { resources: ["https://a40.usablenet.com/pt/c/qualcomm/cs-start"] },
+		},
+	]);
+});

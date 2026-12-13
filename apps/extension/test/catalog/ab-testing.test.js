@@ -164,3 +164,30 @@ test("Flagsmith from the global its SDK registers", () => {
 	);
 	assert.ok(!found.includes("Flagsmith"));
 });
+
+test("3 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Convert",
+			page: {
+				resources: [
+					"https://cdn-4.convertexperiments.com/js/1004798-10047264.js",
+				],
+			},
+		},
+		{
+			name: "Insider",
+			page: {
+				resources: ["https://alodokter.api.useinsider.com/ins.js?id=10005708"],
+			},
+		},
+		{
+			name: "Zoho PageSense",
+			page: {
+				resources: [
+					"https://cdn-in.pagesense.io/js/7nbagtjv/a63a3daff87f4d33b6cffbe7a949ff5f.js",
+				],
+			},
+		},
+	]);
+});

@@ -258,3 +258,24 @@ test("DataGrail is not found from its own site, or another file on its hosts", (
 	);
 	assert.ok(!found.includes("DataGrail"), found.join(", "));
 });
+
+test("2 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Cookie-Script",
+			page: {
+				resources: [
+					"https://cdn.cookie-script.com/s/b143fa8fad0f598eec88555cb641caa2.js",
+				],
+			},
+		},
+		{
+			name: "Securiti",
+			page: {
+				resources: [
+					"https://cdn-prod.securiti.ai/consent/cookie-consent-latest.css?q_docked=true",
+				],
+			},
+		},
+	]);
+});

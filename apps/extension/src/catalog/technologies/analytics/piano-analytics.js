@@ -9,5 +9,9 @@ export default {
 			resource:
 				/\/\/tag\.aticdn\.net\/(?:piano-analytics\.js|[\w-]+\/smarttag\.js)/,
 		},
+		{ js: "pianoAnalytics.pianoAnalytics" },
+		{ js: "pianoAnalytics.setConfiguration" },
+		// AT Internet's own tracker
+		{ js: "ATInternet.Tracker" },
 	],
 };

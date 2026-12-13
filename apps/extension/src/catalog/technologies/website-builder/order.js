@@ -8,4 +8,5 @@ export default [
 	"outsystems",
 	"gitbook",
 	"mintlify",
+	"tilda",
 ];

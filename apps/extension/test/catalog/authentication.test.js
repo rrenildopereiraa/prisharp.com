@@ -166,3 +166,12 @@ test("AgeVerif is not found from its own site, or another file on its hosts", ()
 	);
 	assert.ok(!found.includes("AgeVerif"), found.join(", "));
 });
+
+test("SAP Customer Data Cloud from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "SAP Customer Data Cloud",
+			page: { resources: ["https://cdns.gigya.com/js/gigya.js?apiKey=3_HV0I"] },
+		},
+	]);
+});

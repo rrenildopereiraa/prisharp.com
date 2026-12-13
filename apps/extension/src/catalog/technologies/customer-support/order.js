@@ -20,4 +20,6 @@ export default [
 	"gladly",
 	"liveperson",
 	"genesys",
+	"ada",
+	"freshchat",
 ];

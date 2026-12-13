@@ -250,3 +250,17 @@ test("Instagram Embed is not found from its own site, or another file on its hos
 test("Splide from the crawl of the top 10,000 sites, from what one of them left", () => {
 	finds([{ name: "Splide", page: { js: { "Splide.STATES": true } } }]);
 });
+
+test("3 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Embla Carousel",
+			page: { js: { EmblaCarousel: true } },
+		},
+		{ name: "Awesomplete", page: { js: { "Awesomplete.all": true } } },
+		{
+			name: "intl-tel-input",
+			page: { js: { "intlTelInputGlobals.getCountryData": true } },
+		},
+	]);
+});

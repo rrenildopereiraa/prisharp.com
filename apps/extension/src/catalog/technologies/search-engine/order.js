@@ -13,4 +13,5 @@ export default [
 	"unbxd",
 	"queryly",
 	"google-programmable-search",
+	"cludo",
 ];

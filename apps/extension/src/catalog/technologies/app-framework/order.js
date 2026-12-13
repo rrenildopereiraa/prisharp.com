@@ -22,4 +22,5 @@ export default [
 	"dioxus",
 	"wasp",
 	"enhance",
+	"capacitor",
 ];

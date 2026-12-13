@@ -1060,3 +1060,26 @@ test("2 technologies from the crawl of the top 10,000 sites, from what one of th
 		},
 	]);
 });
+
+test("4 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Maze",
+			page: {
+				resources: [
+					"https://snippet.maze.co/maze-universal-loader.js?apiKey=dcf42bf8-7cad-4554-9941-31490080dafb",
+				],
+			},
+		},
+		{ name: "Mapp Intelligence", page: { js: { webtrekkConfig: true } } },
+		{ name: "Jentis", page: { js: { "jentisApp.initialized": true } } },
+		{
+			name: "ProfitWell",
+			page: {
+				resources: [
+					"https://public.profitwell.com/js/profitwell.js?auth=53f534183f43f5110cb688bef343b0bd",
+				],
+			},
+		},
+	]);
+});

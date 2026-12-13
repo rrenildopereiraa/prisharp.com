@@ -23,3 +23,13 @@ test("ip-api is not found from its own site", () => {
 	);
 	assert.ok(!found.includes("ip-api"), found.join(", "));
 });
+
+test("2 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{ name: "ipapi", page: { resources: ["https://ipapi.co/json/"] } },
+		{
+			name: "GeoJS",
+			page: { resources: ["https://get.geojs.io/v1/ip/geo.json"] },
+		},
+	]);
+});

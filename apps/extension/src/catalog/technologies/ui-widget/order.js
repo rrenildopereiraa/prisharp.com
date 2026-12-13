@@ -20,4 +20,7 @@ export default [
 	"vk-open-api",
 	"instagram-embed",
 	"splide",
+	"embla-carousel",
+	"awesomplete",
+	"intl-tel-input",
 ];

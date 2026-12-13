@@ -5,5 +5,9 @@ export default {
 	category: "Authentication",
 	brand: "google",
 	icon: "googlesignin",
-	signals: [{ resource: /accounts\.google\.com\/gsi\/client/ }],
+	signals: [
+		{ resource: /accounts\.google\.com\/gsi\/client/ },
+		// the library its client script loads
+		{ js: "default_gsi" },
+	],
 };

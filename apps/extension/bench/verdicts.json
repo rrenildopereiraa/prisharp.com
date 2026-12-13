@@ -40,6 +40,7 @@
 		"Monaco Editor": "right",
 		"Motion": "right",
 		"Next.js App Router": "right",
+		"Rspack": "right",
 		"Vercel": "right",
 		"Vercel Speed Insights": "right",
 		"Zod": "right"
@@ -279,11 +280,13 @@
 		"Transcend": "right"
 	},
 	"https://www.allbirds.com/": {
+		"Amplitude": "right",
 		"Apple Pay": "right",
 		"Cloudflare": "right",
 		"Datadog": "right",
 		"Elevar": "right",
 		"GSAP": "right",
+		"jsrsasign": "right",
 		"Material UI": "wrong",
 		"Motion": "right",
 		"PayPal": "right",
@@ -385,6 +388,7 @@
 	"https://www.notion.com/": {
 		"Algolia": "wrong",
 		"Amazon Web Services": "right",
+		"Amplitude": "right",
 		"Base UI": "right",
 		"Campaign Manager 360": "wrong",
 		"Cloudflare": "right",
@@ -448,6 +452,7 @@
 		"Tapad": "ignore",
 		"The Trade Desk": "ignore",
 		"TripleLift": "ignore",
+		"Turbopack": "right",
 		"Varnish": "right",
 		"Webpack": "right",
 		"WordPress Multisite": "right",

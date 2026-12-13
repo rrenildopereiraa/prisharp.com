@@ -14,4 +14,5 @@ export default [
 	"keycloak",
 	"workos",
 	"ageverif",
+	"gigya",
 ];

@@ -117,3 +117,16 @@ test("Drift, from its chat widget", () => {
 	const found = names(detect(page({ js: { drift: true } }), technologies));
 	assert.ok(!found.includes("Drift"));
 });
+
+test("2 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Ada",
+			page: { resources: ["https://static.ada.support/embed2.js"] },
+		},
+		{
+			name: "Freshchat",
+			page: { resources: ["https://wchat.freshchat.com/js/widget.js"] },
+		},
+	]);
+});

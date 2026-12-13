@@ -12,4 +12,5 @@ export default [
 	"firework",
 	"plyr",
 	"cloudflare-stream",
+	"dailymotion",
 ];

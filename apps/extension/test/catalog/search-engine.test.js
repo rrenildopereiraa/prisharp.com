@@ -340,3 +340,16 @@ test("Programmable Search Engine from the crawl of the top 10,000 sites, from wh
 		},
 	]);
 });
+
+test("Cludo from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Cludo",
+			page: {
+				resources: [
+					"https://customer.cludo.com/templates/2594/11998/dist/styles/cludo-search-results.css",
+				],
+			},
+		},
+	]);
+});

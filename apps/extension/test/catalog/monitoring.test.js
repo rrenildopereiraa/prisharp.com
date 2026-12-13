@@ -248,3 +248,15 @@ test("Application Insights from the crawl of the top 10,000 sites, from what one
 		},
 	]);
 });
+
+test("2 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{ name: "Coralogix", page: { js: { "CoralogixRum.captureError": true } } },
+		{
+			name: "Statuspage",
+			page: {
+				resources: ["https://ntqy1wz94gjv.statuspage.io/api/v2/status.json"],
+			},
+		},
+	]);
+});
