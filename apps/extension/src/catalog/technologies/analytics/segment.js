@@ -8,8 +8,10 @@ export default {
 		{
 			resource: /\/\/cdn\.segment\.com\/(?:analytics\.js\/v1|v1\/projects)\//,
 		},
-		// analytics.js, also when a site serves it from its own domain
-		{ js: "analytics.addIntegrationMiddleware" },
-		{ js: "__SEGMENT_INSPECTOR__" },
+		// the chunks of its own build of analytics.js, also when a site serves it
+		// from its own domain. Not `__SEGMENT_INSPECTOR__` or
+		// `analytics.addIntegrationMiddleware`: Customer.io's copy of
+		// analytics.js sets those too
+		{ js: "webpackChunk_segment_analytics_next" },
 	],
 };
