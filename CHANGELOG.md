@@ -110,6 +110,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The docs' Browsers page names each browser in a tooltip on every card and has a card for Ladybird, which doesn't take extensions yet. Each card holds a line or two, and the Firefox steps open in a dialog from "How to install", with bullets. The four cards sit two by two. The docs' category and technology tabs stay white on hover instead of turning gray.
 - prisharp.com lists the Chromium browsers that install Prisharp from the Chrome Web Store as Chrome, Edge, Opera, Brave, Arc and Helium, most used first, with their marks in that order in the docs and on the home page. Vivaldi is no longer named.
 
+### Fixed
+
+- The Stylecent and Hydrogen logos show whole. Their frames were set smaller than their drawings, which cut off part of each: the left and bottom edges of Stylecent's mark, and the top of Hydrogen's.
+
 ## [1.4.0] - 2026-11-30
 
 Prisharp now detects 487 technologies, 254 more than 1.3.0, in 13 new categories. Each one was checked on a real site that uses it, and shows only from evidence it alone leaves.
