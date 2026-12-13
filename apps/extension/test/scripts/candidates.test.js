@@ -111,6 +111,29 @@ test("what the catalog claims, the site's own hosts and its vendors' are left ou
 	assert.doesNotMatch(found, /shop\.co\.uk/);
 });
 
+test("a shared domain is named by its host, and consent and helper globals are left out", () => {
+	const site = {
+		host: "news.com",
+		url: "https://news.com/",
+		resources: [
+			"https://d2abc.cloudfront.net/tag.js",
+			"https://maps.googleapis.com/maps/api/js",
+		],
+		globals: {
+			__tcfapi: true,
+			__gpp_stub: true,
+			_slicedToArray: true,
+			$jscomp$lookupPolyfilledValue: true,
+			DOMPurify: true,
+		},
+	};
+	assert.deepEqual(pairs(unclaimed(site, claims(catalog))).sort(), [
+		"global: DOMPurify",
+		"host: d2abc.cloudfront.net",
+		"host: maps.googleapis.com",
+	]);
+});
+
 test("candidates are counted across sites and those on one site left out", () => {
 	const perSite = [
 		{ host: "a.com", found: [{ kind: "host", name: "x.io", example: "1" }] },
@@ -156,6 +179,23 @@ test("a candidate that always comes with a rare technology is given as its own",
 	);
 	// with React on all four of its sites, which chance alone would explain
 	assert.equal(rows.find((row) => row.name === "new.io").with, undefined);
+});
+
+test("a candidate mostly with a technology, many times its usual share, is given as its own", () => {
+	// an ad tag on 10 sites in 100, and a global on 10, 7 of them the same
+	const perSite = Array.from({ length: 100 }, (_, index) => ({
+		host: `site${index}.com`,
+		found:
+			index >= 3 && index < 13
+				? [{ kind: "global", name: "ggeac", example: "" }]
+				: [],
+		ids: index < 10 ? ["google-publisher-tag"] : [],
+	}));
+	const [row] = rank(perSite);
+	assert.equal(row.with, "google-publisher-tag");
+	// with it on 6 of 10 sites, under the 65% asked for, it stays a candidate
+	perSite[9].ids = [];
+	assert.equal(rank(perSite)[0].with, undefined);
 });
 
 test("a global the browser has on most pages is left out", () => {

@@ -44,6 +44,31 @@ const PACKAGE = [
 	/^https?:\/\/esm\.sh\/(?:v\d+\/)?((?:@[\w.-]+\/)?[\w.-]+?)(?:@|\/|$)/,
 ];
 
+// Domains many companies serve from, each under a host of its own: the host
+// names what's served, not the domain.
+const SHARED = new Set([
+	"akamaihd.net",
+	"akamaized.net",
+	"amazonaws.com",
+	"azureedge.net",
+	"azurefd.net",
+	"b-cdn.net",
+	"blob.core.windows.net",
+	"cloudfront.net",
+	"edgekey.net",
+	"fastly.net",
+	"firebaseapp.com",
+	"googleapis.com",
+	"googleusercontent.com",
+	"gstatic.com",
+	"herokuapp.com",
+	"netlify.app",
+	"pages.dev",
+	"vercel.app",
+	"windows.net",
+	"workers.dev",
+]);
+
 const PLUGIN = /\/wp-content\/plugins\/([\w-]+)\//g;
 
 // a generator or server value without its version: "Ghost 5.8" is "Ghost"
@@ -86,6 +111,7 @@ const COMMON_HEADERS = new Set(
 		"last-modified",
 		"link",
 		"location",
+		"mime-version",
 		"nel",
 		"origin-agent-cluster",
 		"p3p",
@@ -98,6 +124,7 @@ const COMMON_HEADERS = new Set(
 		"server-timing",
 		"set-cookie",
 		"strict-transport-security",
+		"surrogate-control",
 		"timing-allow-origin",
 		"transfer-encoding",
 		"upgrade",
@@ -105,6 +132,7 @@ const COMMON_HEADERS = new Set(
 		"via",
 		"x-cache",
 		"x-cache-hits",
+		"x-cache-status",
 		"x-content-type-options",
 		"x-dns-prefetch-control",
 		"x-download-options",
@@ -118,34 +146,81 @@ const COMMON_HEADERS = new Set(
 );
 
 // Globals that a bundler, a polyfill or a site's own code leaves, which name
-// no technology.
+// no technology, and the IAB's consent APIs, which every consent tool sets.
 const GENERIC_GLOBALS = new Set([
-	"Buffer",
+	"$jscomp",
 	"__assign",
 	"__awaiter",
+	"__defNormalProp",
+	"__defProp",
+	"__DEV__",
 	"__extends",
 	"__generator",
+	"__gpp",
+	"__publicField",
+	"__rest",
+	"__spreadArray",
+	"__spreadValues",
+	"__tcfapi",
+	"__uspapi",
 	"_arrayLikeToArray",
+	"_arrayWithHoles",
+	"_arrayWithoutHoles",
+	"_assertThisInitialized",
+	"_asyncToGenerator",
 	"_classCallCheck",
 	"_createClass",
+	"_createForOfIteratorHelper",
+	"_createSuper",
 	"_defineProperties",
 	"_defineProperty",
+	"_extends",
+	"_getPrototypeOf",
 	"_inherits",
+	"_isNativeReflectConstruct",
+	"_iterableToArray",
+	"_iterableToArrayLimit",
+	"_nonIterableRest",
+	"_nonIterableSpread",
+	"_objectSpread",
+	"_objectSpread2",
+	"_objectWithoutProperties",
+	"_objectWithoutPropertiesLoose",
+	"_possibleConstructorReturn",
+	"_setPrototypeOf",
+	"_slicedToArray",
+	"_toConsumableArray",
+	"_toPrimitive",
+	"_toPropertyKey",
 	"_typeof",
+	"_unsupportedIterableToArray",
+	"addEventListener",
+	"asyncGeneratorStep",
+	"browser",
+	"Buffer",
 	"clearImmediate",
+	"config",
+	"createCookie",
+	"debounce",
 	"define",
+	"docReady",
 	"exports",
 	"getCookie",
 	"global",
+	"init",
 	"key",
+	"loadScript",
 	"module",
+	"ownKeys",
 	"params",
 	"process",
 	"regeneratorRuntime",
 	"require",
 	"requirejs",
+	"script",
 	"setCookie",
 	"setImmediate",
+	"url",
 ]);
 
 /**
@@ -207,7 +282,7 @@ export function unclaimed(record, index) {
 				add("wordpress-plugin", slug.toLowerCase(), url);
 		}
 		if (domain === own || index.domains.has(domain)) continue;
-		add("host", domain, url);
+		add("host", SHARED.has(domain) ? host : domain, url);
 	}
 
 	// plugins a page names only in its HTML, such as in a stylesheet link
@@ -245,7 +320,11 @@ export function unclaimed(record, index) {
 
 	for (const name of Object.keys(record.globals ?? {})) {
 		if (/^\d+$|^on[a-z]/.test(name) || name.length < 3) continue;
-		if (GENERIC_GLOBALS.has(name)) continue;
+		if (
+			GENERIC_GLOBALS.has(name) ||
+			/^__(?:gpp|tcfapi|uspapi)_|^\$jscomp\$/.test(name)
+		)
+			continue;
 		if (index.js.has(name)) continue;
 		if (index.jsPrefix.some((prefix) => name.startsWith(prefix))) continue;
 		add("global", name, `window.${name}`);
@@ -261,12 +340,15 @@ export function unclaimed(record, index) {
  *
  * A global on more than `common` of the sites is the browser's own, which the
  * blank page the crawl compares with didn't have, and is left out. A
- * candidate that nearly always shows with one technology already found, more
- * often than chance would put them together, is likely that technology's
- * own: it is given as `with`, to look at as a new signal rather than a new
- * technology.
+ * candidate is likely one technology's own when it shows with it on 90% of
+ * its sites, or on `together` of them and `lift` times as often as that
+ * technology shows on any site. Then it is given as `with`, to look at as a
+ * new signal rather than a new technology.
  */
-export function rank(perSite, { min = 2, common = 0.3 } = {}) {
+export function rank(
+	perSite,
+	{ min = 2, common = 0.3, together: often = 0.65, lift = 5 } = {},
+) {
 	const total = perSite.length;
 	const share = new Map();
 	for (const { ids = [] } of perSite)
@@ -292,11 +374,16 @@ export function rank(perSite, { min = 2, common = 0.3 } = {}) {
 	const withOne = ({ sites, together }) => {
 		let best;
 		for (const [id, count] of together) {
-			if (count < sites.length * 0.9) continue;
-			// how likely chance alone puts the two together on so many sites
-			const chance = (share.get(id) / total) ** count;
-			if (chance < 0.01 && (!best || chance < best.chance))
-				best = { id, chance };
+			const part = count / sites.length;
+			const base = share.get(id) / total;
+			// nearly always together, more often than chance puts them: so
+			// rare by chance alone that it's under 1 in 100
+			const always = part >= 0.9 && base ** count < 0.01;
+			// mostly together, and many times more often than the technology
+			// shows on any site
+			const mostly = part >= often && part / base >= lift;
+			if ((always || mostly) && (!best || part > best.part))
+				best = { id, part };
 		}
 		return best?.id;
 	};

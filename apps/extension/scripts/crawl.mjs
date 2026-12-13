@@ -16,6 +16,8 @@
 //                                 third-party hosts, CDN packages, WordPress
 //                                 plugins, generators, headers and globals
 //         --min <n>               only what shows on n or more sites
+//         --again                 rank again from what the last run read,
+//                                 without reading every site
 //   pnpm crawl --check <id>       the checks a new technology passes before it's
 //                                 added: 2 sites other than its own, found from a
 //                                 name it gives itself, and no file another
@@ -654,9 +656,17 @@ async function shared(data) {
 }
 
 export const UNKNOWN = at("../node_modules/.cache/crawl-unknown.md");
+const UNKNOWN_SITES = at("../node_modules/.cache/crawl-unknown.json");
 
-async function unknown(min) {
-	const perSite = (await shared({ task: "unknown" })).flat();
+async function unknown(min, again) {
+	// what each site shows, kept so the ranking can be tried again without
+	// reading every site: `--unknown --again`
+	const perSite =
+		again && existsSync(UNKNOWN_SITES)
+			? JSON.parse(readFileSync(UNKNOWN_SITES, "utf8"))
+			: (await shared({ task: "unknown" })).flat();
+	mkdirSync(at("../node_modules/.cache/"), { recursive: true });
+	writeFileSync(UNKNOWN_SITES, JSON.stringify(perSite));
 	const rows = rank(perSite, { min });
 	const named = new Map(technologies.map((tech) => [tech.id, tech.name]));
 	const cell = (text) =>
@@ -842,7 +852,7 @@ if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
 		);
 		await find(sources, option("--in")?.split(","));
 	} else if (args.includes("--unknown")) {
-		await unknown(Number(option("--min")) || 2);
+		await unknown(Number(option("--min")) || 2, args.includes("--again"));
 	} else if (args.includes("--check")) {
 		// several at once, as reading the saved sites is the slow part:
 		// --check a,b or --check a --check b
