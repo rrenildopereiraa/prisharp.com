@@ -9,4 +9,8 @@ export default [
 	"varnish",
 	"openresty",
 	"tengine",
+	"angie",
+	"kestrel",
+	"apache-traffic-server",
+	"kong",
 ];

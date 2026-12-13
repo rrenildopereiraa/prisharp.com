@@ -114,3 +114,18 @@ test("Fastly and Varnish, from headers that list each cache or carry no version"
 test("DDoS-Guard from the crawl of the top 10,000 sites, from what one of them left", () => {
 	finds([{ name: "DDoS-Guard", page: { headers: { server: "ddos-guard" } } }]);
 });
+
+test("2 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Speed Kit",
+			page: {
+				resources: ["https://razer.app.baqend.com/v1/speedkit/install.js"],
+			},
+		},
+		{
+			name: "Tencent EdgeOne",
+			page: { headers: { "eo-log-uuid": "7101822923117254892" } },
+		},
+	]);
+});

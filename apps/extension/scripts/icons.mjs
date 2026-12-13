@@ -261,11 +261,21 @@ const marks = {
 	nanostores: "siNanostores",
 	webcomponentsjs: "siWebcomponentsdotorg",
 	zoho: "siZoho",
+	maze: "siMaze",
+	statuspage: "siStatuspage",
+	gigya: "siSap",
+	tilda: "siTildapublishing",
+	dailymotion: "siDailymotion",
+	typo3: "siTypo3",
+	kong: "siKong",
+	capacitor: "siCapacitor",
+	profitwell: "siPaddle",
 };
 
 // Icon name, then the svgl component, for marks Simple Icons lacks: one for
 // both themes, or a light and a dark one.
 const icons = {
+	rspack: "Rspack",
 	adobe: "Adobe",
 	adobefonts: "AdobeFonts",
 	ahrefs: "Ahrefs",
@@ -533,6 +543,22 @@ const icons = {
 //   detectIncognito, Punycode.js, js-sha256, focus-visible, loadCSS,
 //   QRCode.js, SystemJS, js-base64, Lottie, Tengine, IMask, Lozad.js and
 //   Revive Adserver.
+// - A second batch from the same list: each one's own site icon, the largest
+//   it serves, cut to 128px, for Cookie-Script, Securiti, Insider, Mapp
+//   Intelligence, Jentis, ipapi, AdOcean, JuicyAds, i-mobile, Cludo,
+//   Freshchat (Freshworks'), Speed Kit, Tencent EdgeOne and browser-update.org.
+//   Smaato shows Verve Group's, the company it is now part of. Monotype
+//   Fonts, Convert, UsableNet, Howler.js and intl-tel-input serve only small
+//   icons, used as they are. Coralogix and Angie are the drawings their sites
+//   serve, and Embla Carousel's black drawing gets a second file in the
+//   panel's ink. Maze, Statuspage, Tilda, Dailymotion, TYPO3, Kong and
+//   Capacitor come from Simple Icons, and Rspack from svgl. SAP Customer Data
+//   Cloud shows SAP's mark, ProfitWell Paddle's, Zoho PageSense Zoho's,
+//   Kestrel .NET's, Apache Traffic Server Apache's and Google Code Prettify
+//   Google's. The rest have never published a logo, or their sites serve no
+//   icon, so each is its initial, in the panel's ink: CDNFonts, GeoJS, Ada,
+//   Marked, JsBarcode, YUI, JSZip, jsrsasign, ES6-Promise, ES Module Shims,
+//   Awesomplete, JSEncrypt, pako and hotkeys-js.
 const local = {
 	"js-cookie": true,
 	"vanilla-lazyload": true,
@@ -562,6 +588,43 @@ const local = {
 	imask: true,
 	lozad: true,
 	"revive-adserver": true,
+	cdnfonts: true,
+	geojs: true,
+	ada: true,
+	marked: true,
+	jsbarcode: true,
+	yui: true,
+	jszip: true,
+	jsrsasign: true,
+	"es6-promise": true,
+	"es-module-shims": true,
+	awesomplete: true,
+	jsencrypt: true,
+	pako: true,
+	"hotkeys-js": true,
+	"embla-carousel": true,
+	"cookie-script": false,
+	securiti: false,
+	"monotype-fonts": false,
+	convert: false,
+	insider: false,
+	"mapp-intelligence": false,
+	jentis: false,
+	ipapi: false,
+	coralogix: false,
+	adocean: false,
+	juicyads: false,
+	smaato: false,
+	"i-mobile": false,
+	cludo: false,
+	freshchat: false,
+	"speed-kit": false,
+	"tencent-edgeone": false,
+	usablenet: false,
+	angie: false,
+	howler: false,
+	"browser-update": false,
+	"intl-tel-input": false,
 	mathjax: false,
 	sweetalert2: false,
 	lenis: false,

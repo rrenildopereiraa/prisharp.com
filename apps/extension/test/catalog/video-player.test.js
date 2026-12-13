@@ -222,3 +222,16 @@ test("Cloudflare Stream, from its embed player and a site's videos", () => {
 	);
 	assert.ok(!found.includes("Cloudflare Stream"));
 });
+
+test("Dailymotion from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Dailymotion",
+			page: {
+				resources: [
+					"https://geo.dailymotion.com/player/x1lfh6.html?video=xaftugm",
+				],
+			},
+		},
+	]);
+});

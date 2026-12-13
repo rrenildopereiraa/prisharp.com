@@ -6,5 +6,7 @@ export default {
 	signals: [
 		{ js: "Wistia.api" },
 		{ resource: /fast\.wistia\.(?:com|net)\/(?:assets\/external|embed)\// },
+		// the queue its embeds read
+		{ js: "_wq" },
 	],
 };

@@ -419,3 +419,34 @@ test("38 technologies from the crawl of the top 10,000 sites, from what one of t
 		{ name: "Lozad.js", page: { js: { lozad: true } } },
 	]);
 });
+
+test("13 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{ name: "Howler.js", page: { js: { "Howler._html5AudioPool": true } } },
+		{ name: "YUI", page: { js: { "YUI.applyConfig": true } } },
+		{ name: "JSZip", page: { js: { "JSZip.support": true } } },
+		{ name: "jsrsasign", page: { js: { "KJUR.asn1": true } } },
+		{ name: "ES6-Promise", page: { js: { "ES6Promise.polyfill": true } } },
+		{
+			name: "ES Module Shims",
+			page: { js: { "importShim.addImportMap": true } },
+		},
+		{ name: "JsBarcode", page: { js: { "JsBarcode.getModule": true } } },
+		{
+			name: "JSEncrypt",
+			version: "3.1.1",
+			page: { js: { "JSEncrypt.version": "3.1.1" } },
+		},
+		{
+			name: "Google Code Prettify",
+			page: { js: { PR_SHOULD_USE_CONTINUATION: true } },
+		},
+		{ name: "browser-update.org", page: { js: { $buoop: true } } },
+		{ name: "pako", page: { js: { "pako.Deflate": true } } },
+		{ name: "Marked", page: { js: { "marked.setOptions": true } } },
+		{
+			name: "hotkeys-js",
+			page: { js: { "hotkeys.getPressedKeyCodes": true } },
+		},
+	]);
+});

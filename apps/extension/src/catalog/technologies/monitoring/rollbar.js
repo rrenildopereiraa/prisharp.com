@@ -10,5 +10,6 @@ export default {
 				/\/\/cdn\.rollbar\.com\/rollbarjs\/refs\/tags\/v(\d+\.\d+\.\d+)\/rollbar/,
 		},
 		{ resource: /\/\/api\.rollbar\.com\/api\/1\/item\// },
+		{ js: "_rollbarDidLoad" },
 	],
 };

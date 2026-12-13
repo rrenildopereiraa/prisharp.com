@@ -8,5 +8,7 @@ export default {
 		// the tag, then the script it loads, under a folder named for its version
 		{ resource: /www\.clarity\.ms\/tag\// },
 		{ resource: /scripts\.clarity\.ms\/(\d+\.\d+\.\d+[\w.-]*)\/clarity\.js/ },
+		// the version its script keeps on the page
+		{ js: "clarity.v", version: true },
 	],
 };

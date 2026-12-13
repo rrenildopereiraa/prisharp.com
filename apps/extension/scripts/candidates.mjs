@@ -74,7 +74,7 @@ const PLUGIN = /\/wp-content\/plugins\/([\w-]+)\//g;
 // a generator or server value without its version: "Ghost 5.8" is "Ghost"
 const unversioned = (value) =>
 	String(value)
-		.replace(/[\s/(;:-]*v?\d[\w.+-]*.*$/i, "")
+		.replace(/(?:^|[\s/(;:-]+)v?\d[\w.+-]*.*$/i, "")
 		.trim();
 
 // Response headers every kind of site sends, which name no technology.

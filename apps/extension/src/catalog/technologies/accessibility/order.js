@@ -6,4 +6,5 @@ export default [
 	"equalweb",
 	"recite-me",
 	"vlibras",
+	"usablenet",
 ];

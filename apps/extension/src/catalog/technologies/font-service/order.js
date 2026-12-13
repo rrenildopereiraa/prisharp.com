@@ -5,4 +5,6 @@ export default [
 	"bunny-fonts",
 	"fontsource",
 	"fontshare",
+	"monotype-fonts",
+	"cdnfonts",
 ];

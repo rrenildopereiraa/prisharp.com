@@ -15,4 +15,7 @@ export default [
 	"kameleoon",
 	"unleash",
 	"flagsmith",
+	"convert",
+	"insider",
+	"zoho-pagesense",
 ];

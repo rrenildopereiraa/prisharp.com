@@ -26,4 +26,5 @@ export default [
 	"emdash",
 	"wordpress-multisite",
 	"arc-xp",
+	"typo3",
 ];

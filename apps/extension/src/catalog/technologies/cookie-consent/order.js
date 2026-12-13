@@ -20,4 +20,6 @@ export default [
 	"inmobi-choice",
 	"consentmanager",
 	"datagrail",
+	"cookie-script",
+	"securiti",
 ];

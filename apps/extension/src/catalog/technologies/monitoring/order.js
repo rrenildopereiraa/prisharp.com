@@ -21,4 +21,6 @@ export default [
 	"pingdom-rum",
 	"zipkin",
 	"application-insights",
+	"coralogix",
+	"statuspage",
 ];

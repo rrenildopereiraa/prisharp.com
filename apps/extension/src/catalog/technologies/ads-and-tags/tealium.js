@@ -7,5 +7,7 @@ export default {
 		// utag.js, from the site's account on Tealium's CDN
 		{ resource: /\/\/tags\.tiqcdn\.com\/utag\// },
 		{ js: "utag.cfg.v" },
+		// the data layer a site fills for utag.js
+		{ js: "utag_data" },
 	],
 };

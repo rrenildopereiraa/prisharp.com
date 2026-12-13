@@ -15,4 +15,6 @@ export default [
 	"sucuri",
 	"imperva",
 	"ddos-guard",
+	"speed-kit",
+	"tencent-edgeone",
 ];

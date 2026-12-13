@@ -141,3 +141,9 @@ test("a timing named for another app's enhance step is not Enhance", () => {
 	);
 	assert.ok(!found.includes("Enhance"));
 });
+
+test("Capacitor from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{ name: "Capacitor", page: { js: { "Capacitor.isNativePlatform": true } } },
+	]);
+});

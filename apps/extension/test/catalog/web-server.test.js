@@ -68,3 +68,20 @@ test("2 technologies from the crawl of the top 10,000 sites, from what one of th
 		{ name: "Tengine", page: { headers: { server: "Tengine" } } },
 	]);
 });
+
+test("4 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Angie",
+			version: "1.9.1",
+			page: { headers: { server: "Angie/1.9.1" } },
+		},
+		{ name: "Kestrel", page: { headers: { server: "Kestrel" } } },
+		{
+			name: "Apache Traffic Server",
+			version: "9.2.16",
+			page: { headers: { server: "ATS/9.2.16" } },
+		},
+		{ name: "Kong", page: { headers: { "x-kong-proxy-latency": "26" } } },
+	]);
+});

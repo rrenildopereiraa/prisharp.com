@@ -87,4 +87,8 @@ export default [
 	"adjust",
 	"algolia-insights",
 	"cnzz",
+	"maze",
+	"mapp-intelligence",
+	"jentis",
+	"profitwell",
 ];

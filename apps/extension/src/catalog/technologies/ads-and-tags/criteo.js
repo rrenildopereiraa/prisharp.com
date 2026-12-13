@@ -11,5 +11,6 @@ export default {
 				/\/\/(?:static\.criteo\.net|dynamic\.criteo\.com)\/js\/ld\/(?:ld|publishertag\.ids)\.js/,
 		},
 		{ js: "criteo_q" },
+		{ js: "Criteo.DisplayAd" },
 	],
 };

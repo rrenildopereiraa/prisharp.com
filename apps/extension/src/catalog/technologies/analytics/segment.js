@@ -8,5 +8,8 @@ export default {
 		{
 			resource: /\/\/cdn\.segment\.com\/(?:analytics\.js\/v1|v1\/projects)\//,
 		},
+		// analytics.js, also when a site serves it from its own domain
+		{ js: "analytics.addIntegrationMiddleware" },
+		{ js: "__SEGMENT_INSPECTOR__" },
 	],
 };

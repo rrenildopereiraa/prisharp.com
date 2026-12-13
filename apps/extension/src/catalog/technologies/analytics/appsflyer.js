@@ -9,5 +9,6 @@ export default {
 			resource:
 				/\/\/websdk\.appsflyer(?:sdk)?\.com\/|\/\/onelinksmartscript\.appsflyer\.com\//,
 		},
+		{ js: "AF_SMART_SCRIPT.generateOneLinkURL" },
 	],
 };

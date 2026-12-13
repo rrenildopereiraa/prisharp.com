@@ -341,3 +341,16 @@ test("a tool's own file that a site serves from its CMS's folders isn't an overl
 	assert.equal(result.overlaps.length, 0);
 	assert.equal(result.pass, true, result.problems.join("; "));
 });
+
+test("a generator keeps a digit that is part of its name", () => {
+	const typo3 = { ...record, meta: { generator: "TYPO3 CMS" } };
+	assert.match(
+		pairs(unclaimed(typo3, claims(catalog))).join("\n"),
+		/generator: TYPO3 CMS/,
+	);
+	const ghost = { ...record, meta: { generator: "Ghost v5.8" } };
+	assert.match(
+		pairs(unclaimed(ghost, claims(catalog))).join("\n"),
+		/generator: Ghost$/m,
+	);
+});

@@ -492,3 +492,7 @@ test("one WordPress site's uploads are not WordPress Multisite", () => {
 test("Arc XP from the crawl of the top 10,000 sites, from what one of them left", () => {
 	finds([{ name: "Arc XP", page: { headers: { "x-arc-request-id": "abc" } } }]);
 });
+
+test("TYPO3 from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([{ name: "TYPO3", page: { meta: { generator: "TYPO3 CMS" } } }]);
+});

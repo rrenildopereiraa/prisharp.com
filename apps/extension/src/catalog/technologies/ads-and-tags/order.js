@@ -86,4 +86,8 @@ export default [
 	"tagcommander",
 	"trafficstars",
 	"google-csa",
+	"adocean",
+	"juicyads",
+	"smaato",
+	"i-mobile",
 ];

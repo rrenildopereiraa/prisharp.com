@@ -8,5 +8,8 @@ export default {
 			resource:
 				/cdn\.amplitude\.com\/(?:libs|script)\/|\/\/api(?:2|\.eu)?\.amplitude\.com\//,
 		},
+		// the stores its SDKs and Experiment share on the page
+		{ js: "analyticsConnectorInstances" },
+		{ js: "experimentInstances" },
 	],
 };

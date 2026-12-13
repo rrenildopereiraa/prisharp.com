@@ -5,5 +5,8 @@ export default {
 		"https://business.x.com/en/help/campaign-measurement-and-analytics/conversion-tracking-for-websites",
 	category: "Ads & tags",
 	icon: "x",
-	signals: [{ resource: /\/\/static\.ads-twitter\.com\/uwt\.js/ }],
+	signals: [
+		{ resource: /\/\/static\.ads-twitter\.com\/uwt\.js/ },
+		{ js: "twq.queue" },
+	],
 };

@@ -1024,3 +1024,28 @@ test("4 technologies from the crawl of the top 10,000 sites, from what one of th
 		{ name: "AdSense for Search", page: { js: { _googCsa: true } } },
 	]);
 });
+
+test("4 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "AdOcean",
+			page: { resources: ["https://indexhu.adocean.pl/files/js/ado.js"] },
+		},
+		{
+			name: "JuicyAds",
+			page: { resources: ["https://poweredby.jads.co/js/jads.js"] },
+		},
+		{
+			name: "Smaato",
+			page: { resources: ["https://prebid.ad.smaato.net/oapi/prebid"] },
+		},
+		{
+			name: "i-mobile",
+			page: {
+				resources: [
+					"https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20220104",
+				],
+			},
+		},
+	]);
+});

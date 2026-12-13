@@ -82,3 +82,20 @@ test("Fontshare, from the stylesheet a site asks it for", () => {
 	);
 	assert.ok(!found.includes("Fontshare"));
 });
+
+test("2 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Monotype Fonts",
+			page: {
+				resources: [
+					"https://fast.fonts.net/t/1.css?apiType=css&projectid=aa1e5e37-6774-4303-8157-78e06b8cd8c6",
+				],
+			},
+		},
+		{
+			name: "CDNFonts",
+			page: { resources: ["https://fonts.cdnfonts.com/css/amazon-ember"] },
+		},
+	]);
+});

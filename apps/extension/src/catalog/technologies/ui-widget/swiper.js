@@ -15,5 +15,6 @@ export default {
 		{ dom: ".swiper-initialized, .swiper-container-initialized" },
 		// Swiper Element, its web component
 		{ dom: "swiper-container" },
+		{ js: "Swiper.extendDefaults" },
 	],
 };

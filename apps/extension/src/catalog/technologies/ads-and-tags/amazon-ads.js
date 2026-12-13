@@ -4,5 +4,9 @@ export default {
 	website: "https://advertising.amazon.com",
 	category: "Ads & tags",
 	brand: "amazon",
-	signals: [{ resource: /c\.amazon-adsystem\.com\// }],
+	signals: [
+		{ resource: /c\.amazon-adsystem\.com\// },
+		// the tag of its Publisher Services
+		{ js: "apstag.fetchBids" },
+	],
 };
