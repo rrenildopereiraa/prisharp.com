@@ -108,7 +108,7 @@ A technology without a logo in `assets/icons/tech` shows its first letter. The p
 - `pnpm crawl --check <id>` runs one technology on every saved site, offline, and passes it when:
   - it's found on at least 2 sites other than its own website;
   - on each of them, from a name it gives itself, such as its files, a global, an element, a header or a meta tag, or from words in the page's text on a site that loads the vendor's files;
-  - none of its files is already claimed by another technology, other than one it implies, a CDN or a hosting platform.
+  - none of its files is already claimed by another technology, other than one it implies, a CDN, a CMS or a hosting platform.
 
   It lists each site with the evidence, and the sites to open live when a match came only from words in the page's text. Give several ids, as `--check plyr,fontshare`, to check a batch in one pass.
 

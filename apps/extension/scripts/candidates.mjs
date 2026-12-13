@@ -428,8 +428,9 @@ export function verdict(tech, hits, others) {
 		(other) =>
 			!allowed.has(other.id) &&
 			!other.implies?.includes(tech.id) &&
-			other.category !== "CDN" &&
-			other.category !== "Hosting platform",
+			// what serves or hosts a site's files, which a tool's own files
+			// can sit under, as OneTrust's in a WordPress theme
+			!["CDN", "CMS", "Hosting platform"].includes(other.category),
 	);
 	const sites = [];
 	for (const { host, signals, urls, resources = [] } of hits) {

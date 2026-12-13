@@ -318,3 +318,26 @@ test("a WordPress plugin's file isn't an overlap with WordPress, which it implie
 	);
 	assert.equal(result.overlaps.length, 0);
 });
+
+test("a tool's own file that a site serves from its CMS's folders isn't an overlap", () => {
+	const consent = {
+		id: "consentco",
+		name: "ConsentCo",
+		website: "https://consentco.example",
+		category: "Cookie consent",
+		signals: [{ resource: /otSDKStub\.js/ }],
+	};
+	// WordPress's signal claims every file under /wp-content/
+	const cms = [{ ...catalog[1], signals: [{ resource: /\/wp-content\// }] }];
+	const url = "https://a.com/wp-content/themes/a/otSDKStub.js";
+	const result = verdict(
+		consent,
+		[
+			hit("a.com", consent.signals, [url]),
+			hit("b.com", consent.signals, [url]),
+		],
+		cms,
+	);
+	assert.equal(result.overlaps.length, 0);
+	assert.equal(result.pass, true, result.problems.join("; "));
+});
