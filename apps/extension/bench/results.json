@@ -6,7 +6,7 @@
 			"prisharp": [
 				{
 					"name": "Next.js",
-					"version": "16.6.0-canary.10"
+					"version": "16.6.0-canary.15"
 				},
 				{
 					"name": "Next.js App Router"
@@ -43,6 +43,9 @@
 				}
 			],
 			"wappalyzer": [
+				{
+					"name": "Base UI"
+				},
 				{
 					"name": "Next.js"
 				},
@@ -493,6 +496,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Emotion"
 				},
 				{
@@ -500,6 +509,12 @@
 				},
 				{
 					"name": "Google Sign-in"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Netlify"
 				},
 				{
 					"name": "Next.js",
@@ -798,6 +813,9 @@
 					"name": "PostHog"
 				},
 				{
+					"name": "Dub"
+				},
+				{
 					"name": "Vercel Speed Insights"
 				},
 				{
@@ -1057,7 +1075,7 @@
 			"prisharp": [
 				{
 					"name": "Next.js",
-					"version": "16.6.0-canary.10"
+					"version": "16.6.0-canary.15"
 				},
 				{
 					"name": "Next.js App Router"
@@ -1233,6 +1251,9 @@
 				},
 				{
 					"name": "Algolia DocSearch"
+				},
+				{
+					"name": "Base UI"
 				},
 				{
 					"name": "Cloudflare"
@@ -1500,7 +1521,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "2.6.12"
+					"version": "3.37.0"
 				},
 				{
 					"name": "Zod"
@@ -1571,7 +1592,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "2.6.12"
+					"version": "3.37.0"
 				},
 				{
 					"name": "Datadog"
@@ -1704,12 +1725,6 @@
 					"name": "Algolia"
 				},
 				{
-					"name": "Amazon CloudFront"
-				},
-				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "Braze"
 				},
 				{
@@ -1737,9 +1752,6 @@
 				},
 				{
 					"name": "Intercom"
-				},
-				{
-					"name": "Linkedin Insight Tag"
 				},
 				{
 					"name": "Loop Returns"
@@ -1914,6 +1926,9 @@
 					"name": "AB Tasty"
 				},
 				{
+					"name": "Afterpay"
+				},
+				{
 					"name": "Amazon S3"
 				},
 				{
@@ -1992,14 +2007,6 @@
 					"name": "LazySizes"
 				},
 				{
-					"name": "lit-element",
-					"version": "4.2.2"
-				},
-				{
-					"name": "lit-html",
-					"version": "3.3.3"
-				},
-				{
 					"name": "Microsoft Advertising"
 				},
 				{
@@ -2031,6 +2038,9 @@
 				},
 				{
 					"name": "Reddit Ads"
+				},
+				{
+					"name": "Shop Pay"
 				},
 				{
 					"name": "Shopify"
@@ -2147,6 +2157,9 @@
 					"name": "The Trade Desk"
 				},
 				{
+					"name": "Campaign Manager 360"
+				},
+				{
 					"name": "Kasada"
 				}
 			],
@@ -2229,6 +2242,9 @@
 					"name": "Pinterest Conversion Tag"
 				},
 				{
+					"name": "Radix UI"
+				},
+				{
 					"name": "React",
 					"version": "18.3.1"
 				},
@@ -2243,6 +2259,9 @@
 				},
 				{
 					"name": "VideoJS"
+				},
+				{
+					"name": "Zipkin"
 				}
 			]
 		},
@@ -2347,7 +2366,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "2.5.7"
+					"version": "3.36.1"
 				},
 				{
 					"name": "PhotoSwipe"
@@ -2450,9 +2469,6 @@
 					"version": "1.9.1"
 				},
 				{
-					"name": "YouTube"
-				},
-				{
 					"name": "reCAPTCHA"
 				},
 				{
@@ -2494,11 +2510,8 @@
 					"name": "comScore"
 				},
 				{
-					"name": "Concert"
-				},
-				{
 					"name": "core-js",
-					"version": "2.5.7"
+					"version": "3.36.1"
 				},
 				{
 					"name": "Criteo"
@@ -2598,9 +2611,6 @@
 					"name": "TripleLift"
 				},
 				{
-					"name": "Turbopack"
-				},
-				{
 					"name": "Twitter Ads"
 				},
 				{
@@ -2608,12 +2618,6 @@
 				},
 				{
 					"name": "WordPress"
-				},
-				{
-					"name": "WordPress Multisite"
-				},
-				{
-					"name": "YouTube"
 				}
 			]
 		},
@@ -2716,12 +2720,6 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "AdRoll"
-				},
-				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "Bootstrap"
 				},
 				{
@@ -2744,6 +2742,9 @@
 					"name": "DoubleClick Floodlight"
 				},
 				{
+					"name": "Fastly"
+				},
+				{
 					"name": "Font Awesome"
 				},
 				{
@@ -2757,6 +2758,9 @@
 				},
 				{
 					"name": "Google Tag Manager"
+				},
+				{
+					"name": "HTTP/3"
 				},
 				{
 					"name": "Integral Ad Science"
@@ -2800,9 +2804,6 @@
 					"version": "2.0.5"
 				},
 				{
-					"name": "Shopify"
-				},
-				{
 					"name": "SpeedCurve",
 					"version": "4.5.3"
 				},
@@ -2815,6 +2816,10 @@
 				},
 				{
 					"name": "Turbopack"
+				},
+				{
+					"name": "Varnish",
+					"version": "1.1"
 				}
 			]
 		},
@@ -3198,8 +3203,7 @@
 					"name": "DotMetrics"
 				},
 				{
-					"name": "Boomerang",
-					"version": "1.0.0"
+					"name": "Boomerang"
 				},
 				{
 					"name": "Google Tag Manager"
@@ -3389,9 +3393,6 @@
 					"name": "PubMatic"
 				},
 				{
-					"name": "reCAPTCHA"
-				},
-				{
 					"name": "Reddit Ads"
 				},
 				{
@@ -3525,6 +3526,9 @@
 				},
 				{
 					"name": "Ahrefs Web Analytics"
+				},
+				{
+					"name": "Dub"
 				},
 				{
 					"name": "FirstPromoter"
@@ -3842,6 +3846,9 @@
 				},
 				{
 					"name": "X Pixel"
+				},
+				{
+					"name": "HubSpot Cookie Banner"
 				}
 			],
 			"wappalyzer": [
@@ -3942,7 +3949,7 @@
 			"prisharp": [
 				{
 					"name": "Next.js",
-					"version": "16.6.0-canary.10"
+					"version": "16.6.0-canary.15"
 				},
 				{
 					"name": "Next.js App Router"
@@ -4039,6 +4046,9 @@
 					"name": "shadcn/ui"
 				},
 				{
+					"name": "Snowplow Analytics"
+				},
+				{
 					"name": "Tailwind CSS"
 				},
 				{
@@ -4079,6 +4089,9 @@
 					"name": "HubSpot Analytics"
 				},
 				{
+					"name": "Dub"
+				},
+				{
 					"name": "Google Tag Manager"
 				},
 				{
@@ -4106,9 +4119,6 @@
 				},
 				{
 					"name": "Google Tag Manager"
-				},
-				{
-					"name": "HTTP/3"
 				},
 				{
 					"name": "HubSpot"

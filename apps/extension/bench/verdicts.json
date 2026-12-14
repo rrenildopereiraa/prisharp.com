@@ -31,7 +31,8 @@
 		"Segment": "wrong",
 		"Shopify": "wrong",
 		"Supabase": "wrong",
-		"Webpack": "right"
+		"Webpack": "right",
+		"HubSpot Cookie Banner": "right"
 	},
 	"https://clerk.com/": {
 		"Bootstrap": "wrong",
@@ -43,7 +44,8 @@
 		"Rspack": "right",
 		"Vercel": "right",
 		"Vercel Speed Insights": "right",
-		"Zod": "right"
+		"Zod": "right",
+		"Dub": "right"
 	},
 	"https://developer.mozilla.org/": {
 		"Fastly": "right",
@@ -65,7 +67,8 @@
 	"https://ghost.org/": {
 		"Ahrefs Web Analytics": "right",
 		"FirstPromoter": "right",
-		"Plausible": "right"
+		"Plausible": "right",
+		"Dub": "right"
 	},
 	"https://github.com/": {
 		"Amazon S3": "wrong",
@@ -241,7 +244,8 @@
 		"Next.js App Router": "right",
 		"Pusher": "right",
 		"Vercel Speed Insights": "right",
-		"Zod": "right"
+		"Zod": "right",
+		"Snowplow": "wrong"
 	},
 	"https://vercel.com/": {
 		"Base UI": "right",
@@ -341,7 +345,8 @@
 		"LinkedIn Insight Tag": "right",
 		"Motion": "right",
 		"OpenAI Ads Measurement Pixel": "right",
-		"Shopify": "right"
+		"Shopify": "right",
+		"Dub": "right"
 	},
 	"https://www.gymshark.com/": {
 		"Afterpay": "right",
