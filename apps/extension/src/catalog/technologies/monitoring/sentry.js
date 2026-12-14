@@ -10,5 +10,8 @@ export default {
 		{ js: "_sentryDebugIds" },
 		{ js: "SENTRY_RELEASE.id" },
 		{ js: "_sentryModuleMetadata" },
+		// its Loader Script, and Raven, its older SDK
+		{ resource: /\/\/js\.sentry-cdn\.com\/\w+\.min\.js/ },
+		{ js: "Raven.config" },
 	],
 };

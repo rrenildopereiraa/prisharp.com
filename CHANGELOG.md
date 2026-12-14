@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 34 analytics, monitoring, testing and consent technologies, found in the crawl of the top 10,000 sites, each on at least 5 of them from a script or name it gives itself, and 4 of them, picked at random, checked live:
+  - Analytics: Piwik PRO, etracker, Dub, Rambler Top-100, Kilkaya, Medietall, Macromill, User Insight, Oktopost, CaliberMind, Pocus, Factors.ai, Bloomreach, HockeyStack, Wysistat, CleverTap, IO Technologies, Unify, Intentsify, UserReport and BlueConic.
+  - Monitoring: AEM Operational Telemetry, Catchpoint and Request Metrics.
+  - A/B testing: Varioqub and Monetate.
+  - Cookie consent: HubSpot Cookie Banner, CookieHub, Cookie Control, Sirdata, AdOpt, Cookie Information, Cookie Compliance and GDPR Cookie Compliance.
+- 7 technologies are also found from more of the scripts and names they leave, which adds sites in the crawl of the top 10,000: Sentry from 633 to 657 (its Loader Script and Raven, its older SDK), Dynatrace from 47 to 52, CookieYes from 79 to 83 (its WordPress plugin), and Yandex Metrica, Segment, Gemius and Piano Analytics by 2 to 3 each.
 - 77 ad, header bidding and identity technologies, found in the crawl of the top 10,000 sites, each on at least 4 of them from a script or name it gives itself, and 8 of them, picked at random, checked live:
   - Identity: ID5, Yahoo ConnectID, LiveIntent, Unified ID 2.0, European Unified ID, Optable, Audigent, Bombora, Intimate Merger, Anonymised, Epsilon, Novatiq, Tapad, FullContact and KickFire.
   - Ad networks, ad servers and header bidding: Yandex Advertising Network, Xandr, Equativ, RTB House, Teads, OpenX, PubMatic, Adagio, Geniee, fluct, AdPushup, Nitro, Aditude, Snigel, Adform, Google Interactive Media Ads, Aniview, EX.CO, Yieldlove, Publift, Admicro, Adcash, AdRiver, AdRecover, TrafficJunky, Performax, ADMAN, Membrana Media, Viously, Sparteo, Roxot, InsurAds, Mile, Onetag, Project Agora, Wemass, AdForge, Ads Ninja, Curation Media, OnClickA, HProfits, MGID, AdFit, Adnuntius, Clickio, optAd360, Adhese, Adscore and Primis.

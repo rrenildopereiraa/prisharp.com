@@ -1083,3 +1083,140 @@ test("4 technologies from the crawl of the top 10,000 sites, from what one of th
 		},
 	]);
 });
+
+test("21 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Piwik PRO",
+			page: { resources: ["https://adac.containers.piwik.pro/ppms.js"] },
+		},
+		{
+			name: "etracker",
+			page: { resources: ["https://code.etracker.com/code/e.js"] },
+		},
+		{
+			name: "Dub",
+			page: { resources: ["https://www.dubcdn.com/analytics/script.js"] },
+		},
+		{
+			name: "Rambler Top-100",
+			page: { resources: ["https://st.top100.ru/top100/top100.js"] },
+		},
+		{
+			name: "Kilkaya",
+			page: {
+				resources: ["https://cl.k5a.io/614855c8e16cdd72901684f2.module.js"],
+			},
+		},
+		{
+			name: "Medietall",
+			page: { resources: ["https://log.medietall.no/analytics.v2.js"] },
+		},
+		{
+			name: "Macromill",
+			page: {
+				resources: [
+					"https://img.macromill.com/js/us001910ptw/3000031655-14/lognos.js",
+				],
+			},
+		},
+		{
+			name: "User Insight",
+			page: { resources: ["https://cs.nakanohito.jp/b3/bi.js"] },
+		},
+		{
+			name: "Oktopost",
+			page: { resources: ["https://static.oktopost.com/oktrk.js"] },
+		},
+		{
+			name: "CaliberMind",
+			page: { resources: ["https://cdn.calibermind.com/a.js"] },
+		},
+		{ name: "Pocus", page: { resources: ["https://pocustrack.com/pocus.js"] } },
+		{
+			name: "Factors.ai",
+			page: { resources: ["https://app.factors.ai/assets/factors.js"] },
+		},
+		{
+			name: "Bloomreach",
+			page: { resources: ["https://api-mktg.bash.com/js/exponea.min.js"] },
+		},
+		{
+			name: "HockeyStack",
+			page: {
+				resources: [
+					"https://cdn.jsdelivr.net/npm/hockeystack@latest/hockeystack.min.js",
+				],
+			},
+		},
+		{
+			name: "Wysistat",
+			page: { resources: ["https://www.wysistat.com/ws.jsa"] },
+		},
+		{
+			name: "CleverTap",
+			page: {
+				resources: [
+					"https://in1.clevertap-prod.com/a?t=96&type=push&d=N4IgLgngDgpiBcIYDcYDswgDROWAcgIYC2ciACoQOYwD6yAlgM4NgwAm2uYAIoWIQShmAGwD2VGuwZoEINGK5QR%2FAGZiATsTmEARgFoA7jF0s2%2BtDENKVYdVtpoSZeTAAeYGmmO6uugK4slkxMcgGhOKgaLGKyiAAsAHQAHIkArCAAvjgMnIgASgCcafrJANIA6vplAOxpAFpKVAgAjDiEqkIgIgy%2BiD76TOwA1vrIAEyJNelKGmJgYgDGYiJyABZgYFCh2SAV9flltADCAIIAsuRdhgzEUAgADDg3YCKLCADaALrPTO%2FwTxAhlU%2F2Au0MSyE4LQ7D%2Bj2eMJBUIR7Eh8DBmUyQAA&rn=4&i=1797183358&sn=0&s=1797183359&gc=bfdf2fbdb50c43c88c31288202112e12&tries=1&origin=https%3A%2F%2Fwww.abhibus.com&useIP=false&r=1797183359217",
+				],
+			},
+		},
+		{
+			name: "IO Technologies",
+			page: {
+				resources: [
+					"https://tt.onthe.io/uniques/?current=13&holding=129535a7379c18408ac7572aec0014fb&hash_user=8e5380925.42390b766_1797167939624&1797167939681",
+				],
+			},
+		},
+		{
+			name: "Unify",
+			page: {
+				resources: [
+					"https://tag.unifyintent.com/v1/4yr2j4VPA6Q7ZRNnSQHEcj/script.js",
+				],
+			},
+		},
+		{
+			name: "Intentsify",
+			page: {
+				resources: [
+					"https://tracking.intentsify.io/page-tracking/intentsify-gainsight/https%3A%2F%2Fwww.gainsight.com%2Fproduct-experience%2F",
+				],
+			},
+		},
+		{
+			name: "UserReport",
+			page: { resources: ["https://cdn.userreport.com/userreport.js"] },
+		},
+		{
+			name: "BlueConic",
+			page: { resources: ["https://cdn.blueconic.net/bostonglobemedia.js"] },
+		},
+	]);
+});
+
+test("new signals for analytics already in the catalog, from the crawl of the top 10,000 sites", () => {
+	finds([
+		{
+			name: "Yandex Metrica",
+			page: { resources: ["https://mc.yandex.com/metrika-tags/_/tag_ec.js"] },
+		},
+		{
+			name: "Segment",
+			page: {
+				resources: [
+					"https://cdn.segment.com/analytics-next/bundles/ajs-destination.bundle.4f2a1d.js",
+				],
+			},
+		},
+		{
+			name: "Gemius",
+			page: { resources: ["https://gars.hit.gemius.pl/fpdata.js"] },
+		},
+		{
+			name: "Piano Analytics",
+			page: { resources: ["https://logs1186.xiti.com/hit.xiti?s=516084"] },
+		},
+	]);
+});

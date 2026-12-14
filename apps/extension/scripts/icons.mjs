@@ -572,6 +572,15 @@ const icons = {
 //   Manager Google's. The sites of Adform, Admicro, ADMAN, Viously, Sparteo,
 //   Curation Media, Intimate Merger and PubMatic serve no icon this crawl
 //   could read, so each is its initial, in the panel's ink.
+// - Phase 3, analytics, monitoring, consent and testing: each one's own site
+//   icon, the largest it serves, cut to 128px. Medietall, User Insight,
+//   Varioqub, CookieHub and AdOpt serve only small icons, used as
+//   they are. Factors.ai, Request Metrics, Monetate and Sirdata are the
+//   drawings their sites serve. AEM Operational Telemetry shows Adobe's mark
+//   and HubSpot Cookie Banner HubSpot's. Bloomreach and Cookie Information
+//   serve no icon this crawl could read, and the pages of GDPR Cookie
+//   Compliance and UserReport show WordPress's, so each is its initial, in the
+//   panel's ink.
 const local = {
 	"js-cookie": true,
 	"vanilla-lazyload": true,
@@ -1089,6 +1098,38 @@ const local = {
 	vibe: false,
 	wemass: false,
 	yieldlove: false,
+	bloomreach: true,
+	"cookie-information": true,
+	"gdpr-cookie-compliance": true,
+	userreport: true,
+	adopt: false,
+	blueconic: false,
+	calibermind: false,
+	catchpoint: false,
+	clevertap: false,
+	"cookie-compliance": false,
+	"cookie-control": false,
+	cookiehub: false,
+	dub: false,
+	etracker: false,
+	"factors-ai": false,
+	hockeystack: false,
+	intentsify: false,
+	"io-technologies": false,
+	kilkaya: false,
+	macromill: false,
+	medietall: false,
+	monetate: false,
+	oktopost: false,
+	"piwik-pro": false,
+	pocus: false,
+	"rambler-top100": false,
+	"request-metrics": false,
+	sirdata: false,
+	unify: false,
+	"user-insight": false,
+	varioqub: false,
+	wysistat: false,
 };
 
 const render = (name) => {

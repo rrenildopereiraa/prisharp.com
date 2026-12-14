@@ -13,5 +13,6 @@ export default {
 		// `analytics.addIntegrationMiddleware`: Customer.io's copy of
 		// analytics.js sets those too
 		{ js: "webpackChunk_segment_analytics_next" },
+		{ resource: /\/\/cdn\.segment\.com\/analytics-next\/bundles\// },
 	],
 };

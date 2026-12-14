@@ -13,5 +13,7 @@ export default {
 		{ js: "pianoAnalytics.setConfiguration" },
 		// AT Internet's own tracker
 		{ js: "ATInternet.Tracker" },
+		// AT Internet's older tag, still on its old address
+		{ resource: /\/\/logs\d+\.xiti\.com\/hit\.xiti/ },
 	],
 };

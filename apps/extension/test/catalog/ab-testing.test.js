@@ -191,3 +191,20 @@ test("3 technologies from the crawl of the top 10,000 sites, from what one of th
 		},
 	]);
 });
+
+test("3 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Varioqub",
+			page: { resources: ["https://abt.s3.yandex.net/expjs/latest/exp.js"] },
+		},
+		{
+			name: "Monetate",
+			page: {
+				resources: [
+					"https://se.monetate.net/js/2/a-24f48522/p/adidas.us/custom.js",
+				],
+			},
+		},
+	]);
+});

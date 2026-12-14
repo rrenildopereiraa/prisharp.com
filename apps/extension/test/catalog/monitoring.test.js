@@ -260,3 +260,50 @@ test("2 technologies from the crawl of the top 10,000 sites, from what one of th
 		},
 	]);
 });
+
+test("3 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "AEM Operational Telemetry",
+			page: {
+				resources: [
+					"https://rum.hlx.page/.rum/@adobe/helix-rum-js@%5E2/dist/micro.js",
+				],
+			},
+		},
+		{
+			name: "Catchpoint",
+			page: {
+				resources: ["https://g.3gl.net/jp/7822/latest/InitialLoadScript.js"],
+			},
+		},
+		{
+			name: "Request Metrics",
+			page: {
+				resources: ["https://cdn.requestmetrics.com/agent/current/rm.js"],
+			},
+		},
+	]);
+});
+
+test("new signals for monitoring already in the catalog, from the crawl of the top 10,000 sites", () => {
+	finds([
+		{
+			name: "Sentry",
+			page: {
+				resources: [
+					"https://js.sentry-cdn.com/e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6.min.js",
+				],
+			},
+		},
+		{ name: "Sentry", page: { js: { "Raven.config": true } } },
+		{
+			name: "Dynatrace",
+			page: {
+				resources: [
+					"https://js-cdn.dynatrace.com/jstag/17b2a0b4f2e/bf12345abc/4a7c9e_complete.js",
+				],
+			},
+		},
+	]);
+});

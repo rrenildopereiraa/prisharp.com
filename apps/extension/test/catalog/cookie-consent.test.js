@@ -279,3 +279,77 @@ test("2 technologies from the crawl of the top 10,000 sites, from what one of th
 		},
 	]);
 });
+
+test("9 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "HubSpot Cookie Banner",
+			page: { resources: ["https://js.hs-banner.com/v2/6743804/banner.js"] },
+		},
+		{
+			name: "CookieHub",
+			page: { resources: ["https://cdn.cookiehub.eu/c2/7417b56b.js"] },
+		},
+		{
+			name: "Cookie Control",
+			page: {
+				resources: [
+					"https://cc.cdn.civiccomputing.com/9/cookieControl-9.x.min.js?ver=6.9.12",
+				],
+			},
+		},
+		{
+			name: "Sirdata",
+			page: {
+				resources: [
+					"https://cache.consentframework.com/js/pa/27422/c/gLwQp/stub",
+				],
+			},
+		},
+		{
+			name: "AdOpt",
+			page: {
+				resources: [
+					"https://tag.goadopt.io/injector.js?website_code=83c6ae62-0926-450e-a47d-9fcf609403bf",
+				],
+			},
+		},
+		{
+			name: "Cookie Information",
+			page: { resources: ["https://policy.app.cookieinformation.com/uc.js"] },
+		},
+		{
+			name: "Cookie Compliance",
+			page: {
+				resources: [
+					"https://control-webpanel.com/wp-content/plugins/cookie-notice/css/front.min.css?ver=3.1.23",
+				],
+			},
+		},
+		{
+			name: "GDPR Cookie Compliance",
+			page: {
+				resources: [
+					"https://admatic.com.tr/wp-content/plugins/gdpr-cookie-compliance/dist/styles/gdpr-main.css?ver=5.3.2",
+				],
+			},
+		},
+	]);
+});
+
+test("CookieYes from its WordPress plugin, and Cookiebot's own CookieControl name is not Cookie Control", () => {
+	finds([
+		{
+			name: "CookieYes",
+			page: {
+				resources: [
+					"https://aeolservice.es/wp-content/plugins/cookie-law-info/legacy/public/css/cookie-law-info-public.css?ver=3.6",
+				],
+			},
+		},
+	]);
+	const found = names(
+		detect(page({ js: { CookieControl: { Cookie: true } } }), technologies),
+	);
+	assert.ok(!found.includes("Cookie Control"));
+});
