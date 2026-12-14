@@ -4,6 +4,6 @@ export default {
 	website: "https://www.marsflag.com/en/",
 	category: "Search engine",
 	signals: [
-		{ resource: /\/\/(?:c|ce\.mf)\.marsflag\.com\// },
+		{ resource: /\/\/(?:c|ce\.mf)\.marsflag\.com\/(?:mf\/|v2\/|latest\/)/ },
 	],
 };

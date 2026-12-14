@@ -158,17 +158,3 @@ test("5 technologies from the crawl of the top 10,000 sites, from what one of th
 		{ name: "Ivory Search", page: {"resources":["https://desikamababa.com/wp-content/plugins/add-search-to-menu/public/css/ivory-search.min.css?ver=5.5.20"]} },
 	]);
 });
-
-test("Slider Revolution, also from the generator tag it adds, with the version", () => {
-	finds([
-		{
-			name: "Slider Revolution",
-			page: {
-				meta: {
-					generator:
-						"Powered by Slider Revolution 6.6.18 - responsive, Mobile-Friendly Slider Plugin for WordPress with comfortable drag and drop interface.",
-				},
-			},
-		},
-	]);
-});

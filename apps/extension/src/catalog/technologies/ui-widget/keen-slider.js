@@ -5,7 +5,7 @@ export default {
 	npm: "keen-slider",
 	category: "UI widget",
 	signals: [
-		{ resource: /keen-slider(?:@[\w.]+)?\/keen-slider(?:\.min)?\.(?:js|css)|\/keen-slider\.es\.\w+\.js/ },
+		{ resource: /keen-slider(?:@[\w.]+)?\/keen-slider(?:\.min)?\.(?:js|css)/ },
 		{ js: "KeenSlider" },
 	],
 };

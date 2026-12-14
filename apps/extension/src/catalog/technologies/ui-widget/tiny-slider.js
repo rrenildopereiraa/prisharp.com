@@ -5,6 +5,6 @@ export default {
 	npm: "tiny-slider",
 	category: "UI widget",
 	signals: [
-		{ resource: /\/tiny-slider(?:\.\w+)?(?:\.min)?\.(?:js|css)|\/tiny-slider\/[\d.]+\// },
+		{ resource: /\/tiny-slider(?:\.min)?\.(?:js|css)|\/tiny-slider\/[\d.]+\// },
 	],
 };

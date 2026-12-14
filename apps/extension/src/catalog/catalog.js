@@ -2895,7 +2895,10 @@ export const technologies = [
 		website: "https://developers.facebook.com/docs/instagram/embedding/",
 		category: "UI widget",
 		// the script that draws embedded Instagram posts
-		signals: [{ resource: /\/\/www\.instagram\.com\/embed\.js/ }],
+		signals: [
+			{ resource: /\/\/www\.instagram\.com\/embed\.js/ },
+			{ js: "instgrm.Embeds.process" },
+		],
 	},
 	{
 		id: "splide",
@@ -3152,7 +3155,7 @@ export const technologies = [
 		npm: "tiny-slider",
 		category: "UI widget",
 		signals: [
-			{ resource: /\/tiny-slider(?:\.\w+)?(?:\.min)?\.(?:js|css)|\/tiny-slider\/[\d.]+\// },
+			{ resource: /\/tiny-slider(?:\.min)?\.(?:js|css)|\/tiny-slider\/[\d.]+\// },
 		],
 	},
 	{
@@ -3162,7 +3165,7 @@ export const technologies = [
 		npm: "keen-slider",
 		category: "UI widget",
 		signals: [
-			{ resource: /keen-slider(?:@[\w.]+)?\/keen-slider(?:\.min)?\.(?:js|css)|\/keen-slider\.es\.\w+\.js/ },
+			{ resource: /keen-slider(?:@[\w.]+)?\/keen-slider(?:\.min)?\.(?:js|css)/ },
 			{ js: "KeenSlider" },
 		],
 	},
@@ -8630,33 +8633,6 @@ export const technologies = [
 			{ resource: /\/\/[\w.-]+\.evolok\.net\/|\/evolok-notice\.js|\/evolok\/ev-em/ },
 		],
 	},
-	{
-		id: "admiral",
-		name: "Admiral",
-		website: "https://www.getadmiral.com",
-		category: "Paywall",
-		signals: [
-			{ resource: /\/\/images\.getadmiral\.com\// },
-		],
-	},
-	{
-		id: "evolok",
-		name: "Evolok",
-		website: "https://www.evolok.com",
-		category: "Paywall",
-		signals: [
-			{ resource: /\/\/[\w.-]+\.evolok\.net\/|\/evolok-notice\.js|\/evolok\/ev-em/ },
-		],
-	},
-	{
-		id: "admiral",
-		name: "Admiral",
-		website: "https://www.getadmiral.com",
-		category: "Paywall",
-		signals: [
-			{ resource: /\/\/images\.getadmiral\.com\// },
-		],
-	},
 	// Search engine
 	{
 		id: "algolia",
@@ -8887,7 +8863,7 @@ export const technologies = [
 		website: "https://www.marsflag.com/en/",
 		category: "Search engine",
 		signals: [
-			{ resource: /\/\/(?:c|ce\.mf)\.marsflag\.com\// },
+			{ resource: /\/\/(?:c|ce\.mf)\.marsflag\.com\/(?:mf\/|v2\/|latest\/)/ },
 		],
 	},
 	{
@@ -9022,10 +8998,12 @@ export const technologies = [
 		name: "Brightcove",
 		website: "https://www.brightcove.com",
 		category: "Video player",
-		// the player a site's account publishes
+		// the player a site's account publishes, minified or not, and its
+		// Experiences, a page of players that loads from live.js
 		signals: [
 			{
-				resource: /\/\/players\.brightcove\.net\/\d+\/\w+_\w+\/index\.min\.js/,
+				resource:
+					/\/\/players\.brightcove\.net\/\d+\/(?:\w+_\w+\/index(?:\.min)?\.js|experience_\w+\/live\.js)/,
 			},
 		],
 	},
@@ -9050,7 +9028,7 @@ export const technologies = [
 		signals: [
 			{
 				resource:
-					/\/\/fireworkapi1\.com\/embed\/|\/\/(?:asset|cdn1-api)\.fireworktv\.com\/|\/\/asset\.fwpub1\.com\/js\//,
+					/\/\/fireworkapi1\.com\/embed\/|\/\/(?:asset|cdn1-api)\.fireworktv\.com\/|\/\/asset\.fwpub1\.com\/js\/|\/\/asset\.fwcdn3\.com\/js\//,
 			},
 		],
 	},

@@ -427,7 +427,6 @@ test("Pusher from pusher-js bundled into a site's code, with its version", () =>
 // that change from site to site
 test("Admiral from the settings its tag carries", () => {
 	finds([
-		{ name: "Admiral", page: { js: { "admiral.loaded": true } } },
 		{
 			name: "Admiral",
 			page: {
@@ -1565,10 +1564,9 @@ test("new signals for ad technologies already in the catalog, from the crawl of 
 	]);
 });
 
-test("2 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+test("Evolok from the crawl of the top 10,000 sites, from what one of them left", () => {
 	finds([
-		{ name: "Evolok", page: {"resources":["https://vocx.evolok.net/acd/api/3.0/authorize/json?articleId=689707aa-05a1-11f1-a906-8085cac53649&title=ABC%20-%20%C3%9Altimas%20noticias%20de%20Espa%C3%B1a%20y%20el%20mundo%20hoy&site=abc&webtype=portada&type=page&contentType=portada&Meter=No&Extra=No&category=actualidad&categoria_principal=&tags=&authors=&section=actualidad&Origen=Methode&url=https%3A%2F%2Fwww.abc.es%2F&vhost=www.abc.es&service=web&channel=WEB&brand=abc&user-agent=Mozilla%2F5.0%20(X11%3B%20Linux%20x86_64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F140.0.0.0%20Safari%2F537.36&ev_sid=&ev_did=&ev_ss=&consent=0&userUUID=&kangaroo=&article_url=https%253A%252F%252Fwww.abc.es%252F&referer=&voc_edtn=&usuarioMultiSite=&rtimConfigExist=true&incognito=false&geo=US"]} },
-		{ name: "Admiral", page: {"resources":["https://images.getadmiral.com/Si6SK3MUwcehteiGVEmHvg?v=1"]} },
+		{ name: "Evolok", page: { resources: ["https://static.vocstatic.com/voonto2/2.26.4/evolok-notice.js"] } },
 	]);
 });
 

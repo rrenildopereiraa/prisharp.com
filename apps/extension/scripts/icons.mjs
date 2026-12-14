@@ -581,6 +581,18 @@ const icons = {
 //   serve no icon this crawl could read, and the pages of GDPR Cookie
 //   Compliance and UserReport show WordPress's, so each is its initial, in the
 //   panel's ink.
+// - Phase 4, social embeds, search, video, paywall, comments and publishing:
+//   each one's own site icon, the largest it serves, cut to 128px. Kakao SDK
+//   for JavaScript shows Kakao's, from kakaocorp.com, and SearchGov the icon of
+//   Digital.gov, whose page it is. Glide.js, dash.js, Kaltura, Evolok and
+//   Brightspot serve only small icons, used as they are. X for Websites,
+//   Facebook SDK for JavaScript, Pinterest Widgets, Apple Podcasts Embed and
+//   Bunny Stream show the marks of X, Meta, Pinterest, Apple and Bunny already
+//   in the extension, and Bloomreach Discovery Bloomreach's. MediaElement.js
+//   and Shaka Player have GitHub pages, and the pages of Sassy Social Share and
+//   Ivory Search show WordPress's; Altmetric, GLightbox, Tiny Slider and
+//   Bitmovin serve no icon this crawl could read, and Masonry only a 16px one,
+//   so each is its initial, in the panel's ink.
 const local = {
 	"js-cookie": true,
 	"vanilla-lazyload": true,
@@ -1130,6 +1142,56 @@ const local = {
 	"user-insight": false,
 	varioqub: false,
 	wysistat: false,
+	mediaelement: true,
+	"shaka-player": true,
+	"sassy-social-share": true,
+	altmetric: true,
+	glightbox: true,
+	"tiny-slider": true,
+	bitmovin: true,
+	masonry: true,
+	"ivory-search": true,
+	"kakao-sdk": false,
+	"tradingview-widgets": false,
+	elfsight: false,
+	juicer: false,
+	curator: false,
+	flockler: false,
+	storifyme: false,
+	embedly: false,
+	"soundcloud-widget": false,
+	spreaker: false,
+	infogram: false,
+	flourish: false,
+	"telegram-widgets": false,
+	"discord-widget": false,
+	glide: false,
+	"keen-slider": false,
+	mmenu: false,
+	datatables: false,
+	lightgallery: false,
+	"smash-balloon": false,
+	elasticpress: false,
+	searchwp: false,
+	constructor: false,
+	addsearch: false,
+	pagefind: false,
+	searchstax: false,
+	"mars-flag": false,
+	miso: false,
+	searchgov: false,
+	kaltura: false,
+	glomex: false,
+	digiteka: false,
+	dashjs: false,
+	supernext: false,
+	caast: false,
+	evolok: false,
+	"tolstoy-comments": false,
+	brightspot: false,
+	quintype: false,
+	"datalife-engine": false,
+	"true-anthem": false,
 };
 
 const render = (name) => {

@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 56 social embed, search, video, paywall, comment and publishing technologies, found in the crawl of the top 10,000 sites, each on at least 2 of them from a script or name it gives itself, and 6 of them, picked at random, checked live:
+  - Social embeds and widgets: X for Websites, Facebook SDK for JavaScript, Kakao SDK for JavaScript, TradingView Widgets, Elfsight, Juicer, Curator, Flockler, StorifyMe, Embedly, SoundCloud Widget, Spreaker, Infogram, Flourish, Pinterest Widgets, Telegram Widgets, Apple Podcasts Embed, Altmetric and Discord Widget.
+  - Sliders, lightboxes, menus and tables: Glide.js, GLightbox, Tiny Slider, Keen-Slider, Masonry, mmenu.js, DataTables and lightGallery.
+  - WordPress plugins: Smash Balloon, Sassy Social Share, ElasticPress, SearchWP and Ivory Search.
+  - Search: Constructor, AddSearch, Pagefind, SearchStax, MARS FLAG, Miso, SearchGov and Bloomreach Discovery.
+  - Video: MediaElement.js, Kaltura, glomex, Digiteka, Bitmovin, dash.js, Shaka Player, Bunny Stream, SuperNext and Caast.
+  - Publishing, paywall and comments: Brightspot, Quintype, DataLife Engine, True Anthem, Evolok and Tolstoy Comments.
+- 3 technologies are also found from more of the files and names they leave, which adds sites in the crawl of the top 10,000: Instagram Embed from 13 to 20 (the `instgrm` name its script sets), Brightcove from 18 to 20 (its unminified player and its Experiences), and Firework from 12 to 13 (`asset.fwcdn3.com`).
 - 34 analytics, monitoring, testing and consent technologies, found in the crawl of the top 10,000 sites, each on at least 5 of them from a script or name it gives itself, and 4 of them, picked at random, checked live:
   - Analytics: Piwik PRO, etracker, Dub, Rambler Top-100, Kilkaya, Medietall, Macromill, User Insight, Oktopost, CaliberMind, Pocus, Factors.ai, Bloomreach, HockeyStack, Wysistat, CleverTap, IO Technologies, Unify, Intentsify, UserReport and BlueConic.
   - Monitoring: AEM Operational Telemetry, Catchpoint and Request Metrics.
