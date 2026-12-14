@@ -3,6 +3,7 @@ export default {
 	name: "Xandr",
 	website: "https://learn.microsoft.com/en-us/xandr/",
 	category: "Ads & tags",
+	icon: "microsoft",
 	// its seller tag, AST, and its universal pixel
 	signals: [
 		{

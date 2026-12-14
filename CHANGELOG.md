@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 77 ad, header bidding and identity technologies, found in the crawl of the top 10,000 sites, each on at least 4 of them from a script or name it gives itself, and 8 of them, picked at random, checked live:
+  - Identity: ID5, Yahoo ConnectID, LiveIntent, Unified ID 2.0, European Unified ID, Optable, Audigent, Bombora, Intimate Merger, Anonymised, Epsilon, Novatiq, Tapad, FullContact and KickFire.
+  - Ad networks, ad servers and header bidding: Yandex Advertising Network, Xandr, Equativ, RTB House, Teads, OpenX, PubMatic, Adagio, Geniee, fluct, AdPushup, Nitro, Aditude, Snigel, Adform, Google Interactive Media Ads, Aniview, EX.CO, Yieldlove, Publift, Admicro, Adcash, AdRiver, AdRecover, TrafficJunky, Performax, ADMAN, Membrana Media, Viously, Sparteo, Roxot, InsurAds, Mile, Onetag, Project Agora, Wemass, AdForge, Ads Ninja, Curation Media, OnClickA, HProfits, MGID, AdFit, Adnuntius, Clickio, optAd360, Adhese, Adscore and Primis.
+  - Ad pixels and measurement: HubSpot Ads, Captify, Innovid, Nextdoor Ads, Stay22, Viant, Metadata.io, Connexity, A8.net, Vibe, Magellan AI and Veritonic.
+  - Paywall: Google Reader Revenue Manager.
+- 11 technologies are also found from more of the scripts and names they leave, which adds sites in the crawl of the top 10,000: Amazon Ads from 311 to 329 (its Publisher Services tag), X Pixel from 281 to 308 (its older conversion tag), LiveRamp from 111 to 127, ExoClick from 77 to 88, and Cookiebot, Confiant, Integral Ad Science, Assertive Yield, Playwire, Wunderkind and Genesys Cloud by 2 to 4 each.
 - 51 more technologies from what the top 10,000 sites show that no technology in the catalog claims, each found on at least 5 of the sites, and 5 of them, picked at random, checked live:
   - JS libraries: Howler.js, YUI, JSZip, jsrsasign, ES6-Promise, ES Module Shims, JsBarcode, JSEncrypt, Google Code Prettify, browser-update.org, pako, Marked and hotkeys-js.
   - Analytics and A/B testing: Convert, Insider, Zoho PageSense, Maze, Mapp Intelligence, Jentis and ProfitWell.
