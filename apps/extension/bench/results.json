@@ -1,6 +1,6 @@
 {
 	"wappalyzer": "6.12.9",
-	"date": "2026-12-13",
+	"date": "2026-12-14",
 	"sites": {
 		"https://vercel.com/": {
 			"prisharp": [
@@ -43,9 +43,6 @@
 				}
 			],
 			"wappalyzer": [
-				{
-					"name": "Base UI"
-				},
 				{
 					"name": "Next.js"
 				},
@@ -116,12 +113,6 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Amazon S3"
-				},
-				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "Cart Functionality"
 				},
 				{
@@ -134,9 +125,6 @@
 				{
 					"name": "Next.js",
 					"version": "14.2.32"
-				},
-				{
-					"name": "Nginx"
 				},
 				{
 					"name": "Open Graph"
@@ -374,6 +362,9 @@
 					"name": "OpenAI Ads"
 				},
 				{
+					"name": "Metadata.io"
+				},
+				{
 					"name": "Transcend"
 				}
 			],
@@ -502,12 +493,6 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Amazon CloudFront"
-				},
-				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "Emotion"
 				},
 				{
@@ -515,12 +500,6 @@
 				},
 				{
 					"name": "Google Sign-in"
-				},
-				{
-					"name": "HTTP/3"
-				},
-				{
-					"name": "Netlify"
 				},
 				{
 					"name": "Next.js",
@@ -898,9 +877,6 @@
 				},
 				{
 					"name": "Twitter Ads"
-				},
-				{
-					"name": "Vercel"
 				}
 			]
 		},
@@ -1257,9 +1233,6 @@
 				},
 				{
 					"name": "Algolia DocSearch"
-				},
-				{
-					"name": "Base UI"
 				},
 				{
 					"name": "Cloudflare"
@@ -1731,6 +1704,12 @@
 					"name": "Algolia"
 				},
 				{
+					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Braze"
 				},
 				{
@@ -1758,6 +1737,9 @@
 				},
 				{
 					"name": "Intercom"
+				},
+				{
+					"name": "Linkedin Insight Tag"
 				},
 				{
 					"name": "Loop Returns"
@@ -1932,9 +1914,6 @@
 					"name": "AB Tasty"
 				},
 				{
-					"name": "Afterpay"
-				},
-				{
 					"name": "Amazon S3"
 				},
 				{
@@ -2054,9 +2033,6 @@
 					"name": "Reddit Ads"
 				},
 				{
-					"name": "Shop Pay"
-				},
-				{
 					"name": "Shopify"
 				},
 				{
@@ -2171,9 +2147,6 @@
 					"name": "The Trade Desk"
 				},
 				{
-					"name": "Campaign Manager 360"
-				},
-				{
 					"name": "Kasada"
 				}
 			],
@@ -2256,9 +2229,6 @@
 					"name": "Pinterest Conversion Tag"
 				},
 				{
-					"name": "Radix UI"
-				},
-				{
 					"name": "React",
 					"version": "18.3.1"
 				},
@@ -2273,9 +2243,6 @@
 				},
 				{
 					"name": "VideoJS"
-				},
-				{
-					"name": "Zipkin"
 				}
 			]
 		},
@@ -2380,7 +2347,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.36.1"
+					"version": "2.5.7"
 				},
 				{
 					"name": "PhotoSwipe"
@@ -2467,6 +2434,18 @@
 					"name": "Admiral"
 				},
 				{
+					"name": "Optable"
+				},
+				{
+					"name": "Audigent"
+				},
+				{
+					"name": "Bombora"
+				},
+				{
+					"name": "Epsilon"
+				},
+				{
 					"name": "Zephr",
 					"version": "1.9.1"
 				},
@@ -2515,8 +2494,11 @@
 					"name": "comScore"
 				},
 				{
+					"name": "Concert"
+				},
+				{
 					"name": "core-js",
-					"version": "3.36.1"
+					"version": "2.5.7"
 				},
 				{
 					"name": "Criteo"
@@ -2616,6 +2598,9 @@
 					"name": "TripleLift"
 				},
 				{
+					"name": "Turbopack"
+				},
+				{
 					"name": "Twitter Ads"
 				},
 				{
@@ -2623,6 +2608,9 @@
 				},
 				{
 					"name": "WordPress"
+				},
+				{
+					"name": "WordPress Multisite"
 				},
 				{
 					"name": "YouTube"
@@ -2955,7 +2943,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.84-beta"
+					"version": "0.8.78"
 				},
 				{
 					"name": "HubSpot Analytics"
@@ -2988,6 +2976,9 @@
 				},
 				{
 					"name": "Brandmetrics"
+				},
+				{
+					"name": "LiveIntent"
 				},
 				{
 					"name": "Cloudflare Turnstile"
@@ -3079,7 +3070,8 @@
 					"name": "LiveIntent"
 				},
 				{
-					"name": "Microsoft Clarity"
+					"name": "Microsoft Clarity",
+					"version": "0.8.78"
 				},
 				{
 					"name": "MySQL"
@@ -3206,7 +3198,8 @@
 					"name": "DotMetrics"
 				},
 				{
-					"name": "Boomerang"
+					"name": "Boomerang",
+					"version": "1.0.0"
 				},
 				{
 					"name": "Google Tag Manager"
@@ -3272,6 +3265,9 @@
 				},
 				{
 					"name": "Sophi"
+				},
+				{
+					"name": "Google Reader Revenue Manager"
 				},
 				{
 					"name": "Firework"
@@ -3369,9 +3365,6 @@
 				},
 				{
 					"name": "Open Graph"
-				},
-				{
-					"name": "OpenX"
 				},
 				{
 					"name": "parcel"
@@ -3853,9 +3846,6 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Cloudflare"
-				},
-				{
 					"name": "core-js",
 					"version": "3.32.2"
 				},
@@ -4122,9 +4112,6 @@
 				},
 				{
 					"name": "HubSpot"
-				},
-				{
-					"name": "Linkedin Insight Tag"
 				},
 				{
 					"name": "Open Graph"

@@ -4,7 +4,7 @@ export default {
 	website: "https://www.cookiebot.com",
 	category: "Cookie consent",
 	signals: [
-		{ resource: /\/\/consent\.cookiebot\.(?:com|eu)\// },
+		{ resource: /\/\/consent(?:cdn)?\.cookiebot\.(?:com|eu)\// },
 		{ js: "Cookiebot.renew" },
 		{ dom: "#CybotCookiebotDialog" },
 	],

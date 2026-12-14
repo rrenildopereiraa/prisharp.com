@@ -9,5 +9,6 @@ export default {
 			resource:
 				/\/\/a\.(?:magsrv|pemsrv)\.com\/(?:ad-provider|popunder\d*)\.js/,
 		},
+		{ js: "ExoLoader.serve" },
 	],
 };

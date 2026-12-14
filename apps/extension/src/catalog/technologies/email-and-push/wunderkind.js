@@ -6,5 +6,6 @@ export default {
 	// once BounceX, and some sites still load it from that address
 	signals: [
 		{ resource: /\/\/tag\.(?:wknd\.ai|bounceexchange\.com)\/\d+\/i\.js/ },
+		{ resource: /\/\/assets\.bounceexchange\.com\/assets\/smart-tag\// },
 	],
 };

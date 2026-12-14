@@ -6,7 +6,7 @@ export default {
 	signals: [
 		{
 			resource:
-				/\/\/cdn\.confiant-integrations\.net\/[\w-]+\/[\w-]+\/config\.js/,
+				/\/\/cdn\.confiant-integrations\.net\/[\w-]+\/[\w-]+\/(?:config|wrap)\.js/,
 		},
 	],
 };

@@ -402,7 +402,8 @@
 		"Tailwind": "right",
 		"Transcend": "right",
 		"Vercel": "right",
-		"Vercel Speed Insights": "right"
+		"Vercel Speed Insights": "right",
+		"Metadata.io": "right"
 	},
 	"https://www.nytimes.com/": {
 		"Envoy": "right",
@@ -456,7 +457,11 @@
 		"Varnish": "right",
 		"Webpack": "right",
 		"WordPress Multisite": "right",
-		"Zephr": "right"
+		"Zephr": "right",
+		"Optable": "right",
+		"Audigent": "right",
+		"Bombora": "right",
+		"Epsilon": "right"
 	},
 	"https://www.wired.com/": {
 		"Boomerang": "right",
@@ -491,6 +496,7 @@
 		"TripleLift": "ignore",
 		"web-vitals": "right",
 		"Webpack": "right",
-		"Yahoo Ads": "right"
+		"Yahoo Ads": "right",
+		"Google Reader Revenue Manager": "right"
 	}
 }

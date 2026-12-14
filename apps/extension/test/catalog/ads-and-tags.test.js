@@ -1049,3 +1049,518 @@ test("4 technologies from the crawl of the top 10,000 sites, from what one of th
 		},
 	]);
 });
+
+test("76 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "ID5",
+			page: { resources: ["https://cdn.delivrfy.cloud/api/1.0/esp.js"] },
+		},
+		{
+			name: "Yahoo ConnectID",
+			page: {
+				resources: ["https://connectid.analytics.yahoo.com/connectId-gpt.js"],
+			},
+		},
+		{
+			name: "LiveIntent",
+			page: { resources: ["https://d-code.liadm.com/did-004q.min.js"] },
+		},
+		{ name: "Unified ID 2.0", page: { js: { "__uid2.callbacks": true } } },
+		{ name: "European Unified ID", page: { js: { "__euid.callbacks": true } } },
+		{
+			name: "Optable",
+			page: {
+				resources: [
+					"https://raptive.solutions.cdn.optable.co/public-assets/raptive-sdk-qa-pr-91.js",
+				],
+			},
+		},
+		{
+			name: "Audigent",
+			page: {
+				resources: [
+					"https://cdn.hadronid.net/hadron.js?url=https%3A%2F%2Fwww.365scores.com%2F&ref=&_it=amazon&partner_id=405",
+				],
+			},
+		},
+		{
+			name: "Bombora",
+			page: { resources: ["https://ml314.com/tag.aspx?1311"] },
+		},
+		{
+			name: "Intimate Merger",
+			page: { resources: ["https://dmp.im-apps.net/sdk/im-uid.js"] },
+		},
+		{
+			name: "Anonymised",
+			page: {
+				resources: [
+					"https://static.anonymised.io/light/loader.js?ref=prebid&d=www.365scores.com",
+				],
+			},
+		},
+		{
+			name: "Epsilon",
+			page: {
+				resources: [
+					"https://secure.cdn.fastclick.net/js/pubcid/latest/pubcid.min.js",
+				],
+			},
+		},
+		{
+			name: "Novatiq",
+			page: {
+				resources: [
+					"https://cdn.fusion-platform.com/static/js/novatiq_gam_integration.min.js",
+				],
+			},
+		},
+		{
+			name: "Tapad",
+			page: {
+				resources: [
+					"https://tag.tapad.com/accounts/108/tags/mHvMWNT/events?data.CampaignID=304C&data.Channel=bhg&data.CreativeID=&data.Placement=&data.Keyword=&data.Medium=&data.Source=5509366&data.PageName=www.bhg.com%2F&data.Event=&data.Key1=5509366&data.Key2=&data.Key3=&data.Key4=&data.Key5=&id.device_id.value=&response_type=pixel",
+				],
+			},
+		},
+		{
+			name: "FullContact",
+			page: { resources: ["https://tags.fullcontact.com/anon/fullcontact.js"] },
+		},
+		{
+			name: "KickFire",
+			page: { resources: ["https://twin-iq.kickfire.com/twin.js?15502"] },
+		},
+		{
+			name: "Yandex Advertising Network",
+			page: { resources: ["https://yandex.ru/ads/system/context.js"] },
+		},
+		{
+			name: "Xandr",
+			page: { resources: ["https://adsdk.microsoft.com/ast/ast.js"] },
+		},
+		{
+			name: "Equativ",
+			page: { resources: ["https://ced-ns.sascdn.com/diff/js/smart.js"] },
+		},
+		{
+			name: "RTB House",
+			page: {
+				resources: ["https://tags.creativecdn.com/N4gGriNQLnEiJ4LG1T0L.js"],
+			},
+		},
+		{
+			name: "Teads",
+			page: { resources: ["https://a.teads.tv/analytics/tag.js"] },
+		},
+		{
+			name: "Geniee",
+			page: {
+				resources: ["https://cpt.geniee.jp/hb/v1/183972/52/wrapper.min.js"],
+			},
+		},
+		{ name: "fluct", page: { resources: ["https://pdn.adingo.jp/p.js"] } },
+		{
+			name: "AdPushup",
+			page: { resources: ["https://cdn.adpushup.com/46311/adpushup.js"] },
+		},
+		{
+			name: "Nitro",
+			page: { resources: ["https://s.nitropay.com/ads-874.js"] },
+		},
+		{
+			name: "Aditude",
+			page: {
+				resources: [
+					"https://edge.aditude.io/prebid/9.30.0.js?fork=1&v=73978c80d00bd772b1cb37e540591630&modules=WyIzM2Fjcm9zc0lkU3lzdGVtIiwiYWRpdHVkZSIsImFsbG93QWN0aXZpdGllcyIsImFwcG5leHVzQmlkQWRhcHRlciIsImNvbnNlbnRNYW5hZ2VtZW50IiwiY29uc2VudE1hbmFnZW1lbnRHcHAiLCJjb25zZW50TWFuYWdlbWVudFVzcCIsImNvbnZlcnNhbnRCaWRBZGFwdGVyIiwiY3JpdGVvSWRTeXN0ZW0iLCJmYWJyaWNrSWRTeXN0ZW0iLCJnZHByRW5mb3JjZW1lbnQiLCJncHRQcmVBdWN0aW9uIiwiaWQ1SWRTeXN0ZW0iLCJpZHhJZFN5c3RlbSIsIm9wZW54QmlkQWRhcHRlciIsIm9wc2NvQmlkQWRhcHRlciIsInB1YlByb3ZpZGVkSWRTeXN0ZW0iLCJydWJpY29uQmlkQWRhcHRlciIsInNjaGFpbiIsInNoYXJlZElkU3lzdGVtIiwidHRkQmlkQWRhcHRlciIsInVpZDJJZFN5c3RlbSIsInVuaWZpZWRJZFN5c3RlbSIsInplb3RhcElkUGx1c0lkU3lzdGVtIl0%3D",
+				],
+			},
+		},
+		{
+			name: "Snigel",
+			page: {
+				resources: [
+					"https://cdn.snigelweb.com/adengine/buchstaben.com/loader.js",
+				],
+			},
+		},
+		{
+			name: "Adform",
+			page: {
+				resources: [
+					"https://s2.adform.net/banners/scripts/st/trackpoint-async.js",
+				],
+			},
+		},
+		{
+			name: "PubMatic",
+			page: {
+				resources: [
+					"https://ads.pubmatic.com/AdServer/js/pwt/156926/817/pwt.js",
+				],
+			},
+		},
+		{
+			name: "Adagio",
+			page: { resources: ["https://script.4dex.io/a/latest/adagio.js"] },
+		},
+		{
+			name: "Google Interactive Media Ads",
+			page: {
+				resources: ["https://imasdk.googleapis.com/js/sdkloader/ima3.js"],
+			},
+		},
+		{
+			name: "HubSpot Ads",
+			page: { resources: ["https://js.hsadspixel.net/pixels.js"] },
+		},
+		{
+			name: "Aniview",
+			page: {
+				resources: [
+					"https://player.aniview.com/script/6.1/player.js?v=1&type=s&pid=5a16a1b928a0616e7966522d",
+				],
+			},
+		},
+		{
+			name: "EX.CO",
+			page: {
+				resources: [
+					"https://player.ex.co/player/abe66618-acdd-4a60-a652-9230e747c2dd",
+				],
+			},
+		},
+		{
+			name: "Yieldlove",
+			page: {
+				resources: ["https://cdn-a.yieldlove.com/v2/yieldlove.js?bluewin.ch"],
+			},
+		},
+		{
+			name: "Publift",
+			page: {
+				resources: ["https://cdn.fuseplatform.net/prebid/IIQUniversalID.js"],
+			},
+		},
+		{
+			name: "Admicro",
+			page: {
+				resources: ["https://media1.admicro.vn/core/adm_tracking.js?id=1"],
+			},
+		},
+		{
+			name: "Adcash",
+			page: { resources: ["https://acscdn.com/script/suv5.js"] },
+		},
+		{
+			name: "AdRiver",
+			page: { resources: ["https://content.adriver.ru/AdRiverFPS.js"] },
+		},
+		{
+			name: "AdRecover",
+			page: {
+				resources: [
+					"https://delivery.adrecover.com/block.jpg?ts=1797179521807",
+				],
+			},
+		},
+		{
+			name: "TrafficJunky",
+			page: {
+				resources: [
+					"https://static.trafficjunky.com/invocation/embeddedads/production/embeddedads.es6.min.js?v=2026-12-13",
+				],
+			},
+		},
+		{
+			name: "Performax",
+			page: {
+				resources: [
+					"https://cdn.performax.cz/px2/flexo.js?aab=ulite_loaderv4.44.0",
+				],
+			},
+		},
+		{
+			name: "ADMAN",
+			page: { resources: ["https://static.adman.gr/adman.js"] },
+		},
+		{
+			name: "Membrana Media",
+			page: {
+				resources: [
+					"https://cdn.membrana.media/pub_scripts/common/ym-ga.js?ga_id=G-YXQBPW67SE",
+				],
+			},
+		},
+		{
+			name: "Viously",
+			page: { resources: ["https://cdn.viously.com/js/sdk/meta.js"] },
+		},
+		{
+			name: "Sparteo",
+			page: { resources: ["https://sync.sparteo.com/crossfire.js"] },
+		},
+		{
+			name: "Roxot",
+			page: {
+				resources: [
+					"https://cdn-c.skcrtxr.com/wrapper/js/rp-core-engine.js?v=s-327b51a6-10d7-4353-b384-44c726ea879a",
+				],
+			},
+		},
+		{
+			name: "InsurAds",
+			page: { resources: ["https://cdn.insurads.com/bootstrap/ZSQVGTJQ.js"] },
+		},
+		{
+			name: "Mile",
+			page: { resources: ["https://floors.atmtd.com/mgnt/adx-floors.js"] },
+		},
+		{
+			name: "Onetag",
+			page: {
+				resources: [
+					"https://get.s-onetag.com/b9b0d517-a3ef-4043-bfbc-abc88c44fdb9/tag.min.js",
+				],
+			},
+		},
+		{
+			name: "Project Agora",
+			page: { resources: ["https://paerlib.tech/libs/projectagora.min.js"] },
+		},
+		{
+			name: "Wemass",
+			page: {
+				resources: [
+					"https://service.wemass.com/dmp/d94422aa8614fd4bf4e0cafd66f9c097.js",
+				],
+			},
+		},
+		{
+			name: "AdForge",
+			page: { resources: ["https://scribe.adforge.io/index.js"] },
+		},
+		{
+			name: "Ads Ninja",
+			page: { resources: ["https://cdn.adsninja.ca/v12/init.js?v=5990592"] },
+		},
+		{
+			name: "Curation Media",
+			page: { resources: ["https://tag.durationmedia.net/pubs/1000297/dm.js"] },
+		},
+		{
+			name: "Magellan AI",
+			page: { resources: ["https://cdn.mgln.ai/pixel.min.js"] },
+		},
+		{
+			name: "Veritonic",
+			page: { resources: ["https://cdn.veritonic.com/static/vpr.min.js"] },
+		},
+		{
+			name: "OnClickA",
+			page: { resources: ["https://js.onclckmn.com/static/onclicka.js"] },
+		},
+		{
+			name: "HProfits",
+			page: { resources: ["https://stats.hprofits.com/advertisement.min.js"] },
+		},
+		{
+			name: "Captify",
+			page: { resources: ["https://p.cpx.to/p/20038/px.js"] },
+		},
+		{
+			name: "Innovid",
+			page: {
+				resources: [
+					"https://s-static.innovid.com/container-tag/js/b61afa26/tag.js?d=",
+				],
+			},
+		},
+		{
+			name: "Nextdoor Ads",
+			page: { resources: ["https://ads.nextdoor.com/public/pixel/ndp.js"] },
+		},
+		{
+			name: "Stay22",
+			page: { resources: ["https://scripts.stay22.com/letmeallez.js"] },
+		},
+		{
+			name: "Viant",
+			page: {
+				resources: ["https://js.ipredictive.com/viant_universal_pixel.js"],
+			},
+		},
+		{
+			name: "Metadata.io",
+			page: { resources: ["https://cdn.metadata.io/site-script.js"] },
+		},
+		{
+			name: "Connexity",
+			page: { resources: ["https://js.cnnx.link/roi/cnxtag-min.js?id=317764"] },
+		},
+		{
+			name: "A8.net",
+			page: { resources: ["https://statics.a8.net/a8sales/a8sales.js"] },
+		},
+		{
+			name: "MGID",
+			page: {
+				resources: [
+					"https://a.mgid.com/mgsensor.js?d=1797183809586&source=gtm",
+				],
+			},
+		},
+		{
+			name: "AdFit",
+			page: { resources: ["https://t1.daumcdn.net/kas/static/na.min.js"] },
+		},
+		{
+			name: "Adnuntius",
+			page: { resources: ["https://cdn.adnuntius.com/adn.js"] },
+		},
+		{
+			name: "Clickio",
+			page: { resources: ["https://s.clickiocdn.com/t/215795_wv.js"] },
+		},
+		{
+			name: "optAd360",
+			page: {
+				resources: ["https://get.optad360.io/assets/js/prebid11.34.0.js"],
+			},
+		},
+		{
+			name: "Adhese",
+			page: { resources: ["https://ads-adsanddata.adhese.com/json"] },
+		},
+		{ name: "Adscore", page: { resources: ["https://c.adsco.re/"] } },
+		{
+			name: "Vibe",
+			page: {
+				resources: [
+					"https://t.vibe.co/pixel/s?aid=SILNSE&gid=GA1.2.180139555.1797177100&cid=e026f9a8-17e8-425d-abb5-877140d223a3&eid=7a470e32-6d21-48c3-9cec-3ad02e243fd0&a=page_view&ed=&v=gtm_1&url=https://www.acorns.com/&ref=&ts=1797177101259&trk=trkid&t=img",
+				],
+			},
+		},
+		{
+			name: "Primis",
+			page: {
+				resources: ["https://live.primis.tech/live/liveView.php?s=121025"],
+			},
+		},
+	]);
+});
+
+test("Google Reader Revenue Manager from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Google Reader Revenue Manager",
+			page: { resources: ["https://news.google.com/swg/js/v1/publisher.js"] },
+		},
+	]);
+});
+
+test("names other scripts set on the same pages find none of the new ad technologies", () => {
+	const found = names(
+		detect(
+			page({
+				// Yandex Metrica's global, a site's own `ats` and `sas`, and Smart
+				// AdServer's bidder in a Prebid auction
+				js: { "Ya._metrika": true, ats: { version: "1" }, sas: true },
+				resources: ["https://prg.smartadserver.com/prebid/v1"],
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["Yandex Advertising Network", "LiveRamp", "Equativ"])
+		assert.ok(!found.includes(name), name);
+});
+
+test("OpenX, PubMatic and RTB House from the ids they share through Google Ad Manager", () => {
+	finds([
+		{ name: "OpenX", page: { resources: ["https://oa.openxcdn.net/esp.js"] } },
+		{
+			name: "PubMatic",
+			page: {
+				resources: ["https://ads.pubmatic.com/AdServer/js/google-esp.js"],
+			},
+		},
+		{
+			name: "RTB House",
+			page: {
+				resources: [
+					"https://invstatic101.creativecdn.com/encrypted-signals/encrypted-tag-g.js",
+				],
+			},
+		},
+	]);
+});
+
+test("new signals for ad technologies already in the catalog, from the crawl of the top 10,000 sites", () => {
+	finds([
+		{
+			name: "LiveRamp",
+			page: {
+				resources: [
+					"https://launchpad.privacymanager.io/latest/launchpad.bundle.js",
+				],
+			},
+		},
+		{ name: "LiveRamp", page: { js: { "ats.retrieveEnvelope": true } } },
+		{
+			name: "Amazon Ads",
+			page: {
+				resources: ["https://client.aps.amazon-adsystem.com/publisher.js"],
+			},
+		},
+		{
+			name: "X Pixel",
+			page: { resources: ["https://platform.twitter.com/oct.js"] },
+		},
+		{ name: "ExoClick", page: { js: { "ExoLoader.serve": true } } },
+		{
+			name: "Confiant",
+			page: {
+				resources: [
+					"https://cdn.confiant-integrations.net/gptprebidnative/202611121858/wrap.js",
+				],
+			},
+		},
+		{
+			name: "Integral Ad Science",
+			page: { resources: ["https://cdn.adsafeprotected.com/iasPET.1.js"] },
+		},
+		{
+			name: "Assertive Yield",
+			page: {
+				resources: ["https://txtgrwfyolwcfrh7a.ay.delivery/client-v2.js"],
+			},
+		},
+		{
+			name: "Playwire",
+			page: { resources: ["https://cdn.intergient.com/1023174/71134/ramp.js"] },
+		},
+		{
+			name: "Cookiebot",
+			page: {
+				resources: ["https://consentcdn.cookiebot.com/sdk/bc-v5.min.html"],
+			},
+		},
+		{
+			name: "Wunderkind",
+			page: {
+				resources: [
+					"https://assets.bounceexchange.com/assets/smart-tag/versioned/inbox-v2_f73dad2942eb5f670a0dcf2df7b37067.br.js",
+				],
+			},
+		},
+		{
+			name: "Genesys Cloud",
+			page: {
+				resources: [
+					"https://api-cdn.mypurecloud.jp/webdeployments/v1/deployments/c27537ca-0496-47c0-a693-b47553519fc1/domains.json",
+				],
+			},
+		},
+	]);
+});

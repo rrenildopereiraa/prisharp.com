@@ -4,5 +4,9 @@ export default {
 	website: "https://www.playwire.com",
 	category: "Ads & tags",
 	// the settings it loads for a site's ads
-	signals: [{ resource: /\/\/config\.playwire\.com\/\d+\/v\d+\/websites\// }],
+	signals: [
+		{ resource: /\/\/config\.playwire\.com\/\d+\/v\d+\/websites\// },
+		// RAMP, its ad script, from the address of Intergient, its old name
+		{ resource: /\/\/cdn\.intergient\.com\/\d+\/\d+\/ramp\.js/ },
+	],
 };
