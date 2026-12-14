@@ -5887,9 +5887,7 @@ export const technologies = [
 		name: "Rambler Top-100",
 		website: "https://top100.rambler.ru",
 		category: "Analytics",
-		signals: [
-			{ resource: /\/\/st\.top100\.ru\/top100\/top100\.js/ },
-		],
+		signals: [{ resource: /\/\/st\.top100\.ru\/top100\/top100\.js/ }],
 	},
 	{
 		id: "kilkaya",
@@ -5906,9 +5904,7 @@ export const technologies = [
 		name: "Medietall",
 		website: "https://medietall.no",
 		category: "Analytics",
-		signals: [
-			{ resource: /\/\/log\.medietall\.no\/analytics/ },
-		],
+		signals: [{ resource: /\/\/log\.medietall\.no\/analytics/ }],
 	},
 	{
 		id: "macromill",
@@ -5924,9 +5920,7 @@ export const technologies = [
 		name: "User Insight",
 		website: "https://ui.userlocal.jp",
 		category: "Analytics",
-		signals: [
-			{ resource: /\/\/cs\.nakanohito\.jp\/b3\/bi\.js/ },
-		],
+		signals: [{ resource: /\/\/cs\.nakanohito\.jp\/b3\/bi\.js/ }],
 	},
 	{
 		id: "oktopost",
@@ -5943,18 +5937,14 @@ export const technologies = [
 		name: "CaliberMind",
 		website: "https://calibermind.com",
 		category: "Analytics",
-		signals: [
-			{ resource: /\/\/cdn\.calibermind\.com\/(?:a|js\/abm)\.js/ },
-		],
+		signals: [{ resource: /\/\/cdn\.calibermind\.com\/(?:a|js\/abm)\.js/ }],
 	},
 	{
 		id: "pocus",
 		name: "Pocus",
 		website: "https://www.pocus.com",
 		category: "Analytics",
-		signals: [
-			{ resource: /\/\/pocustrack\.com\/pocus\.js/ },
-		],
+		signals: [{ resource: /\/\/pocustrack\.com\/pocus\.js/ }],
 	},
 	{
 		id: "factors-ai",
@@ -5972,9 +5962,7 @@ export const technologies = [
 		website: "https://www.bloomreach.com",
 		category: "Analytics",
 		// the SDK of Bloomreach Engagement, once Exponea, whose name it keeps
-		signals: [
-			{ resource: /\/js\/exponea\.min\.js/ },
-		],
+		signals: [{ resource: /\/js\/exponea\.min\.js/ }],
 	},
 	{
 		id: "hockeystack",
@@ -5982,7 +5970,10 @@ export const technologies = [
 		website: "https://www.hockeystack.com",
 		category: "Analytics",
 		signals: [
-			{ resource: /\/hockeystack@[\w.]+\/hockeystack\.min\.js|\/\/cdn\.hockeystack\.com\// },
+			{
+				resource:
+					/\/hockeystack@[\w.]+\/hockeystack\.min\.js|\/\/cdn\.hockeystack\.com\//,
+			},
 			{ js: "HockeyStack.trackSession" },
 		],
 	},
@@ -5991,10 +5982,7 @@ export const technologies = [
 		name: "Wysistat",
 		website: "https://www.wysistat.net",
 		category: "Analytics",
-		signals: [
-			{ resource: /\/\/www\.wysistat\.com\/ws\.jsa/ },
-			{ js: "_wsq" },
-		],
+		signals: [{ resource: /\/\/www\.wysistat\.com\/ws\.jsa/ }, { js: "_wsq" }],
 	},
 	{
 		id: "clevertap",
@@ -6011,10 +5999,7 @@ export const technologies = [
 		website: "https://public.iotechnologies.com",
 		category: "Analytics",
 		// once onthe.io, whose address its script keeps
-		signals: [
-			{ resource: /\/\/(?:cdn|tt)\.onthe\.io\// },
-			{ js: "_io_config" },
-		],
+		signals: [{ resource: /\/\/(?:cdn|tt)\.onthe\.io\// }, { js: "_io_config" }],
 	},
 	{
 		id: "unify",
@@ -6031,18 +6016,14 @@ export const technologies = [
 		name: "Intentsify",
 		website: "https://intentsify.io",
 		category: "Analytics",
-		signals: [
-			{ resource: /\/\/tracking\.intentsify\.io\// },
-		],
+		signals: [{ resource: /\/\/tracking\.intentsify\.io\// }],
 	},
 	{
 		id: "userreport",
 		name: "UserReport",
 		website: "https://userreport.com",
 		category: "Analytics",
-		signals: [
-			{ resource: /\/\/cdn\.userreport\.com\/userreport\.js/ },
-		],
+		signals: [{ resource: /\/\/cdn\.userreport\.com\/userreport\.js/ }],
 	},
 	{
 		id: "blueconic",
@@ -6253,15 +6234,6 @@ export const technologies = [
 		signals: [
 			{ resource: /\/\/abt\.s3\.yandex\.net\/expjs\// },
 			{ js: "ymab.inited" },
-		],
-	},
-	{
-		id: "configcat",
-		name: "ConfigCat",
-		website: "https://configcat.com",
-		category: "A/B testing",
-		signals: [
-			{ resource: /\/configcat-js@[\w.]+\/|\/\/cdn-global\.configcat\.com\// },
 		],
 	},
 	{
@@ -6577,9 +6549,7 @@ export const technologies = [
 		category: "Monitoring",
 		icon: "adobe",
 		// the real use monitoring of Adobe's Edge Delivery Services
-		signals: [
-			{ resource: /\/\/rum\.hlx\.page\/\.rum\/@adobe\/helix-rum-js/ },
-		],
+		signals: [{ resource: /\/\/rum\.hlx\.page\/\.rum\/@adobe\/helix-rum-js/ }],
 	},
 	{
 		id: "catchpoint",
@@ -9102,12 +9072,11 @@ export const technologies = [
 	{
 		id: "hubspot-cookie-banner",
 		name: "HubSpot Cookie Banner",
-		website: "https://knowledge.hubspot.com/privacy-and-consent/customize-your-cookie-tracking-settings-and-privacy-policy-alert",
+		website:
+			"https://knowledge.hubspot.com/privacy-and-consent/customize-your-cookie-tracking-settings-and-privacy-policy-alert",
 		category: "Cookie consent",
 		icon: "hubspot",
-		signals: [
-			{ resource: /\/\/js\.hs-banner\.com\/(?:v2\/)?\d+\/banner\.js/ },
-		],
+		signals: [{ resource: /\/\/js\.hs-banner\.com\/(?:v2\/)?\d+\/banner\.js/ }],
 	},
 	{
 		id: "cookiehub",
@@ -9130,15 +9099,6 @@ export const technologies = [
 		],
 	},
 	{
-		id: "cookiepro",
-		name: "CookiePro",
-		website: "https://www.onetrust.com/cookiepro/",
-		category: "Cookie consent",
-		signals: [
-			{ resource: /\/\/cookie-cdn\.cookiepro\.com\// },
-		],
-	},
-	{
 		id: "sirdata",
 		name: "Sirdata",
 		website: "https://www.sirdata.io",
@@ -9154,9 +9114,7 @@ export const technologies = [
 		name: "AdOpt",
 		website: "https://goadopt.io",
 		category: "Cookie consent",
-		signals: [
-			{ resource: /\/\/tag\.goadopt\.io\/injector\.js/ },
-		],
+		signals: [{ resource: /\/\/tag\.goadopt\.io\/injector\.js/ }],
 	},
 	{
 		id: "cookie-information",
@@ -9174,18 +9132,14 @@ export const technologies = [
 		website: "https://hu-manity.co",
 		category: "Cookie consent",
 		// Hu-manity.co's WordPress plugin, Cookie Notice & Compliance
-		signals: [
-			{ resource: /\/wp-content\/plugins\/cookie-notice\// },
-		],
+		signals: [{ resource: /\/wp-content\/plugins\/cookie-notice\// }],
 	},
 	{
 		id: "gdpr-cookie-compliance",
 		name: "GDPR Cookie Compliance",
 		website: "https://wordpress.org/plugins/gdpr-cookie-compliance/",
 		category: "Cookie consent",
-		signals: [
-			{ resource: /\/wp-content\/plugins\/gdpr-cookie-compliance\// },
-		],
+		signals: [{ resource: /\/wp-content\/plugins\/gdpr-cookie-compliance\// }],
 	},
 	// Customer support
 	{

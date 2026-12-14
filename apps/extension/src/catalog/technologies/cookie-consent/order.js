@@ -25,7 +25,6 @@ export default [
 	"hubspot-cookie-banner",
 	"cookiehub",
 	"cookie-control",
-	"cookiepro",
 	"sirdata",
 	"adopt",
 	"cookie-information",

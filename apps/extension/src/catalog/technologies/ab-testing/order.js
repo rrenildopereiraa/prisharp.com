@@ -19,6 +19,5 @@ export default [
 	"insider",
 	"zoho-pagesense",
 	"varioqub",
-	"configcat",
 	"monetate",
 ];

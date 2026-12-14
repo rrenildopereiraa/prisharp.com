@@ -199,14 +199,6 @@ test("3 technologies from the crawl of the top 10,000 sites, from what one of th
 			page: { resources: ["https://abt.s3.yandex.net/expjs/latest/exp.js"] },
 		},
 		{
-			name: "ConfigCat",
-			page: {
-				resources: [
-					"https://cdn.jsdelivr.net/npm/configcat-js@latest/dist/configcat.min.js",
-				],
-			},
-		},
-		{
 			name: "Monetate",
 			page: {
 				resources: [

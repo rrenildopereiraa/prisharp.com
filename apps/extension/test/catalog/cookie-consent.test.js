@@ -299,14 +299,6 @@ test("9 technologies from the crawl of the top 10,000 sites, from what one of th
 			},
 		},
 		{
-			name: "CookiePro",
-			page: {
-				resources: [
-					"https://cookie-cdn.cookiepro.com/scripttemplates/otSDKStub.js",
-				],
-			},
-		},
-		{
 			name: "Sirdata",
 			page: {
 				resources: [

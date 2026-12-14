@@ -574,7 +574,7 @@ const icons = {
 //   could read, so each is its initial, in the panel's ink.
 // - Phase 3, analytics, monitoring, consent and testing: each one's own site
 //   icon, the largest it serves, cut to 128px. Medietall, User Insight,
-//   Varioqub, CookieHub, CookiePro and AdOpt serve only small icons, used as
+//   Varioqub, CookieHub and AdOpt serve only small icons, used as
 //   they are. Factors.ai, Request Metrics, Monetate and Sirdata are the
 //   drawings their sites serve. AEM Operational Telemetry shows Adobe's mark
 //   and HubSpot Cookie Banner HubSpot's. Bloomreach and Cookie Information
@@ -1107,11 +1107,9 @@ const local = {
 	calibermind: false,
 	catchpoint: false,
 	clevertap: false,
-	configcat: false,
 	"cookie-compliance": false,
 	"cookie-control": false,
 	cookiehub: false,
-	cookiepro: false,
 	dub: false,
 	etracker: false,
 	"factors-ai": false,
