@@ -1082,6 +1082,34 @@ export const technologies = [
 			{ resource: /\/typo3(?:conf|temp)\// },
 		],
 	},
+	{
+		id: "brightspot",
+		name: "Brightspot",
+		website: "https://brightspot.com",
+		category: "CMS",
+		signals: [
+			{ resource: /\/\/[\w.-]*brightspot(?:cdn)?\.[\w.-]+\/(?:dims\d|resource)\// },
+		],
+	},
+	{
+		id: "quintype",
+		name: "Quintype",
+		website: "https://www.quintype.com",
+		category: "CMS",
+		signals: [
+			{ resource: /\/\/(?:fea|media|images|gumlet)\.assettype\.com\// },
+		],
+	},
+	{
+		id: "datalife-engine",
+		name: "DataLife Engine",
+		website: "https://dle-news.ru",
+		category: "CMS",
+		signals: [
+			{ js: "dle_login_hash" },
+			{ js: "dle_skin" },
+		],
+	},
 	// E-commerce
 	{
 		id: "shopify",
@@ -1390,6 +1418,53 @@ export const technologies = [
 			{ resource: /\/wp-content\/plugins\/revslider\// },
 			// the global of its seventh version, a short name alone
 			{ js: "SR7", weight: 50 },
+		],
+	},
+	{
+		id: "smash-balloon",
+		name: "Smash Balloon",
+		website: "https://smashballoon.com",
+		category: "WordPress plugin",
+		// its social feed plugins for Instagram, Facebook, X, YouTube and TikTok
+		signals: [
+			{ resource: /\/wp-content\/plugins\/(?:instagram-feed|custom-facebook-feed|custom-twitter-feeds|feeds-for-youtube|feeds-for-tiktok)(?:-pro)?\// },
+		],
+	},
+	{
+		id: "sassy-social-share",
+		name: "Sassy Social Share",
+		website: "https://wordpress.org/plugins/sassy-social-share/",
+		category: "WordPress plugin",
+		signals: [
+			{ resource: /\/plugins\/sassy-social-share\// },
+		],
+	},
+	{
+		id: "elasticpress",
+		name: "ElasticPress",
+		website: "https://www.elasticpress.io",
+		category: "WordPress plugin",
+		signals: [
+			{ resource: /\/(?:_composer_)?elasticpress\/dist\// },
+		],
+	},
+	{
+		id: "searchwp",
+		name: "SearchWP",
+		website: "https://searchwp.com",
+		category: "WordPress plugin",
+		signals: [
+			{ resource: /\/plugins\/searchwp(?:-live-ajax-search)?\// },
+			{ js: "searchwp.searchForms" },
+		],
+	},
+	{
+		id: "ivory-search",
+		name: "Ivory Search",
+		website: "https://ivorysearch.com",
+		category: "WordPress plugin",
+		signals: [
+			{ resource: /\/plugins\/add-search-to-menu\// },
 		],
 	},
 	// AI builder
@@ -2858,6 +2933,282 @@ export const technologies = [
 		npm: "intl-tel-input",
 		category: "UI widget",
 		signals: [{ js: "intlTelInputGlobals.getCountryData" }],
+	},
+	{
+		id: "x-for-websites",
+		name: "X for Websites",
+		website: "https://docs.x.com/x-for-websites/overview",
+		category: "UI widget",
+		icon: "x",
+		// the script that draws embedded posts, timelines and buttons
+		signals: [
+			{ resource: /\/\/platform\.(?:twitter|x)\.com\/widgets\.js/ },
+			{ js: "twttr.widgets" },
+		],
+	},
+	{
+		id: "facebook-sdk",
+		name: "Facebook SDK for JavaScript",
+		website: "https://developers.facebook.com/documentation/javascript",
+		category: "UI widget",
+		icon: "meta",
+		// the SDK that draws Like buttons, comments and embedded posts, and runs Facebook Login
+		signals: [
+			{ resource: /\/\/connect\.facebook\.net\/[a-z]{2}_[A-Z]{2}\/(?:sdk|all)(?:\/debug)?\.js/ },
+			{ js: "FB.XFBML" },
+		],
+	},
+	{
+		id: "kakao-sdk",
+		name: "Kakao SDK for JavaScript",
+		website: "https://developers.kakao.com",
+		category: "UI widget",
+		// for Kakao Login and sharing to KakaoTalk
+		signals: [
+			{ resource: /\/\/(?:t1\.kakaocdn\.net\/kakao_js_sdk|developers\.kakao\.com\/sdk\/js)\// },
+			{ js: "Kakao.VERSION" },
+		],
+	},
+	{
+		id: "tradingview-widgets",
+		name: "TradingView Widgets",
+		website: "https://www.tradingview.com/widget/",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/s3\.tradingview\.com\/(?:external-embedding\/embed-widget-|tv\.js)|\/\/www\.tradingview-widget\.com\/embed-widget\// },
+		],
+	},
+	{
+		id: "elfsight",
+		name: "Elfsight",
+		website: "https://elfsight.com",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/(?:static|apps)\.elfsight\.com\/(?:platform|p)\/platform\.js/ },
+			{ js: "eapps.platform" },
+		],
+	},
+	{
+		id: "juicer",
+		name: "Juicer",
+		website: "https://www.juicer.io",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/(?:assets|www)\.juicer\.io\/embed/ },
+		],
+	},
+	{
+		id: "curator",
+		name: "Curator",
+		website: "https://curator.io",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/cdn\.curator\.io\// },
+			{ js: "Curator.Events.FEED_LOADED" },
+		],
+	},
+	{
+		id: "flockler",
+		name: "Flockler",
+		website: "https://flockler.com",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/plugins\.flockler\.com\/embed\// },
+		],
+	},
+	{
+		id: "storifyme",
+		name: "StorifyMe",
+		website: "https://www.storifyme.com",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/(?:c\d+\.)?cdn\.storifyme\.(?:com|xyz)\// },
+		],
+	},
+	{
+		id: "embedly",
+		name: "Embedly",
+		website: "https://embed.ly",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/cdn\.(?:embedly\.com\/widgets\/|embed\.ly\/)/ },
+		],
+	},
+	{
+		id: "soundcloud-widget",
+		name: "SoundCloud Widget",
+		website: "https://developers.soundcloud.com/docs/api/html5-widget",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/w\.soundcloud\.com\/player/ },
+			{ js: "SC.Widget.Events" },
+		],
+	},
+	{
+		id: "spreaker",
+		name: "Spreaker",
+		website: "https://www.spreaker.com",
+		category: "UI widget",
+		// its podcast player
+		signals: [
+			{ resource: /\/\/widget\.spreaker\.com\// },
+		],
+	},
+	{
+		id: "infogram",
+		name: "Infogram",
+		website: "https://infogram.com",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/e\.infogram\.com\// },
+		],
+	},
+	{
+		id: "flourish",
+		name: "Flourish",
+		website: "https://flourish.studio",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/(?:public\.flourish\.studio|flo\.uri\.sh)\// },
+		],
+	},
+	{
+		id: "pinterest-widgets",
+		name: "Pinterest Widgets",
+		website: "https://developers.pinterest.com/docs/web-features/add-ons-overview/",
+		category: "UI widget",
+		icon: "pinterest",
+		// the Save button and embedded pins and boards
+		signals: [
+			{ resource: /\/\/assets\.pinterest\.com\/js\/pinit/ },
+			{ js: "PinUtils.pinOne" },
+		],
+	},
+	{
+		id: "telegram-widgets",
+		name: "Telegram Widgets",
+		website: "https://core.telegram.org/widgets",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/telegram\.org\/js\/telegram-widget\.js|\/\/oauth\.telegram\.org\/embed\// },
+			{ js: "Telegram.getWidgetInfo" },
+		],
+	},
+	{
+		id: "apple-podcasts-embed",
+		name: "Apple Podcasts Embed",
+		website: "https://podcasters.apple.com",
+		category: "UI widget",
+		icon: "apple",
+		signals: [
+			{ resource: /\/\/embed\.podcasts\.apple\.com\// },
+		],
+	},
+	{
+		id: "altmetric",
+		name: "Altmetric",
+		website: "https://www.altmetric.com",
+		category: "UI widget",
+		// its badges, which show the attention a paper gets
+		signals: [
+			{ resource: /\/\/embed\.altmetric\.com\// },
+			{ js: "_altmetric.api_uri" },
+		],
+	},
+	{
+		id: "discord-widget",
+		name: "Discord Widget",
+		website: "https://docs.discord.com/developers/resources/guild",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/discord(?:app)?\.com\/widget\?id=\d+/ },
+		],
+	},
+	{
+		id: "glide",
+		name: "Glide.js",
+		website: "https://glidejs.com",
+		npm: "@glidejs/glide",
+		category: "UI widget",
+		signals: [
+			{ resource: /@glidejs\/glide|\/glide(?:\.core)?(?:\.min)?\.(?:js|css)/ },
+		],
+	},
+	{
+		id: "glightbox",
+		name: "GLightbox",
+		website: "https://biati-digital.github.io/glightbox/",
+		npm: "glightbox",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/glightbox(?:\.min)?\.(?:js|css)/ },
+			{ js: "GLightbox" },
+		],
+	},
+	{
+		id: "tiny-slider",
+		name: "Tiny Slider",
+		website: "https://ganlanyuan.github.io/tiny-slider/",
+		npm: "tiny-slider",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/tiny-slider(?:\.\w+)?(?:\.min)?\.(?:js|css)|\/tiny-slider\/[\d.]+\// },
+		],
+	},
+	{
+		id: "keen-slider",
+		name: "Keen-Slider",
+		website: "https://keen-slider.io",
+		npm: "keen-slider",
+		category: "UI widget",
+		signals: [
+			{ resource: /keen-slider(?:@[\w.]+)?\/keen-slider(?:\.min)?\.(?:js|css)|\/keen-slider\.es\.\w+\.js/ },
+			{ js: "KeenSlider" },
+		],
+	},
+	{
+		id: "masonry",
+		name: "Masonry",
+		website: "https://masonry.desandro.com",
+		npm: "masonry-layout",
+		category: "UI widget",
+		// only its file: Isotope carries a copy of Masonry and sets the same name
+		signals: [
+			{ resource: /\/masonry(?:\.pkgd)?(?:\.min)?\.js/ },
+		],
+	},
+	{
+		id: "mmenu",
+		name: "mmenu.js",
+		website: "https://mmenujs.com",
+		npm: "mmenu-js",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/(?:jquery\.)?mmenu(?:-light|dom_\w+|\.all)?(?:\.min)?\.(?:js|css)/ },
+			{ js: "Mmenu" },
+		],
+	},
+	{
+		id: "datatables",
+		name: "DataTables",
+		website: "https://datatables.net",
+		npm: "datatables.net",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/\/cdn\.datatables\.net\/|\/(?:jquery\.)?datatables(?:\.\w+)?(?:\.min)?\.(?:js|css)/i },
+			{ js: "DataTable.ext" },
+		],
+	},
+	{
+		id: "lightgallery",
+		name: "lightGallery",
+		website: "https://www.lightgalleryjs.com",
+		npm: "lightgallery",
+		category: "UI widget",
+		signals: [
+			{ resource: /\/lightgallery(?:\.js)?(?:@[\d.]+)?\/|\/lightgallery(?:\.min)?\.(?:js|css)/ },
+			{ js: "lightGallery" },
+		],
 	},
 	// Code editor
 	{
@@ -6035,6 +6386,16 @@ export const technologies = [
 			{ js: "blueConicClient.profile" },
 		],
 	},
+	{
+		id: "true-anthem",
+		name: "True Anthem",
+		website: "https://www.trueanthem.com",
+		category: "Analytics",
+		// it posts a publisher's articles to social media and measures them
+		signals: [
+			{ resource: /\/\/tru\.am\/scripts\/|\/\/static\.trueanthem\.com\/scripts\// },
+		],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -8260,6 +8621,42 @@ export const technologies = [
 		// once Subscribe with Google, whose name its scripts still use
 		signals: [{ resource: /\/\/news\.google\.com\/swg\/js\/v1\// }],
 	},
+	{
+		id: "evolok",
+		name: "Evolok",
+		website: "https://www.evolok.com",
+		category: "Paywall",
+		signals: [
+			{ resource: /\/\/[\w.-]+\.evolok\.net\/|\/evolok-notice\.js|\/evolok\/ev-em/ },
+		],
+	},
+	{
+		id: "admiral",
+		name: "Admiral",
+		website: "https://www.getadmiral.com",
+		category: "Paywall",
+		signals: [
+			{ resource: /\/\/images\.getadmiral\.com\// },
+		],
+	},
+	{
+		id: "evolok",
+		name: "Evolok",
+		website: "https://www.evolok.com",
+		category: "Paywall",
+		signals: [
+			{ resource: /\/\/[\w.-]+\.evolok\.net\/|\/evolok-notice\.js|\/evolok\/ev-em/ },
+		],
+	},
+	{
+		id: "admiral",
+		name: "Admiral",
+		website: "https://www.getadmiral.com",
+		category: "Paywall",
+		signals: [
+			{ resource: /\/\/images\.getadmiral\.com\// },
+		],
+	},
 	// Search engine
 	{
 		id: "algolia",
@@ -8445,6 +8842,85 @@ export const technologies = [
 			{ js: "Cludo.getPublicSettings" },
 		],
 	},
+	{
+		id: "constructor",
+		name: "Constructor",
+		website: "https://constructor.com",
+		category: "Search engine",
+		signals: [
+			{ resource: /\/\/cnstrc\.com\/js\// },
+			{ js: "ConstructorioClient.Tracker" },
+		],
+	},
+	{
+		id: "addsearch",
+		name: "AddSearch",
+		website: "https://www.addsearch.com",
+		category: "Search engine",
+		signals: [
+			{ resource: /\/\/addsearch\.com\/js\/|\/addsearch-(?:search-ui|js-client)@/ },
+			{ js: "AddSearchClient" },
+		],
+	},
+	{
+		id: "pagefind",
+		name: "Pagefind",
+		website: "https://pagefind.app",
+		npm: "pagefind",
+		category: "Search engine",
+		signals: [
+			{ resource: /\/pagefind\/pagefind(?:-ui|-component-ui|-modular-ui)?\.(?:js|css)/ },
+		],
+	},
+	{
+		id: "searchstax",
+		name: "SearchStax",
+		website: "https://www.searchstax.com",
+		category: "Search engine",
+		signals: [
+			{ resource: /\/\/static\.searchstax\.com\// },
+		],
+	},
+	{
+		id: "mars-flag",
+		name: "MARS FLAG",
+		website: "https://www.marsflag.com/en/",
+		category: "Search engine",
+		signals: [
+			{ resource: /\/\/(?:c|ce\.mf)\.marsflag\.com\// },
+		],
+	},
+	{
+		id: "miso",
+		name: "Miso",
+		website: "https://miso.ai",
+		category: "Search engine",
+		// Miso Answers, its search and answers for publishers
+		signals: [
+			{ resource: /\/\/distribution-cdn\.askmiso\.com\// },
+		],
+	},
+	{
+		id: "searchgov",
+		name: "SearchGov",
+		website: "https://digital.gov/guides/search",
+		category: "Search engine",
+		// the US government's search engine for its own sites, once named USASearch
+		signals: [
+			{ resource: /search\.usa\.gov\/(?:javascripts\/)?remote\.loader\.js/ },
+			{ js: "usasearch_config.siteHandle" },
+		],
+	},
+	{
+		id: "bloomreach-discovery",
+		name: "Bloomreach Discovery",
+		website: "https://www.bloomreach.com",
+		category: "Search engine",
+		// its pixel, which feeds what shoppers do back to its search
+		signals: [
+			{ resource: /\/\/cdns?\.(?:brcdn|brsrvr)\.com\/v1\/br-trk-\d+\.js/ },
+		],
+	},
 	// Video player
 	{
 		id: "youtube",
@@ -8616,6 +9092,110 @@ export const technologies = [
 		signals: [
 			{ resource: /\/\/geo\.dailymotion\.com\/(?:player|libs\/player|static)\// },
 			{ resource: /\/\/www\.dailymotion\.com\/embed\/video\// },
+		],
+	},
+	{
+		id: "mediaelement",
+		name: "MediaElement.js",
+		website: "https://github.com/mediaelement/mediaelement",
+		npm: "mediaelement",
+		category: "Video player",
+		// WordPress ships it for its audio and video players
+		signals: [
+			{ resource: /\/mediaelement(?:-and-player|player(?:-legacy)?)(?:\.min)?\.(?:js|css)/ },
+			{ js: "mejs.version" },
+		],
+	},
+	{
+		id: "kaltura",
+		name: "Kaltura",
+		website: "https://corp.kaltura.com",
+		category: "Video player",
+		signals: [
+			{ resource: /\/\/(?:cdnapisec|cdnapi|cdnsecakmi|cdnbakmi)\.kaltura\.com\// },
+			{ js: "kWidget.embed" },
+			{ js: "KalturaPlayer.KalturaPlayer" },
+		],
+	},
+	{
+		id: "glomex",
+		name: "glomex",
+		website: "https://www.glomex.com",
+		category: "Video player",
+		signals: [
+			{ resource: /\/\/player\.glomex\.com\// },
+		],
+	},
+	{
+		id: "digiteka",
+		name: "Digiteka",
+		website: "https://www.digiteka.com",
+		category: "Video player",
+		// its player, still served from Ultimedia, its former name
+		signals: [
+			{ resource: /\/\/www\.ultimedia\.com\/(?:js|widgets|deliver)\/|\/\/videofeed\.digiteka\.com\// },
+		],
+	},
+	{
+		id: "bitmovin",
+		name: "Bitmovin",
+		website: "https://bitmovin.com",
+		category: "Video player",
+		signals: [
+			{ js: "bitmovin.player.Player" },
+			{ resource: /\/\/cdn\.bitmovin\.com\/player\// },
+		],
+	},
+	{
+		id: "dashjs",
+		name: "dash.js",
+		website: "https://dashif.org/dash.js/",
+		npm: "dashjs",
+		category: "Video player",
+		signals: [
+			{ js: "dashjs.MediaPlayer" },
+			{ resource: /\/dash\.all(?:\.debug)?(?:\.min)?\.js/ },
+		],
+	},
+	{
+		id: "shaka-player",
+		name: "Shaka Player",
+		website: "https://github.com/shaka-project/shaka-player",
+		npm: "shaka-player",
+		category: "Video player",
+		signals: [
+			{ js: "shaka.Player" },
+			{ resource: /\/shaka-player\.(?:compiled|ui)/ },
+		],
+	},
+	{
+		id: "bunny-stream",
+		name: "Bunny Stream",
+		website: "https://bunny.net/stream/",
+		category: "Video player",
+		brand: "bunny",
+		icon: "bunny-fonts",
+		signals: [
+			{ resource: /\/\/(?:vz-[\w-]+\.b-cdn\.net|iframe\.mediadelivery\.net)\// },
+		],
+	},
+	{
+		id: "supernext",
+		name: "SuperNext",
+		website: "https://supernext.com",
+		category: "Video player",
+		// once GreenVideo, whose address its player keeps
+		signals: [
+			{ resource: /\/\/cdn\.greenvideo\.io\// },
+		],
+	},
+	{
+		id: "caast",
+		name: "Caast",
+		website: "https://caast.tv",
+		category: "Video player",
+		signals: [
+			{ resource: /\/\/cdn\.caast\.tv\// },
 		],
 	},
 	// Maps
@@ -9407,6 +9987,16 @@ export const technologies = [
 		signals: [
 			{ resource: /\/\/[\w-]+\.coral\.coralproject\.net\// },
 			{ js: "Coral.createStreamEmbed" },
+		],
+	},
+	{
+		id: "tolstoy-comments",
+		name: "Tolstoy Comments",
+		website: "https://tolstoycomments.com",
+		category: "Comments",
+		signals: [
+			{ resource: /\/\/web\.tolstoycomments\.com\/sitejs\// },
+			{ js: "tolstoycomments.settings" },
 		],
 	},
 	// Product tours

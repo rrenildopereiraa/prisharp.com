@@ -6,6 +6,7 @@ export default {
 	implies: ["wordpress"],
 	signals: [
 		{ resource: /\/wp-content\/plugins\/revslider\// },
+		{ meta: ["generator", /^Powered by Slider Revolution ([\d.]+)/] },
 		// the global of its seventh version, a short name alone
 		{ js: "SR7", weight: 50 },
 	],

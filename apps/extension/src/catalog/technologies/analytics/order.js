@@ -112,4 +112,5 @@ export default [
 	"intentsify",
 	"userreport",
 	"blueconic",
+	"true-anthem",
 ];

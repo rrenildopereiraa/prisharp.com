@@ -496,3 +496,11 @@ test("Arc XP from the crawl of the top 10,000 sites, from what one of them left"
 test("TYPO3 from the crawl of the top 10,000 sites, from what one of them left", () => {
 	finds([{ name: "TYPO3", page: { meta: { generator: "TYPO3 CMS" } } }]);
 });
+
+test("3 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{ name: "Brightspot", page: {"resources":["https://assets.brightspot.abebooks.a2z.com/dims4/default/3f23eb8/2147483647/strip/true/crop/1580x760+0+0/resize/936x450!/format/webp/quality/90/?url=http%3A%2F%2Fabebooks-brightspot.s3.us-west-2.amazonaws.com%2Ffa%2Fc9%2F72d3429f4ae39240cc444e556eaa%2Fcarousel-jane-austen.png"]} },
+		{ name: "Quintype", page: {"resources":["https://fea.assettype.com/deccanherald/assets/home-0575fa7fa445b6feb99c.js"]} },
+		{ name: "DataLife Engine", page: {"js":{"dle_login_hash":true}} },
+	]);
+});

@@ -5,4 +5,6 @@ export default [
 	"poool",
 	"sophi",
 	"google-reader-revenue-manager",
+	"evolok",
+	"admiral",
 ];

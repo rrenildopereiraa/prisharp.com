@@ -353,3 +353,16 @@ test("Cludo from the crawl of the top 10,000 sites, from what one of them left",
 		},
 	]);
 });
+
+test("8 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{ name: "Constructor", page: {"resources":["https://cnstrc.com/js/cust/belkin_2NhxPT.js"]} },
+		{ name: "AddSearch", page: {"resources":["https://addsearch.com/js/?key=408a516fd798228ffaa8897abbe78e37&cacheTtlSeconds=86400"]} },
+		{ name: "Pagefind", page: {"resources":["https://git-scm.com/pagefind/pagefind-component-ui.css"]} },
+		{ name: "SearchStax", page: {"resources":["https://static.searchstax.com/studio-js/v4/js/studio-analytics.js"]} },
+		{ name: "MARS FLAG", page: {"resources":["https://c.marsflag.com/mf/mfx/1.0-latest/js/mfx-sbox.js"]} },
+		{ name: "Miso", page: {"resources":["https://distribution-cdn.askmiso.com/miso-idg-b2b-answers-script/1.0.15/discovery/miso-cio.min.js?api_key=eZpMeDgLHVmpvjJuSoujrZQXp75QnleQy4sQn9oX"]} },
+		{ name: "SearchGov", page: {"resources":["https://search.usa.gov/javascripts/remote.loader.js"]} },
+		{ name: "Bloomreach Discovery", page: {"resources":["https://cdn.brcdn.com/v1/br-trk-7997.js"]} },
+	]);
+});
