@@ -8,5 +8,6 @@ export default {
 		{ resource: /mc\.yandex\.[a-z.]+\/metrika\/(?:tag|watch)\w*\.js/ },
 		{ js: "Ya.Metrika2" },
 		{ js: "Ya.Metrika" },
+		{ resource: /\/\/mc\.yandex\.[a-z.]+\/metrika-tags\// },
 	],
 };

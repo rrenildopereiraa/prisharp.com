@@ -4950,6 +4950,7 @@ export const technologies = [
 			{ resource: /mc\.yandex\.[a-z.]+\/metrika\/(?:tag|watch)\w*\.js/ },
 			{ js: "Ya.Metrika2" },
 			{ js: "Ya.Metrika" },
+			{ resource: /\/\/mc\.yandex\.[a-z.]+\/metrika-tags\// },
 		],
 	},
 	{
@@ -5262,6 +5263,7 @@ export const technologies = [
 			// `analytics.addIntegrationMiddleware`: Customer.io's copy of
 			// analytics.js sets those too
 			{ js: "webpackChunk_segment_analytics_next" },
+			{ resource: /\/\/cdn\.segment\.com\/analytics-next\/bundles\// },
 		],
 	},
 	{
@@ -5543,6 +5545,8 @@ export const technologies = [
 			{ js: "pianoAnalytics.setConfiguration" },
 			// AT Internet's own tracker
 			{ js: "ATInternet.Tracker" },
+			// AT Internet's older tag, still on its old address
+			{ resource: /\/\/logs\d+\.xiti\.com\/hit\.xiti/ },
 		],
 	},
 	{
@@ -5556,6 +5560,7 @@ export const technologies = [
 				resource:
 					/\/\/[\w-]+\.hit\.gemius\.pl\/(?:xgemius|gemiuslib)(?:\.min)?\.js/,
 			},
+			{ resource: /\/\/[\w-]+\.hit\.gemius\.pl\/fpdata\.js/ },
 		],
 	},
 	{
@@ -5845,6 +5850,210 @@ export const technologies = [
 			{ js: "profitwell.isLoaded" },
 		],
 	},
+	{
+		id: "piwik-pro",
+		name: "Piwik PRO",
+		website: "https://piwik.pro",
+		category: "Analytics",
+		// its tag manager, from the site's own container
+		signals: [
+			{ resource: /\/\/[\w-]+\.(?:containers\.)?piwik\.pro\/ppms\.js/ },
+			{ js: "ppms.tm" },
+		],
+	},
+	{
+		id: "etracker",
+		name: "etracker",
+		website: "https://www.etracker.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/code\.etracker\.com\/code\/e\.js/ },
+			{ js: "_etracker" },
+		],
+	},
+	{
+		id: "dub",
+		name: "Dub",
+		website: "https://dub.co",
+		category: "Analytics",
+		// its script for conversion tracking
+		signals: [
+			{ resource: /\/\/www\.dubcdn\.com\/analytics\/script/ },
+			{ js: "_dubAnalytics" },
+		],
+	},
+	{
+		id: "rambler-top100",
+		name: "Rambler Top-100",
+		website: "https://top100.rambler.ru",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/st\.top100\.ru\/top100\/top100\.js/ },
+		],
+	},
+	{
+		id: "kilkaya",
+		name: "Kilkaya",
+		website: "https://kilkaya.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/cl\.k5a\.io\/\w+\.module\.js/ },
+			{ js: "kilkaya.cfg" },
+		],
+	},
+	{
+		id: "medietall",
+		name: "Medietall",
+		website: "https://medietall.no",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/log\.medietall\.no\/analytics/ },
+		],
+	},
+	{
+		id: "macromill",
+		name: "Macromill",
+		website: "https://www.macromill.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/img\.macromill\.com\/js\/[\w-]+\/[\w-]+\/lognos\.js/ },
+		],
+	},
+	{
+		id: "user-insight",
+		name: "User Insight",
+		website: "https://ui.userlocal.jp",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/cs\.nakanohito\.jp\/b3\/bi\.js/ },
+		],
+	},
+	{
+		id: "oktopost",
+		name: "Oktopost",
+		website: "https://www.oktopost.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/static\.oktopost\.com\/oktrk\.js/ },
+			{ js: "_oktrk" },
+		],
+	},
+	{
+		id: "calibermind",
+		name: "CaliberMind",
+		website: "https://calibermind.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/cdn\.calibermind\.com\/(?:a|js\/abm)\.js/ },
+		],
+	},
+	{
+		id: "pocus",
+		name: "Pocus",
+		website: "https://www.pocus.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/pocustrack\.com\/pocus\.js/ },
+		],
+	},
+	{
+		id: "factors-ai",
+		name: "Factors.ai",
+		website: "https://www.factors.ai",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/app\.factors\.ai\/assets\/factors\.js/ },
+			{ js: "faitracker" },
+		],
+	},
+	{
+		id: "bloomreach",
+		name: "Bloomreach",
+		website: "https://www.bloomreach.com",
+		category: "Analytics",
+		// the SDK of Bloomreach Engagement, once Exponea, whose name it keeps
+		signals: [
+			{ resource: /\/js\/exponea\.min\.js/ },
+		],
+	},
+	{
+		id: "hockeystack",
+		name: "HockeyStack",
+		website: "https://www.hockeystack.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/hockeystack@[\w.]+\/hockeystack\.min\.js|\/\/cdn\.hockeystack\.com\// },
+			{ js: "HockeyStack.trackSession" },
+		],
+	},
+	{
+		id: "wysistat",
+		name: "Wysistat",
+		website: "https://www.wysistat.net",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/www\.wysistat\.com\/ws\.jsa/ },
+			{ js: "_wsq" },
+		],
+	},
+	{
+		id: "clevertap",
+		name: "CleverTap",
+		website: "https://clevertap.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/js\/clevertap\.min\.js|\/\/[\w-]+\.clevertap-prod\.com\// },
+		],
+	},
+	{
+		id: "io-technologies",
+		name: "IO Technologies",
+		website: "https://public.iotechnologies.com",
+		category: "Analytics",
+		// once onthe.io, whose address its script keeps
+		signals: [
+			{ resource: /\/\/(?:cdn|tt)\.onthe\.io\// },
+			{ js: "_io_config" },
+		],
+	},
+	{
+		id: "unify",
+		name: "Unify",
+		website: "https://www.unifygtm.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/tag\.unifyintent\.com\/v1\// },
+			{ js: "unify._eventBuffers" },
+		],
+	},
+	{
+		id: "intentsify",
+		name: "Intentsify",
+		website: "https://intentsify.io",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/tracking\.intentsify\.io\// },
+		],
+	},
+	{
+		id: "userreport",
+		name: "UserReport",
+		website: "https://userreport.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/cdn\.userreport\.com\/userreport\.js/ },
+		],
+	},
+	{
+		id: "blueconic",
+		name: "BlueConic",
+		website: "https://www.blueconic.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/[\w-]+\.blueconic\.net\/(?:[\w-]+\.js|DG\/)/ },
+			{ js: "blueConicClient.profile" },
+		],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -6036,6 +6245,35 @@ export const technologies = [
 		icon: "zoho",
 		signals: [{ resource: /\/\/cdn(?:-\w+)?\.pagesense\.io\/js\// }],
 	},
+	{
+		id: "varioqub",
+		name: "Varioqub",
+		website: "https://varioqub.ru",
+		category: "A/B testing",
+		signals: [
+			{ resource: /\/\/abt\.s3\.yandex\.net\/expjs\// },
+			{ js: "ymab.inited" },
+		],
+	},
+	{
+		id: "configcat",
+		name: "ConfigCat",
+		website: "https://configcat.com",
+		category: "A/B testing",
+		signals: [
+			{ resource: /\/configcat-js@[\w.]+\/|\/\/cdn-global\.configcat\.com\// },
+		],
+	},
+	{
+		id: "monetate",
+		name: "Monetate",
+		website: "https://monetate.com",
+		category: "A/B testing",
+		signals: [
+			{ resource: /\/\/[\w-]+\.monetate\.net\/js\// },
+			{ js: "monetateT" },
+		],
+	},
 	// Monitoring
 	{
 		id: "sentry",
@@ -6049,6 +6287,9 @@ export const technologies = [
 			{ js: "_sentryDebugIds" },
 			{ js: "SENTRY_RELEASE.id" },
 			{ js: "_sentryModuleMetadata" },
+			// its Loader Script, and Raven, its older SDK
+			{ resource: /\/\/js\.sentry-cdn\.com\/\w+\.min\.js/ },
+			{ js: "Raven.config" },
 		],
 	},
 	{
@@ -6139,6 +6380,8 @@ export const technologies = [
 			{ js: "dtrum.enable" },
 			// the agent, which it serves from the site's own address
 			{ resource: /\/ruxitagentjs_[\w-]+\.js/ },
+			// its agent, from Dynatrace's own CDN
+			{ resource: /\/\/js-cdn\.dynatrace\.com\/jstag\// },
 		],
 	},
 	{
@@ -6325,6 +6568,37 @@ export const technologies = [
 		signals: [
 			// a page asking its own status page whether all is well
 			{ resource: /\/\/\w+\.statuspage\.io\/api\/v2\// },
+		],
+	},
+	{
+		id: "aem-operational-telemetry",
+		name: "AEM Operational Telemetry",
+		website: "https://www.aem.live/developer/operational-telemetry",
+		category: "Monitoring",
+		icon: "adobe",
+		// the real use monitoring of Adobe's Edge Delivery Services
+		signals: [
+			{ resource: /\/\/rum\.hlx\.page\/\.rum\/@adobe\/helix-rum-js/ },
+		],
+	},
+	{
+		id: "catchpoint",
+		name: "Catchpoint",
+		website: "https://www.catchpoint.com",
+		category: "Monitoring",
+		// its real user monitoring script
+		signals: [
+			{ resource: /\/\/g\.3gl\.net\/jp\/\d+\/[\w.]+\/InitialLoadScript\.js/ },
+		],
+	},
+	{
+		id: "request-metrics",
+		name: "Request Metrics",
+		website: "https://requestmetrics.com",
+		category: "Monitoring",
+		signals: [
+			{ resource: /\/\/cdn\.requestmetrics\.com\/agent\// },
+			{ js: "RM.__agent" },
 		],
 	},
 	// Ads & tags
@@ -8605,6 +8879,8 @@ export const technologies = [
 			// what its banner script sets, also from its WordPress plugin
 			{ js: "getCkyConsent" },
 			{ dom: ".cky-consent-container" },
+			// its WordPress plugin, once GDPR Cookie Consent
+			{ resource: /\/wp-content\/plugins\/cookie-law-info\// },
 		],
 	},
 	{
@@ -8821,6 +9097,94 @@ export const technologies = [
 		signals: [
 			{ resource: /\/\/cdn-prod\.securiti\.ai\/consent\// },
 			{ js: "SecuritiSDK" },
+		],
+	},
+	{
+		id: "hubspot-cookie-banner",
+		name: "HubSpot Cookie Banner",
+		website: "https://knowledge.hubspot.com/privacy-and-consent/customize-your-cookie-tracking-settings-and-privacy-policy-alert",
+		category: "Cookie consent",
+		icon: "hubspot",
+		signals: [
+			{ resource: /\/\/js\.hs-banner\.com\/(?:v2\/)?\d+\/banner\.js/ },
+		],
+	},
+	{
+		id: "cookiehub",
+		name: "CookieHub",
+		website: "https://www.cookiehub.com",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/cdn\.cookiehub\.(?:eu|net)\/c2\// },
+			{ js: "cookiehub.hasConsented" },
+		],
+	},
+	{
+		id: "cookie-control",
+		name: "Cookie Control",
+		website: "https://cookiecontrol.com",
+		category: "Cookie consent",
+		// by CIVIC; Cookiebot's script also sets a CookieControl name, so only the file is read
+		signals: [
+			{ resource: /\/\/cc\.cdn\.civiccomputing\.com\/\d+\/cookieControl/ },
+		],
+	},
+	{
+		id: "cookiepro",
+		name: "CookiePro",
+		website: "https://www.onetrust.com/cookiepro/",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/cookie-cdn\.cookiepro\.com\// },
+		],
+	},
+	{
+		id: "sirdata",
+		name: "Sirdata",
+		website: "https://www.sirdata.io",
+		category: "Cookie consent",
+		// ABconsent, its consent banner
+		signals: [
+			{ resource: /\/\/(?:cache|choices)\.consentframework\.com\/js\/pa\// },
+			{ js: "Sddan.cmp" },
+		],
+	},
+	{
+		id: "adopt",
+		name: "AdOpt",
+		website: "https://goadopt.io",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/tag\.goadopt\.io\/injector\.js/ },
+		],
+	},
+	{
+		id: "cookie-information",
+		name: "Cookie Information",
+		website: "https://www.cookieinformation.com",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/policy\.app\.cookieinformation\.com\// },
+			{ js: "CookieInformation" },
+		],
+	},
+	{
+		id: "cookie-compliance",
+		name: "Cookie Compliance",
+		website: "https://hu-manity.co",
+		category: "Cookie consent",
+		// Hu-manity.co's WordPress plugin, Cookie Notice & Compliance
+		signals: [
+			{ resource: /\/wp-content\/plugins\/cookie-notice\// },
+		],
+	},
+	{
+		id: "gdpr-cookie-compliance",
+		name: "GDPR Cookie Compliance",
+		website: "https://wordpress.org/plugins/gdpr-cookie-compliance/",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/wp-content\/plugins\/gdpr-cookie-compliance\// },
 		],
 	},
 	// Customer support

@@ -22,4 +22,13 @@ export default [
 	"datagrail",
 	"cookie-script",
 	"securiti",
+	"hubspot-cookie-banner",
+	"cookiehub",
+	"cookie-control",
+	"cookiepro",
+	"sirdata",
+	"adopt",
+	"cookie-information",
+	"cookie-compliance",
+	"gdpr-cookie-compliance",
 ];

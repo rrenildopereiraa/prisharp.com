@@ -23,4 +23,7 @@ export default [
 	"application-insights",
 	"coralogix",
 	"statuspage",
+	"aem-operational-telemetry",
+	"catchpoint",
+	"request-metrics",
 ];

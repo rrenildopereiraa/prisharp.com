@@ -9,5 +9,6 @@ export default {
 			resource:
 				/\/\/[\w-]+\.hit\.gemius\.pl\/(?:xgemius|gemiuslib)(?:\.min)?\.js/,
 		},
+		{ resource: /\/\/[\w-]+\.hit\.gemius\.pl\/fpdata\.js/ },
 	],
 };

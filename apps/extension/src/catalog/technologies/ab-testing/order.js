@@ -18,4 +18,7 @@ export default [
 	"convert",
 	"insider",
 	"zoho-pagesense",
+	"varioqub",
+	"configcat",
+	"monetate",
 ];

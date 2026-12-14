@@ -8,5 +8,7 @@ export default {
 		{ js: "dtrum.enable" },
 		// the agent, which it serves from the site's own address
 		{ resource: /\/ruxitagentjs_[\w-]+\.js/ },
+		// its agent, from Dynatrace's own CDN
+		{ resource: /\/\/js-cdn\.dynatrace\.com\/jstag\// },
 	],
 };
