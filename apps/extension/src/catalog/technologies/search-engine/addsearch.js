@@ -4,7 +4,9 @@ export default {
 	website: "https://www.addsearch.com",
 	category: "Search engine",
 	signals: [
-		{ resource: /\/\/addsearch\.com\/js\/|\/addsearch-(?:search-ui|js-client)@/ },
+		{
+			resource: /\/\/addsearch\.com\/js\/|\/addsearch-(?:search-ui|js-client)@/,
+		},
 		{ js: "AddSearchClient" },
 	],
 };

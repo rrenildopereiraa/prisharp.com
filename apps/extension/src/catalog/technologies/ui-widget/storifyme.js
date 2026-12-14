@@ -3,7 +3,5 @@ export default {
 	name: "StorifyMe",
 	website: "https://www.storifyme.com",
 	category: "UI widget",
-	signals: [
-		{ resource: /\/\/(?:c\d+\.)?cdn\.storifyme\.(?:com|xyz)\// },
-	],
+	signals: [{ resource: /\/\/(?:c\d+\.)?cdn\.storifyme\.(?:com|xyz)\// }],
 };

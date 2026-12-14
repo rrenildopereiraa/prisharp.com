@@ -6,7 +6,10 @@ export default {
 	category: "Video player",
 	// WordPress ships it for its audio and video players
 	signals: [
-		{ resource: /\/mediaelement(?:-and-player|player(?:-legacy)?)(?:\.min)?\.(?:js|css)/ },
+		{
+			resource:
+				/\/mediaelement(?:-and-player|player(?:-legacy)?)(?:\.min)?\.(?:js|css)/,
+		},
 		{ js: "mejs.version" },
 	],
 };

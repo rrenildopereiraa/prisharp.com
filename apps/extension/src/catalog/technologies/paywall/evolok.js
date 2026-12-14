@@ -4,6 +4,9 @@ export default {
 	website: "https://www.evolok.com",
 	category: "Paywall",
 	signals: [
-		{ resource: /\/\/[\w.-]+\.evolok\.net\/|\/evolok-notice\.js|\/evolok\/ev-em/ },
+		{
+			resource:
+				/\/\/[\w.-]+\.evolok\.net\/|\/evolok-notice\.js|\/evolok\/ev-em/,
+		},
 	],
 };

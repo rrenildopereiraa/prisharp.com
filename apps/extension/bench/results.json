@@ -44,16 +44,10 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Base UI"
-				},
-				{
 					"name": "Next.js"
 				},
 				{
 					"name": "Open Graph"
-				},
-				{
-					"name": "Payload CMS"
 				},
 				{
 					"name": "Priority Hints"
@@ -78,12 +72,6 @@
 				},
 				{
 					"name": "Tailwind CSS"
-				},
-				{
-					"name": "Vercel"
-				},
-				{
-					"name": "Vercel Analytics"
 				}
 			]
 		},
@@ -116,6 +104,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Amazon S3"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Cart Functionality"
 				},
 				{
@@ -128,6 +122,9 @@
 				{
 					"name": "Next.js",
 					"version": "14.2.32"
+				},
+				{
+					"name": "Nginx"
 				},
 				{
 					"name": "Open Graph"
@@ -372,6 +369,9 @@
 				}
 			],
 			"wappalyzer": [
+				{
+					"name": "Base UI"
+				},
 				{
 					"name": "core-js",
 					"version": "3.32.2"
@@ -955,6 +955,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Amazon S3"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "core-js",
 					"version": "3.49.0"
 				},
@@ -963,6 +969,9 @@
 				},
 				{
 					"name": "Framer Motion"
+				},
+				{
+					"name": "hCaptcha"
 				},
 				{
 					"name": "Next.js",
@@ -995,6 +1004,9 @@
 				},
 				{
 					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
 				}
 			]
 		},
@@ -1521,7 +1533,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.37.0"
+					"version": "2.6.12"
 				},
 				{
 					"name": "Zod"
@@ -1592,7 +1604,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.37.0"
+					"version": "2.6.12"
 				},
 				{
 					"name": "Datadog"
@@ -2005,6 +2017,14 @@
 				},
 				{
 					"name": "LazySizes"
+				},
+				{
+					"name": "lit-element",
+					"version": "4.2.2"
+				},
+				{
+					"name": "lit-html",
+					"version": "3.3.3"
 				},
 				{
 					"name": "Microsoft Advertising"
@@ -2469,6 +2489,9 @@
 					"version": "1.9.1"
 				},
 				{
+					"name": "YouTube"
+				},
+				{
 					"name": "reCAPTCHA"
 				},
 				{
@@ -2527,6 +2550,9 @@
 					"version": "2.9.447"
 				},
 				{
+					"name": "Fastly"
+				},
+				{
 					"name": "Google Analytics",
 					"version": "GA4"
 				},
@@ -2538,6 +2564,9 @@
 				},
 				{
 					"name": "Headless UI"
+				},
+				{
+					"name": "HTTP/3"
 				},
 				{
 					"name": "Index Exchange"
@@ -2614,10 +2643,17 @@
 					"name": "Twitter Ads"
 				},
 				{
+					"name": "Varnish",
+					"version": "1.1"
+				},
+				{
 					"name": "Vox Media"
 				},
 				{
 					"name": "WordPress"
+				},
+				{
+					"name": "YouTube"
 				}
 			]
 		},
@@ -2720,6 +2756,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "AdRoll"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Bootstrap"
 				},
 				{
@@ -2742,9 +2784,6 @@
 					"name": "DoubleClick Floodlight"
 				},
 				{
-					"name": "Fastly"
-				},
-				{
 					"name": "Font Awesome"
 				},
 				{
@@ -2758,9 +2797,6 @@
 				},
 				{
 					"name": "Google Tag Manager"
-				},
-				{
-					"name": "HTTP/3"
 				},
 				{
 					"name": "Integral Ad Science"
@@ -2816,10 +2852,6 @@
 				},
 				{
 					"name": "Turbopack"
-				},
-				{
-					"name": "Varnish",
-					"version": "1.1"
 				}
 			]
 		},
@@ -3704,12 +3736,6 @@
 		"https://www.smashingmagazine.com/": {
 			"prisharp": [
 				{
-					"name": "React"
-				},
-				{
-					"name": "Webpack"
-				},
-				{
 					"name": "Netlify"
 				},
 				{
@@ -4121,7 +4147,13 @@
 					"name": "Google Tag Manager"
 				},
 				{
+					"name": "HTTP/3"
+				},
+				{
 					"name": "HubSpot"
+				},
+				{
+					"name": "Linkedin Insight Tag"
 				},
 				{
 					"name": "Open Graph"

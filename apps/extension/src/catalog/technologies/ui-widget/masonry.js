@@ -5,7 +5,5 @@ export default {
 	npm: "masonry-layout",
 	category: "UI widget",
 	// only its file: Isotope carries a copy of Masonry and sets the same name
-	signals: [
-		{ resource: /\/masonry(?:\.pkgd)?(?:\.min)?\.js/ },
-	],
+	signals: [{ resource: /\/masonry(?:\.pkgd)?(?:\.min)?\.js/ }],
 };

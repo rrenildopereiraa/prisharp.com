@@ -3,7 +3,5 @@ export default {
 	name: "Juicer",
 	website: "https://www.juicer.io",
 	category: "UI widget",
-	signals: [
-		{ resource: /\/\/(?:assets|www)\.juicer\.io\/embed/ },
-	],
+	signals: [{ resource: /\/\/(?:assets|www)\.juicer\.io\/embed/ }],
 };

@@ -6,7 +6,10 @@ export default {
 	icon: "meta",
 	// the SDK that draws Like buttons, comments and embedded posts, and runs Facebook Login
 	signals: [
-		{ resource: /\/\/connect\.facebook\.net\/[a-z]{2}_[A-Z]{2}\/(?:sdk|all)(?:\/debug)?\.js/ },
+		{
+			resource:
+				/\/\/connect\.facebook\.net\/[a-z]{2}_[A-Z]{2}\/(?:sdk|all)(?:\/debug)?\.js/,
+		},
 		{ js: "FB.XFBML" },
 	],
 };

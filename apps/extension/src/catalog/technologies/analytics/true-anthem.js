@@ -5,6 +5,8 @@ export default {
 	category: "Analytics",
 	// it posts a publisher's articles to social media and measures them
 	signals: [
-		{ resource: /\/\/tru\.am\/scripts\/|\/\/static\.trueanthem\.com\/scripts\// },
+		{
+			resource: /\/\/tru\.am\/scripts\/|\/\/static\.trueanthem\.com\/scripts\//,
+		},
 	],
 };

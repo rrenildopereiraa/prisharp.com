@@ -1566,12 +1566,26 @@ test("new signals for ad technologies already in the catalog, from the crawl of 
 
 test("Evolok from the crawl of the top 10,000 sites, from what one of them left", () => {
 	finds([
-		{ name: "Evolok", page: { resources: ["https://static.vocstatic.com/voonto2/2.26.4/evolok-notice.js"] } },
+		{
+			name: "Evolok",
+			page: {
+				resources: [
+					"https://static.vocstatic.com/voonto2/2.26.4/evolok-notice.js",
+				],
+			},
+		},
 	]);
 });
 
 test("Tolstoy Comments from the crawl of the top 10,000 sites, from what one of them left", () => {
 	finds([
-		{ name: "Tolstoy Comments", page: {"resources":["https://web.tolstoycomments.com/sitejs/app.js?i=tolstoycomments&x=6289&t=1797182064916"]} },
+		{
+			name: "Tolstoy Comments",
+			page: {
+				resources: [
+					"https://web.tolstoycomments.com/sitejs/app.js?i=tolstoycomments&x=6289&t=1797182064916",
+				],
+			},
+		},
 	]);
 });

@@ -3,7 +3,5 @@ export default {
 	name: "SearchStax",
 	website: "https://www.searchstax.com",
 	category: "Search engine",
-	signals: [
-		{ resource: /\/\/static\.searchstax\.com\// },
-	],
+	signals: [{ resource: /\/\/static\.searchstax\.com\// }],
 };

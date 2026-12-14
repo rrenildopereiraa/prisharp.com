@@ -3,7 +3,5 @@ export default {
 	name: "Embedly",
 	website: "https://embed.ly",
 	category: "UI widget",
-	signals: [
-		{ resource: /\/\/cdn\.(?:embedly\.com\/widgets\/|embed\.ly\/)/ },
-	],
+	signals: [{ resource: /\/\/cdn\.(?:embedly\.com\/widgets\/|embed\.ly\/)/ }],
 };

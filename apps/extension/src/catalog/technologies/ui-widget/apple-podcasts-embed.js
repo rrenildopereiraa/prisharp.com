@@ -4,7 +4,5 @@ export default {
 	website: "https://podcasters.apple.com",
 	category: "UI widget",
 	icon: "apple",
-	signals: [
-		{ resource: /\/\/embed\.podcasts\.apple\.com\// },
-	],
+	signals: [{ resource: /\/\/embed\.podcasts\.apple\.com\// }],
 };

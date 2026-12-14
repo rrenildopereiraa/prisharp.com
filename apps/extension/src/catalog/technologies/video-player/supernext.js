@@ -4,7 +4,5 @@ export default {
 	website: "https://supernext.com",
 	category: "Video player",
 	// once GreenVideo, whose address its player keeps
-	signals: [
-		{ resource: /\/\/cdn\.greenvideo\.io\// },
-	],
+	signals: [{ resource: /\/\/cdn\.greenvideo\.io\// }],
 };

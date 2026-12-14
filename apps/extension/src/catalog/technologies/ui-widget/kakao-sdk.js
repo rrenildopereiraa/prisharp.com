@@ -5,7 +5,10 @@ export default {
 	category: "UI widget",
 	// for Kakao Login and sharing to KakaoTalk
 	signals: [
-		{ resource: /\/\/(?:t1\.kakaocdn\.net\/kakao_js_sdk|developers\.kakao\.com\/sdk\/js)\// },
+		{
+			resource:
+				/\/\/(?:t1\.kakaocdn\.net\/kakao_js_sdk|developers\.kakao\.com\/sdk\/js)\//,
+		},
 		{ js: "Kakao.VERSION" },
 	],
 };

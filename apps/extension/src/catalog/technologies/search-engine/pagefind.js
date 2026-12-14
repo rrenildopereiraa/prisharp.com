@@ -5,6 +5,9 @@ export default {
 	npm: "pagefind",
 	category: "Search engine",
 	signals: [
-		{ resource: /\/pagefind\/pagefind(?:-ui|-component-ui|-modular-ui)?\.(?:js|css)/ },
+		{
+			resource:
+				/\/pagefind\/pagefind(?:-ui|-component-ui|-modular-ui)?\.(?:js|css)/,
+		},
 	],
 };

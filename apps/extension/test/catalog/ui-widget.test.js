@@ -267,39 +267,199 @@ test("3 technologies from the crawl of the top 10,000 sites, from what one of th
 
 test("27 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
 	finds([
-		{ name: "X for Websites", page: {"resources":["https://platform.twitter.com/widgets.js"]} },
-		{ name: "Facebook SDK for JavaScript", page: {"resources":["https://connect.facebook.net/en_US/sdk.js"]} },
-		{ name: "Kakao SDK for JavaScript", page: {"resources":["https://t1.kakaocdn.net/kakao_js_sdk/v1/kakao.min.js"]} },
-		{ name: "TradingView Widgets", page: {"resources":["https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js"]} },
-		{ name: "Elfsight", page: {"resources":["https://static.elfsight.com/platform/platform.js"]} },
-		{ name: "Juicer", page: {"resources":["https://www.juicer.io/embed-8f95738c9a4e21269343ef007779165ea0a311d1b7d21e622513e89d608bdabe.css"]} },
-		{ name: "Curator", page: {"resources":["https://cdn.curator.io/published/2e04f1f4-8a43-461a-815b-5b42e5d919ec.js"]} },
-		{ name: "Flockler", page: {"resources":["https://plugins.flockler.com/embed/v3/embed-grid.js"]} },
-		{ name: "StorifyMe", page: {"resources":["https://c77.cdn.storifyme.com/static/web-components/storifyme-elements-v2.min.js?v=93d3d30227"]} },
-		{ name: "Embedly", page: {"resources":["https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fplayer.vimeo.com%2Fvideo%2F1151074579%3Fapp_id%3D122963&dntp=1&display_name=Vimeo&url=https%3A%2F%2Fvimeo.com%2F1151074579&image=https%3A%2F%2Fi.vimeocdn.com%2Fvideo%2F2102134133-a70ed0e1ed837789b74d6c6e9e556166d96fcae50ed80e1541c1412dc13e260a-d_1280%3Fregion%3Dus&type=text%2Fhtml&schema=vimeo"]} },
-		{ name: "SoundCloud Widget", page: {"resources":["https://w.soundcloud.com/player/api.js"]} },
-		{ name: "Spreaker", page: {"resources":["https://widget.spreaker.com/player?episode_id=69098857&theme=light&playlist=false&playlist-continuous=false&chapters-image=true&episode_image_position=left&hide-logo=false&hide-likes=false&hide-comments=true&hide-sharing=false&hide-download=false&color=eb144c"]} },
-		{ name: "Infogram", page: {"resources":["https://e.infogram.com/js/dist/embed-loader-min.js"]} },
-		{ name: "Flourish", page: {"resources":["https://public.flourish.studio/resources/embed.js"]} },
-		{ name: "Pinterest Widgets", page: {"resources":["https://assets.pinterest.com/js/pinit_main.js?0.64273504497811"]} },
-		{ name: "Telegram Widgets", page: {"resources":["https://oauth.telegram.org/embed/Bitget3rd_bot?origin=https%3A%2F%2Fwww.bitget.com&return_to=https%3A%2F%2Fwww.bitget.com%2F&size=large&userpic=true&request_access=write"]} },
-		{ name: "Apple Podcasts Embed", page: {"resources":["https://embed.podcasts.apple.com/us/podcast/the-macrumors-show/id1602394741?size=large"]} },
-		{ name: "Altmetric", page: {"resources":["https://embed.altmetric.com/assets/altmetric_badges-cd1c3c29e4c10b069681feca3b330ee975180299de2c8fdb1bc0cf7426385ac6.js"]} },
-		{ name: "Discord Widget", page: {"resources":["https://discord.com/widget?id=1270224963265364008&theme=dark"]} },
-		{ name: "Glide.js", page: {"resources":["https://unpkg.com/@glidejs/glide@3.4.1/dist/glide.min.js"]} },
-		{ name: "GLightbox", page: {"resources":["https://www.ccc.de/stylesheets/glightbox.min.css?v=1782837706"]} },
-		{ name: "Tiny Slider", page: {"resources":["https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/min/tiny-slider.js"]} },
-		{ name: "Keen-Slider", page: {"resources":["https://cdn.jsdelivr.net/npm/keen-slider@latest/keen-slider.min.css"]} },
-		{ name: "Masonry", page: {"resources":["https://c0.wp.com/c/7.2/wp-includes/js/masonry.min.js"]} },
-		{ name: "mmenu.js", page: {"resources":["https://www.babepedia.com/mmenu/mmenu-light.css"]} },
-		{ name: "DataTables", page: {"resources":["https://raptive.com/wp-content/plugins/tablepress-premium/modules/css/build/datatables.buttons.css?ver=3.4.1"]} },
-		{ name: "lightGallery", page: {"resources":["https://cdnjs.cloudflare.com/ajax/libs/lightgallery/1.6.11/css/lightgallery.min.css"]} },
+		{
+			name: "X for Websites",
+			page: { resources: ["https://platform.twitter.com/widgets.js"] },
+		},
+		{
+			name: "Facebook SDK for JavaScript",
+			page: { resources: ["https://connect.facebook.net/en_US/sdk.js"] },
+		},
+		{
+			name: "Kakao SDK for JavaScript",
+			page: {
+				resources: ["https://t1.kakaocdn.net/kakao_js_sdk/v1/kakao.min.js"],
+			},
+		},
+		{
+			name: "TradingView Widgets",
+			page: {
+				resources: [
+					"https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js",
+				],
+			},
+		},
+		{
+			name: "Elfsight",
+			page: { resources: ["https://static.elfsight.com/platform/platform.js"] },
+		},
+		{
+			name: "Juicer",
+			page: {
+				resources: [
+					"https://www.juicer.io/embed-8f95738c9a4e21269343ef007779165ea0a311d1b7d21e622513e89d608bdabe.css",
+				],
+			},
+		},
+		{
+			name: "Curator",
+			page: {
+				resources: [
+					"https://cdn.curator.io/published/2e04f1f4-8a43-461a-815b-5b42e5d919ec.js",
+				],
+			},
+		},
+		{
+			name: "Flockler",
+			page: {
+				resources: ["https://plugins.flockler.com/embed/v3/embed-grid.js"],
+			},
+		},
+		{
+			name: "StorifyMe",
+			page: {
+				resources: [
+					"https://c77.cdn.storifyme.com/static/web-components/storifyme-elements-v2.min.js?v=93d3d30227",
+				],
+			},
+		},
+		{
+			name: "Embedly",
+			page: {
+				resources: [
+					"https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fplayer.vimeo.com%2Fvideo%2F1151074579%3Fapp_id%3D122963&dntp=1&display_name=Vimeo&url=https%3A%2F%2Fvimeo.com%2F1151074579&image=https%3A%2F%2Fi.vimeocdn.com%2Fvideo%2F2102134133-a70ed0e1ed837789b74d6c6e9e556166d96fcae50ed80e1541c1412dc13e260a-d_1280%3Fregion%3Dus&type=text%2Fhtml&schema=vimeo",
+				],
+			},
+		},
+		{
+			name: "SoundCloud Widget",
+			page: { resources: ["https://w.soundcloud.com/player/api.js"] },
+		},
+		{
+			name: "Spreaker",
+			page: {
+				resources: [
+					"https://widget.spreaker.com/player?episode_id=69098857&theme=light&playlist=false&playlist-continuous=false&chapters-image=true&episode_image_position=left&hide-logo=false&hide-likes=false&hide-comments=true&hide-sharing=false&hide-download=false&color=eb144c",
+				],
+			},
+		},
+		{
+			name: "Infogram",
+			page: {
+				resources: ["https://e.infogram.com/js/dist/embed-loader-min.js"],
+			},
+		},
+		{
+			name: "Flourish",
+			page: {
+				resources: ["https://public.flourish.studio/resources/embed.js"],
+			},
+		},
+		{
+			name: "Pinterest Widgets",
+			page: {
+				resources: [
+					"https://assets.pinterest.com/js/pinit_main.js?0.64273504497811",
+				],
+			},
+		},
+		{
+			name: "Telegram Widgets",
+			page: {
+				resources: [
+					"https://oauth.telegram.org/embed/Bitget3rd_bot?origin=https%3A%2F%2Fwww.bitget.com&return_to=https%3A%2F%2Fwww.bitget.com%2F&size=large&userpic=true&request_access=write",
+				],
+			},
+		},
+		{
+			name: "Apple Podcasts Embed",
+			page: {
+				resources: [
+					"https://embed.podcasts.apple.com/us/podcast/the-macrumors-show/id1602394741?size=large",
+				],
+			},
+		},
+		{
+			name: "Altmetric",
+			page: {
+				resources: [
+					"https://embed.altmetric.com/assets/altmetric_badges-cd1c3c29e4c10b069681feca3b330ee975180299de2c8fdb1bc0cf7426385ac6.js",
+				],
+			},
+		},
+		{
+			name: "Discord Widget",
+			page: {
+				resources: [
+					"https://discord.com/widget?id=1270224963265364008&theme=dark",
+				],
+			},
+		},
+		{
+			name: "Glide.js",
+			page: {
+				resources: ["https://unpkg.com/@glidejs/glide@3.4.1/dist/glide.min.js"],
+			},
+		},
+		{
+			name: "GLightbox",
+			page: {
+				resources: [
+					"https://www.ccc.de/stylesheets/glightbox.min.css?v=1782837706",
+				],
+			},
+		},
+		{
+			name: "Tiny Slider",
+			page: {
+				resources: [
+					"https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/min/tiny-slider.js",
+				],
+			},
+		},
+		{
+			name: "Keen-Slider",
+			page: {
+				resources: [
+					"https://cdn.jsdelivr.net/npm/keen-slider@latest/keen-slider.min.css",
+				],
+			},
+		},
+		{
+			name: "Masonry",
+			page: {
+				resources: ["https://c0.wp.com/c/7.2/wp-includes/js/masonry.min.js"],
+			},
+		},
+		{
+			name: "mmenu.js",
+			page: { resources: ["https://www.babepedia.com/mmenu/mmenu-light.css"] },
+		},
+		{
+			name: "DataTables",
+			page: {
+				resources: [
+					"https://raptive.com/wp-content/plugins/tablepress-premium/modules/css/build/datatables.buttons.css?ver=3.4.1",
+				],
+			},
+		},
+		{
+			name: "lightGallery",
+			page: {
+				resources: [
+					"https://cdnjs.cloudflare.com/ajax/libs/lightgallery/1.6.11/css/lightgallery.min.css",
+				],
+			},
+		},
 	]);
 });
 
 test("Instagram Embed, also from the name its script sets", () => {
 	finds([
-		{ name: "Instagram Embed", page: { js: { "instgrm.Embeds.process": true } } },
+		{
+			name: "Instagram Embed",
+			page: { js: { "instgrm.Embeds.process": true } },
+		},
 	]);
 });
 

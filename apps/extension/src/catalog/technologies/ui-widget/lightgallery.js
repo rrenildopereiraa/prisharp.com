@@ -5,7 +5,10 @@ export default {
 	npm: "lightgallery",
 	category: "UI widget",
 	signals: [
-		{ resource: /\/lightgallery(?:\.js)?(?:@[\d.]+)?\/|\/lightgallery(?:\.min)?\.(?:js|css)/ },
+		{
+			resource:
+				/\/lightgallery(?:\.js)?(?:@[\d.]+)?\/|\/lightgallery(?:\.min)?\.(?:js|css)/,
+		},
 		{ js: "lightGallery" },
 	],
 };

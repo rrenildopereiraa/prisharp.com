@@ -1088,7 +1088,9 @@ export const technologies = [
 		website: "https://brightspot.com",
 		category: "CMS",
 		signals: [
-			{ resource: /\/\/[\w.-]*brightspot(?:cdn)?\.[\w.-]+\/(?:dims\d|resource)\// },
+			{
+				resource: /\/\/[\w.-]*brightspot(?:cdn)?\.[\w.-]+\/(?:dims\d|resource)\//,
+			},
 		],
 	},
 	{
@@ -1096,19 +1098,14 @@ export const technologies = [
 		name: "Quintype",
 		website: "https://www.quintype.com",
 		category: "CMS",
-		signals: [
-			{ resource: /\/\/(?:fea|media|images|gumlet)\.assettype\.com\// },
-		],
+		signals: [{ resource: /\/\/(?:fea|media|images|gumlet)\.assettype\.com\// }],
 	},
 	{
 		id: "datalife-engine",
 		name: "DataLife Engine",
 		website: "https://dle-news.ru",
 		category: "CMS",
-		signals: [
-			{ js: "dle_login_hash" },
-			{ js: "dle_skin" },
-		],
+		signals: [{ js: "dle_login_hash" }, { js: "dle_skin" }],
 	},
 	// E-commerce
 	{
@@ -1427,7 +1424,10 @@ export const technologies = [
 		category: "WordPress plugin",
 		// its social feed plugins for Instagram, Facebook, X, YouTube and TikTok
 		signals: [
-			{ resource: /\/wp-content\/plugins\/(?:instagram-feed|custom-facebook-feed|custom-twitter-feeds|feeds-for-youtube|feeds-for-tiktok)(?:-pro)?\// },
+			{
+				resource:
+					/\/wp-content\/plugins\/(?:instagram-feed|custom-facebook-feed|custom-twitter-feeds|feeds-for-youtube|feeds-for-tiktok)(?:-pro)?\//,
+			},
 		],
 	},
 	{
@@ -1435,18 +1435,14 @@ export const technologies = [
 		name: "Sassy Social Share",
 		website: "https://wordpress.org/plugins/sassy-social-share/",
 		category: "WordPress plugin",
-		signals: [
-			{ resource: /\/plugins\/sassy-social-share\// },
-		],
+		signals: [{ resource: /\/plugins\/sassy-social-share\// }],
 	},
 	{
 		id: "elasticpress",
 		name: "ElasticPress",
 		website: "https://www.elasticpress.io",
 		category: "WordPress plugin",
-		signals: [
-			{ resource: /\/(?:_composer_)?elasticpress\/dist\// },
-		],
+		signals: [{ resource: /\/(?:_composer_)?elasticpress\/dist\// }],
 	},
 	{
 		id: "searchwp",
@@ -1463,9 +1459,7 @@ export const technologies = [
 		name: "Ivory Search",
 		website: "https://ivorysearch.com",
 		category: "WordPress plugin",
-		signals: [
-			{ resource: /\/plugins\/add-search-to-menu\// },
-		],
+		signals: [{ resource: /\/plugins\/add-search-to-menu\// }],
 	},
 	// AI builder
 	{
@@ -2957,7 +2951,10 @@ export const technologies = [
 		icon: "meta",
 		// the SDK that draws Like buttons, comments and embedded posts, and runs Facebook Login
 		signals: [
-			{ resource: /\/\/connect\.facebook\.net\/[a-z]{2}_[A-Z]{2}\/(?:sdk|all)(?:\/debug)?\.js/ },
+			{
+				resource:
+					/\/\/connect\.facebook\.net\/[a-z]{2}_[A-Z]{2}\/(?:sdk|all)(?:\/debug)?\.js/,
+			},
 			{ js: "FB.XFBML" },
 		],
 	},
@@ -2968,7 +2965,10 @@ export const technologies = [
 		category: "UI widget",
 		// for Kakao Login and sharing to KakaoTalk
 		signals: [
-			{ resource: /\/\/(?:t1\.kakaocdn\.net\/kakao_js_sdk|developers\.kakao\.com\/sdk\/js)\// },
+			{
+				resource:
+					/\/\/(?:t1\.kakaocdn\.net\/kakao_js_sdk|developers\.kakao\.com\/sdk\/js)\//,
+			},
 			{ js: "Kakao.VERSION" },
 		],
 	},
@@ -2978,7 +2978,10 @@ export const technologies = [
 		website: "https://www.tradingview.com/widget/",
 		category: "UI widget",
 		signals: [
-			{ resource: /\/\/s3\.tradingview\.com\/(?:external-embedding\/embed-widget-|tv\.js)|\/\/www\.tradingview-widget\.com\/embed-widget\// },
+			{
+				resource:
+					/\/\/s3\.tradingview\.com\/(?:external-embedding\/embed-widget-|tv\.js)|\/\/www\.tradingview-widget\.com\/embed-widget\//,
+			},
 		],
 	},
 	{
@@ -2987,7 +2990,10 @@ export const technologies = [
 		website: "https://elfsight.com",
 		category: "UI widget",
 		signals: [
-			{ resource: /\/\/(?:static|apps)\.elfsight\.com\/(?:platform|p)\/platform\.js/ },
+			{
+				resource:
+					/\/\/(?:static|apps)\.elfsight\.com\/(?:platform|p)\/platform\.js/,
+			},
 			{ js: "eapps.platform" },
 		],
 	},
@@ -2996,9 +3002,7 @@ export const technologies = [
 		name: "Juicer",
 		website: "https://www.juicer.io",
 		category: "UI widget",
-		signals: [
-			{ resource: /\/\/(?:assets|www)\.juicer\.io\/embed/ },
-		],
+		signals: [{ resource: /\/\/(?:assets|www)\.juicer\.io\/embed/ }],
 	},
 	{
 		id: "curator",
@@ -3015,27 +3019,21 @@ export const technologies = [
 		name: "Flockler",
 		website: "https://flockler.com",
 		category: "UI widget",
-		signals: [
-			{ resource: /\/\/plugins\.flockler\.com\/embed\// },
-		],
+		signals: [{ resource: /\/\/plugins\.flockler\.com\/embed\// }],
 	},
 	{
 		id: "storifyme",
 		name: "StorifyMe",
 		website: "https://www.storifyme.com",
 		category: "UI widget",
-		signals: [
-			{ resource: /\/\/(?:c\d+\.)?cdn\.storifyme\.(?:com|xyz)\// },
-		],
+		signals: [{ resource: /\/\/(?:c\d+\.)?cdn\.storifyme\.(?:com|xyz)\// }],
 	},
 	{
 		id: "embedly",
 		name: "Embedly",
 		website: "https://embed.ly",
 		category: "UI widget",
-		signals: [
-			{ resource: /\/\/cdn\.(?:embedly\.com\/widgets\/|embed\.ly\/)/ },
-		],
+		signals: [{ resource: /\/\/cdn\.(?:embedly\.com\/widgets\/|embed\.ly\/)/ }],
 	},
 	{
 		id: "soundcloud-widget",
@@ -3053,32 +3051,27 @@ export const technologies = [
 		website: "https://www.spreaker.com",
 		category: "UI widget",
 		// its podcast player
-		signals: [
-			{ resource: /\/\/widget\.spreaker\.com\// },
-		],
+		signals: [{ resource: /\/\/widget\.spreaker\.com\// }],
 	},
 	{
 		id: "infogram",
 		name: "Infogram",
 		website: "https://infogram.com",
 		category: "UI widget",
-		signals: [
-			{ resource: /\/\/e\.infogram\.com\// },
-		],
+		signals: [{ resource: /\/\/e\.infogram\.com\// }],
 	},
 	{
 		id: "flourish",
 		name: "Flourish",
 		website: "https://flourish.studio",
 		category: "UI widget",
-		signals: [
-			{ resource: /\/\/(?:public\.flourish\.studio|flo\.uri\.sh)\// },
-		],
+		signals: [{ resource: /\/\/(?:public\.flourish\.studio|flo\.uri\.sh)\// }],
 	},
 	{
 		id: "pinterest-widgets",
 		name: "Pinterest Widgets",
-		website: "https://developers.pinterest.com/docs/web-features/add-ons-overview/",
+		website:
+			"https://developers.pinterest.com/docs/web-features/add-ons-overview/",
 		category: "UI widget",
 		icon: "pinterest",
 		// the Save button and embedded pins and boards
@@ -3093,7 +3086,10 @@ export const technologies = [
 		website: "https://core.telegram.org/widgets",
 		category: "UI widget",
 		signals: [
-			{ resource: /\/\/telegram\.org\/js\/telegram-widget\.js|\/\/oauth\.telegram\.org\/embed\// },
+			{
+				resource:
+					/\/\/telegram\.org\/js\/telegram-widget\.js|\/\/oauth\.telegram\.org\/embed\//,
+			},
 			{ js: "Telegram.getWidgetInfo" },
 		],
 	},
@@ -3103,9 +3099,7 @@ export const technologies = [
 		website: "https://podcasters.apple.com",
 		category: "UI widget",
 		icon: "apple",
-		signals: [
-			{ resource: /\/\/embed\.podcasts\.apple\.com\// },
-		],
+		signals: [{ resource: /\/\/embed\.podcasts\.apple\.com\// }],
 	},
 	{
 		id: "altmetric",
@@ -3123,9 +3117,7 @@ export const technologies = [
 		name: "Discord Widget",
 		website: "https://docs.discord.com/developers/resources/guild",
 		category: "UI widget",
-		signals: [
-			{ resource: /\/\/discord(?:app)?\.com\/widget\?id=\d+/ },
-		],
+		signals: [{ resource: /\/\/discord(?:app)?\.com\/widget\?id=\d+/ }],
 	},
 	{
 		id: "glide",
@@ -3176,9 +3168,7 @@ export const technologies = [
 		npm: "masonry-layout",
 		category: "UI widget",
 		// only its file: Isotope carries a copy of Masonry and sets the same name
-		signals: [
-			{ resource: /\/masonry(?:\.pkgd)?(?:\.min)?\.js/ },
-		],
+		signals: [{ resource: /\/masonry(?:\.pkgd)?(?:\.min)?\.js/ }],
 	},
 	{
 		id: "mmenu",
@@ -3187,7 +3177,10 @@ export const technologies = [
 		npm: "mmenu-js",
 		category: "UI widget",
 		signals: [
-			{ resource: /\/(?:jquery\.)?mmenu(?:-light|dom_\w+|\.all)?(?:\.min)?\.(?:js|css)/ },
+			{
+				resource:
+					/\/(?:jquery\.)?mmenu(?:-light|dom_\w+|\.all)?(?:\.min)?\.(?:js|css)/,
+			},
 			{ js: "Mmenu" },
 		],
 	},
@@ -3198,7 +3191,10 @@ export const technologies = [
 		npm: "datatables.net",
 		category: "UI widget",
 		signals: [
-			{ resource: /\/\/cdn\.datatables\.net\/|\/(?:jquery\.)?datatables(?:\.\w+)?(?:\.min)?\.(?:js|css)/i },
+			{
+				resource:
+					/\/\/cdn\.datatables\.net\/|\/(?:jquery\.)?datatables(?:\.\w+)?(?:\.min)?\.(?:js|css)/i,
+			},
 			{ js: "DataTable.ext" },
 		],
 	},
@@ -3209,7 +3205,10 @@ export const technologies = [
 		npm: "lightgallery",
 		category: "UI widget",
 		signals: [
-			{ resource: /\/lightgallery(?:\.js)?(?:@[\d.]+)?\/|\/lightgallery(?:\.min)?\.(?:js|css)/ },
+			{
+				resource:
+					/\/lightgallery(?:\.js)?(?:@[\d.]+)?\/|\/lightgallery(?:\.min)?\.(?:js|css)/,
+			},
 			{ js: "lightGallery" },
 		],
 	},
@@ -6396,7 +6395,9 @@ export const technologies = [
 		category: "Analytics",
 		// it posts a publisher's articles to social media and measures them
 		signals: [
-			{ resource: /\/\/tru\.am\/scripts\/|\/\/static\.trueanthem\.com\/scripts\// },
+			{
+				resource: /\/\/tru\.am\/scripts\/|\/\/static\.trueanthem\.com\/scripts\//,
+			},
 		],
 	},
 	// A/B testing
@@ -8630,7 +8631,10 @@ export const technologies = [
 		website: "https://www.evolok.com",
 		category: "Paywall",
 		signals: [
-			{ resource: /\/\/[\w.-]+\.evolok\.net\/|\/evolok-notice\.js|\/evolok\/ev-em/ },
+			{
+				resource:
+					/\/\/[\w.-]+\.evolok\.net\/|\/evolok-notice\.js|\/evolok\/ev-em/,
+			},
 		],
 	},
 	// Search engine
@@ -8834,7 +8838,9 @@ export const technologies = [
 		website: "https://www.addsearch.com",
 		category: "Search engine",
 		signals: [
-			{ resource: /\/\/addsearch\.com\/js\/|\/addsearch-(?:search-ui|js-client)@/ },
+			{
+				resource: /\/\/addsearch\.com\/js\/|\/addsearch-(?:search-ui|js-client)@/,
+			},
 			{ js: "AddSearchClient" },
 		],
 	},
@@ -8845,7 +8851,10 @@ export const technologies = [
 		npm: "pagefind",
 		category: "Search engine",
 		signals: [
-			{ resource: /\/pagefind\/pagefind(?:-ui|-component-ui|-modular-ui)?\.(?:js|css)/ },
+			{
+				resource:
+					/\/pagefind\/pagefind(?:-ui|-component-ui|-modular-ui)?\.(?:js|css)/,
+			},
 		],
 	},
 	{
@@ -8853,9 +8862,7 @@ export const technologies = [
 		name: "SearchStax",
 		website: "https://www.searchstax.com",
 		category: "Search engine",
-		signals: [
-			{ resource: /\/\/static\.searchstax\.com\// },
-		],
+		signals: [{ resource: /\/\/static\.searchstax\.com\// }],
 	},
 	{
 		id: "mars-flag",
@@ -8872,9 +8879,7 @@ export const technologies = [
 		website: "https://miso.ai",
 		category: "Search engine",
 		// Miso Answers, its search and answers for publishers
-		signals: [
-			{ resource: /\/\/distribution-cdn\.askmiso\.com\// },
-		],
+		signals: [{ resource: /\/\/distribution-cdn\.askmiso\.com\// }],
 	},
 	{
 		id: "searchgov",
@@ -8892,6 +8897,7 @@ export const technologies = [
 		name: "Bloomreach Discovery",
 		website: "https://www.bloomreach.com",
 		category: "Search engine",
+		icon: "bloomreach",
 		// its pixel, which feeds what shoppers do back to its search
 		signals: [
 			{ resource: /\/\/cdns?\.(?:brcdn|brsrvr)\.com\/v1\/br-trk-\d+\.js/ },
@@ -9080,7 +9086,10 @@ export const technologies = [
 		category: "Video player",
 		// WordPress ships it for its audio and video players
 		signals: [
-			{ resource: /\/mediaelement(?:-and-player|player(?:-legacy)?)(?:\.min)?\.(?:js|css)/ },
+			{
+				resource:
+					/\/mediaelement(?:-and-player|player(?:-legacy)?)(?:\.min)?\.(?:js|css)/,
+			},
 			{ js: "mejs.version" },
 		],
 	},
@@ -9090,7 +9099,9 @@ export const technologies = [
 		website: "https://corp.kaltura.com",
 		category: "Video player",
 		signals: [
-			{ resource: /\/\/(?:cdnapisec|cdnapi|cdnsecakmi|cdnbakmi)\.kaltura\.com\// },
+			{
+				resource: /\/\/(?:cdnapisec|cdnapi|cdnsecakmi|cdnbakmi)\.kaltura\.com\//,
+			},
 			{ js: "kWidget.embed" },
 			{ js: "KalturaPlayer.KalturaPlayer" },
 		],
@@ -9100,9 +9111,7 @@ export const technologies = [
 		name: "glomex",
 		website: "https://www.glomex.com",
 		category: "Video player",
-		signals: [
-			{ resource: /\/\/player\.glomex\.com\// },
-		],
+		signals: [{ resource: /\/\/player\.glomex\.com\// }],
 	},
 	{
 		id: "digiteka",
@@ -9111,7 +9120,10 @@ export const technologies = [
 		category: "Video player",
 		// its player, still served from Ultimedia, its former name
 		signals: [
-			{ resource: /\/\/www\.ultimedia\.com\/(?:js|widgets|deliver)\/|\/\/videofeed\.digiteka\.com\// },
+			{
+				resource:
+					/\/\/www\.ultimedia\.com\/(?:js|widgets|deliver)\/|\/\/videofeed\.digiteka\.com\//,
+			},
 		],
 	},
 	{
@@ -9163,18 +9175,14 @@ export const technologies = [
 		website: "https://supernext.com",
 		category: "Video player",
 		// once GreenVideo, whose address its player keeps
-		signals: [
-			{ resource: /\/\/cdn\.greenvideo\.io\// },
-		],
+		signals: [{ resource: /\/\/cdn\.greenvideo\.io\// }],
 	},
 	{
 		id: "caast",
 		name: "Caast",
 		website: "https://caast.tv",
 		category: "Video player",
-		signals: [
-			{ resource: /\/\/cdn\.caast\.tv\// },
-		],
+		signals: [{ resource: /\/\/cdn\.caast\.tv\// }],
 	},
 	// Maps
 	{

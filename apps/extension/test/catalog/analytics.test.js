@@ -1223,6 +1223,9 @@ test("new signals for analytics already in the catalog, from the crawl of the to
 
 test("True Anthem from the crawl of the top 10,000 sites, from what one of them left", () => {
 	finds([
-		{ name: "True Anthem", page: {"resources":["https://tru.am/scripts/ta-pagesocial-sdk.js"]} },
+		{
+			name: "True Anthem",
+			page: { resources: ["https://tru.am/scripts/ta-pagesocial-sdk.js"] },
+		},
 	]);
 });

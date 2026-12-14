@@ -4,6 +4,8 @@ export default {
 	website: "https://brightspot.com",
 	category: "CMS",
 	signals: [
-		{ resource: /\/\/[\w.-]*brightspot(?:cdn)?\.[\w.-]+\/(?:dims\d|resource)\// },
+		{
+			resource: /\/\/[\w.-]*brightspot(?:cdn)?\.[\w.-]+\/(?:dims\d|resource)\//,
+		},
 	],
 };

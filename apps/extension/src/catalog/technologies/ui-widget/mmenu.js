@@ -5,7 +5,10 @@ export default {
 	npm: "mmenu-js",
 	category: "UI widget",
 	signals: [
-		{ resource: /\/(?:jquery\.)?mmenu(?:-light|dom_\w+|\.all)?(?:\.min)?\.(?:js|css)/ },
+		{
+			resource:
+				/\/(?:jquery\.)?mmenu(?:-light|dom_\w+|\.all)?(?:\.min)?\.(?:js|css)/,
+		},
 		{ js: "Mmenu" },
 	],
 };

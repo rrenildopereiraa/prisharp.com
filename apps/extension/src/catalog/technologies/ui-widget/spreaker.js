@@ -4,7 +4,5 @@ export default {
 	website: "https://www.spreaker.com",
 	category: "UI widget",
 	// its podcast player
-	signals: [
-		{ resource: /\/\/widget\.spreaker\.com\// },
-	],
+	signals: [{ resource: /\/\/widget\.spreaker\.com\// }],
 };

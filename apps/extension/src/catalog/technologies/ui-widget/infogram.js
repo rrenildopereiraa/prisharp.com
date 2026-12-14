@@ -3,7 +3,5 @@ export default {
 	name: "Infogram",
 	website: "https://infogram.com",
 	category: "UI widget",
-	signals: [
-		{ resource: /\/\/e\.infogram\.com\// },
-	],
+	signals: [{ resource: /\/\/e\.infogram\.com\// }],
 };
