@@ -8,5 +8,7 @@ export default {
 	signals: [
 		{ resource: /\/\/static\.ads-twitter\.com\/uwt\.js/ },
 		{ js: "twq.queue" },
+		// its older conversion tag
+		{ resource: /\/\/platform\.twitter\.com\/oct\.js/ },
 	],
 };

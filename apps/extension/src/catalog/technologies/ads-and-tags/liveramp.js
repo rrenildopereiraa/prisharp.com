@@ -10,5 +10,10 @@ export default {
 				/\/\/(?:launchpad|ats)-wrapper\.privacymanager\.io\/(?:ats-modules\/)?[\w-]+\/(?:launchpad-liveramp|ats)\.js/,
 		},
 		{ resource: /\/\/ats\.rlcdn\.com\/ats\.js/ },
+		{
+			resource:
+				/\/\/launchpad\.privacymanager\.io\/latest\/launchpad\.bundle\.js/,
+		},
+		{ js: "ats.retrieveEnvelope" },
 	],
 };

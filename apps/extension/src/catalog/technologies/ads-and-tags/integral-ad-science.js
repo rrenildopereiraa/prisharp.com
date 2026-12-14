@@ -4,7 +4,7 @@ export default {
 	website: "https://integralads.com",
 	category: "Ads & tags",
 	signals: [
-		{ resource: /\/\/static\.adsafeprotected\.com\/iasPET\.\d+\.js/ },
+		{ resource: /\/\/(?:static|cdn)\.adsafeprotected\.com\/iasPET\.\d+\.js/ },
 		{ js: "__iasPET.queue" },
 	],
 };

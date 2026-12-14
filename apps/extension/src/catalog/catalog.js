@@ -6392,6 +6392,7 @@ export const technologies = [
 			{ resource: /c\.amazon-adsystem\.com\// },
 			// the tag of its Publisher Services
 			{ js: "apstag.fetchBids" },
+			{ resource: /\/\/client\.aps\.amazon-adsystem\.com\/publisher\.js/ },
 		],
 	},
 	{
@@ -6583,6 +6584,8 @@ export const technologies = [
 		signals: [
 			{ resource: /\/\/static\.ads-twitter\.com\/uwt\.js/ },
 			{ js: "twq.queue" },
+			// its older conversion tag
+			{ resource: /\/\/platform\.twitter\.com\/oct\.js/ },
 		],
 	},
 	{
@@ -6646,7 +6649,7 @@ export const technologies = [
 		website: "https://integralads.com",
 		category: "Ads & tags",
 		signals: [
-			{ resource: /\/\/static\.adsafeprotected\.com\/iasPET\.\d+\.js/ },
+			{ resource: /\/\/(?:static|cdn)\.adsafeprotected\.com\/iasPET\.\d+\.js/ },
 			{ js: "__iasPET.queue" },
 		],
 	},
@@ -6658,7 +6661,7 @@ export const technologies = [
 		signals: [
 			{
 				resource:
-					/\/\/cdn\.confiant-integrations\.net\/[\w-]+\/[\w-]+\/config\.js/,
+					/\/\/cdn\.confiant-integrations\.net\/[\w-]+\/[\w-]+\/(?:config|wrap)\.js/,
 			},
 		],
 	},
@@ -6674,6 +6677,11 @@ export const technologies = [
 					/\/\/(?:launchpad|ats)-wrapper\.privacymanager\.io\/(?:ats-modules\/)?[\w-]+\/(?:launchpad-liveramp|ats)\.js/,
 			},
 			{ resource: /\/\/ats\.rlcdn\.com\/ats\.js/ },
+			{
+				resource:
+					/\/\/launchpad\.privacymanager\.io\/latest\/launchpad\.bundle\.js/,
+			},
+			{ js: "ats.retrieveEnvelope" },
 		],
 	},
 	{
@@ -6956,6 +6964,7 @@ export const technologies = [
 				resource:
 					/\/\/a\.(?:magsrv|pemsrv)\.com\/(?:ad-provider|popunder\d*)\.js/,
 			},
+			{ js: "ExoLoader.serve" },
 		],
 	},
 	{
@@ -7091,7 +7100,11 @@ export const technologies = [
 		website: "https://www.playwire.com",
 		category: "Ads & tags",
 		// the settings it loads for a site's ads
-		signals: [{ resource: /\/\/config\.playwire\.com\/\d+\/v\d+\/websites\// }],
+		signals: [
+			{ resource: /\/\/config\.playwire\.com\/\d+\/v\d+\/websites\// },
+			// RAMP, its ad script, from the address of Intergient, its old name
+			{ resource: /\/\/cdn\.intergient\.com\/\d+\/\d+\/ramp\.js/ },
+		],
 	},
 	{
 		id: "skai",
@@ -7115,7 +7128,7 @@ export const technologies = [
 		signals: [
 			{
 				resource:
-					/\/\/event\.ay\.delivery\/|\/\/\w+\.ay\.delivery\/(?:floorPrice|viewability)\//,
+					/\/\/event\.ay\.delivery\/|\/\/\w+\.ay\.delivery\/(?:floorPrice|viewability)\/|\/\/\w+\.ay\.delivery\/client-v\d+\.js/,
 			},
 		],
 	},
@@ -7276,6 +7289,677 @@ export const technologies = [
 		category: "Ads & tags",
 		signals: [{ resource: /\/\/[\w-]+\.i-mobile\.co\.jp\// }],
 	},
+	{
+		id: "id5",
+		name: "ID5",
+		website: "https://id5.io",
+		category: "Ads & tags",
+		// its ID library, from its own CDN or as Google Ad Manager's secure signal
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.(?:id5-sync\.com|delivrfy\.cloud)\/api\/[\d.]+\/(?:id5-api|id5PrebidModule|esp)\.js/,
+			},
+			{ js: "ID5.version" },
+		],
+	},
+	{
+		id: "yahoo-connectid",
+		name: "Yahoo ConnectID",
+		website: "https://www.advertising.yahooinc.com",
+		category: "Ads & tags",
+		icon: "yahoo-ads",
+		signals: [
+			{
+				resource: /\/\/connectid\.analytics\.yahoo\.com\/connectId(?:-gpt)?\.js/,
+			},
+			{ js: "connectId.getIds" },
+		],
+	},
+	{
+		id: "liveintent",
+		name: "LiveIntent",
+		website: "https://www.liveintent.com",
+		category: "Ads & tags",
+		// LiveConnect, its ID tag
+		signals: [
+			{ resource: /\/\/[bd]-code\.liadm\.com\// },
+			{ js: "liQ_instances" },
+		],
+	},
+	{
+		id: "uid2",
+		name: "Unified ID 2.0",
+		website: "https://unifiedid.com",
+		category: "Ads & tags",
+		signals: [{ js: "__uid2.callbacks" }],
+	},
+	{
+		id: "euid",
+		name: "European Unified ID",
+		website: "https://euid.eu",
+		category: "Ads & tags",
+		signals: [{ js: "__euid.callbacks" }],
+	},
+	{
+		id: "optable",
+		name: "Optable",
+		website: "https://www.optable.co",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/[\w-]+\.solutions\.cdn\.optable\.co\/public-assets\// },
+			{ js: "optable.cmd" },
+		],
+	},
+	{
+		id: "audigent",
+		name: "Audigent",
+		website: "https://audigent.com",
+		category: "Ads & tags",
+		// Hadron, its ID, and the audiences it sends to the page
+		signals: [
+			{ resource: /\/\/cdn\.hadronid\.net\/hadron\.js/ },
+			{ resource: /\/\/[ap]\w*\.ad\.gt\/api\/v1\// },
+			{ js: "hadron.js_version" },
+		],
+	},
+	{
+		id: "bombora",
+		name: "Bombora",
+		website: "https://bombora.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/ml314\.com\/tag\.aspx/ }],
+	},
+	{
+		id: "intimate-merger",
+		name: "Intimate Merger",
+		website: "https://corp.intimatemerger.com",
+		category: "Ads & tags",
+		// its IM-DMP and IM-UID tags
+		signals: [{ resource: /\/\/dmp\.im-apps\.net\/(?:sdk|scripts|js)\// }],
+	},
+	{
+		id: "anonymised",
+		name: "Anonymised",
+		website: "https://www.anonymised.io",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/static\.anonymised\.io\/light\// }],
+	},
+	{
+		id: "epsilon",
+		name: "Epsilon",
+		website: "https://www.epsilon.com/us",
+		category: "Ads & tags",
+		// its Publisher Common ID and CORE ID scripts, from Conversant's old address
+		signals: [
+			{
+				resource:
+					/\/\/secure\.cdn\.fastclick\.net\/js\/(?:pubcid|cnvr-coreid|cnvr-launcher)\//,
+			},
+		],
+	},
+	{
+		id: "novatiq",
+		name: "Novatiq",
+		website: "https://www.novatiq.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.fusion-platform\.com\/static\/js\/novatiq/ }],
+	},
+	{
+		id: "tapad",
+		name: "Tapad",
+		website: "https://tapad.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/tag\.tapad\.com\/accounts\/\d+\/tags\// }],
+	},
+	{
+		id: "fullcontact",
+		name: "FullContact",
+		website: "https://www.fullcontact.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/tags\.fullcontact\.com\/anon\/fullcontact\.js/ }],
+	},
+	{
+		id: "kickfire",
+		name: "KickFire",
+		website: "https://www.kickfire.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/twin-iq\.kickfire\.com\/twin\.js/ }],
+	},
+	{
+		id: "yandex-advertising-network",
+		name: "Yandex Advertising Network",
+		website: "https://yandex.com/adv",
+		category: "Ads & tags",
+		icon: "yandex-metrica",
+		signals: [
+			{ resource: /\/\/yandex\.ru\/ads\/system\/(?:context|header-bidding)\.js/ },
+			{ js: "Ya.Context" },
+		],
+	},
+	{
+		id: "xandr",
+		name: "Xandr",
+		website: "https://learn.microsoft.com/en-us/xandr/",
+		category: "Ads & tags",
+		// its seller tag, AST, and its universal pixel
+		signals: [
+			{
+				resource: /\/\/(?:acdn\.adnxs\.com|adsdk\.microsoft\.com)\/ast\/ast\.js/,
+			},
+			{ resource: /\/\/acdn\.adnxs\.com\/dmp\/up\/pixie\.js/ },
+			{ js: "apntag.anq" },
+		],
+	},
+	{
+		id: "equativ",
+		name: "Equativ",
+		website: "https://www.equativ.com",
+		category: "Ads & tags",
+		// once Smart AdServer, whose name its tag still sets
+		signals: [
+			{
+				resource:
+					/\/\/ced(?:-ns)?\.sascdn\.com\/(?:tag\/\d+|diff\/js)\/smart\.js/,
+			},
+			{ js: "SmartAdServer" },
+		],
+	},
+	{
+		id: "rtb-house",
+		name: "RTB House",
+		website: "https://www.rtbhouse.com",
+		category: "Ads & tags",
+		signals: [
+			// the tag an advertiser puts on its site
+			{ resource: /\/\/tags\.creativecdn\.com\/\w+\.js/ },
+			{ js: "rtbhEvents" },
+			// the ids it shares through Google Ad Manager when a site turns that on
+			{
+				resource:
+					/\/\/[\w-]+\.creativecdn\.com\/encrypted-signals\/encrypted-tag-g\.js/,
+			},
+		],
+	},
+	{
+		id: "teads",
+		name: "Teads",
+		website: "https://www.teads.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/a\.teads\.tv\/(?:page\/\d+\/tag|analytics\/tag\.js)/ },
+			{ resource: /\/\/p\.teads\.tv\/teads-fellow\.js/ },
+			{ js: "teads.pubsub" },
+		],
+	},
+	{
+		id: "geniee",
+		name: "Geniee",
+		website: "https://geniee.co.jp",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/cpt\.geniee\.jp\/hb\// },
+			{ js: "gnshbrequest.adSlotService" },
+		],
+	},
+	{
+		id: "fluct",
+		name: "fluct",
+		website: "https://corp.fluct.jp",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/(?:cdn\.sx|pdn)\.adingo\.jp\// }],
+	},
+	{
+		id: "adpushup",
+		name: "AdPushup",
+		website: "https://www.adpushup.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/cdn\.adpushup\.com\/\d+\/adpushup\.js/ },
+			{ js: "adpushup.que" },
+		],
+	},
+	{
+		id: "nitro",
+		name: "Nitro",
+		website: "https://nitropay.com",
+		category: "Ads & tags",
+		// once NitroPay, whose name its tag still uses
+		signals: [
+			{ resource: /\/\/s\.nitropay\.com\/ads-\d+\.js/ },
+			{ js: "nitroAds.createAd" },
+		],
+	},
+	{
+		id: "aditude",
+		name: "Aditude",
+		website: "https://www.aditude.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/(?:edge|raven-static)\.aditude\.io\// },
+			{ js: "tude.refreshAdsViaDivMappings" },
+		],
+	},
+	{
+		id: "snigel",
+		name: "Snigel",
+		website: "https://snigel.com",
+		category: "Ads & tags",
+		// AdEngine, its ad script
+		signals: [{ resource: /\/\/cdn\.snigelweb\.com\/adengine\// }],
+	},
+	{
+		id: "adform",
+		name: "Adform",
+		website: "https://site.adform.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/[\w.]*adform\.net\/banners\/scripts\/st\/trackpoint/ },
+			{ js: "_adftrack" },
+		],
+	},
+	{
+		id: "pubmatic",
+		name: "PubMatic",
+		website: "https://pubmatic.com",
+		category: "Ads & tags",
+		signals: [
+			// OpenWrap, its header bidding wrapper, as a site loads it
+			{
+				resource: /\/\/ads\.pubmatic\.com\/AdServer\/js\/pwt\/\d+\/\d+\/pwt\.js/,
+			},
+			{ js: "PWT.versionDetails" },
+			// the ids it shares through Google Ad Manager when a site turns that on
+			{ resource: /\/\/ads\.pubmatic\.com\/AdServer\/js\/google-esp\.js/ },
+		],
+	},
+	{
+		id: "adagio",
+		name: "Adagio",
+		website: "https://adagio.io",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/script\.4dex\.io\/a\/[\w.]+\/adagio\.js/ }],
+	},
+	{
+		id: "google-ima",
+		name: "Google Interactive Media Ads",
+		website: "https://developers.google.com/interactive-media-ads",
+		category: "Ads & tags",
+		icon: "google",
+		// the IMA SDK, for ads in a video player
+		signals: [
+			{
+				resource: /\/\/imasdk\.googleapis\.com\/js\/sdkloader\/ima3(?:_dai)?\.js/,
+			},
+		],
+	},
+	{
+		id: "hubspot-ads",
+		name: "HubSpot Ads",
+		website: "https://www.hubspot.com/products/marketing/ads",
+		category: "Ads & tags",
+		icon: "hubspot",
+		// the pixels of the ad accounts a site has linked to HubSpot
+		signals: [{ resource: /\/\/js\.hsadspixel\.net\/pixels\.js/ }],
+	},
+	{
+		id: "aniview",
+		name: "Aniview",
+		website: "https://aniview.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/(?:player|play)\.aniview\.com\/script\// },
+			{ js: "aniview.storage" },
+		],
+	},
+	{
+		id: "exco",
+		name: "EX.CO",
+		website: "https://ex.co",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/player\.ex\.co\// }, { js: "ExCoPlayer" }],
+	},
+	{
+		id: "yieldlove",
+		name: "Yieldlove",
+		website: "https://www.yieldlove.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/cdn-a\.yieldlove\.com\// },
+			{ js: "yieldlove_cmd" },
+		],
+	},
+	{
+		id: "publift",
+		name: "Publift",
+		website: "https://www.publift.com",
+		category: "Ads & tags",
+		// Fuse, its ad platform
+		signals: [
+			{ resource: /\/\/cdn\.fuseplatform\.net\// },
+			{ js: "fusetag.que" },
+		],
+	},
+	{
+		id: "admicro",
+		name: "Admicro",
+		website: "https://admicro.vn",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/[\w.]*admicro\.vn\/(?:cms|core)\// },
+			{ js: "admicroAD.unit" },
+		],
+	},
+	{
+		id: "adcash",
+		name: "Adcash",
+		website: "https://adcash.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/acscdn\.com\/script\// },
+			{ js: "aclib.isSandboxed" },
+		],
+	},
+	{
+		id: "adriver",
+		name: "AdRiver",
+		website: "https://www.adriver.ru",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/content\.adriver\.ru\// }],
+	},
+	{
+		id: "adrecover",
+		name: "AdRecover",
+		website: "https://www.adrecover.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/delivery\.adrecover\.com\// }],
+	},
+	{
+		id: "trafficjunky",
+		name: "TrafficJunky",
+		website: "https://www.trafficjunky.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/static\.trafficjunky\.com\/invocation\// }],
+	},
+	{
+		id: "performax",
+		name: "Performax",
+		website: "https://www.performax.cz",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.performax\.cz\/px2\// }],
+	},
+	{
+		id: "adman",
+		name: "ADMAN",
+		website: "https://adman.gr",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/static\.adman\.gr\/adman\.js/ },
+			{ js: "Adman.html5API" },
+		],
+	},
+	{
+		id: "membrana-media",
+		name: "Membrana Media",
+		website: "https://membrana.media",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.membrana\.media\// }],
+	},
+	{
+		id: "viously",
+		name: "Viously",
+		website: "https://www.viously.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/cdn\.viously\.com\/js\/sdk\// },
+			{ js: "viously.pageConfig" },
+		],
+	},
+	{
+		id: "sparteo",
+		name: "Sparteo",
+		website: "https://www.sparteo.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/sync\.sparteo\.com\/crossfire\.js/ },
+			{ resource: /\/\/www\.flashb\.id\/assets\/js\/hbdbrk_/ },
+			{ js: "sparteo.getPrebidServerStatus" },
+		],
+	},
+	{
+		id: "roxot",
+		name: "Roxot",
+		website: "https://roxot.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn(?:-c)?\.skcrtxr\.com\// }],
+	},
+	{
+		id: "insurads",
+		name: "InsurAds",
+		website: "https://insurads.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.insurads\.com\// }],
+	},
+	{
+		id: "mile",
+		name: "Mile",
+		website: "https://www.mile.tech",
+		category: "Ads & tags",
+		// once Automatad, whose address its floor prices still come from
+		signals: [{ resource: /\/\/(?:floors|edge)\.atmtd\.com\// }],
+	},
+	{
+		id: "onetag",
+		name: "Onetag",
+		website: "https://www.onetag.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/get\.s-onetag\.com\/[\w-]+\/tag\.min\.js/ }],
+	},
+	{
+		id: "project-agora",
+		name: "Project Agora",
+		website: "https://projectagora.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/paerlib\.tech\/libs\/projectagora/ }],
+	},
+	{
+		id: "wemass",
+		name: "Wemass",
+		website: "https://wemass.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/service\.wemass\.com\/dmp\// }],
+	},
+	{
+		id: "adforge",
+		name: "AdForge",
+		website: "https://adforge.io",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/scribe\.adforge\.io\// }],
+	},
+	{
+		id: "ads-ninja",
+		name: "Ads Ninja",
+		website: "https://adsninja.ca",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.adsninja\.ca\// }],
+	},
+	{
+		id: "curation-media",
+		name: "Curation Media",
+		website: "https://durationmedia.net",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/tag\.durationmedia\.net\/pubs\// }],
+	},
+	{
+		id: "magellan-ai",
+		name: "Magellan AI",
+		website: "https://www.magellan.ai",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.mgln\.ai\/pixel/ }],
+	},
+	{
+		id: "veritonic",
+		name: "Veritonic",
+		website: "https://veritonic.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.veritonic\.com\/static\/vpr/ }],
+	},
+	{
+		id: "onclicka",
+		name: "OnClickA",
+		website: "https://onclicka.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/js\.onclckmn\.com\/static\/onclicka\.js/ }],
+	},
+	{
+		id: "hprofits",
+		name: "HProfits",
+		website: "https://hprofits.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/stats\.hprofits\.com\/advertisement/ }],
+	},
+	{
+		id: "captify",
+		name: "Captify",
+		website: "https://captifytechnologies.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/p\.cpx\.to\/p\/\d+\/px\.js/ }],
+	},
+	{
+		id: "innovid",
+		name: "Innovid",
+		website: "https://www.innovid.com",
+		category: "Ads & tags",
+		// its container tag, and the TV tag of TVSquared, which it bought
+		signals: [
+			{ resource: /\/\/s-static\.innovid\.com\/container-tag\// },
+			{ resource: /\/\/[\w.-]+\.tvsquared\.com\/tv2track\.js/ },
+		],
+	},
+	{
+		id: "nextdoor-ads",
+		name: "Nextdoor Ads",
+		website: "https://business.nextdoor.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/ads\.nextdoor\.com\/public\/pixel\/ndp\.js/ }],
+	},
+	{
+		id: "stay22",
+		name: "Stay22",
+		website: "https://www.stay22.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/scripts\.stay22\.com\// },
+			{ js: "Stay22.params" },
+		],
+	},
+	{
+		id: "viant",
+		name: "Viant",
+		website: "https://www.viantinc.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/js\.ipredictive\.com\/viant_universal_pixel\.js/ },
+		],
+	},
+	{
+		id: "metadata-io",
+		name: "Metadata.io",
+		website: "https://metadata.io",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/cdn\.metadata\.io\/site-(?:script|insights)\.js/ },
+			{ js: "Metadata.siteScript" },
+		],
+	},
+	{
+		id: "connexity",
+		name: "Connexity",
+		website: "https://www.connexity.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/js\.cnnx\.link\/roi\// }],
+	},
+	{
+		id: "a8-net",
+		name: "A8.net",
+		website: "https://www.a8.net",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/statics\.a8\.net\/a8sales\// }],
+	},
+	{
+		id: "mgid",
+		name: "MGID",
+		website: "https://www.mgid.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/(?:jsc|a)\.mgid\.com\// }],
+	},
+	{
+		id: "adfit",
+		name: "AdFit",
+		website: "https://adfit.kakao.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/t1\.daumcdn\.net\/kas\/static\// },
+			{ js: "adfit.setKakaoAccountId" },
+		],
+	},
+	{
+		id: "adnuntius",
+		name: "Adnuntius",
+		website: "https://adnuntius.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/(?:cdn|assets)\.adnuntius\.com\/\w+\.js/ }],
+	},
+	{
+		id: "clickio",
+		name: "Clickio",
+		website: "https://clickio.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/s\.clickiocdn\.com\/t\// }],
+	},
+	{
+		id: "optad360",
+		name: "optAd360",
+		website: "https://optad360.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/get\.optad360\.io\// }],
+	},
+	{
+		id: "adhese",
+		name: "Adhese",
+		website: "https://adhese.eu",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/[\w-]+\.adhese\.com\// }],
+	},
+	{
+		id: "adscore",
+		name: "Adscore",
+		website: "https://www.adscore.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/c\.adsco\.re\// }, { js: "AdscoreInit" }],
+	},
+	{
+		id: "vibe",
+		name: "Vibe",
+		website: "https://www.vibe.co",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/t\.vibe\.co\/pixel\// }],
+	},
+	{
+		id: "primis",
+		name: "Primis",
+		website: "https://www.primis.tech",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/live\.primis\.tech\/live\// }],
+	},
+	{
+		id: "openx",
+		name: "OpenX",
+		website: "https://www.openx.com",
+		category: "Ads & tags",
+		// the ids it shares through Google Ad Manager when a site turns that on
+		signals: [{ resource: /\/\/oa\.openxcdn\.net\/esp\.js/ }],
+	},
 	// Paywall
 	{
 		id: "piano",
@@ -7321,6 +8005,15 @@ export const technologies = [
 					/\/\/cdn\.sophi\.io\/(?:assets\/demeter|sdks\/paywall)\/|\/\/paywall\.sophi\.io\//,
 			},
 		],
+	},
+	{
+		id: "google-reader-revenue-manager",
+		name: "Google Reader Revenue Manager",
+		website: "https://developers.google.com/news/reader-revenue",
+		category: "Paywall",
+		icon: "google",
+		// once Subscribe with Google, whose name its scripts still use
+		signals: [{ resource: /\/\/news\.google\.com\/swg\/js\/v1\// }],
 	},
 	// Search engine
 	{
@@ -7919,7 +8612,7 @@ export const technologies = [
 		website: "https://www.cookiebot.com",
 		category: "Cookie consent",
 		signals: [
-			{ resource: /\/\/consent\.cookiebot\.(?:com|eu)\// },
+			{ resource: /\/\/consent(?:cdn)?\.cookiebot\.(?:com|eu)\// },
 			{ js: "Cookiebot.renew" },
 			{ dom: "#CybotCookiebotDialog" },
 		],
@@ -8317,6 +9010,11 @@ export const technologies = [
 			{
 				resource:
 					/\/\/apps\.(?:[\w-]+\.)?(?:pure\.cloud|mypurecloud\.(?:com|ie|de|jp)(?:\.au)?)\/genesys-bootstrap\//,
+			},
+			// the newer Messenger deployments
+			{
+				resource:
+					/\/\/api-cdn\.(?:[\w-]+\.)?(?:pure\.cloud|mypurecloud\.(?:com|ie|de|jp)(?:\.au)?)\/webdeployments\//,
 			},
 		],
 	},
@@ -8933,6 +9631,7 @@ export const technologies = [
 		// once BounceX, and some sites still load it from that address
 		signals: [
 			{ resource: /\/\/tag\.(?:wknd\.ai|bounceexchange\.com)\/\d+\/i\.js/ },
+			{ resource: /\/\/assets\.bounceexchange\.com\/assets\/smart-tag\// },
 		],
 	},
 	{

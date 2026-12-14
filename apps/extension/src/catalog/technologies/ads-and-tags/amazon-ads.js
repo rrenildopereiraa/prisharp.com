@@ -8,5 +8,6 @@ export default {
 		{ resource: /c\.amazon-adsystem\.com\// },
 		// the tag of its Publisher Services
 		{ js: "apstag.fetchBids" },
+		{ resource: /\/\/client\.aps\.amazon-adsystem\.com\/publisher\.js/ },
 	],
 };

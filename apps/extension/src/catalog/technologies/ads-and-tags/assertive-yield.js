@@ -7,7 +7,7 @@ export default {
 	signals: [
 		{
 			resource:
-				/\/\/event\.ay\.delivery\/|\/\/\w+\.ay\.delivery\/(?:floorPrice|viewability)\//,
+				/\/\/event\.ay\.delivery\/|\/\/\w+\.ay\.delivery\/(?:floorPrice|viewability)\/|\/\/\w+\.ay\.delivery\/client-v\d+\.js/,
 		},
 	],
 };

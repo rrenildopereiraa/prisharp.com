@@ -9,5 +9,10 @@ export default {
 			resource:
 				/\/\/apps\.(?:[\w-]+\.)?(?:pure\.cloud|mypurecloud\.(?:com|ie|de|jp)(?:\.au)?)\/genesys-bootstrap\//,
 		},
+		// the newer Messenger deployments
+		{
+			resource:
+				/\/\/api-cdn\.(?:[\w-]+\.)?(?:pure\.cloud|mypurecloud\.(?:com|ie|de|jp)(?:\.au)?)\/webdeployments\//,
+		},
 	],
 };
