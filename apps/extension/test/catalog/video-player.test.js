@@ -235,3 +235,86 @@ test("Dailymotion from the crawl of the top 10,000 sites, from what one of them 
 		},
 	]);
 });
+
+test("10 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "MediaElement.js",
+			page: {
+				resources: [
+					"https://www.appdome.com/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css?ver=4.2.17",
+				],
+			},
+		},
+		{
+			name: "Kaltura",
+			page: {
+				resources: [
+					"https://cdnapisec.kaltura.com/p/3057483/embedPlaykitJs/uiconf_id/55531032",
+				],
+			},
+		},
+		{
+			name: "glomex",
+			page: {
+				resources: [
+					"https://player.glomex.com/variant/40599y1tm7eqbyug/variant.css",
+				],
+			},
+		},
+		{
+			name: "Digiteka",
+			page: {
+				resources: ["https://www.ultimedia.com/js/common/visible_player.js"],
+			},
+		},
+		{ name: "Bitmovin", page: { js: { "bitmovin.player.Player": true } } },
+		{ name: "dash.js", page: { js: { "dashjs.MediaPlayer": true } } },
+		{ name: "Shaka Player", page: { js: { "shaka.Player": true } } },
+		{
+			name: "Bunny Stream",
+			page: {
+				resources: [
+					"https://vz-e0a99e60-765.b-cdn.net/3f1e5b5c-8e79-45a2-95f2-b3bdfe1114f1/playlist.m3u8",
+				],
+			},
+		},
+		{
+			name: "SuperNext",
+			page: { resources: ["https://cdn.greenvideo.io/carousel/gfc.js"] },
+		},
+		{
+			name: "Caast",
+			page: { resources: ["https://cdn.caast.tv/caast-latest/caast.js"] },
+		},
+	]);
+});
+
+test("Brightcove from its unminified player and its Experiences, and Firework from its third script host", () => {
+	finds([
+		{
+			name: "Brightcove",
+			page: {
+				resources: [
+					"https://players.brightcove.net/6056665225001/default_default/index.js",
+				],
+			},
+		},
+		{
+			name: "Brightcove",
+			page: {
+				resources: [
+					"https://players.brightcove.net/1815389247001/experience_6853d329dcf0804084ef88e3/live.js",
+				],
+			},
+		},
+		{
+			name: "Firework",
+			page: {
+				resources: [
+					"https://asset.fwcdn3.com/js/module/fwn.js?business_id=gMLYLo",
+				],
+			},
+		},
+	]);
+});

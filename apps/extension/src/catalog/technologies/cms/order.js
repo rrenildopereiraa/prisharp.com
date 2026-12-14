@@ -27,4 +27,7 @@ export default [
 	"wordpress-multisite",
 	"arc-xp",
 	"typo3",
+	"brightspot",
+	"quintype",
+	"datalife-engine",
 ];

@@ -4,5 +4,8 @@ export default {
 	website: "https://developers.facebook.com/docs/instagram/embedding/",
 	category: "UI widget",
 	// the script that draws embedded Instagram posts
-	signals: [{ resource: /\/\/www\.instagram\.com\/embed\.js/ }],
+	signals: [
+		{ resource: /\/\/www\.instagram\.com\/embed\.js/ },
+		{ js: "instgrm.Embeds.process" },
+	],
 };

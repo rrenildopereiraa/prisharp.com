@@ -10,4 +10,9 @@ export default [
 	"wpml",
 	"divi",
 	"revslider",
+	"smash-balloon",
+	"sassy-social-share",
+	"elasticpress",
+	"searchwp",
+	"ivory-search",
 ];

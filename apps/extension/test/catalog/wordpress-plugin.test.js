@@ -148,3 +148,48 @@ test("Jetpack Boost's folder is not Jetpack", () => {
 	);
 	assert.ok(!found.includes("Jetpack"));
 });
+
+test("5 technologies from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Smash Balloon",
+			page: {
+				resources: [
+					"https://www.grab.com/sg/wp-content/plugins/instagram-feed/css/sbi-styles.min.css?ver=6.2.2",
+				],
+			},
+		},
+		{
+			name: "Sassy Social Share",
+			page: {
+				resources: [
+					"https://www.ledger.com/wp-content/plugins/sassy-social-share/public/css/sassy-social-share-public.css?ver=3.3.79",
+				],
+			},
+		},
+		{
+			name: "ElasticPress",
+			page: {
+				resources: [
+					"https://www.akc.org/wp-content/plugins/elasticpress/dist/css/general-styles.css?ver=66295efe92a630617c00",
+				],
+			},
+		},
+		{
+			name: "SearchWP",
+			page: {
+				resources: [
+					"https://www.yourhosting.nl/wp-content/plugins/searchwp-live-ajax-search/assets/styles/style.min.css",
+				],
+			},
+		},
+		{
+			name: "Ivory Search",
+			page: {
+				resources: [
+					"https://desikamababa.com/wp-content/plugins/add-search-to-menu/public/css/ivory-search.min.css?ver=5.5.20",
+				],
+			},
+		},
+	]);
+});

@@ -6,4 +6,5 @@ export default [
 	"openweb",
 	"viafoura",
 	"coral",
+	"tolstoy-comments",
 ];

@@ -14,4 +14,12 @@ export default [
 	"queryly",
 	"google-programmable-search",
 	"cludo",
+	"constructor",
+	"addsearch",
+	"pagefind",
+	"searchstax",
+	"mars-flag",
+	"miso",
+	"searchgov",
+	"bloomreach-discovery",
 ];

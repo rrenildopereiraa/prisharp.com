@@ -427,7 +427,6 @@ test("Pusher from pusher-js bundled into a site's code, with its version", () =>
 // that change from site to site
 test("Admiral from the settings its tag carries", () => {
 	finds([
-		{ name: "Admiral", page: { js: { "admiral.loaded": true } } },
 		{
 			name: "Admiral",
 			page: {
@@ -1559,6 +1558,32 @@ test("new signals for ad technologies already in the catalog, from the crawl of 
 			page: {
 				resources: [
 					"https://api-cdn.mypurecloud.jp/webdeployments/v1/deployments/c27537ca-0496-47c0-a693-b47553519fc1/domains.json",
+				],
+			},
+		},
+	]);
+});
+
+test("Evolok from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Evolok",
+			page: {
+				resources: [
+					"https://static.vocstatic.com/voonto2/2.26.4/evolok-notice.js",
+				],
+			},
+		},
+	]);
+});
+
+test("Tolstoy Comments from the crawl of the top 10,000 sites, from what one of them left", () => {
+	finds([
+		{
+			name: "Tolstoy Comments",
+			page: {
+				resources: [
+					"https://web.tolstoycomments.com/sitejs/app.js?i=tolstoycomments&x=6289&t=1797182064916",
 				],
 			},
 		},

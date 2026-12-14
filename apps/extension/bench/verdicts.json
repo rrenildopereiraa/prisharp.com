@@ -169,7 +169,10 @@
 		"Tailwind": "right",
 		"Three.js": "right",
 		"Vercel": "right",
-		"Zod": "right"
+		"Zod": "right",
+		"Amazon S3": "wrong",
+		"Amazon Web Services": "wrong",
+		"hCaptcha": "wrong"
 	},
 	"https://stripe.com/": {
 		"Amazon S3": "wrong",
