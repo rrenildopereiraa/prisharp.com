@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-15
+
+Prisharp now detects 956 technologies, 469 more than 1.4.0. Each one was found on sites in the crawl of the top 10,000, and shows only from evidence it alone leaves.
+
 ### Added
 
 - 56 social embed, search, video, paywall, comment and publishing technologies, found in the crawl of the top 10,000 sites, each on at least 2 of them from a script or name it gives itself, and 6 of them, picked at random, checked live:
