@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vite-plus/test";
 import {
 	CHANGELOG,
+	extend,
 	format,
 	hasHistory,
 	releases,
@@ -32,3 +33,23 @@ it.runIf(hasHistory())(
 		expect(readFileSync(SINCE, "utf8")).toBe(format(since()));
 	},
 );
+
+it("keeps the recorded releases and adds a new one from its catalog", () => {
+	const catalogs: Record<string, string[]> = {
+		"1.5.0": ["a", "b", "c", "d"],
+		"1.6.0": ["a", "b", "c", "d", "e"],
+	};
+	expect(
+		extend(
+			{ "1.0.0": ["a", "gone"], "1.4.0": ["b"] },
+			["1.0.0", "1.4.0", "1.5.0", "1.6.0"],
+			(version) => catalogs[version],
+			["a", "b", "c", "d", "e"],
+		),
+	).toEqual({
+		"1.0.0": ["a"],
+		"1.4.0": ["b"],
+		"1.5.0": ["c", "d"],
+		"1.6.0": ["e"],
+	});
+});
