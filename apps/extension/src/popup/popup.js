@@ -565,10 +565,129 @@ function groupItem({ label: name, brand, techs }, all) {
 	return item;
 }
 
+// PROTOTYPE: three layouts to choose from, picked by localStorage.layout.
+const LAYOUT = localStorage.getItem("layout");
+const LAYERS = [
+	["Built on", 0, 8],
+	["Looks", 8, 18],
+	["Runs on", 18, 24],
+	["Plugs in", 24, Infinity],
+];
+const firstEvidence = (tech) => tech.evidence?.[0];
+
+function row(tech, all, extra) {
+	const button = document.createElement("button");
+	button.type = "button";
+	button.className =
+		"d:f ai:c g:2 w:100% min-h:8 py:1 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	const name = document.createElement("span");
+	name.className = "min-w:0 ff:sans fs:md lh:1 c:label o:h to:e ws:nw";
+	name.textContent = tech.name;
+	button.append(icon(tech, "w:4 h:4"), name);
+	if (tech.version) {
+		const version = document.createElement("span");
+		version.className = "fs:0 c:hint";
+		version.textContent = tech.version;
+		button.append(version);
+	}
+	if (extra) button.append(extra);
+	button.addEventListener("click", () => open(tech, all, button));
+	return button;
+}
+
+// A: a spec sheet. The category on the left, its technologies on the right.
+function sheet(all) {
+	return grouped(all, brands, "category").map(({ label: name, techs }) => {
+		const item = document.createElement("li");
+		item.className = "d:f ai:fs g:3 py:2 bbw:1 bbc:line";
+		const head = document.createElement("span");
+		head.className = "w:28 fs:0 pt:2 pl:1 fs:xs c:hint";
+		head.textContent = name;
+		const body = document.createElement("div");
+		body.className = "d:f fd:c min-w:0 fg:1";
+		body.append(...techs.map((tech) => row(tech, all)));
+		item.append(head, body);
+		return item;
+	});
+}
+
+// B: evidence first. One to a row, with the first thing it was found from.
+function proof(all) {
+	return grouped(all, brands, "category").map(({ label: name, techs }) => {
+		const item = document.createElement("li");
+		item.className = "pb:2 bbw:1 bbc:line";
+		const head = document.createElement("span");
+		head.className = "d:f jc:sb pt:3 pb:1 px:1 fs:xs c:hint";
+		const title = document.createElement("span");
+		title.textContent = name;
+		head.append(title, String(techs.length));
+		item.append(head);
+		for (const tech of techs) {
+			const wrap = document.createElement("div");
+			wrap.className = "d:f fd:c";
+			const button = row(tech, all);
+			const seen = firstEvidence(tech);
+			if (seen) {
+				const line = document.createElement("span");
+				line.className = "d:b pl:7 pr:1 pb:1 ff:mono fs:xs c:hint o:h to:e ws:nw";
+				const match = document.createElement("span");
+				match.className = "c:accent";
+				match.textContent = seen.text;
+				line.append(`${seen.kind} `, match);
+				button.classList.add("fw:w");
+				const box = document.createElement("span");
+				box.className = "d:f fd:c w:100%";
+				const top = document.createElement("span");
+				top.className = "d:f ai:c g:2";
+				top.append(...button.childNodes);
+				box.append(top, line);
+				button.append(box);
+			}
+			wrap.append(button);
+			item.append(wrap);
+		}
+		return item;
+	});
+}
+
+// C: the stack. Four layers, in the order the categories list in, each a
+// line of chips.
+function stack(all) {
+	return LAYERS.map(([name, from, to]) => {
+		const techs = all.filter((tech) => {
+			const at = categories.indexOf(tech.category);
+			return at >= from && at < to;
+		});
+		if (!techs.length) return null;
+		const item = document.createElement("li");
+		item.className = "d:f g:3 py:3 bbw:1 bbc:line";
+		const head = document.createElement("span");
+		head.className = "d:f fd:c w:16 fs:0 fs:xs c:hint";
+		const count = document.createElement("span");
+		count.className = "ff:sans fs:3xl lh:1 c:label";
+		count.textContent = String(techs.length);
+		head.append(count, name);
+		const body = document.createElement("div");
+		body.className = "d:f fw:w g:1 min-w:0 fg:1";
+		for (const tech of techs) {
+			const chip = row(tech, all);
+			chip.className =
+				"d:if ai:c g:2 h:7 px:2 bw:1 bc:line bg:raised c:label ff:mono fs:xs c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+			chip.querySelector(".ff\\:sans")?.classList.replace("fs:md", "fs:sm");
+			body.append(chip);
+		}
+		item.append(head, body);
+		return item;
+	}).filter(Boolean);
+}
+
 // The list, grouped the way the menu says.
 function paintList() {
 	if (!found) return;
 	const { all } = found;
+	if (LAYOUT === "sheet") return list.replaceChildren(...sheet(all));
+	if (LAYOUT === "proof") return list.replaceChildren(...proof(all));
+	if (LAYOUT === "stack") return list.replaceChildren(...stack(all));
 	list.replaceChildren(
 		...grouped(all, brands, group.value).map((entry) => groupItem(entry, all)),
 	);
@@ -596,7 +715,7 @@ function show(all, hostname) {
 		}`;
 		paintList();
 		list.hidden = false;
-		grouping.hidden = false;
+		grouping.hidden = LAYOUT === "sheet" || LAYOUT === "stack";
 		paintCopies();
 	});
 }
