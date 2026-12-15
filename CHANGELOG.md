@@ -150,6 +150,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - CNZZ is no longer shown on sites that run Convert, an A/B testing tool. Convert's script sets the name CNZZ's script uses, `_czc`, on every page, so CNZZ is now found only from its own script: on 8 of the top 10,000 sites, down from 36.
 - The Stylecent and Hydrogen logos show whole. Their frames were set smaller than their drawings, which cut off part of each: the left and bottom edges of Stylecent's mark, and the top of Hydrogen's.
+- The technologies pages on prisharp.com no longer hold still while a long category loads. Opening Ads & tags, with 166 technologies, blocked the page for up to 1,003 ms in one go, and now for up to 171 ms. The loading skeleton draws only the rows that fit on the screen, and the rest of the list arrives once it is gone.
 
 ## [1.4.0] - 2026-11-30
 
