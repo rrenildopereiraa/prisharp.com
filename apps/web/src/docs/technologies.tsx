@@ -13,6 +13,7 @@ import { show, useCategory } from "./category";
 import { CategoryIndex } from "./index-list";
 import { LINK, Text } from "./layout";
 import { Predict } from "./predict";
+import { screenRows } from "./skeleton";
 
 type Tech = (typeof catalog)[number];
 
@@ -186,8 +187,19 @@ export function Technologies() {
 	};
 	const predicted = useCallback((tech: Tech) => load(tech.category), [load]);
 
-	// the list and the evidence card are a skeleton until their logos are in
+	// the list and the evidence card are a skeleton until their logos are in.
+	// Until then the list has only the rows that fit on the screen: the
+	// skeleton is measured from them, and the rest is below the fold anyway.
+	// The rest come in once the reveal is over, so skullet, which measures what
+	// it reveals, never measures them either
 	const listed = ready.has(category);
+	const waited = useRef(new Set<string>());
+	if (!listed) waited.current.add(category);
+	const [revealed, setRevealed] = useState<string | null>(null);
+	const rows =
+		waited.current.has(category) && revealed !== category
+			? shown.slice(0, screenRows())
+			: shown;
 	const card = (
 		<Skeleton
 			loading={!ready.has(picked.category)}
@@ -256,9 +268,13 @@ export function Technologies() {
 						</Drawer>
 					</div>
 
-					<Skeleton loading={!listed} label={`Loading ${category}`}>
+					<Skeleton
+						loading={!listed}
+						label={`Loading ${category}`}
+						onReveal={() => setRevealed(category)}
+					>
 						<ul className="m:0 p:0 sst:none d:f fd:c">
-							{shown.map((tech) => {
+							{rows.map((tech) => {
 								const here = tech.id === picked.id;
 								return (
 									<li key={tech.id}>

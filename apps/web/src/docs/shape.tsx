@@ -4,6 +4,7 @@ import Button from "@/components/ui/button";
 import type { Found } from "@/demo";
 import { Text } from "./layout";
 import { Predict } from "./predict";
+import { screenRows } from "./skeleton";
 
 // names of the lengths the list's own run to, so each row's bar is about as
 // wide as the name that will take its place
@@ -37,7 +38,7 @@ const SAMPLE: Found = {
 /**
  * The technologies page drawn from sample data, in its own layout, for the
  * skeleton shown while the list and its logos load. It has as many rows as
- * the category it opens on.
+ * the category it opens on, up to as many as fit on the screen.
  */
 export function TechnologiesShape({ category }: { category: string }) {
 	const count =
@@ -69,7 +70,7 @@ export function TechnologiesShape({ category }: { category: string }) {
 					</Button>
 				</div>
 				<ul className="m:0 p:0 sst:none d:f fd:c">
-					{Array.from({ length: count }, (_, index) => (
+					{Array.from({ length: Math.min(count, screenRows()) }, (_, index) => (
 						<li key={index}>
 							<Button
 								variant="ghost"
