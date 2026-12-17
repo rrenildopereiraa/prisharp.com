@@ -416,10 +416,6 @@ hr {
   min-width: 0;
 }
 
-.min-w\:100\% {
-  min-width: 100%;
-}
-
 .min-w\:11 {
   min-width: 2.75rem;
 }
@@ -456,12 +452,8 @@ hr {
   opacity: 0;
 }
 
-.o\:30 {
-  opacity: .3;
-}
-
-.o\:50 {
-  opacity: .5;
+.o\:40 {
+  opacity: .4;
 }
 
 .o\:60 {
@@ -496,16 +488,8 @@ hr {
   position: relative;
 }
 
-.pe\:none {
-  pointer-events: none;
-}
-
 .pl\:5 {
   padding-left: 1.25rem;
-}
-
-.pl\:9 {
-  padding-left: 2.25rem;
 }
 
 .pr\:3 {
@@ -528,16 +512,12 @@ hr {
   padding-inline: .5rem;
 }
 
-.px\:3 {
-  padding-inline: .75rem;
+.px\:4 {
+  padding-inline: 1rem;
 }
 
 .px\:5 {
   padding-inline: 1.25rem;
-}
-
-.py\:1 {
-  padding-block: .25rem;
 }
 
 .py\:2 {
@@ -552,12 +532,8 @@ hr {
   padding-block: 1px;
 }
 
-.r\:0 {
-  right: 0;
-}
-
-.t\:0 {
-  top: 0;
+.t\:100\% {
+  top: 100%;
 }
 
 .ta\:l {
@@ -578,10 +554,6 @@ hr {
 
 .tp\:a {
   transition-property: all;
-}
-
-.tty\:1 {
-  transform: translateY(.25rem);
 }
 
 .w\:100\% {
