@@ -55,10 +55,10 @@ const NEXT =
 const OFFER =
 	"d:f ai:c g:3 w:100% h:10 px:1 bw:0 bg:transparent c:label ff:sans fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
-// A setting: one tinted button with the value's icon and name, which steps
+// A setting: one tinted button with the value's name, which steps
 // to the next value on each click. Tinted with the accent, or grey for Off.
 const CYCLE =
-	"p:r d:f ai:c g:2 h:10 px:4 bw:0 o:h ff:sans fs:sm fw:500 ws:nw c:p a:s:97 tp:a tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"p:r d:f ai:c h:8 px:3 bw:0 o:h ff:sans fs:xs fw:500 ws:nw c:p a:s:97 tp:a tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 const TINT = {
 	on: "bg:accent/10 c:accent h:bg:accent/15",
 	off: "bg:label/5 c:hint h:bg:label/10 h:c:label",
@@ -565,24 +565,24 @@ copy.addEventListener("click", () => {
 
 // Settings
 
-// Each value of a setting with several, in the order a click steps through
-// them: its name and its icon.
+// Each value of a setting, in the order a click steps through them: its
+// name, and "off" for the grey tint.
 const SWITCH = [
-	[true, "On", "check"],
-	[false, "Off", "close", "off"],
+	[true, "On"],
+	[false, "Off", "off"],
 ];
 const CHOICES = {
 	showOffers: SWITCH,
 	showCopy: SWITCH,
 	showInspect: SWITCH,
 	format: [
-		["list", "List", "list"],
-		["markdown", "Markdown", "markdown"],
+		["list", "List"],
+		["markdown", "Markdown"],
 	],
 	theme: [
-		["auto", "Auto", "contrast"],
-		["light", "Light", "sun"],
-		["dark", "Dark", "moon"],
+		["auto", "Auto"],
+		["light", "Light"],
+		["dark", "Dark"],
 	],
 };
 
@@ -599,16 +599,15 @@ function paintCycle(button, roll = false) {
 		choices.findIndex(([value]) => value === setting(name)),
 	);
 	const at = (step) => choices.at((index + step) % choices.length);
-	const [value, text, icon, tint = "on"] = at(0);
+	const [value, text, tint = "on"] = at(0);
 	button.className = `${CYCLE} ${TINT[tint]}`;
 	// a switch says On or Off itself; a choice names the next value
 	if (button.role === "switch") button.ariaChecked = String(value);
 	else button.setAttribute("aria-label", `${text}. Change to ${at(1)[1]}`);
 
 	const width = button.getBoundingClientRect().width;
-	const glyph = symbol(icon, "d:b fs:0 w:4 h:4");
 	const drum = document.createElement("span");
-	drum.className = "p:r d:b h:5 lh:5";
+	drum.className = "p:r d:b h:4 lh:4";
 	const line = (step, place) => {
 		const span = document.createElement("span");
 		span.className = place
@@ -622,7 +621,7 @@ function paintCycle(button, roll = false) {
 		return span;
 	};
 	drum.append(line(-1, "b:100%"), line(0), line(1, "t:100%"));
-	button.replaceChildren(glyph, drum);
+	button.replaceChildren(drum);
 	paintPeeks(button);
 	if (!roll || still.matches) return;
 
@@ -630,13 +629,6 @@ function paintCycle(button, roll = false) {
 	const timing = { duration: 360, easing: EASE };
 	paintPeeks(button, true);
 	button.animate([{ width: `${width}px` }, { width: `${after}px` }], timing);
-	glyph.animate(
-		[
-			{ transform: "scale(0.6)", opacity: 0 },
-			{ transform: "none", opacity: 1 },
-		],
-		timing,
-	);
 	drum
 		.animate(
 			[

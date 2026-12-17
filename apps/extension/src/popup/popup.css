@@ -348,8 +348,8 @@ hr {
   line-height: 1.25;
 }
 
-.lh\:5 {
-  line-height: 1.625;
+.lh\:4 {
+  line-height: 1.5;
 }
 
 .ls\:-1 {
@@ -484,8 +484,8 @@ hr {
   padding-inline: .5rem;
 }
 
-.px\:4 {
-  padding-inline: 1rem;
+.px\:3 {
+  padding-inline: .75rem;
 }
 
 .px\:5 {
