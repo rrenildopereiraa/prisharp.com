@@ -70,7 +70,7 @@ const KEY_STATE = {
 // A setting with several values: one tinted button with the value's icon
 // and name, which steps to the next value on each click.
 const CYCLE =
-	"p:r d:f ai:c g:2 h:8 px:3 bw:0 o:h bg:accent/10 c:accent ff:sans fs:sm fw:500 ws:nw c:p h:bg:accent/15 a:s:97 tp:a tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"p:r d:f ai:c g:2 h:8 px:3 bw:0 bg:accent/10 c:accent ff:sans fs:sm fw:500 ws:nw c:p h:bg:accent/15 a:s:97 tp:a tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
 // A section's heading, a setting's row, and a link at the foot of the page.
 const SECTION = "m:0 mb:1 fs:xs fw:400 c:hint";
@@ -609,23 +609,38 @@ function paintCycle(button, roll = false) {
 	button.setAttribute("aria-label", `${text}. Change to ${next}`);
 
 	const old = button.querySelector("[data-name]");
-	const before = button.getBoundingClientRect().width;
+	const width = button.getBoundingClientRect().width;
 	const glyph = symbol(icon, "d:b fs:0 w:4 h:4");
 	const frame = document.createElement("span");
-	frame.className = "p:r d:b h:5 lh:5";
+	frame.className = "p:r d:b h:5 lh:5 o:h";
 	const label = document.createElement("span");
 	label.className = "d:b";
 	label.dataset.name = "";
 	label.textContent = text;
+	// on hover, the other values stacked above the button in the order a
+	// click reaches them, the nearest the clearest: for Auto, Light then Dark
+	const stack = document.createElement("span");
+	stack.className =
+		"p:a b:100% r:0 min-w:100% d:f fd:c py:1 pl:9 pr:3 bg:raised ws:nw pe:none tp:a tdu:150 @prm:tp:none";
+	stack.dataset.peek = "";
+	stack.ariaHidden = "true";
+	const others = choices.length - 1;
+	for (let step = 1; step <= others; step++) {
+		const span = document.createElement("span");
+		span.className = `d:b lh:5 ${step === others ? "o:50" : "o:30"}`;
+		span.textContent = choices[(index + step) % choices.length][1];
+		stack.append(span);
+	}
 	frame.append(label);
-	button.replaceChildren(glyph, frame);
+	button.replaceChildren(glyph, frame, stack);
+	paintPeeks(button);
 	if (!roll || !old || still.matches) return;
 
 	const after = button.getBoundingClientRect().width;
 	old.className = "p:a l:0 t:0 d:b";
 	frame.append(old);
 	const timing = { duration: 320, easing: EASE };
-	button.animate([{ width: `${before}px` }, { width: `${after}px` }], timing);
+	button.animate([{ width: `${width}px` }, { width: `${after}px` }], timing);
 	label.animate(
 		[
 			{ transform: "translateY(100%)", opacity: 0, filter: "blur(3px)" },
@@ -654,9 +669,21 @@ function paintCycle(button, roll = false) {
 		);
 }
 
+// The peeks show while the pointer is over the button or it has the focus.
+function paintPeeks(button) {
+	const on = button.matches(":hover, :focus-visible");
+	for (const stack of button.querySelectorAll("[data-peek]")) {
+		stack.classList.toggle("o:0", !on);
+		stack.classList.toggle("tty:1", !on);
+	}
+}
+
 for (const button of document.querySelectorAll("[data-cycle]")) {
 	const name = button.dataset.cycle;
 	paintCycle(button);
+	for (const event of ["pointerenter", "pointerleave", "focus", "blur"]) {
+		button.addEventListener(event, () => paintPeeks(button));
+	}
 	button.addEventListener("click", () => {
 		const values = CHOICES[name].map(([value]) => value);
 		const now = values.indexOf(setting(name));

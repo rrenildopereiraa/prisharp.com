@@ -96,6 +96,10 @@ hr {
   align-self: flex-start;
 }
 
+.b\:100\% {
+  bottom: 100%;
+}
+
 .bbc\:line {
   border-bottom-color: light-dark(oklch(0.913 0.008 271), oklch(0.252 0.018 266));
 }
@@ -412,6 +416,10 @@ hr {
   min-width: 0;
 }
 
+.min-w\:100\% {
+  min-width: 100%;
+}
+
 .min-w\:11 {
   min-width: 2.75rem;
 }
@@ -442,6 +450,18 @@ hr {
 
 .mx\:5 {
   margin-inline: 1.25rem;
+}
+
+.o\:0 {
+  opacity: 0;
+}
+
+.o\:30 {
+  opacity: .3;
+}
+
+.o\:50 {
+  opacity: .5;
 }
 
 .o\:60 {
@@ -476,8 +496,16 @@ hr {
   position: relative;
 }
 
+.pe\:none {
+  pointer-events: none;
+}
+
 .pl\:5 {
   padding-left: 1.25rem;
+}
+
+.pl\:9 {
+  padding-left: 2.25rem;
 }
 
 .pr\:3 {
@@ -508,6 +536,10 @@ hr {
   padding-inline: 1.25rem;
 }
 
+.py\:1 {
+  padding-block: .25rem;
+}
+
 .py\:2 {
   padding-block: .5rem;
 }
@@ -518,6 +550,10 @@ hr {
 
 .py\:px {
   padding-block: 1px;
+}
+
+.r\:0 {
+  right: 0;
 }
 
 .t\:0 {
@@ -542,6 +578,10 @@ hr {
 
 .tp\:a {
   transition-property: all;
+}
+
+.tty\:1 {
+  transform: translateY(.25rem);
 }
 
 .w\:100\% {
