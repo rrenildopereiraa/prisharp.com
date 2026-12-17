@@ -67,12 +67,10 @@ const KEY_STATE = {
 	on: "bc:edge bg:accent c:on-fill bs-o:key-fill",
 };
 
-// One choice of a setting with several, chosen or not.
-const OPTION = "p:r d:f ai:c h:6 px:2 fs:xs c:p fw:os:s fw:ow:2 fw:oc:focus";
-const OPTION_STATE = {
-	off: "bg:transparent c:hint h:c:label",
-	on: "bg:accent/10 c:accent",
-};
+// A setting with several values: one tinted button with the value's icon
+// and name, which steps to the next value on each click.
+const CYCLE =
+	"p:r d:f ai:c g:2 h:8 px:3 bw:0 o:h bg:accent/10 c:accent ff:sans fs:sm fw:500 ws:nw c:p h:bg:accent/15 a:s:97 tp:a tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
 // A section's heading, a setting's row, and a link at the foot of the page.
 const SECTION = "m:0 mb:1 fs:xs fw:400 c:hint";
@@ -581,31 +579,93 @@ function paintSwitch(button, on) {
 	button.textContent = on ? "On" : "Off";
 }
 
-function paintChoice(name) {
-	for (const input of document.querySelectorAll(`input[name="${name}"]`)) {
-		input.checked = input.value === setting(name);
-		input
-			.closest("[data-option]")
-			.setAttribute(
-				"class",
-				`${OPTION} ${input.checked ? OPTION_STATE.on : OPTION_STATE.off}`,
-			);
-	}
+// Each value of a setting with several, in the order a click steps through
+// them: its name and its icon.
+const CHOICES = {
+	format: [
+		["list", "List", "list"],
+		["markdown", "Markdown", "markdown"],
+	],
+	theme: [
+		["auto", "Auto", "contrast"],
+		["light", "Light", "sun"],
+		["dark", "Dark", "moon"],
+	],
+};
+
+// Draws a setting's button for its value. On a click, the old name rolls up
+// and out, blurring, as the new one rolls in from below, and the button
+// eases to its new width. Nothing moves under reduced motion.
+function paintCycle(button, roll = false) {
+	const name = button.dataset.cycle;
+	const choices = CHOICES[name];
+	const index = Math.max(
+		0,
+		choices.findIndex(([value]) => value === setting(name)),
+	);
+	const [, text, icon] = choices[index];
+	const next = choices[(index + 1) % choices.length][1];
+	button.className = CYCLE;
+	button.setAttribute("aria-label", `${text}. Change to ${next}`);
+
+	const old = button.querySelector("[data-name]");
+	const before = button.getBoundingClientRect().width;
+	const glyph = symbol(icon, "d:b fs:0 w:4 h:4");
+	const frame = document.createElement("span");
+	frame.className = "p:r d:b h:5 lh:5";
+	const label = document.createElement("span");
+	label.className = "d:b";
+	label.dataset.name = "";
+	label.textContent = text;
+	frame.append(label);
+	button.replaceChildren(glyph, frame);
+	if (!roll || !old || still.matches) return;
+
+	const after = button.getBoundingClientRect().width;
+	old.className = "p:a l:0 t:0 d:b";
+	frame.append(old);
+	const timing = { duration: 320, easing: EASE };
+	button.animate([{ width: `${before}px` }, { width: `${after}px` }], timing);
+	label.animate(
+		[
+			{ transform: "translateY(100%)", opacity: 0, filter: "blur(3px)" },
+			{ transform: "none", opacity: 1, filter: "none" },
+		],
+		timing,
+	);
+	glyph.animate(
+		[
+			{ transform: "scale(0.6)", opacity: 0 },
+			{ transform: "none", opacity: 1 },
+		],
+		timing,
+	);
+	old
+		.animate(
+			[
+				{ transform: "none", opacity: 1, filter: "none" },
+				{ transform: "translateY(-100%)", opacity: 0, filter: "blur(3px)" },
+			],
+			timing,
+		)
+		.finished.then(
+			() => old.remove(),
+			() => old.remove(),
+		);
 }
 
-for (const input of document.querySelectorAll("[data-radio]")) {
-	// out of sight, still reached by Tab and the arrow keys
-	input.className = "p:a o:0 w:px h:px m:0";
-	input.addEventListener("change", () => {
-		set(input.name, input.value);
-		paintChoice(input.name);
-		if (input.name === "theme") applyTheme();
-		if (input.name === "format") paintCopies();
+for (const button of document.querySelectorAll("[data-cycle]")) {
+	const name = button.dataset.cycle;
+	paintCycle(button);
+	button.addEventListener("click", () => {
+		const values = CHOICES[name].map(([value]) => value);
+		const now = values.indexOf(setting(name));
+		set(name, values[(now + 1) % values.length]);
+		paintCycle(button, true);
+		if (name === "theme") applyTheme();
+		if (name === "format") paintCopies();
 	});
 }
-
-paintChoice("format");
-paintChoice("theme");
 
 paintSwitch(showInspect, setting("showInspect"));
 showInspect.addEventListener("click", () => {

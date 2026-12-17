@@ -80,6 +80,10 @@ hr {
   color-scheme: light dark;
 }
 
+.a\:s\:97:active {
+  scale: .97;
+}
+
 .a\:s\:98:active {
   scale: .98;
 }
@@ -288,18 +292,6 @@ hr {
   font-weight: 600;
 }
 
-.fw\:oc\:focus:focus-within {
-  outline-color: light-dark(oklch(0.515 0.271 268), oklch(0.701 0.157 275));
-}
-
-.fw\:os\:s:focus-within {
-  outline-style: solid;
-}
-
-.fw\:ow\:2:focus-within {
-  outline-width: 2px;
-}
-
 .fw\:w {
   flex-wrap: wrap;
 }
@@ -356,10 +348,6 @@ hr {
   height: 2.25rem;
 }
 
-.h\:px {
-  height: 1px;
-}
-
 .jc\:c {
   justify-content: center;
 }
@@ -368,12 +356,20 @@ hr {
   justify-content: space-between;
 }
 
+.l\:0 {
+  left: 0;
+}
+
 .lh\:1 {
   line-height: 1;
 }
 
 .lh\:2 {
   line-height: 1.25;
+}
+
+.lh\:5 {
+  line-height: 1.625;
 }
 
 .ls\:-1 {
@@ -448,10 +444,6 @@ hr {
   margin-inline: 1.25rem;
 }
 
-.o\:0 {
-  opacity: 0;
-}
-
 .o\:60 {
   opacity: .6;
 }
@@ -508,6 +500,10 @@ hr {
   padding-inline: .5rem;
 }
 
+.px\:3 {
+  padding-inline: .75rem;
+}
+
 .px\:5 {
   padding-inline: 1.25rem;
 }
@@ -522,6 +518,10 @@ hr {
 
 .py\:px {
   padding-block: 1px;
+}
+
+.t\:0 {
+  top: 0;
 }
 
 .ta\:l {
@@ -564,10 +564,6 @@ hr {
   width: 24rem;
 }
 
-.w\:px {
-  width: 1px;
-}
-
 .wb\:ba {
   word-break: break-all;
 }
@@ -581,6 +577,10 @@ hr {
 }
 
 @media (hover: hover) {
+  .h\:bg\:accent\/15:hover {
+    background-color: color-mix(in oklch, light-dark(oklch(0.515 0.271 268), oklch(0.701 0.157 275)) 15%, transparent);
+  }
+  
   .h\:bg\:paper:hover {
     background-color: light-dark(oklch(0.967 0.004 271), oklch(0.169 0.011 268));
   }

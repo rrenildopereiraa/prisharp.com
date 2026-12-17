@@ -148,7 +148,7 @@
 				</div>
 			</section>
 
-			<section id="settings" hidden aria-labelledby="settings-title">
+			<section id="settings" hidden aria-label="Settings">
 				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
 					<span class="d:f ai:c g:2 c:label">
 						<svg
@@ -174,19 +174,12 @@
 				<div class="mt:2 px:5">
 					<button id="settings-back" type="button" data-back>
 						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
-						<span>Back</span>
+						<span>Back from Settings</span>
 					</button>
 				</div>
-				<div class="mt:4 px:5">
-					<h2 id="settings-title" class="m:0 ff:sans fs:4xl fw:400 lh:1 ls:-1">
-						Settings
-					</h2>
-				</div>
-				<div class="d:f fd:c g:4 mt:5 mx:5">
+				<div class="d:f fd:c g:4 mt:4 mx:5">
 					<section aria-labelledby="popup-title">
-						<h3 id="popup-title" data-section>
-							<span class="c:accent">01</span> Popup
-						</h3>
+						<h3 id="popup-title" data-section>Popup</h3>
 						<div class="btw:1 btc:line">
 							<!-- The section under the list: Open Graph, feeds, a manifest,
 							     robots.txt and the like. Off, robots.txt and sitemap.xml
@@ -209,9 +202,7 @@
 						</div>
 					</section>
 					<section aria-labelledby="copying-title">
-						<h3 id="copying-title" data-section>
-							<span class="c:accent">02</span> Copying
-						</h3>
+						<h3 id="copying-title" data-section>Copying</h3>
 						<div class="btw:1 btc:line">
 							<div data-setting>
 								<span id="show-copy-title" class="fg:1"
@@ -230,32 +221,19 @@
 							</div>
 							<div data-setting>
 								<span id="format-title" class="fg:1">Copy as</span>
-								<span
-									role="radiogroup"
-									aria-labelledby="format-title"
-									class="d:f"
-								>
-									<label data-option>
-										<input type="radio" name="format" value="list" data-radio />
-										List
-									</label>
-									<label data-option>
-										<input
-											type="radio"
-											name="format"
-											value="markdown"
-											data-radio
-										/>
-										Markdown
-									</label>
-								</span>
+								<!-- One button that steps through the choices, as the
+								     settings with more than one value do (see popup.js). -->
+								<button
+									id="format"
+									type="button"
+									data-cycle="format"
+									aria-describedby="format-title"
+								></button>
 							</div>
 						</div>
 					</section>
 					<section aria-labelledby="evidence-setting-title">
-						<h3 id="evidence-setting-title" data-section>
-							<span class="c:accent">03</span> Evidence
-						</h3>
+						<h3 id="evidence-setting-title" data-section>Evidence</h3>
 						<div class="btw:1 btc:line">
 							<!-- "Show on page" on matches found on elements. Where each
 							     match came from shows either way. -->
@@ -277,30 +255,16 @@
 						</div>
 					</section>
 					<section aria-labelledby="appearance-title">
-						<h3 id="appearance-title" data-section>
-							<span class="c:accent">04</span> Appearance
-						</h3>
+						<h3 id="appearance-title" data-section>Appearance</h3>
 						<div class="btw:1 btc:line">
 							<div data-setting>
 								<span id="theme-title" class="fg:1">Theme</span>
-								<span
-									role="radiogroup"
-									aria-labelledby="theme-title"
-									class="d:f"
-								>
-									<label data-option>
-										<input type="radio" name="theme" value="auto" data-radio />
-										Auto
-									</label>
-									<label data-option>
-										<input type="radio" name="theme" value="light" data-radio />
-										Light
-									</label>
-									<label data-option>
-										<input type="radio" name="theme" value="dark" data-radio />
-										Dark
-									</label>
-								</span>
+								<button
+									id="theme"
+									type="button"
+									data-cycle="theme"
+									aria-describedby="theme-title"
+								></button>
 							</div>
 						</div>
 					</section>
