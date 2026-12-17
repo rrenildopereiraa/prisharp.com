@@ -1,4 +1,4 @@
-import { ACCESS, counting, show as badge } from "../background/badge.js";
+import { blocked, idle, show as badge } from "../background/badge.js";
 import { collect, offers } from "../page/collect.js";
 import { detect, probes } from "../engine/detect.js";
 import { icons } from "../catalog/icons.js";
@@ -22,7 +22,6 @@ const list = $("list");
 const copies = $("copies");
 const copy = $("copy");
 const copyEvidence = $("copy-evidence");
-const count = $("count");
 const showCopy = $("show-copy");
 const showInspect = $("show-inspect");
 const showOffers = $("show-offers");
@@ -638,34 +637,14 @@ openSettings.addEventListener("click", () => {
 	$("settings-back").focus();
 });
 
-// The switch for the count on the toolbar icon. It is on while Prisharp
-// holds access to every site, so it shows the browser's own record.
-// The tab the popup read, and how many technologies it found, so turning the
-// count on shows it on this tab straight away.
-let counted;
-
-paintSwitch(count, false);
-count.addEventListener("click", () => {
-	// Firefox only asks for access straight from the click, before any wait
-	const on = count.getAttribute("aria-checked") === "true";
-	const change = on
-		? chrome.permissions.remove(ACCESS).then((removed) => !removed)
-		: chrome.permissions.request(ACCESS);
-	void change
-		.then((now) => {
-			paintSwitch(count, now);
-			if (now && counted) void badge(...counted).catch(() => {});
-		})
-		.catch(() => {});
-});
-
-void counting().then((on) => paintSwitch(count, on));
-
 async function run() {
 	const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 	const url = tab?.url ? new URL(tab.url) : null;
+	// A blank tab or a browser page: nothing to show. The background takes
+	// the popup off these, so this is only for a click before it did.
 	if (!url || !/^https?:$/.test(url.protocol)) {
-		status.textContent = "Open a website to see what it's built with.";
+		if (tab?.id) await idle(tab.id).catch(() => {});
+		window.close();
 		return;
 	}
 	const hostname = url.hostname.replace(/^www\./, "");
@@ -683,7 +662,9 @@ async function run() {
 		tabId = tab.id;
 		pageUrl = page.url;
 	} catch {
-		status.textContent = "This browser doesn't let extensions read this page.";
+		// a page the browser keeps extensions out of: the red cross says so
+		await blocked(tab.id).catch(() => {});
+		window.close();
 		return;
 	}
 
@@ -693,8 +674,7 @@ async function run() {
 
 	const all = detect(page, technologies, categories);
 	// keep the icon's count in step with the list
-	counted = [tab.id, all.length];
-	if (await counting()) void badge(...counted).catch(() => {});
+	void badge(tab.id, all.length).catch(() => {});
 	if (all.length === 0) {
 		status.textContent = "No known technology found on this page.";
 		return;

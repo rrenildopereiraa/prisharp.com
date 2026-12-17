@@ -1,22 +1,28 @@
-// The technology count on the toolbar icon, for people who turn it on.
-// Off by default: Prisharp has no access to any site until it is clicked.
-// Turning the count on asks for access to every site, which is the only way
-// to read a page before anyone clicks. Whether the count is on is whether
-// that access is held, so there is no setting to store and none to fall out
-// of step with the browser's own record. The count is worked out here, in
-// the browser, the same way the popup does it, and nothing is sent anywhere.
+// The toolbar icon, for every tab: the number of technologies on the page,
+// worked out here, in the browser, the same way the popup does it. Nothing is
+// sent anywhere. Prisharp holds access to every site for this, so the count
+// is there before anyone clicks.
+//
+// A page it can't read, such as the Chrome Web Store, gets a red cross and no
+// popup. A blank tab, a new tab or one of the browser's own pages gets
+// nothing: the browser doesn't show Prisharp their address, and there is
+// nothing on them to read.
 
 import { collect } from "../page/collect.js";
 import { detect, probes } from "../engine/detect.js";
 import { categories, technologies } from "../catalog/catalog.js";
-import { counting, show } from "./badge.js";
+import { POPUP, blocked, idle, show } from "./badge.js";
 
-const clear = (tabId) =>
-	chrome.action.setBadgeText({ tabId, text: "" }).catch(() => {});
+/** Whether a tab holds a page Prisharp can try to read. */
+const readable = (url) => /^https?:/.test(url ?? "");
 
 /** Reads a tab the way the popup does and puts the count on its icon. */
 async function count(tab) {
-	if (!tab?.id || !/^https?:/.test(tab.url ?? "")) return;
+	if (!tab?.id) return;
+	if (!readable(tab.url)) {
+		await idle(tab.id).catch(() => {});
+		return;
+	}
 	let page;
 	try {
 		const [result] = await chrome.scripting.executeScript({
@@ -27,12 +33,15 @@ async function count(tab) {
 		});
 		page = result.result;
 	} catch {
-		// a page the browser keeps extensions out of, such as its store
-		return;
+		page = null;
 	}
 	// the tab may have moved on while the page was read
 	const now = await chrome.tabs.get(tab.id).catch(() => null);
-	if (!page || now?.url !== page.url) return;
+	if (now?.url !== tab.url) return;
+	if (!page) {
+		await blocked(tab.id).catch(() => {});
+		return;
+	}
 	await show(tab.id, detect(page, technologies, categories).length).catch(
 		() => {},
 	);
@@ -42,28 +51,18 @@ const countAll = async () => {
 	for (const tab of await chrome.tabs.query({})) void count(tab);
 };
 
-const clearAll = async () => {
-	for (const tab of await chrome.tabs.query({})) void clear(tab.id);
-};
-
 chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
-	if (change.status === "loading") void clear(tabId);
-	if (change.status !== "complete") return;
-	void counting().then((on) => on && count(tab));
+	if (change.status === "loading") {
+		// while it loads, the popup reads the page itself
+		void chrome.action.setBadgeText({ tabId, text: "" }).catch(() => {});
+		void chrome.action
+			.setPopup?.({ tabId, popup: readable(tab.url) ? POPUP : "" })
+			?.catch(() => {});
+	}
+	if (change.status === "complete") void count(tab);
 });
 
-// Installed or updated with the count on: the tabs already open loaded
-// before Prisharp was there to see it, so count them now rather than at
-// their next page load.
-chrome.runtime.onInstalled.addListener(async () => {
-	if (await counting()) void countAll();
-});
-
-// Turned on in the popup: count the tabs already open, not only the next
-// page loads. Turned off, here or in the browser's settings: take it away.
-chrome.permissions.onAdded.addListener(async () => {
-	if (await counting()) void countAll();
-});
-chrome.permissions.onRemoved.addListener(async () => {
-	if (!(await counting())) void clearAll();
-});
+// The tabs already open loaded before Prisharp was there to see them, or
+// before the browser started it again.
+chrome.runtime.onInstalled.addListener(() => void countAll());
+chrome.runtime.onStartup?.addListener(() => void countAll());

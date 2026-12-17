@@ -92,10 +92,6 @@ hr {
   align-self: flex-start;
 }
 
-.b\:-2 {
-  bottom: -.5rem;
-}
-
 .bbc\:line {
   border-bottom-color: light-dark(oklch(0.913 0.008 271), oklch(0.252 0.018 266));
 }
@@ -122,10 +118,6 @@ hr {
 
 .bg\:accent\/10 {
   background-color: color-mix(in oklch, light-dark(oklch(0.515 0.271 268), oklch(0.701 0.157 275)) 10%, transparent);
-}
-
-.bg\:paper {
-  background-color: light-dark(oklch(0.967 0.004 271), oklch(0.169 0.011 268));
 }
 
 .bg\:raised {
@@ -356,10 +348,6 @@ hr {
   height: 1.5rem;
 }
 
-.h\:7 {
-  height: 1.75rem;
-}
-
 .h\:8 {
   height: 2rem;
 }
@@ -386,10 +374,6 @@ hr {
 
 .lh\:2 {
   line-height: 1.25;
-}
-
-.lh\:4 {
-  line-height: 1.5;
 }
 
 .ls\:-1 {
@@ -434,10 +418,6 @@ hr {
 
 .min-w\:11 {
   min-width: 2.75rem;
-}
-
-.min-w\:4 {
-  min-width: 1rem;
 }
 
 .mt\:1 {
@@ -544,14 +524,6 @@ hr {
   padding-block: 1px;
 }
 
-.r\:-2 {
-  right: -.5rem;
-}
-
-.ta\:c {
-  text-align: center;
-}
-
 .ta\:l {
   text-align: left;
 }
@@ -576,20 +548,12 @@ hr {
   width: 100%;
 }
 
-.w\:3 {
-  width: .75rem;
-}
-
 .w\:4 {
   width: 1rem;
 }
 
 .w\:6 {
   width: 1.5rem;
-}
-
-.w\:7 {
-  width: 1.75rem;
 }
 
 .w\:8 {
