@@ -35,7 +35,7 @@ const ICON =
 const TEXT =
 	"d:if ai:c g:2 bw:0 p:0 bg:transparent c:accent ff:sans fs:xs c:p h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
-// Back to the page before, in the hint's color: "All 7", "Back".
+// Back to the page before, in the hint's color: "Back to all 7 technologies".
 const BACK = TEXT.replace("c:accent", "c:hint h:c:label").replace(
 	" h:td:u",
 	"",
@@ -391,7 +391,10 @@ function open(tech, all, row) {
 	view(
 		tech,
 		{
-			back: `Back to all ${all.length}`,
+			back:
+				all.length === 1
+					? "Back to the technology list"
+					: `Back to all ${all.length} technologies`,
 			badge: icon(tech, "w:6 h:6"),
 			tags,
 			heading: "Found in the page",
@@ -469,7 +472,7 @@ async function readOffers() {
 	const found = offerItems.filter((item) => item.found).length;
 	$("offers-count").textContent = `${found} of ${offerItems.length}`;
 	$("offers-summary").textContent =
-		`${found} of ${offerItems.length} found on ${hostOf(tab.url)}`;
+		`${hostOf(tab.url)} has ${found} of the ${offerItems.length} things checked`;
 	$("offers-list").replaceChildren(...offerItems.map(offerRow));
 	paintOffers();
 }
