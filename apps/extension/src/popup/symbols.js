@@ -3,7 +3,6 @@
 
 export const paths = {
 	back: ["M5 12l14 0", "M5 12l6 6", "M5 12l6 -6"],
-	check: ["M5 12l5 5l10 -10"],
 	forward: ["M9 6l6 6l-6 6"],
 	selector: ["M8 9l4 -4l4 4", "M16 15l-4 4l-4 -4"],
 	close: ["M18 6l-12 12", "M6 6l12 12"],

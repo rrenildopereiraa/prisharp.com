@@ -51,9 +51,19 @@ const CELL =
 const NEXT =
 	"d:f ai:c g:2 w:100% h:9 px:1 bw:0 btw:1 bbw:1 btc:line bbc:line bg:transparent c:label ff:sans fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
-// A site check's row, found: lower than a technology's.
+// A site check's row, as tall as a setting's.
 const OFFER =
-	"d:f ai:c g:3 w:100% h:10 px:1 bw:0 bg:transparent c:label ff:sans fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% min-h:12 px:1 bw:0 bg:transparent c:label ff:sans fs:sm ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+
+// A tag: a flat tinted block like a setting's button, in the accent for what
+// stands out (a version, what a check found) or grey for the rest.
+const CHIP = "d:if ai:c h:6 px:2 fs:xs fw:500 ws:nw";
+const ACCENT_CHIP = `${CHIP} bg:accent/10 c:accent`;
+const GREY_CHIP = `${CHIP} bg:label/5 c:hint`;
+
+// "Show on page": a small tinted button on a match's line.
+const SHOW =
+	"d:if ai:c fs:0 h:6 px:2 bw:0 bg:accent/10 c:accent h:bg:accent/15 ff:sans fs:xs fw:500 ws:nw c:p fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
 // A setting: one tinted button with the value's name, which steps
 // to the next value on each click. Tinted with the accent, or grey for Off.
@@ -232,7 +242,7 @@ const brings = (tech, all) =>
 
 function tag(text, classes) {
 	const span = document.createElement("span");
-	span.className = `py:px px:2 ${classes}`;
+	span.className = classes;
 	span.textContent = text;
 	return span;
 }
@@ -297,7 +307,7 @@ function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 	if (where?.elements?.length && setting("showInspect")) {
 		const button = document.createElement("button");
 		button.type = "button";
-		button.className = `${TEXT} fs:0`;
+		button.className = SHOW;
 		button.textContent = "Show on page";
 		button.setAttribute(
 			"aria-label",
@@ -330,7 +340,8 @@ function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 function view(tech, { back, badge, tags, heading }, row, from = home) {
 	$("back-label").textContent = back;
 	$("name").textContent = tech.name;
-	$("badge").replaceChildren(badge);
+	$("badge").replaceChildren(...(badge ? [badge] : []));
+	$("badge").hidden = !badge;
 	$("tags").replaceChildren(...tags);
 	$("evidence-heading").textContent = heading;
 
@@ -369,22 +380,19 @@ function view(tech, { back, badge, tags, heading }, row, from = home) {
 function open(tech, all, row) {
 	const implied = brings(tech, all);
 	const tags = [
-		tech.version && tag(`v${tech.version}`, "bg:accent/10 c:accent"),
-		tag(tech.category, "bw:1 bc:line c:hint"),
+		tech.version && tag(`v${tech.version}`, ACCENT_CHIP),
+		tag(tech.category, GREY_CHIP),
 		tech.brand &&
-			tag(
-				brands.find((brand) => brand.id === tech.brand).name,
-				"bw:1 bc:line c:hint",
-			),
-		...implied.map((name) => tag(`+ ${name}`, "bw:1 bc:line c:hint")),
+			tag(brands.find((brand) => brand.id === tech.brand).name, GREY_CHIP),
+		...implied.map((name) => tag(`+ ${name}`, GREY_CHIP)),
 	].filter(Boolean);
 	if (tech.version)
 		tags[0].setAttribute("aria-label", `Version ${tech.version}`);
 	view(
 		tech,
 		{
-			back: `All ${all.length}`,
-			badge: icon(tech, "w:8 h:8"),
+			back: `Back to all ${all.length}`,
+			badge: icon(tech, "w:6 h:6"),
 			tags,
 			heading: "Found in the page",
 		},
@@ -392,29 +400,13 @@ function open(tech, all, row) {
 	);
 }
 
-// A tick in the accent for a site check found, a cross in the hint for
-// what it doesn't, each named for screen readers.
-function mark(found, size) {
-	const svg = symbol(
-		found ? "check" : "close",
-		`d:b fs:0 ${size} ${found ? "c:accent" : "c:hint"}`,
-	);
-	svg.removeAttribute("aria-hidden");
-	svg.setAttribute("role", "img");
-	svg.setAttribute("aria-label", found ? "Found" : "Not found");
-	return svg;
-}
-
 function openOffer(item, row) {
 	view(
 		item,
 		{
-			back: "Back",
-			badge: mark(true, "w:8 h:8"),
-			tags: [
-				tag(item.summary, "bg:accent/10 c:accent"),
-				tag("Site checks", "bw:1 bc:line c:hint"),
-			],
+			back: "Back to Site checks",
+			badge: null,
+			tags: [tag(item.summary, ACCENT_CHIP), tag("Site checks", GREY_CHIP)],
 			heading: "What was found",
 		},
 		row,
@@ -422,28 +414,24 @@ function openOffer(item, row) {
 	);
 }
 
-// One thing the site can offer: found, a row that opens what was found;
-// not found, a quiet row with a cross.
+// One thing the site can offer: found, a row that opens what was found, with
+// it in a tag; not found, a quiet row with a grey "Not found" tag.
 function offerRow(item) {
 	const li = document.createElement("li");
 	li.className = "bbw:1 bbc:line";
 	const name = document.createElement("span");
-	name.className = `min-w:0 o:h to:e ws:nw ${item.found ? "c:label" : "c:hint"}`;
+	name.className = `fg:1 min-w:0 o:h to:e ws:nw ${item.found ? "c:label" : "c:hint"}`;
 	name.textContent = item.name;
-	const spacer = document.createElement("span");
-	spacer.className = "fg:1";
-	const parts = [mark(item.found, "w:4 h:4"), name, spacer];
 
 	if (!item.found) {
 		const row = document.createElement("span");
-		row.className = "d:f ai:c g:3 h:10 px:1 fs:xs";
-		row.append(...parts);
+		row.className = "d:f ai:c g:3 min-h:12 px:1 fs:sm";
+		row.append(name, tag("Not found", GREY_CHIP));
 		li.append(row);
 		return li;
 	}
-	const summary = document.createElement("span");
-	summary.className = "fs:0 max-w:36 c:hint o:h to:e ws:nw";
-	summary.textContent = item.summary;
+	const summary = tag(item.summary, `${ACCENT_CHIP} fs:0 max-w:40 o:h to:e`);
+	summary.className = summary.className.replace("d:if", "d:b lh:6");
 	const button = document.createElement("button");
 	button.type = "button";
 	button.className = OFFER;
@@ -451,7 +439,7 @@ function offerRow(item) {
 		"aria-label",
 		`${item.name}, ${item.summary}. Show what was found`,
 	);
-	button.append(...parts, summary);
+	button.append(name, summary);
 	button.addEventListener("click", () => openOffer(item, button));
 	li.append(button);
 	return li;
