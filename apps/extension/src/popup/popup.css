@@ -228,6 +228,10 @@ hr {
   font-family: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
+.ff\:serif {
+  font-family: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
 .fg\:1 {
   flex-grow: 1;
 }

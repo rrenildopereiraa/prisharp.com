@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The popup's text is set in Outfit. Code quoted as evidence stays in Geist Mono.
+- The popup's text is set in Outfit. The Prisharp logotype stays in Instrument Serif, and code quoted as evidence stays in Geist Mono.
 - Long technology names in the popup wrap onto a second line instead of being cut short with "…", in the list and on a technology's page.
 
 ## [1.5.0] - 2026-12-15

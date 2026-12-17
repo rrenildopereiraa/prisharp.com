@@ -1,15 +1,17 @@
 import { defineConfig } from "stylecentcss";
 
-// The popup is drawn in prisharp.com's own style: its two fonts, cool greys
-// and the one cobalt accent, light and dark. The names and values are the
-// site's, from apps/web/stylecent.config.mjs, so a color reads the same in
-// both places. The fonts ship inside the extension (see src/popup/base.css).
+// The popup is drawn in prisharp.com's style: Outfit for its text, the
+// site's Instrument Serif for the Prisharp logotype, Geist Mono for code,
+// cool greys and the one cobalt accent, light and dark. The color names and
+// values are the site's, from apps/web/stylecent.config.mjs, so a color reads
+// the same in both places. The fonts ship inside the extension (see src/popup/base.css).
 export default defineConfig({
 	source: ["./src/**/*.{html,js}"],
 	output: "./src/popup/popup.css",
 	theme: {
 		fonts: {
 			sans: '"Outfit Variable", ui-sans-serif, system-ui, sans-serif',
+			serif: '"Instrument Serif", ui-serif, Georgia, serif',
 			mono: '"Geist Mono Variable", ui-monospace, Menlo, Consolas, monospace',
 		},
 		colors: {
