@@ -22,9 +22,6 @@ const list = $("list");
 const copies = $("copies");
 const copy = $("copy");
 const copyEvidence = $("copy-evidence");
-const showCopy = $("show-copy");
-const showInspect = $("show-inspect");
-const showOffers = $("show-offers");
 const offersLink = $("offers-link");
 
 // The tab the popup read, for "Show on page".
@@ -58,19 +55,14 @@ const NEXT =
 const OFFER =
 	"d:f ai:c g:3 w:100% h:10 px:1 bw:0 bg:transparent c:label ff:sans fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
-// A switch drawn as one of prisharp.com's keys: raised and white with "Off",
-// filled with the accent with "On".
-const KEY =
-	"min-w:11 h:6 px:2 bw:1 ff:sans fs:xs c:p a:s:98 tp:a tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
-const KEY_STATE = {
-	off: "bc:rim bg:raised c:hint bs-o:key h:c:label",
-	on: "bc:edge bg:accent c:on-fill bs-o:key-fill",
-};
-
-// A setting with several values: one tinted button with the value's icon
-// and name, which steps to the next value on each click.
+// A setting: one tinted button with the value's icon and name, which steps
+// to the next value on each click. Tinted with the accent, or grey for Off.
 const CYCLE =
-	"p:r d:f ai:c g:2 h:10 px:4 bw:0 o:h bg:accent/10 c:accent ff:sans fs:sm fw:500 ws:nw c:p h:bg:accent/15 a:s:97 tp:a tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"p:r d:f ai:c g:2 h:10 px:4 bw:0 o:h ff:sans fs:sm fw:500 ws:nw c:p a:s:97 tp:a tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+const TINT = {
+	on: "bg:accent/10 c:accent h:bg:accent/15",
+	off: "bg:label/5 c:hint h:bg:label/10 h:c:label",
+};
 
 // A section's heading, a setting's row, and a link at the foot of the page.
 const SECTION = "m:0 mb:1 fs:xs fw:400 c:hint";
@@ -573,15 +565,16 @@ copy.addEventListener("click", () => {
 
 // Settings
 
-function paintSwitch(button, on) {
-	button.setAttribute("aria-checked", String(on));
-	button.className = `${KEY} ${on ? KEY_STATE.on : KEY_STATE.off}`;
-	button.textContent = on ? "On" : "Off";
-}
-
 // Each value of a setting with several, in the order a click steps through
 // them: its name and its icon.
+const SWITCH = [
+	[true, "On", "check"],
+	[false, "Off", "close", "off"],
+];
 const CHOICES = {
+	showOffers: SWITCH,
+	showCopy: SWITCH,
+	showInspect: SWITCH,
 	format: [
 		["list", "List", "list"],
 		["markdown", "Markdown", "markdown"],
@@ -606,9 +599,11 @@ function paintCycle(button, roll = false) {
 		choices.findIndex(([value]) => value === setting(name)),
 	);
 	const at = (step) => choices.at((index + step) % choices.length);
-	const [, text, icon] = at(0);
-	button.className = CYCLE;
-	button.setAttribute("aria-label", `${text}. Change to ${at(1)[1]}`);
+	const [value, text, icon, tint = "on"] = at(0);
+	button.className = `${CYCLE} ${TINT[tint]}`;
+	// a switch says On or Off itself; a choice names the next value
+	if (button.role === "switch") button.ariaChecked = String(value);
+	else button.setAttribute("aria-label", `${text}. Change to ${at(1)[1]}`);
 
 	const width = button.getBoundingClientRect().width;
 	const glyph = symbol(icon, "d:b fs:0 w:4 h:4");
@@ -677,30 +672,13 @@ for (const button of document.querySelectorAll("[data-cycle]")) {
 		set(name, values[(now + 1) % values.length]);
 		paintCycle(button, true);
 		if (name === "theme") applyTheme();
-		if (name === "format") paintCopies();
+		if (name === "format" || name === "showCopy") paintCopies();
+		if (name === "showOffers") {
+			paintOffers();
+			if (setting("showOffers")) void readOffers();
+		}
 	});
 }
-
-paintSwitch(showInspect, setting("showInspect"));
-showInspect.addEventListener("click", () => {
-	set("showInspect", !setting("showInspect"));
-	paintSwitch(showInspect, setting("showInspect"));
-});
-
-paintSwitch(showOffers, setting("showOffers"));
-showOffers.addEventListener("click", () => {
-	set("showOffers", !setting("showOffers"));
-	paintSwitch(showOffers, setting("showOffers"));
-	paintOffers();
-	if (setting("showOffers")) void readOffers();
-});
-
-paintSwitch(showCopy, setting("showCopy"));
-showCopy.addEventListener("click", () => {
-	set("showCopy", !setting("showCopy"));
-	paintSwitch(showCopy, setting("showCopy"));
-	paintCopies();
-});
 
 $("version").textContent = `Prisharp ${chrome.runtime.getManifest().version}`;
 

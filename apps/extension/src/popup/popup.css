@@ -84,10 +84,6 @@ hr {
   scale: .97;
 }
 
-.a\:s\:98:active {
-  scale: .98;
-}
-
 .ai\:c {
   align-items: center;
 }
@@ -108,24 +104,16 @@ hr {
   border-bottom-width: 1px;
 }
 
-.bc\:edge {
-  border-color: light-dark(oklch(0.18 0.008 286), oklch(0.1 0.004 290));
-}
-
 .bc\:line {
   border-color: light-dark(oklch(0.913 0.008 271), oklch(0.252 0.018 266));
 }
 
-.bc\:rim {
-  border-color: light-dark(oklch(0.842 0.015 268), oklch(0.329 0.025 266));
-}
-
-.bg\:accent {
-  background-color: light-dark(oklch(0.515 0.271 268), oklch(0.701 0.157 275));
-}
-
 .bg\:accent\/10 {
   background-color: color-mix(in oklch, light-dark(oklch(0.515 0.271 268), oklch(0.701 0.157 275)) 10%, transparent);
+}
+
+.bg\:label\/5 {
+  background-color: color-mix(in oklch, light-dark(oklch(0.183 0.013 271), oklch(0.955 0.007 269)) 5%, transparent);
 }
 
 .bg\:raised {
@@ -138,14 +126,6 @@ hr {
 
 .bg\:well {
   background-color: light-dark(oklch(0.943 0.007 269), oklch(0.154 0.009 264));
-}
-
-.bs-o\:key {
-  box-shadow: inset 0 1px 0 light-dark(oklch(1 0 0), oklch(1 0 0 / .11)), 0 1px 0 light-dark(oklch(0.18 0.008 286 / .1), oklch(0 0 0 / .45)), 0 2px 4px -1px light-dark(oklch(0.18 0.008 286 / .08), oklch(0 0 0 / .4));
-}
-
-.bs-o\:key-fill {
-  box-shadow: inset 0 1px 0 light-dark(oklch(1 0 0 / .14), oklch(1 0 0 / .7)), 0 1px 0 light-dark(oklch(0.18 0.008 286 / .25), oklch(0 0 0 / 0)), 0 2px 4px -1px light-dark(oklch(0.18 0.008 286 / .2), oklch(0 0 0 / .35));
 }
 
 .btc\:line {
@@ -178,10 +158,6 @@ hr {
 
 .c\:logo {
   color: light-dark(oklch(0.701 0.157 275), oklch(0.827 0.087 276));
-}
-
-.c\:on-fill {
-  color: light-dark(oklch(1 0 180), oklch(0.169 0.011 268));
 }
 
 .c\:p {
@@ -416,10 +392,6 @@ hr {
   min-width: 0;
 }
 
-.min-w\:11 {
-  min-width: 2.75rem;
-}
-
 .mt\:1 {
   margin-top: .25rem;
 }
@@ -591,6 +563,10 @@ hr {
 @media (hover: hover) {
   .h\:bg\:accent\/15:hover {
     background-color: color-mix(in oklch, light-dark(oklch(0.515 0.271 268), oklch(0.701 0.157 275)) 15%, transparent);
+  }
+  
+  .h\:bg\:label\/10:hover {
+    background-color: color-mix(in oklch, light-dark(oklch(0.183 0.013 271), oklch(0.955 0.007 269)) 10%, transparent);
   }
   
   .h\:bg\:paper:hover {
