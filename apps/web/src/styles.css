@@ -2,6 +2,16 @@
 @import "@fontsource/instrument-serif/400-italic.css";
 @import "@fontsource-variable/geist-mono";
 
+/* The popup's text font, for the brand page's sample. It is only downloaded
+   where a page uses it. */
+@font-face {
+	font-family: "Outfit Variable";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url(../../extension/assets/fonts/outfit.woff2) format("woff2-variations");
+}
+
 @stylecent;
 
 /* Two lines of heading, so a longer technology name never moves the page. The

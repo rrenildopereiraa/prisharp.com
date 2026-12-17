@@ -35,6 +35,8 @@ export default defineConfig({
 		fonts: {
 			sans: '"Instrument Serif", ui-serif, Georgia, serif',
 			mono: '"Geist Mono Variable", ui-monospace, Menlo, Consolas, monospace',
+			// the popup's text, shown on the brand page
+			outfit: '"Outfit Variable", ui-sans-serif, system-ui, sans-serif',
 		},
 
 		colors: {

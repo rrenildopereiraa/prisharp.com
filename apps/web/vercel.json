@@ -16,11 +16,25 @@
 	],
 	"rewrites": [
 		{
+			"source": "/media/brand/:file",
+			"destination": "/brand/:file"
+		},
+		{
 			"source": "/media/:file+",
 			"destination": "https://swipe.renildo.dev/prisharp/:file+"
 		}
 	],
 	"redirects": [
+		{
+			"source": "/media",
+			"destination": "/brand/",
+			"permanent": true
+		},
+		{
+			"source": "/media/",
+			"destination": "/brand/",
+			"permanent": true
+		},
 		{
 			"source": "/chrome",
 			"destination": "https://chromewebstore.google.com/detail/prisharp-see-what-any-sit/ahjcmijihodolfhcdeapnbmpihkoolhn",

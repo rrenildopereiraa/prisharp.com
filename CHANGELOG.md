@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The popup has a new design with square corners and the blue accent. The list shows two technologies to a row with larger logos and names, in category order. The Settings page lists its options in plain sections, and each option is one button that steps to its next value when clicked, with the values before and after it showing above and below on hover. The technology and site checks pages use the same tags and buttons.
 - The count on the toolbar icon is always on, in a square tag over the Prisharp mark, up to 99+. A page no extension may read, such as the Chrome Web Store, shows a red cross and opens no popup. A blank tab or one of the browser's own pages shows the mark alone and opens nothing. Prisharp now asks for access to every site when it is installed, and for `storage`, to keep each tab's count until the browser closes.
 - Copy as Markdown writes one line per technology, its category then its name, without brand groups.
+- prisharp.com/media is now prisharp.com/brand: the logo and the mark for light and dark backgrounds as SVG and PNG, the icon, the colors with their values, how to write the name, and the fonts. prisharp.com/media/ redirects there, and links to files under /media/ keep working.
 
 ### Removed
 

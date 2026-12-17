@@ -308,7 +308,7 @@ export default defineConfig({
 				privacy: fileURLToPath(
 					new URL("./privacy/index.html", import.meta.url),
 				),
-				media: fileURLToPath(new URL("./media/index.html", import.meta.url)),
+				brand: fileURLToPath(new URL("./brand/index.html", import.meta.url)),
 				...Object.fromEntries(
 					DOC_PAGES.map((page) => [
 						`docs-${page || "index"}`,
