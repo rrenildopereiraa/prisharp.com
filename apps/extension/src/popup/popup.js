@@ -681,6 +681,171 @@ function stack(all) {
 	}).filter(Boolean);
 }
 
+// PROTOTYPE, round two: layouts that replace the whole top of the popup.
+const WHOLE = ["sentence", "source", "palette"].includes(LAYOUT);
+const el = (tag, className = "", ...children) => {
+	const node = document.createElement(tag);
+	node.className = className;
+	node.append(...children);
+	return node;
+};
+const LOGO = () => document.querySelector("#home header svg").cloneNode(true);
+
+// A technology's name as a link in running text, with its logo.
+function inline(tech, all) {
+	const button = el(
+		"button",
+		"d:if ai:c g:1 bw:0 p:0 bg:transparent c:label ff:sans fs:xl lh:5 c:p td:u tdc:line h:tdc:label fv:os:s fv:ow:2 fv:oc:focus",
+		icon(tech, "w:4 h:4"),
+		tech.name,
+	);
+	button.type = "button";
+	button.addEventListener("click", () => open(tech, all, button));
+	return button;
+}
+
+// "A, B and C"
+function joined(nodes) {
+	const out = [];
+	nodes.forEach((node, index) => {
+		if (index > 0) out.push(index === nodes.length - 1 ? " and " : ", ");
+		out.push(node);
+	});
+	return out;
+}
+
+// D: a sentence that says what the site is, then the rest.
+function sentence(all, hostname) {
+	const verbs = [
+		["is built with", 0, 8],
+		["looks with", 8, 18],
+		["runs on", 18, 24],
+		["plugs in", 24, Infinity],
+	];
+	const used = new Set();
+	const parts = [];
+	for (const [verb, from, to] of verbs) {
+		const techs = all
+			.filter((tech) => {
+				const at = categories.indexOf(tech.category);
+				return at >= from && at < to;
+			})
+			.slice(0, 2);
+		if (!techs.length) continue;
+		for (const tech of techs) used.add(tech);
+		parts.push([verb, techs]);
+	}
+	const text = el("p", "m:0 ff:sans fs:xl lh:5 c:hint");
+	text.append(el("span", "c:label", hostname), " ");
+	parts.forEach(([verb, techs], index) => {
+		if (index > 0) text.append(index === parts.length - 1 ? ", and " : ", ");
+		text.append(`${verb} `, ...joined(techs.map((tech) => inline(tech, all))));
+	});
+	text.append(".");
+	const rest = all.filter((tech) => !used.has(tech));
+	const top = el(
+		"div",
+		"px:5 pt:5 pb:4",
+		el("p", "m:0 mb:3 fs:xs c:hint", `${all.length} technologies`),
+		text,
+	);
+	if (!rest.length) return [top];
+	const more = el(
+		"ul",
+		"m:0 px:5 p:0 lst:none",
+		...rest.map((tech) => {
+			const button = row(tech, all);
+			button.append(el("span", "fg:1"), el("span", "fs:0 c:hint", tech.category));
+			return el("li", "", button);
+		}),
+	);
+	return [
+		top,
+		el("p", "m:0 mx:5 mt:2 mb:1 fs:xs c:hint", `And ${rest.length} more`),
+		more,
+	];
+}
+
+// E: what the page gave away, grouped by where it was found, each pointing
+// at the technology it gave away.
+function sourceView(all, hostname) {
+	const places = [
+		["Headers", ["Header"]],
+		["Scripts and files", ["Script", "Resource", "File", "URL"]],
+		["Globals", ["Global"]],
+		["Markup", ["Element", "Attribute", "Classes", "HTML", "Meta tag"]],
+		["Stylesheets", ["Stylesheet"]],
+		["Implied", ["Found with", "Comes with", "Signal"]],
+	];
+	const head = el(
+		"div",
+		"d:f ai:c jc:sb g:2 mx:5 mt:4 mb:2 px:3 h:9 bw:1 bc:line bg:paper ff:mono fs:xs",
+		el("span", "c:label o:h to:e ws:nw", `GET ${hostname}`),
+		el("span", "fs:0 c:hint", `${all.length} found`),
+	);
+	const blocks = [];
+	for (const [name, kinds] of places) {
+		const techs = all.filter((tech) => kinds.includes(firstEvidence(tech)?.kind ?? "Signal"));
+		if (!techs.length) continue;
+		const lines = techs.map((tech) => {
+			const button = el(
+				"button",
+				"d:g gtc:2 cg:3 ai:c w:100% min-h:8 px:3 bw:0 bg:transparent ta:l ff:mono fs:xs c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus",
+				el("span", "c:accent o:h to:e ws:nw", firstEvidence(tech)?.text ?? ""),
+				el(
+					"span",
+					"d:f ai:c g:2 min-w:0",
+					el("span", "c:hint", "→"),
+					icon(tech, "w:4 h:4"),
+					el("span", "ff:sans fs:md lh:1 c:label o:h to:e ws:nw", tech.name),
+				),
+			);
+			button.type = "button";
+			button.addEventListener("click", () => open(tech, all, button));
+			return button;
+		});
+		blocks.push(
+			el(
+				"section",
+				"mx:5 mt:3 blw:1 blc:line",
+				el("p", "m:0 mb:1 px:3 fs:xs c:hint", `${name} · ${techs.length}`),
+				...lines,
+			),
+		);
+	}
+	return [head, ...blocks];
+}
+
+// F: a search over one flat list, the mark at the foot.
+function palette(all, hostname) {
+	const input = el("input", "w:100% h:12 px:5 bw:0 bbw:1 bbc:line bg:transparent c:label ff:mono fs:sm p::c:hint fv:os:none");
+	input.placeholder = `Search ${all.length} on ${hostname}`;
+	const results = el("ul", "m:0 p:0 py:1 lst:none");
+	const paint = () => {
+		const q = input.value.trim().toLowerCase();
+		const shown = all.filter(
+			(tech) => !q || `${tech.name} ${tech.category}`.toLowerCase().includes(q),
+		);
+		results.replaceChildren(
+			...shown.map((tech) => {
+				const button = row(tech, all);
+				button.className = button.className.replace("min-h:8", "min-h:10").replace("px:1", "px:5");
+				button.append(el("span", "fg:1"), el("span", "fs:0 c:hint", tech.category));
+				return el("li", "", button);
+			}),
+		);
+	};
+	input.addEventListener("input", paint);
+	paint();
+	const foot = el(
+		"div",
+		"d:f ai:c jc:sb g:2 px:5 h:10 btw:1 btc:line bg:paper fs:xs c:hint",
+		el("span", "d:f ai:c g:2", LOGO(), "Prisharp"),
+		el("span", "", "↑↓ to move · ↵ to open"),
+	);
+	return [input, results, foot];
+}
+
 // The list, grouped the way the menu says.
 function paintList() {
 	if (!found) return;
@@ -713,6 +878,13 @@ function show(all, hostname) {
 		status.textContent = `${all.length} ${
 			all.length === 1 ? "technology" : "technologies"
 		}`;
+		if (WHOLE) {
+			for (const node of [home.querySelector("header"), $("host"), status.parentElement])
+				node.hidden = true;
+			const build = { sentence, source: sourceView, palette }[LAYOUT];
+			list.replaceWith(el("div", "", ...build(all, hostname)));
+			return;
+		}
 		paintList();
 		list.hidden = false;
 		grouping.hidden = LAYOUT === "sheet" || LAYOUT === "stack";
