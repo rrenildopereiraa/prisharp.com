@@ -12,7 +12,7 @@
 	     pages: the list, one technology, and the settings. Classes for the
 	     repeated parts (icon buttons, text buttons, switches) are set in
 	     popup.js. -->
-	<body class="m:0 w:88 bg:raised c:label ff:sans fs:sm">
+	<body class="m:0 w:96 bg:raised c:label ff:sans fs:sm">
 		<main>
 			<section id="home" aria-label="Technologies">
 				<!-- The logotype, as on prisharp.com, heads every page, so a
@@ -52,28 +52,19 @@
 					</span>
 				</header>
 				<p id="host" class="m:0 mt:3 mx:5 fs:xs c:hint o:h to:e ws:nw"></p>
-				<!-- How many were found, or why nothing is listed, beside the menu
-				     that groups the list, which is kept like the settings. -->
-				<div class="d:f ai:c jc:sb g:2 mt:1 mx:5 min-h:7">
-					<p id="status" role="status" class="m:0 min-w:0 fs:sm c:label">
-						Reading the page…
-					</p>
-					<span id="grouping" hidden class="d:f ai:c g:2 fs:0 fs:xs c:hint">
-						<label for="group">Group by</label>
-						<span class="p:r d:f ai:c">
-							<select id="group" data-select>
-								<option value="category">Category</option>
-								<option value="brand">Brand</option>
-								<option value="none">None</option>
-							</select>
-							<span
-								data-symbol="selector"
-								class="p:a r:1 d:f w:4 h:4 c:hint pe:none"
-							></span>
-						</span>
-					</span>
-				</div>
-				<ul id="list" hidden class="m:0 mt:3 mx:5 p:0 btw:1 btc:line"></ul>
+				<!-- How many were found, or why nothing is listed. -->
+				<p
+					id="status"
+					role="status"
+					class="m:0 mt:1 mx:5 min-h:7 d:f ai:c fs:sm c:label"
+				>
+					Reading the page…
+				</p>
+				<ul
+					id="list"
+					hidden
+					class="d:g gtc:2 cg:3 m:0 mt:3 mx:5 p:0 py:2 lst:none btw:1 bbw:1 btc:line bbc:line"
+				></ul>
 				<div id="copies" hidden class="px:5 pt:4">
 					<button id="copy" type="button" data-text>
 						<span data-caption>Copy the list</span>
@@ -186,21 +177,7 @@
 						<span>Back</span>
 					</button>
 				</div>
-				<div class="d:f ai:c g:3 mt:4 px:5">
-					<svg
-						viewBox="0 0 40 48"
-						aria-hidden="true"
-						class="d:b fs:0 w:8 h:10 c:accent"
-					>
-						<g fill="currentColor">
-							<path d="m0 14.5264v18.9473l17.8947-12.2437v-18.94741z" />
-							<path d="m40 14.5263v18.9474l-17.8947-12.2438v-18.94737z" />
-						</g>
-						<g fill="currentColor" class="o:60">
-							<path d="m0 33.4737v-18.9474l17.8947 12.2438v18.9474z" />
-							<path d="m40 33.4737v-18.9474l-17.8947 12.2438v18.9474z" />
-						</g>
-					</svg>
+				<div class="mt:4 px:5">
 					<h2 id="settings-title" class="m:0 ff:sans fs:4xl fw:400 lh:1 ls:-1">
 						Settings
 					</h2>

@@ -2,7 +2,6 @@ import { ACCESS, counting, show as badge } from "../background/badge.js";
 import { collect, offers } from "../page/collect.js";
 import { detect, probes } from "../engine/detect.js";
 import { icons } from "../catalog/icons.js";
-import { GROUPINGS, grouped, short } from "./groups.js";
 import { markdown } from "./markdown.js";
 import { offered } from "../engine/offers.js";
 import { outline } from "../page/outline.js";
@@ -20,8 +19,6 @@ const offersPage = $("offers");
 const pages = [home, detail, settings, offersPage];
 const status = $("status");
 const list = $("list");
-const grouping = $("grouping");
-const group = $("group");
 const copies = $("copies");
 const copy = $("copy");
 const copyEvidence = $("copy-evidence");
@@ -52,15 +49,11 @@ const BACK_SIZE = " h:8";
 // A technology in the list: two to a row, its logo and name, which wraps
 // rather than being cut short.
 const CELL =
-	"d:f ai:c g:2 w:100% min-h:8 py:1 px:1 bw:0 bg:transparent c:label ff:sans fs:xs ta:l td:none c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% min-h:11 py:2 px:1 bw:0 bg:transparent c:label ff:sans fs:xs ta:l td:none c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
 // The row at the foot of the list that opens the site checks.
 const NEXT =
 	"d:f ai:c g:2 w:100% h:9 px:1 bw:0 btw:1 bbw:1 btc:line bbc:line bg:transparent c:label ff:sans fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
-
-// The menu that picks how the list is grouped.
-const SELECT =
-	"a:none h:7 pl:2 pr:6 bw:1 bc:rim bg:raised c:label ff:sans fs:xs c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
 // A site check's row, found: lower than a technology's.
 const OFFER =
@@ -112,9 +105,6 @@ for (const element of document.querySelectorAll("[data-setting]")) {
 }
 for (const element of document.querySelectorAll("[data-next]")) {
 	element.className = NEXT;
-}
-for (const element of document.querySelectorAll("[data-select]")) {
-	element.className = SELECT;
 }
 for (const element of document.querySelectorAll("[data-footer]")) {
 	element.className = FOOTER;
@@ -522,9 +512,8 @@ function paintOffers() {
 	else resize(() => (offersLink.hidden = hide));
 }
 
-// A technology in the list: its logo and name, short under its brand,
-// which opens its evidence.
-function cell(tech, all, brand) {
+// A technology in the list: its logo and name, which opens its evidence.
+function cell(tech, all) {
 	const button = document.createElement("button");
 	button.type = "button";
 	button.className = CELL;
@@ -533,9 +522,9 @@ function cell(tech, all, brand) {
 		`${label(tech)}, ${tech.category}. Show the evidence`,
 	);
 	const name = document.createElement("span");
-	name.className = "min-w:0 ff:sans fs:md lh:2 c:label ow:bw";
-	name.textContent = brand ? short(tech, brand) : tech.name;
-	button.append(icon(tech, "w:4 h:4"), name);
+	name.className = "min-w:0 ff:sans fs:lg lh:2 c:label ow:bw";
+	name.textContent = tech.name;
+	button.append(icon(tech, "w:6 h:6"), name);
 	button.addEventListener("click", () => open(tech, all, button));
 	const item = document.createElement("li");
 	item.className = "min-w:0";
@@ -543,36 +532,11 @@ function cell(tech, all, brand) {
 	return item;
 }
 
-// A group: a small line with its name and count, then its technologies two
-// to a row. With no groups, the technologies alone.
-function groupItem({ label: name, brand, techs }, all) {
-	const item = document.createElement("li");
-	item.className = "pb:2 bbw:1 bbc:line";
-	const body = document.createElement("ul");
-	body.className = "d:g gtc:2 cg:3 m:0 p:0 lst:none";
-	body.append(...techs.map((tech) => cell(tech, all, brand)));
-	if (name) {
-		const head = document.createElement("span");
-		head.className = "d:f jc:sb pt:3 pb:1 px:1 fs:xs c:hint";
-		const title = document.createElement("span");
-		title.textContent = name;
-		head.append(title, String(techs.length));
-		body.setAttribute("aria-label", name);
-		item.append(head);
-	} else {
-		item.className = "pt:2 pb:2 bbw:1 bbc:line";
-	}
-	item.append(body);
-	return item;
-}
-
-// The list, grouped the way the menu says.
+// The list: every technology found, two to a row, in category order.
 function paintList() {
 	if (!found) return;
 	const { all } = found;
-	list.replaceChildren(
-		...grouped(all, brands, group.value).map((entry) => groupItem(entry, all)),
-	);
+	list.replaceChildren(...all.map((tech) => cell(tech, all)));
 }
 
 // The copy buttons show only when turned on in Settings. As a list, "Copy
@@ -597,7 +561,6 @@ function show(all, hostname) {
 		}`;
 		paintList();
 		list.hidden = false;
-		grouping.hidden = false;
 		paintCopies();
 	});
 }
@@ -607,9 +570,7 @@ copy.addEventListener("click", () => {
 	const { all, hostname } = found;
 	copied(
 		copy,
-		setting("format") === "markdown"
-			? markdown(hostname, all, brands, group.value)
-			: packages(all),
+		setting("format") === "markdown" ? markdown(hostname, all) : packages(all),
 	);
 });
 
@@ -643,14 +604,6 @@ for (const input of document.querySelectorAll("[data-radio]")) {
 		if (input.name === "format") paintCopies();
 	});
 }
-// a value from an older version falls back to the first grouping
-group.value = GROUPINGS.includes(setting("group"))
-	? setting("group")
-	: GROUPINGS[0];
-group.addEventListener("change", () => {
-	set("group", group.value);
-	resize(paintList);
-});
 
 paintChoice("format");
 paintChoice("theme");
