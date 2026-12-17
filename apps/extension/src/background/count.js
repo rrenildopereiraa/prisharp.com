@@ -11,7 +11,15 @@
 import { collect } from "../page/collect.js";
 import { detect, probes } from "../engine/detect.js";
 import { categories, technologies } from "../catalog/catalog.js";
-import { POPUP, blocked, idle, show } from "./badge.js";
+import {
+	POPUP,
+	blocked,
+	forget,
+	idle,
+	loading,
+	repaint,
+	show,
+} from "./badge.js";
 
 /** Whether a tab holds a page Prisharp can try to read. */
 const readable = (url) => /^https?:/.test(url ?? "");
@@ -54,13 +62,18 @@ const countAll = async () => {
 chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
 	if (change.status === "loading") {
 		// while it loads, the popup reads the page itself
-		void chrome.action.setBadgeText({ tabId, text: "" }).catch(() => {});
-		void chrome.action
-			.setPopup?.({ tabId, popup: readable(tab.url) ? POPUP : "" })
-			?.catch(() => {});
+		void loading(tabId, readable(tab.url) ? POPUP : "").catch(() => {});
 	}
 	if (change.status === "complete") void count(tab);
 });
+
+chrome.tabs.onRemoved?.addListener((tabId) => void forget(tabId));
+
+// Firefox runs this as a page, which sees its theme turn light or dark; in
+// Chrome, background.js hears it from the offscreen page.
+globalThis
+	.matchMedia?.("(prefers-color-scheme: dark)")
+	.addEventListener("change", () => void repaint());
 
 // The tabs already open loaded before Prisharp was there to see them, or
 // before the browser started it again.

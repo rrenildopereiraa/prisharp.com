@@ -1,19 +1,23 @@
 // Chrome shows an extension's toolbar icon as is: it does not follow the
 // browser into dark mode. An offscreen page watches the color scheme, which a
 // service worker cannot, and the worker swaps in the matching icon.
-// It also keeps the technology count on the icon, for people who turn it on.
+// It also keeps the technology count on the icon, in count.js.
 
 import "./count.js";
+import { repaint } from "./badge.js";
 
-const tint = (dark) => {
+async function tint(dark) {
 	const tone = dark ? "dark" : "light";
-	return chrome.action.setIcon({
+	await chrome.storage.session.set({ dark });
+	await chrome.action.setIcon({
 		path: {
 			16: `/assets/icons/action/${tone}-16.png`,
 			32: `/assets/icons/action/${tone}-32.png`,
 		},
 	});
-};
+	// each tab's tag is drawn for the toolbar it sits on
+	await repaint();
+}
 
 async function watch() {
 	if (await chrome.offscreen.hasDocument()) return;
