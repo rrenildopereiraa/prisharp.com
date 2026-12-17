@@ -18,11 +18,11 @@ export function How() {
 					<div className="d:f fd:c g:2">
 						<Heading>The evidence</Heading>
 						<Text>
-							Click the icon and Prisharp reads the tab once. Open any result to
-							see what gave it away, like <Code>window.next</Code> or{" "}
-							<Code>/_next/static/</Code> here, the file it was found in and the
-							text around it. When it's an element, Show on page outlines it on
-							the page.
+							Each page you open gets its count on the icon. Click it to see the
+							list. Open any result to see what gave it away, like{" "}
+							<Code>window.next</Code> or <Code>/_next/static/</Code> here, the
+							file it was found in and the text around it. When it's an element,
+							Show on page outlines it on the page.
 						</Text>
 					</div>
 					<div className="d:f fd:c g:2">
@@ -32,11 +32,11 @@ export function How() {
 						</Text>
 					</div>
 					<div className="d:f fd:c g:2">
-						<Heading>How the list is grouped</Heading>
+						<Heading>How the list is ordered</Heading>
 						<Text>
-							Group by, beside the count, lists what was found by category, by
-							brand, or with no groups. By brand, Google Analytics and Google
-							Tag Manager sit together under Google.
+							The list shows what was found two to a row, by category:
+							frameworks and site builders first, then UI libraries and styling,
+							then hosting, then services such as analytics.
 						</Text>
 					</div>
 					<div className="d:f fd:c g:2">
