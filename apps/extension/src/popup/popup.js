@@ -40,7 +40,7 @@ const ICON =
 
 // A quiet button that reads as text: Copy, Copy the list.
 const TEXT =
-	"d:if ai:c g:2 bw:0 p:0 bg:transparent c:accent ff:mono fs:xs c:p h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"d:if ai:c g:2 bw:0 p:0 bg:transparent c:accent ff:sans fs:xs c:p h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
 // Back to the page before, in the hint's color: "All 7", "Back".
 const BACK = TEXT.replace("c:accent", "c:hint h:c:label").replace(
@@ -49,26 +49,27 @@ const BACK = TEXT.replace("c:accent", "c:hint h:c:label").replace(
 );
 const BACK_SIZE = " h:8";
 
-// A technology in the list: two to a row, its logo and name.
+// A technology in the list: two to a row, its logo and name, which wraps
+// rather than being cut short.
 const CELL =
-	"d:f ai:c g:2 w:100% h:8 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l td:none c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:2 w:100% min-h:8 py:1 px:1 bw:0 bg:transparent c:label ff:sans fs:xs ta:l td:none c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
 // The row at the foot of the list that opens the site checks.
 const NEXT =
-	"d:f ai:c g:2 w:100% h:9 px:1 bw:0 btw:1 bbw:1 btc:line bbc:line bg:transparent c:label ff:mono fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:2 w:100% h:9 px:1 bw:0 btw:1 bbw:1 btc:line bbc:line bg:transparent c:label ff:sans fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
 // The menu that picks how the list is grouped.
 const SELECT =
-	"a:none h:7 pl:2 pr:6 bw:1 bc:rim bg:raised c:label ff:mono fs:xs c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"a:none h:7 pl:2 pr:6 bw:1 bc:rim bg:raised c:label ff:sans fs:xs c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
 // A site check's row, found: lower than a technology's.
 const OFFER =
-	"d:f ai:c g:3 w:100% h:10 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% h:10 px:1 bw:0 bg:transparent c:label ff:sans fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
 // A switch drawn as one of prisharp.com's keys: raised and white with "Off",
 // filled with the accent with "On".
 const KEY =
-	"min-w:11 h:6 px:2 bw:1 ff:mono fs:xs c:p a:s:98 tp:a tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"min-w:11 h:6 px:2 bw:1 ff:sans fs:xs c:p a:s:98 tp:a tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 const KEY_STATE = {
 	off: "bc:rim bg:raised c:hint bs-o:key h:c:label",
 	on: "bc:edge bg:accent c:on-fill bs-o:key-fill",
@@ -532,7 +533,7 @@ function cell(tech, all, brand) {
 		`${label(tech)}, ${tech.category}. Show the evidence`,
 	);
 	const name = document.createElement("span");
-	name.className = "min-w:0 ff:sans fs:md lh:1 c:label o:h to:e ws:nw";
+	name.className = "min-w:0 ff:sans fs:md lh:2 c:label ow:bw";
 	name.textContent = brand ? short(tech, brand) : tech.name;
 	button.append(icon(tech, "w:4 h:4"), name);
 	button.addEventListener("click", () => open(tech, all, button));
