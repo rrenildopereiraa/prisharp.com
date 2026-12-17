@@ -49,8 +49,7 @@ export function Permissions() {
 					name={hostPermissions.map((name) => (
 						<Code key={name}>{name}</Code>
 					))}
-					use="Only if you turn on the count on the toolbar icon, so it can count before you click. Turn it off and the access goes."
-					tag="Off until you ask"
+					use="Read each page as it loads, to put its count on the toolbar icon. Nothing is sent anywhere."
 				/>
 			</ul>
 			<Text>

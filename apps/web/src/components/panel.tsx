@@ -6,7 +6,8 @@ import { Logo, LogosContext } from "./logo";
 
 // the popup's own classes, so the drawing and the popup look the same
 
-const TAG = "py:px px:2";
+const TAG = "d:if ai:c h:6 px:2 fw:500 ws:nw";
+const GREY = `${TAG} bg:label/5 c:hint`;
 
 // the logos are pictures of the product, not text to select
 function Mark({ tech, size }: { tech: Found; size: string }) {
@@ -54,13 +55,13 @@ function Detail({ tech }: { tech: Found }) {
 
 	return (
 		<div className="pt:5">
-			<div className="d:f ai:c g:4 px:5">
-				<Mark tech={tech} size="w:8 h:8" />
-				<p className="m:0 min-w:0 ff:sans fs:4xl fw:400 lh:1 ls:-1 o:h to:e ws:nw">
+			<div className="d:f ai:c g:3 px:5">
+				<Mark tech={tech} size="w:6 h:6" />
+				<p className="m:0 min-w:0 ff:sans fs:xl fw:500 lh:2 o:h to:e ws:nw">
 					{tech.name}
 				</p>
 			</div>
-			<p className="d:f fw:w ai:c g:2 m:0 mt:4 px:5 fs:xs">
+			<p className="d:f fw:w ai:c g:2 m:0 mt:3 px:5 fs:xs">
 				{tech.version && (
 					<span
 						aria-label={`Version ${tech.version}`}
@@ -69,12 +70,10 @@ function Detail({ tech }: { tech: Found }) {
 						v{tech.version}
 					</span>
 				)}
-				<span className={`${TAG} bw:1 bc:line c:hint`}>{tech.category}</span>
-				{tech.brand && (
-					<span className={`${TAG} bw:1 bc:line c:hint`}>{tech.brand}</span>
-				)}
+				<span className={GREY}>{tech.category}</span>
+				{tech.brand && <span className={GREY}>{tech.brand}</span>}
 				{tech.implies.map((id) => (
-					<span key={id} className={`${TAG} bw:1 bc:line c:hint`}>
+					<span key={id} className={GREY}>
 						+ {id}
 					</span>
 				))}

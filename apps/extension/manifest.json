@@ -12,8 +12,8 @@
 			"32": "assets/icons/action/light-32.png"
 		}
 	},
-	"permissions": ["activeTab", "scripting", "offscreen"],
-	"optional_host_permissions": ["<all_urls>"],
+	"permissions": ["activeTab", "scripting", "offscreen", "storage"],
+	"host_permissions": ["<all_urls>"],
 	"icons": {
 		"16": "assets/icons/16.png",
 		"32": "assets/icons/32.png",

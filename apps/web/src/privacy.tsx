@@ -7,7 +7,7 @@ import { TooltipProvider } from "@/components/tooltip";
 import { REPO } from "@/links";
 import "./styles.css";
 
-const UPDATED = "November 28, 2026";
+const UPDATED = "December 17, 2026";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
 	return (
@@ -46,34 +46,35 @@ function Privacy() {
 
 						<Section title="When it runs">
 							<Text>
-								Only when you click its icon, and only on the tab you are
-								looking at. It does not run in the background or on other tabs.
+								On each web page you open, as it loads, to count the
+								technologies it uses for the toolbar icon. When you click the
+								icon, it reads the tab you are looking at again, for the full
+								list. It does not run on the browser's own pages or on blank
+								tabs.
 							</Text>
 						</Section>
 
 						<Section title="The count on its icon">
 							<Text>
-								You can turn on a count of a site's technologies on Prisharp's
-								toolbar icon, from its popup. It is off until you do. Turning it
-								on asks your browser to let Prisharp read every site you open,
-								because that is the only way to count before you click. From
-								then on it reads each page you load, the same way it does when
-								you click, and puts the number on the icon. The count stays in
-								your browser like everything else, and is not stored. Turn it
-								off in the popup, or take the access away in your browser's
-								extension settings, and Prisharp is back to reading only the tab
-								you click on.
+								Prisharp's toolbar icon shows how many technologies each page
+								uses, or a red cross on a page no extension may read. For this,
+								Prisharp asks your browser, when you install it, to let it read
+								every site you open. It reads each page the same way it does
+								when you click, and puts the number on the icon. Each tab's
+								number is kept in your browser's memory until the browser
+								closes, so the icon can be drawn again when the browser turns
+								light or dark. It is never sent anywhere.
 							</Text>
 						</Section>
 
 						<Section title="What it reads">
 							<Text>
-								On that tab, or on every page you load if you turn the count on,
-								it reads the page's scripts, stylesheets, meta tags and the
-								global variables frameworks leave behind. To read response
-								headers and file contents, it requests the page and its scripts
-								and stylesheets again, from the same servers the page already
-								loads them from, usually straight from your browser's cache.
+								On each page you open, it reads the page's scripts, stylesheets,
+								meta tags and the global variables frameworks leave behind. To
+								read response headers and file contents, it requests the page
+								and its scripts and stylesheets again, from the same servers the
+								page already loads them from, usually straight from your
+								browser's cache.
 							</Text>
 							<Text>
 								When you click, it also runs its site checks, for what a site
@@ -97,8 +98,8 @@ function Privacy() {
 						<Section title="What leaves your browser">
 							<Text>
 								Nothing. The logos in the popup ship inside the extension, so it
-								asks no other server for them. Results are not stored, and they
-								are gone when the popup closes.
+								asks no other server for them. The list is gone when the popup
+								closes, and each tab's count when the browser closes.
 							</Text>
 						</Section>
 

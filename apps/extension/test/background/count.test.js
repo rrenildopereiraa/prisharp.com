@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vite-plus/test";
-import { badge } from "../../src/background/badge.js";
+import { POPUP, badge } from "../../src/background/badge.js";
 import { firefox } from "../../scripts/firefox.mjs";
 import { page } from "../helpers.js";
 
@@ -9,10 +9,12 @@ const manifest = JSON.parse(
 	readFileSync(new URL("../../manifest.json", import.meta.url), "utf8"),
 );
 
-test("the count is off until asked for: site access is optional only", () => {
-	assert.equal(manifest.host_permissions, undefined);
-	assert.deepEqual(manifest.optional_host_permissions, ["<all_urls>"]);
+test("the count is always on: Prisharp holds access to every site", () => {
+	assert.deepEqual(manifest.host_permissions, ["<all_urls>"]);
+	assert.equal(manifest.optional_host_permissions, undefined);
 	assert.ok(!manifest.permissions.includes("tabs"));
+	// each tab's tag, kept so the icon can be drawn again in light or dark
+	assert.ok(manifest.permissions.includes("storage"));
 });
 
 test("the badge shows the count, and nothing when none was found", () => {
@@ -28,13 +30,16 @@ test("Firefox keeps the count in a background script of its own", () => {
 		scripts: ["src/background/count.js"],
 		type: "module",
 	});
-	assert.deepEqual(gecko.optional_host_permissions, ["<all_urls>"]);
+	assert.deepEqual(gecko.host_permissions, ["<all_urls>"]);
 	assert.ok(!gecko.permissions.includes("offscreen"));
 });
 
-// A browser with two sites open before Prisharp was installed, and the count
-// already allowed, as after an update or a reinstall.
-test("installed with the count on, the tabs already open get it", async () => {
+// Node can't draw the tag into the icon, so this browser gets Chrome's own
+// badge, which shows the same text.
+// A browser with tabs open before Prisharp was installed: two sites, the
+// Chrome Web Store, which no extension may read, and a new tab, whose address
+// the browser doesn't show.
+test("installed, each open tab gets its count, a red cross, or nothing", async () => {
 	const listeners = {};
 	const on = (name) => ({
 		addListener: (listener) => {
@@ -44,32 +49,31 @@ test("installed with the count on, the tabs already open get it", async () => {
 	const tabs = [
 		{ id: 1, url: "https://example.com/" },
 		{ id: 2, url: "https://example.org/" },
-		{ id: 3, url: "chrome://extensions/" },
+		{ id: 3, url: "https://chromewebstore.google.com/" },
+		{ id: 4 },
 	];
 	const badges = {};
+	const popups = {};
 	globalThis.chrome = {
-		runtime: { onInstalled: on("installed") },
+		runtime: { onInstalled: on("installed"), onStartup: on("startup") },
 		tabs: {
 			query: async () => tabs,
 			get: async (id) => tabs.find((tab) => tab.id === id),
 			onUpdated: on("updated"),
 		},
-		permissions: {
-			contains: async () => true,
-			onAdded: on("added"),
-			onRemoved: on("removed"),
-		},
 		scripting: {
-			executeScript: async ({ target }) => [
-				{
-					result: page({
-						url: tabs.find((tab) => tab.id === target.tabId).url,
-						headers: { "x-vercel-id": "iad1::abc" },
-					}),
-				},
-			],
+			executeScript: async ({ target }) => {
+				const { url } = tabs.find((tab) => tab.id === target.tabId);
+				if (url.includes("chromewebstore")) throw new Error("blocked");
+				return [
+					{ result: page({ url, headers: { "x-vercel-id": "iad1::abc" } }) },
+				];
+			},
 		},
 		action: {
+			setPopup: async ({ tabId, popup }) => {
+				popups[tabId] = popup;
+			},
 			setBadgeBackgroundColor: async () => {},
 			setBadgeTextColor: async () => {},
 			setBadgeText: async ({ tabId, text }) => {
@@ -81,7 +85,8 @@ test("installed with the count on, the tabs already open get it", async () => {
 		await import("../../src/background/count.js");
 		await listeners.installed({ reason: "install" });
 		await new Promise((resolve) => setTimeout(resolve, 50));
-		assert.deepEqual(badges, { 1: "1", 2: "1" });
+		assert.deepEqual(badges, { 1: "1", 2: "1", 3: "×", 4: "" });
+		assert.deepEqual(popups, { 1: POPUP, 2: POPUP, 3: "", 4: "" });
 	} finally {
 		delete globalThis.chrome;
 	}

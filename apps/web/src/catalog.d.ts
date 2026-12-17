@@ -29,7 +29,7 @@ declare module "virtual:catalog" {
 	/** What each build asks the browser for, from its manifest. */
 	export const permissions: string[];
 	export const firefoxPermissions: string[];
-	/** What the count on the toolbar icon asks for, when it's turned on. */
+	/** The sites Prisharp may read, for the count on the toolbar icon. */
 	export const hostPermissions: string[];
 	/** Each category with how many technologies it holds, in the popup's order. */
 	export const categoryCounts: [string, number][];
