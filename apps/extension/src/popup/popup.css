@@ -225,7 +225,7 @@ hr {
 }
 
 .ff\:sans {
-  font-family: "Instrument Serif", ui-serif, Georgia, serif;
+  font-family: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 .fg\:1 {
@@ -380,6 +380,10 @@ hr {
   line-height: 1;
 }
 
+.lh\:2 {
+  line-height: 1.25;
+}
+
 .lh\:4 {
   line-height: 1.5;
 }
@@ -414,6 +418,10 @@ hr {
 
 .min-h\:7 {
   min-height: 1.75rem;
+}
+
+.min-h\:8 {
+  min-height: 2rem;
 }
 
 .min-w\:0 {
@@ -466,6 +474,10 @@ hr {
 
 .o\:h {
   overflow: hidden;
+}
+
+.ow\:bw {
+  overflow-wrap: break-word;
 }
 
 .p\:0 {
@@ -538,6 +550,10 @@ hr {
 
 .px\:5 {
   padding-inline: 1.25rem;
+}
+
+.py\:1 {
+  padding-block: .25rem;
 }
 
 .py\:3 {

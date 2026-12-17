@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The popup's text is set in Outfit. Code quoted as evidence stays in Geist Mono.
+- Long technology names in the popup wrap onto a second line instead of being cut short with "…", in the list and on a technology's page.
+
 ## [1.5.0] - 2026-12-15
 
 Prisharp now detects 956 technologies, 469 more than 1.4.0. Each one was found on sites in the crawl of the top 10,000, and shows only from evidence it alone leaves.
