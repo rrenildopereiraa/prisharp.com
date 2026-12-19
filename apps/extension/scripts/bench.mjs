@@ -4,6 +4,7 @@
 //   pnpm bench            visit every site in bench/sites.json with both, twice:
 //                         once refusing cookie banners, once accepting them
 //         --mode refused  only one of the two runs
+//         --resume        carry on from the sites a stopped run saved
 //   pnpm bench --score    score again from bench/results-*.json, after editing verdicts
 //
 // Each site in bench/sites.json has a group, such as "Small WordPress sites",
@@ -190,7 +191,7 @@ async function settle(read) {
 	return found;
 }
 
-async function run(mode) {
+async function run(mode, resume) {
 	const { chromium } = await import("playwright");
 	const extension = await wappalyzer();
 	const context = await chromium.launchPersistentContext("", {
@@ -221,7 +222,13 @@ async function run(mode) {
 		mode,
 		sites: {},
 	};
+	// --resume carries on from the sites a stopped run already saved
+	if (resume && existsSync(at(RESULTS(mode)))) {
+		const saved = json(RESULTS(mode));
+		if (saved.wappalyzer === version) Object.assign(results.sites, saved.sites);
+	}
 	for (const { url } of json(`${BENCH}sites.json`)) {
+		if (results.sites[url]) continue;
 		// each site starts with no cookies, so one site's consent can't carry
 		await context.clearCookies();
 		const page = await context.newPage();
@@ -233,76 +240,90 @@ async function run(mode) {
 			if (host && !hosts[host]) hosts[host] = response.headers();
 		});
 		try {
-			await page.goto(url, { waitUntil: "load", timeout: 30_000 });
-			// a banner is often drawn a moment after the page loads
-			await page.waitForTimeout(3000);
-			const cookies = await consent(page, mode);
-			if (cookies.clicked) await page.waitForTimeout(2000);
-			const theirs = await settle(() =>
-				worker.evaluate(async (address) => {
-					const tab = (await chrome.tabs.query({})).find(
-						(tab) => tab.url === address,
-					);
-					if (!tab) return [];
-					// Driver is Wappalyzer's own, in its service worker's global scope
-					// eslint-disable-next-line no-undef
-					const found = await Driver.getDetectionsForTab(tab);
-					return found
-						.map(({ name, version }) => ({ name, version }))
-						.sort((a, b) => a.name.localeCompare(b.name));
-				}, page.url()),
-			);
-			const snapshot = await page.evaluate(collect, probes(technologies));
-			const ours = detect(snapshot, technologies, categories);
-			results.sites[url] = {
-				consent: cookies,
-				prisharp: named(ours),
-				wappalyzer: named(theirs),
-			};
-			const globals = await page.evaluate(() =>
-				Object.getOwnPropertyNames(window),
-			);
-			mkdirSync(PAGES(mode), { recursive: true });
-			writeFileSync(
-				`${PAGES(mode)}${new URL(url).hostname}.json`,
-				JSON.stringify({
-					url,
-					date: results.date,
-					mode,
+			// a page that never settles is given up on, not waited for
+			const work = (async () => {
+				await page.goto(url, { waitUntil: "load", timeout: 30_000 });
+				// a banner is often drawn a moment after the page loads
+				await page.waitForTimeout(3000);
+				const cookies = await consent(page, mode);
+				if (cookies.clicked) await page.waitForTimeout(2000);
+				const theirs = await settle(() =>
+					worker.evaluate(async (address) => {
+						const tab = (await chrome.tabs.query({})).find(
+							(tab) => tab.url === address,
+						);
+						if (!tab) return [];
+						// Driver is Wappalyzer's own, in its service worker's global scope
+						// eslint-disable-next-line no-undef
+						const found = await Driver.getDetectionsForTab(tab);
+						return found
+							.map(({ name, version }) => ({ name, version }))
+							.sort((a, b) => a.name.localeCompare(b.name));
+					}, page.url()),
+				);
+				const snapshot = await page.evaluate(collect, probes(technologies));
+				const ours = detect(snapshot, technologies, categories);
+				results.sites[url] = {
 					consent: cookies,
-					globals,
-					resources: snapshot.resources,
-					headers: snapshot.headers,
-					hosts,
-					meta: snapshot.meta,
-					html: snapshot.html,
-					evidence: Object.fromEntries(
-						ours.map(({ name, evidence }) => [
-							name,
-							// what each finding rests on, and where: the file, and the
-							// text around the match
-							evidence.map(({ kind, text, value, where }) => ({
-								line: `${kind}: ${text}${value ? ` = ${value}` : ""}`,
-								...(where?.from && {
-									from: where.from,
-									quote: `${where.before ?? ""}${where.match ?? ""}${where.after ?? ""}`,
-								}),
-							})),
-						]),
-					),
-				}),
-			);
-			console.log(
-				`${url}: Prisharp ${ours.length}, Wappalyzer ${theirs.length}${cookies.clicked ? `, clicked "${cookies.clicked}"` : cookies.banner ? ", banner not clicked" : ""}`,
-			);
+					prisharp: named(ours),
+					wappalyzer: named(theirs),
+				};
+				const globals = await page.evaluate(() =>
+					Object.getOwnPropertyNames(window),
+				);
+				mkdirSync(PAGES(mode), { recursive: true });
+				writeFileSync(
+					`${PAGES(mode)}${new URL(url).hostname}.json`,
+					JSON.stringify({
+						url,
+						date: results.date,
+						mode,
+						consent: cookies,
+						globals,
+						resources: snapshot.resources,
+						headers: snapshot.headers,
+						hosts,
+						meta: snapshot.meta,
+						html: snapshot.html,
+						evidence: Object.fromEntries(
+							ours.map(({ name, evidence }) => [
+								name,
+								// what each finding rests on, and where: the file, and the
+								// text around the match
+								evidence.map(({ kind, text, value, where }) => ({
+									line: `${kind}: ${text}${value ? ` = ${value}` : ""}`,
+									...(where?.from && {
+										from: where.from,
+										quote: `${where.before ?? ""}${where.match ?? ""}${where.after ?? ""}`,
+									}),
+								})),
+							]),
+						),
+					}),
+				);
+				console.log(
+					`${url}: Prisharp ${ours.length}, Wappalyzer ${theirs.length}${cookies.clicked ? `, clicked "${cookies.clicked}"` : cookies.banner ? ", banner not clicked" : ""}`,
+				);
+			})();
+			work.catch(() => {});
+			await Promise.race([
+				work,
+				new Promise((_, reject) =>
+					setTimeout(() => reject(new Error("took over 120 seconds")), 120_000),
+				),
+			]);
 		} catch (error) {
 			results.sites[url] = { error: String(error.message).split("\n")[0] };
 			console.log(`${url}: ${results.sites[url].error}`);
 		}
-		await page.close();
+		await page.close().catch(() => {});
+		// saved after each site, so a stopped run can resume
+		writeFileSync(
+			at(RESULTS(mode)),
+			`${JSON.stringify(results, null, "\t")}\n`,
+		);
 	}
 	await context.close();
-	writeFileSync(at(RESULTS(mode)), `${JSON.stringify(results, null, "\t")}\n`);
 }
 
 /** A verdict that counts: one with evidence. Anything else is unverified. */
@@ -710,7 +731,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 		: undefined;
 	if (!args.includes("--score"))
 		for (const mode of MODES.filter((one) => !only || one === only))
-			await run(mode);
+			await run(mode, args.includes("--resume"));
 	report(
 		MODES.filter((mode) => existsSync(at(RESULTS(mode)))).map((mode) =>
 			json(RESULTS(mode)),

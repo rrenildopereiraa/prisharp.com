@@ -672,6 +672,12 @@ async function report(id) {
 			"## Smaller sites",
 			"",
 			`${sample.sites.length} sites in [\`sample.json\`](sample.json), drawn at random from ranks ${sample.ranks[0].toLocaleString("en")} to ${sample.ranks[1].toLocaleString("en")} of the same list by \`pnpm crawl --draw\`, with seed ${sample.seed}. ${sampleTable.opened} of ${drawn.length} saved sites opened.`,
+			...(sample.cost
+				? [
+						"",
+						`Measured before the run, on its first ${sample.cost.tried} sites: ${sample.cost.seconds} seconds with 8 sites at a time, and ${(sample.cost.bytesPerSite / 1e6).toFixed(2)} MB saved a site, so about ${Math.round(((sample.cost.seconds / sample.cost.tried) * sample.sites.length) / 60)} minutes and ${((sample.cost.bytesPerSite * sample.sites.length) / 1e9).toFixed(2)} GB for all ${sample.sites.length}. The run took ${sample.cost.minutes} minutes and saved ${(sample.cost.bytes / 1e6).toFixed(0)} MB.`,
+					]
+				: []),
 			"",
 			`${sampleTable.none} of ${technologies.length} technologies show on none of them.`,
 			"",
