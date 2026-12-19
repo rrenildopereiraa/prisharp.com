@@ -15,6 +15,10 @@ A service of a larger platform makes the platform present too: a CloudFront head
 
 A host, CDN or web server counts for a site only when it serves the site's own page or files, on the site's domain or an asset domain it runs, such as `b.stripecdn.com` for Stripe. Firework's script coming from CloudFront does not make the site that loads it an AWS site.
 
+A library that runs inside another company's script, such as RxJS inside Amplitude's, is present on the page that loads that script. Hosts, CDNs and servers follow the rule above instead.
+
+A tag's queue alone, such as `window.uetq` or `window._taboola` set up by the site's own code while the tag's file never loads, is not the tag.
+
 A technology that another one cannot run without is present when that one is: React with Next.js, Vite with Astro or VitePress, Algolia with Algolia DocSearch.
 
 A technology is **absent** when it was looked for in the saved page and nothing above was found, or when what a tool matched belongs to something else. An absent verdict says what was searched, or what misled the tool.
@@ -48,21 +52,25 @@ For each tool, overall and per category:
 - **Lit's version** is lit-html's, the number the Lit release carries: Lit 3 ships lit-html 3 and lit-element 4.
 - **Unverified:** found, with no verdict that has evidence yet.
 
-"Everything confirmed present" holds only what at least one of the two tools found. A technology both tools miss is not in the count.
+"Everything confirmed present" holds what at least one of the two tools found, and on the 15 sites audited by hand, what the audit saw that neither found. Elsewhere, a technology both tools miss is not in the count.
 
 The category is the one Prisharp's catalog gives the technology. A name outside the catalog takes the category written in its verdict, or "Other".
 
 ## The run
 
 - Run from a server in the United States (Cloudflare reports `loc=US`, `colo=ORD`), with a fresh browser profile, no cookies and no signed-in account.
-- Cookie banners are never accepted or dismissed: the run clicks nothing. What loads only after consent is not on the page and not counted.
-- Each site is opened once and read once it has loaded and Wappalyzer's findings have held still for three seconds, or after fifteen.
-- What each site loaded is saved, on the machine that ran the benchmark, to `node_modules/.cache/bench/<host>.json`: the files it requested, the headers of the page and of the first response from each host, its globals and its HTML. Verdicts are checked against that file, and each one quotes the file, header, global or markup it rests on, so it can be read without the file.
+- Each site is opened twice, in two runs: once refusing its cookie banner and once accepting it. Every site starts with no cookies.
+- Three seconds after the page loads, the run looks for the banner's button, in the page and in its frames: first by the ids and classes of the common consent tools (OneTrust, Cookiebot, Didomi, CookieYes, Complianz, Usercentrics, TrustArc, Osano, Quantcast, Google's own), then by a button whose whole label says "Reject all" or "Accept all", in English and in the languages of the test set. It clicks the one for its run and waits two seconds more. A banner with no button for the run, such as one with only "OK", is noted and left alone. The search is given up on after 15 seconds, and that is noted too. Each site's result records whether a banner's button was seen and the label clicked.
+- Each site is then read once Wappalyzer's findings have held still for three seconds, or after fifteen.
+- What each site loaded is saved, on the machine that ran the benchmark, to `node_modules/.cache/bench/<run>/<host>.json`: the files it requested, the headers of the page and of the first response from each host, its globals and its HTML. Verdicts are checked against that file, and each one quotes the file, header, global or markup it rests on, so it can be read without the file.
+- One verdict holds for both runs. A technology that loads only once cookies are accepted is present: in the refused run, neither tool should find it, and so it is not counted there.
 
 ## How verdicts were checked
 
 - A finding Prisharp made was checked against the file, header, global or markup Prisharp quoted, looked up again in the saved page: the file among the page's requests, the header among its responses, the global on `window`, the markup in its HTML. The contents of script and style files are not saved, so a quote from inside one rests on the file being requested. Each was then read to make sure it belongs to that technology rather than to something with a similar name, such as an `AW-` Google Ads tag taken for Google Analytics.
-- A finding only Wappalyzer made was looked for in the saved page by the technology's own hosts, file names, globals and headers, since Wappalyzer's own evidence is not read.
+- A finding only Wappalyzer made was looked for in the saved page by the technology's own hosts, file names, globals and headers, since Wappalyzer's own evidence is not read. Where no such search was written for a technology, Wappalyzer's own patterns for it were searched instead: a script, request, header or meta tag one of them names makes it present, and no match leaves it unverified, since its other patterns (cookies, the live page) can't be read from the saved file.
+- Both tools' findings are held to the same test: reCAPTCHA needs its `api.js` or `enterprise.js`, or the `grecaptcha` global, not the frame Google's ad scripts load; Google Tag Manager needs a `gtm.js` container, not only the `google_tag_manager` global the Google tag also sets.
+- A version is recorded only when the quoted evidence shows it.
 - A finding neither search settles, such as one that rests on a cookie the run doesn't save, stays unverified.
 
 ## A verdict
@@ -82,5 +90,6 @@ The category is the one Prisharp's catalog gives the technology. A name outside 
 - `checked`: the date it was checked.
 - `version`: the version the page shows, when it shows one.
 - `category`: only for a name outside Prisharp's catalog.
+- `audit`: `true` when the hand audit saw it on the page. Counted as missed by a tool that didn't find it, even when neither did.
 
 A verdict under `"*"` holds on every site.

@@ -1,42 +1,886 @@
 [
-	{ "url": "https://vercel.com/", "kind": "SaaS" },
-	{ "url": "https://stripe.com/", "kind": "SaaS" },
-	{ "url": "https://linear.app/", "kind": "SaaS" },
-	{ "url": "https://github.com/", "kind": "SaaS" },
-	{ "url": "https://www.notion.com/", "kind": "SaaS" },
-	{ "url": "https://www.figma.com/", "kind": "SaaS" },
-	{ "url": "https://supabase.com/", "kind": "SaaS" },
-	{ "url": "https://posthog.com/", "kind": "SaaS" },
-	{ "url": "https://clerk.com/", "kind": "SaaS" },
-	{ "url": "https://resend.com/", "kind": "SaaS" },
-	{ "url": "https://react.dev/", "kind": "Docs" },
-	{ "url": "https://nextjs.org/docs", "kind": "Docs" },
-	{ "url": "https://docs.astro.build/", "kind": "Docs" },
-	{ "url": "https://tailwindcss.com/", "kind": "Docs" },
-	{ "url": "https://vite.dev/", "kind": "Docs" },
-	{ "url": "https://developer.mozilla.org/", "kind": "Docs" },
-	{ "url": "https://svelte.dev/", "kind": "Docs" },
-	{ "url": "https://vuejs.org/", "kind": "Docs" },
-	{ "url": "https://www.allbirds.com/", "kind": "Shop" },
-	{ "url": "https://www.gymshark.com/", "kind": "Shop" },
-	{ "url": "https://kyliecosmetics.com/", "kind": "Shop" },
-	{ "url": "https://www.nike.com/", "kind": "Shop" },
-	{ "url": "https://www.ikea.com/", "kind": "Shop" },
-	{ "url": "https://www.etsy.com/", "kind": "Shop" },
-	{ "url": "https://www.theverge.com/", "kind": "News" },
-	{ "url": "https://www.nytimes.com/", "kind": "News" },
-	{ "url": "https://www.bbc.com/", "kind": "News" },
-	{ "url": "https://www.theguardian.com/", "kind": "News" },
-	{ "url": "https://techcrunch.com/", "kind": "News" },
-	{ "url": "https://www.wired.com/", "kind": "News" },
-	{ "url": "https://wordpress.org/news/", "kind": "Blog" },
-	{ "url": "https://ghost.org/", "kind": "Blog" },
-	{ "url": "https://blog.cloudflare.com/", "kind": "Blog" },
-	{ "url": "https://overreacted.io/", "kind": "Blog" },
-	{ "url": "https://www.smashingmagazine.com/", "kind": "Blog" },
-	{ "url": "https://lovable.dev/", "kind": "AI builder" },
-	{ "url": "https://bolt.new/", "kind": "AI builder" },
-	{ "url": "https://v0.app/", "kind": "AI builder" },
-	{ "url": "https://www.framer.com/", "kind": "Website builder" },
-	{ "url": "https://webflow.com/", "kind": "Website builder" }
+	{
+		"url": "https://vercel.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "SaaS"
+	},
+	{
+		"url": "https://stripe.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "SaaS"
+	},
+	{
+		"url": "https://linear.app/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "SaaS"
+	},
+	{
+		"url": "https://github.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "SaaS"
+	},
+	{
+		"url": "https://www.notion.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "SaaS"
+	},
+	{
+		"url": "https://www.figma.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "SaaS"
+	},
+	{
+		"url": "https://supabase.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "SaaS"
+	},
+	{
+		"url": "https://posthog.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "SaaS"
+	},
+	{
+		"url": "https://clerk.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "SaaS"
+	},
+	{
+		"url": "https://resend.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "SaaS"
+	},
+	{
+		"url": "https://react.dev/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Docs"
+	},
+	{
+		"url": "https://nextjs.org/docs",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Docs"
+	},
+	{
+		"url": "https://docs.astro.build/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Docs"
+	},
+	{
+		"url": "https://tailwindcss.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Docs"
+	},
+	{
+		"url": "https://vite.dev/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Docs"
+	},
+	{
+		"url": "https://developer.mozilla.org/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Docs"
+	},
+	{
+		"url": "https://svelte.dev/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Docs"
+	},
+	{
+		"url": "https://vuejs.org/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Docs"
+	},
+	{
+		"url": "https://www.allbirds.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Shop"
+	},
+	{
+		"url": "https://www.gymshark.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Shop"
+	},
+	{
+		"url": "https://kyliecosmetics.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Shop"
+	},
+	{
+		"url": "https://www.nike.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Shop"
+	},
+	{
+		"url": "https://www.ikea.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Shop"
+	},
+	{
+		"url": "https://www.etsy.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Shop"
+	},
+	{
+		"url": "https://www.theverge.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "News"
+	},
+	{
+		"url": "https://www.nytimes.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "News"
+	},
+	{
+		"url": "https://www.bbc.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "News"
+	},
+	{
+		"url": "https://www.theguardian.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "News"
+	},
+	{
+		"url": "https://techcrunch.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "News"
+	},
+	{
+		"url": "https://www.wired.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "News"
+	},
+	{
+		"url": "https://wordpress.org/news/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Blog"
+	},
+	{
+		"url": "https://ghost.org/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Blog"
+	},
+	{
+		"url": "https://blog.cloudflare.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Blog"
+	},
+	{
+		"url": "https://overreacted.io/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Blog"
+	},
+	{
+		"url": "https://www.smashingmagazine.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Blog"
+	},
+	{
+		"url": "https://lovable.dev/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "AI builder"
+	},
+	{
+		"url": "https://bolt.new/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "AI builder"
+	},
+	{
+		"url": "https://v0.app/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "AI builder"
+	},
+	{
+		"url": "https://www.framer.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Website builder"
+	},
+	{
+		"url": "https://webflow.com/",
+		"group": "Well-known sites, picked by hand",
+		"kind": "Website builder"
+	},
+	{
+		"url": "https://guedelon.fr/",
+		"group": "Small WordPress sites"
+	},
+	{
+		"url": "https://105.net/",
+		"group": "Small WordPress sites",
+		"holdout": true
+	},
+	{
+		"url": "https://ucu.ac.ug/",
+		"group": "Small WordPress sites",
+		"holdout": true
+	},
+	{
+		"url": "https://tourdesuisse.ch/",
+		"group": "Small WordPress sites"
+	},
+	{
+		"url": "https://udoym.edu.do/",
+		"group": "Small WordPress sites",
+		"holdout": true
+	},
+	{
+		"url": "https://hostingrip.com/",
+		"group": "Small WordPress sites"
+	},
+	{
+		"url": "https://sangoma.net/",
+		"group": "Small WordPress sites"
+	},
+	{
+		"url": "https://openexo.com/",
+		"group": "Small WordPress sites"
+	},
+	{
+		"url": "https://marinerschurch.org/",
+		"group": "Small WordPress sites",
+		"holdout": true
+	},
+	{
+		"url": "https://gamerheadlines.com/",
+		"group": "Small WordPress sites",
+		"holdout": true
+	},
+	{
+		"url": "https://dirxion.com/",
+		"group": "Small WordPress sites",
+		"holdout": true
+	},
+	{
+		"url": "https://medgenome.com/",
+		"group": "Small WordPress sites",
+		"holdout": true
+	},
+	{
+		"url": "https://declic.ro/",
+		"group": "Small WordPress sites"
+	},
+	{
+		"url": "https://thesnowcloud.com/",
+		"group": "Small WordPress sites"
+	},
+	{
+		"url": "https://agrarmonitor.de/",
+		"group": "Small WordPress sites"
+	},
+	{
+		"url": "https://halledelamachine.fr/",
+		"group": "Small WordPress sites",
+		"holdout": true
+	},
+	{
+		"url": "https://pratico-pratiques.com/",
+		"group": "Small WordPress sites",
+		"holdout": true
+	},
+	{
+		"url": "https://nintendo-town.fr/",
+		"group": "Small WordPress sites",
+		"holdout": true
+	},
+	{
+		"url": "https://saultstemarie.com/",
+		"group": "Small WordPress sites"
+	},
+	{
+		"url": "https://fecanbaloncesto.com/",
+		"group": "Small WordPress sites"
+	},
+	{
+		"url": "https://feliciadarling.com/",
+		"group": "Small WordPress sites",
+		"holdout": true
+	},
+	{
+		"url": "https://lecrazyhorseparis.com/",
+		"group": "Small WordPress sites"
+	},
+	{
+		"url": "https://saya.pk/",
+		"group": "Shopify and WooCommerce stores",
+		"holdout": true
+	},
+	{
+		"url": "https://wyze.com/",
+		"group": "Shopify and WooCommerce stores",
+		"holdout": true
+	},
+	{
+		"url": "https://comfrt.com/",
+		"group": "Shopify and WooCommerce stores",
+		"holdout": true
+	},
+	{
+		"url": "https://vapestore.co.uk/",
+		"group": "Shopify and WooCommerce stores"
+	},
+	{
+		"url": "https://poshhaus.com/",
+		"group": "Shopify and WooCommerce stores"
+	},
+	{
+		"url": "https://diecutsmart.com/",
+		"group": "Shopify and WooCommerce stores"
+	},
+	{
+		"url": "https://crashgate.jp/",
+		"group": "Shopify and WooCommerce stores"
+	},
+	{
+		"url": "https://wellbeinn.com/",
+		"group": "Shopify and WooCommerce stores",
+		"holdout": true
+	},
+	{
+		"url": "https://pushd.com/",
+		"group": "Shopify and WooCommerce stores",
+		"holdout": true
+	},
+	{
+		"url": "https://august.com/",
+		"group": "Shopify and WooCommerce stores"
+	},
+	{
+		"url": "https://therabody.eu/",
+		"group": "Shopify and WooCommerce stores",
+		"holdout": true
+	},
+	{
+		"url": "https://hinatalife.com/",
+		"group": "Shopify and WooCommerce stores"
+	},
+	{
+		"url": "https://vee-collective.com/",
+		"group": "Shopify and WooCommerce stores",
+		"holdout": true
+	},
+	{
+		"url": "https://ivycityco.com/",
+		"group": "Shopify and WooCommerce stores"
+	},
+	{
+		"url": "https://eufylife.com/",
+		"group": "Shopify and WooCommerce stores"
+	},
+	{
+		"url": "https://sistemas24h.com/",
+		"group": "Shopify and WooCommerce stores",
+		"holdout": true
+	},
+	{
+		"url": "https://ridgewaysprayers.co.uk/",
+		"group": "Shopify and WooCommerce stores"
+	},
+	{
+		"url": "https://niotekint.com/",
+		"group": "Shopify and WooCommerce stores",
+		"holdout": true
+	},
+	{
+		"url": "https://personalelectrictransport.co.uk/",
+		"group": "Shopify and WooCommerce stores",
+		"holdout": true
+	},
+	{
+		"url": "https://fireplacejunction.com/",
+		"group": "Shopify and WooCommerce stores"
+	},
+	{
+		"url": "https://persistentcasting.com/",
+		"group": "Shopify and WooCommerce stores"
+	},
+	{
+		"url": "https://wasistwas.de/",
+		"group": "Shopify and WooCommerce stores",
+		"holdout": true
+	},
+	{
+		"url": "https://livechatenterprise.com/",
+		"group": "B2B software marketing sites",
+		"holdout": true
+	},
+	{
+		"url": "https://redis.io/",
+		"group": "B2B software marketing sites"
+	},
+	{
+		"url": "https://paycomonline.net/",
+		"group": "B2B software marketing sites"
+	},
+	{
+		"url": "https://plesk.com/",
+		"group": "B2B software marketing sites",
+		"holdout": true
+	},
+	{
+		"url": "https://f5.com/",
+		"group": "B2B software marketing sites"
+	},
+	{
+		"url": "https://esri.com/",
+		"group": "B2B software marketing sites"
+	},
+	{
+		"url": "https://mosyle.com/",
+		"group": "B2B software marketing sites"
+	},
+	{
+		"url": "https://eepurl.com/",
+		"group": "B2B software marketing sites"
+	},
+	{
+		"url": "https://anonymised.io/",
+		"group": "B2B software marketing sites",
+		"holdout": true
+	},
+	{
+		"url": "https://infura.io/",
+		"group": "B2B software marketing sites",
+		"holdout": true
+	},
+	{
+		"url": "https://xero.com/",
+		"group": "B2B software marketing sites",
+		"holdout": true
+	},
+	{
+		"url": "https://onesignal.com/",
+		"group": "B2B software marketing sites",
+		"holdout": true
+	},
+	{
+		"url": "https://ladesk.com/",
+		"group": "B2B software marketing sites",
+		"holdout": true
+	},
+	{
+		"url": "https://cloudinary.com/",
+		"group": "B2B software marketing sites",
+		"holdout": true
+	},
+	{
+		"url": "https://aditude.io/",
+		"group": "B2B software marketing sites",
+		"holdout": true
+	},
+	{
+		"url": "https://trimble.com/",
+		"group": "B2B software marketing sites"
+	},
+	{
+		"url": "https://foursquare.com/",
+		"group": "B2B software marketing sites",
+		"holdout": true
+	},
+	{
+		"url": "https://algolianet.com/",
+		"group": "B2B software marketing sites"
+	},
+	{
+		"url": "https://zoominfo.com/",
+		"group": "B2B software marketing sites"
+	},
+	{
+		"url": "https://arcpublishing.com/",
+		"group": "B2B software marketing sites",
+		"holdout": true
+	},
+	{
+		"url": "https://smartadserver.com/",
+		"group": "B2B software marketing sites"
+	},
+	{
+		"url": "https://browserstack.com/",
+		"group": "B2B software marketing sites"
+	},
+	{
+		"url": "https://elle.com/",
+		"group": "News and media"
+	},
+	{
+		"url": "https://sportschau.de/",
+		"group": "News and media",
+		"holdout": true
+	},
+	{
+		"url": "https://inmaricopa.com/",
+		"group": "News and media"
+	},
+	{
+		"url": "https://jagran.com/",
+		"group": "News and media",
+		"holdout": true
+	},
+	{
+		"url": "https://newatlas.com/",
+		"group": "News and media",
+		"holdout": true
+	},
+	{
+		"url": "https://cbsnews.com/",
+		"group": "News and media",
+		"holdout": true
+	},
+	{
+		"url": "https://countryliving.com/",
+		"group": "News and media"
+	},
+	{
+		"url": "https://andhrajyothy.com/",
+		"group": "News and media",
+		"holdout": true
+	},
+	{
+		"url": "https://military.com/",
+		"group": "News and media"
+	},
+	{
+		"url": "https://mariefrance.fr/",
+		"group": "News and media",
+		"holdout": true
+	},
+	{
+		"url": "https://sbs.com.au/",
+		"group": "News and media",
+		"holdout": true
+	},
+	{
+		"url": "https://time.com/",
+		"group": "News and media",
+		"holdout": true
+	},
+	{
+		"url": "https://nishinippon.co.jp/",
+		"group": "News and media"
+	},
+	{
+		"url": "https://irishtimes.com/",
+		"group": "News and media"
+	},
+	{
+		"url": "https://macworld.com/",
+		"group": "News and media"
+	},
+	{
+		"url": "https://purepeople.com/",
+		"group": "News and media",
+		"holdout": true
+	},
+	{
+		"url": "https://thehackernews.com/",
+		"group": "News and media"
+	},
+	{
+		"url": "https://livescience.com/",
+		"group": "News and media"
+	},
+	{
+		"url": "https://morgenpost.de/",
+		"group": "News and media"
+	},
+	{
+		"url": "https://20min.ch/",
+		"group": "News and media",
+		"holdout": true
+	},
+	{
+		"url": "https://foreignaffairs.com/",
+		"group": "News and media",
+		"holdout": true
+	},
+	{
+		"url": "https://abplive.com/",
+		"group": "News and media"
+	},
+	{
+		"url": "https://kurier.at/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese"
+	},
+	{
+		"url": "https://chip.de/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese",
+		"holdout": true
+	},
+	{
+		"url": "https://united-domains.de/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese",
+		"holdout": true
+	},
+	{
+		"url": "https://uni-hamburg.de/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese"
+	},
+	{
+		"url": "https://kamigame.jp/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese",
+		"holdout": true
+	},
+	{
+		"url": "https://value-domain.com/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese"
+	},
+	{
+		"url": "https://sponichi.co.jp/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese"
+	},
+	{
+		"url": "https://suumo.jp/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese"
+	},
+	{
+		"url": "https://pensador.com/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese",
+		"holdout": true
+	},
+	{
+		"url": "https://ulisboa.pt/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese"
+	},
+	{
+		"url": "https://planalto.gov.br/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese",
+		"holdout": true
+	},
+	{
+		"url": "https://amazon.com.br/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese"
+	},
+	{
+		"url": "https://itmexpo.ru/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese",
+		"holdout": true
+	},
+	{
+		"url": "https://mos.ru/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese"
+	},
+	{
+		"url": "https://vedomosti.ru/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese"
+	},
+	{
+		"url": "https://adtec.ru/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese",
+		"holdout": true
+	},
+	{
+		"url": "https://wpscdn.cn/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese",
+		"holdout": true
+	},
+	{
+		"url": "https://whatspos.com/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese"
+	},
+	{
+		"url": "https://shopee.tw/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese",
+		"holdout": true
+	},
+	{
+		"url": "https://zstaticcdn.com/",
+		"group": "Sites in German, Japanese, Portuguese, Russian and Chinese",
+		"holdout": true
+	},
+	{
+		"url": "https://biprecherche.com/",
+		"group": "Small-business sites made with website builders",
+		"holdout": true
+	},
+	{
+		"url": "https://wiki.gg/",
+		"group": "Small-business sites made with website builders"
+	},
+	{
+		"url": "https://admaster.cc/",
+		"group": "Small-business sites made with website builders",
+		"holdout": true
+	},
+	{
+		"url": "https://ukrainealarm.com/",
+		"group": "Small-business sites made with website builders",
+		"holdout": true
+	},
+	{
+		"url": "https://digimedia.com/",
+		"group": "Small-business sites made with website builders"
+	},
+	{
+		"url": "https://uadns.com/",
+		"group": "Small-business sites made with website builders"
+	},
+	{
+		"url": "https://psychprep.com/",
+		"group": "Small-business sites made with website builders"
+	},
+	{
+		"url": "https://aylanetworks.com/",
+		"group": "Small-business sites made with website builders"
+	},
+	{
+		"url": "https://ussp.io/",
+		"group": "Small-business sites made with website builders",
+		"holdout": true
+	},
+	{
+		"url": "https://dmac-solutions.net/",
+		"group": "Small-business sites made with website builders"
+	},
+	{
+		"url": "https://keystone.work/",
+		"group": "Small-business sites made with website builders",
+		"holdout": true
+	},
+	{
+		"url": "https://tradedoubler.com/",
+		"group": "Small-business sites made with website builders"
+	},
+	{
+		"url": "https://ohmy.bid/",
+		"group": "Small-business sites made with website builders",
+		"holdout": true
+	},
+	{
+		"url": "https://nic.ai/",
+		"group": "Small-business sites made with website builders",
+		"holdout": true
+	},
+	{
+		"url": "https://podscribe.com/",
+		"group": "Small-business sites made with website builders",
+		"holdout": true
+	},
+	{
+		"url": "https://programmaticx.ai/",
+		"group": "Small-business sites made with website builders"
+	},
+	{
+		"url": "https://linkplay.com/",
+		"group": "Small-business sites made with website builders",
+		"holdout": true
+	},
+	{
+		"url": "https://youradchoices.ca/",
+		"group": "Small-business sites made with website builders",
+		"holdout": true
+	},
+	{
+		"url": "https://mysterium.network/",
+		"group": "Small-business sites made with website builders"
+	},
+	{
+		"url": "https://steaminventoryhelper.com/",
+		"group": "Small-business sites made with website builders"
+	},
+	{
+		"url": "https://dsiglobal.com/",
+		"group": "Small-business sites made with website builders",
+		"holdout": true
+	},
+	{
+		"url": "https://saharaai.com/",
+		"group": "Small-business sites made with website builders"
+	},
+	{
+		"url": "https://snapkit.com/",
+		"group": "Developer and documentation sites"
+	},
+	{
+		"url": "https://perl.com/",
+		"group": "Developer and documentation sites",
+		"holdout": true
+	},
+	{
+		"url": "https://netbird.io/",
+		"group": "Developer and documentation sites"
+	},
+	{
+		"url": "https://dev.to/",
+		"group": "Developer and documentation sites"
+	},
+	{
+		"url": "https://adobe.io/",
+		"group": "Developer and documentation sites",
+		"holdout": true
+	},
+	{
+		"url": "https://ipinfo.io/",
+		"group": "Developer and documentation sites",
+		"holdout": true
+	},
+	{
+		"url": "https://gitbook.io/",
+		"group": "Developer and documentation sites",
+		"holdout": true
+	},
+	{
+		"url": "https://videojs.com/",
+		"group": "Developer and documentation sites",
+		"holdout": true
+	},
+	{
+		"url": "https://virtualmin.com/",
+		"group": "Developer and documentation sites"
+	},
+	{
+		"url": "https://epicgames.dev/",
+		"group": "Developer and documentation sites"
+	},
+	{
+		"url": "https://sphinx-doc.org/",
+		"group": "Developer and documentation sites"
+	},
+	{
+		"url": "https://unixtools.org/",
+		"group": "Developer and documentation sites"
+	},
+	{
+		"url": "https://mux.com/",
+		"group": "Developer and documentation sites",
+		"holdout": true
+	},
+	{
+		"url": "https://spotify.dev/",
+		"group": "Developer and documentation sites",
+		"holdout": true
+	},
+	{
+		"url": "https://alchemy.com/",
+		"group": "Developer and documentation sites"
+	},
+	{
+		"url": "https://docs.rs/",
+		"group": "Developer and documentation sites",
+		"holdout": true
+	},
+	{
+		"url": "https://bitcoin.org/",
+		"group": "Developer and documentation sites"
+	},
+	{
+		"url": "https://postgresql.org/",
+		"group": "Developer and documentation sites",
+		"holdout": true
+	},
+	{
+		"url": "https://google.dev/",
+		"group": "Developer and documentation sites"
+	},
+	{
+		"url": "https://opencode.ai/",
+		"group": "Developer and documentation sites",
+		"holdout": true
+	},
+	{
+		"url": "https://mailgun.net/",
+		"group": "Developer and documentation sites",
+		"holdout": true
+	},
+	{
+		"url": "https://leetcode.com/",
+		"group": "Developer and documentation sites"
+	}
 ]

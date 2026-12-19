@@ -2,6 +2,10 @@
 // page loaded saved on this machine, to find where a technology is used.
 //
 //   pnpm crawl                    visit every site in crawl/sites.json not yet saved
+//         --list sample           the sites in crawl/sample.json instead
+//   pnpm crawl --draw <csv>       draw crawl/sample.json from a full Tranco list:
+//                                 1000 sites at random from ranks 100,001 to
+//                                 1,000,000, the same ones for the same list
 //   pnpm crawl --limit 100        only the first 100 sites of the list, to try it
 //   pnpm crawl --retry            visit again the sites that didn't open last time
 //   pnpm crawl --search <regex>   list the saved sites where the regex matches,
@@ -25,7 +29,8 @@
 //                                 as a,b, to check a batch in one pass
 //
 // The sites are the top of a Tranco list, a public ranking kept in the
-// repository so every crawl visits the same ones. Each is visited once, as an
+// repository so every crawl visits the same ones, and a sample of smaller
+// sites drawn from lower in the same list. Each is visited once, as an
 // ordinary browser would, and what it loaded goes to node_modules/.cache/crawl,
 // never committed.
 //
@@ -61,6 +66,8 @@ const json = (path) => JSON.parse(readFileSync(at(path), "utf8"));
 
 export const PAGES = at("../node_modules/.cache/crawl/");
 const SITES = "../crawl/sites.json";
+const SAMPLE = "../crawl/sample.json";
+const LISTS = { sites: SITES, sample: SAMPLE };
 const REPORT = "../crawl/README.md";
 const USER_AGENT =
 	"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
@@ -81,6 +88,26 @@ export const save = (host, record) =>
 
 export const load = (host) =>
 	JSON.parse(gunzipSync(readFileSync(pathOf(host))).toString("utf8"));
+
+/** The hosts of a list in crawl/, or none if it isn't there. */
+const listed = (path) => (existsSync(at(path)) ? json(path).sites : []);
+
+/**
+ * The benchmark's holdout sites, which no signal may be written from: the
+ * search, --unknown, --check and --report <id> never read them.
+ */
+export const holdout = () =>
+	new Set(
+		json("../bench/sites.json")
+			.filter((site) => site.holdout)
+			.map((site) => new URL(site.url).hostname.replace(/^www\./, "")),
+	);
+
+/** The saved sites a new signal may come from: all but the holdout. */
+const readable = () => {
+	const hidden = holdout();
+	return saved().filter((host) => !hidden.has(host));
+};
 
 /** Every saved site's host, those that opened and those that didn't. */
 export const saved = () =>
@@ -250,9 +277,52 @@ async function visit(context, host, builtins) {
 	};
 }
 
-async function crawl({ retry, limit }) {
+// The same draw every time from the same list: a small seeded generator,
+// mulberry32, with the seed kept in crawl/sample.json.
+export function random(seed) {
+	let state = seed >>> 0;
+	return () => {
+		state = (state + 0x6d2b79f5) >>> 0;
+		let t = state;
+		t = Math.imul(t ^ (t >>> 15), t | 1);
+		t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
+}
+
+export function draw(rows, { from, to, count, seed }) {
+	const next = random(seed);
+	const ranks = new Set();
+	while (ranks.size < count)
+		ranks.add(from + Math.floor(next() * (to - from + 1)));
+	return [...ranks].sort((a, b) => a - b).map((rank) => rows[rank - 1]);
+}
+
+function drawSample(csv) {
+	const rows = readFileSync(csv, "utf8")
+		.trim()
+		.split(/\r?\n/)
+		.map((line) => line.split(",")[1]);
+	const top = json(SITES);
+	if (top.sites.some((host, index) => rows[index] !== host))
+		throw new Error(`${csv} is not Tranco list ${top.list}`);
+	const ranks = { from: 100_001, to: 1_000_000, count: 1000, seed: 14 };
+	const sample = {
+		source: top.source,
+		list: top.list,
+		url: top.url,
+		generated: top.generated,
+		ranks: [ranks.from, ranks.to],
+		seed: ranks.seed,
+		sites: draw(rows, ranks),
+	};
+	writeFileSync(at(SAMPLE), `${JSON.stringify(sample, null, "\t")}\n`);
+	console.log(`Wrote ${SAMPLE.slice(3)}: ${sample.sites.length} sites.`);
+}
+
+async function crawl({ retry, limit, list }) {
 	const { chromium } = await import("playwright");
-	const sites = json(SITES).sites.slice(0, limit);
+	const sites = json(LISTS[list] ?? SITES).sites.slice(0, limit);
 	mkdirSync(PAGES, { recursive: true });
 	const done = new Set(saved());
 	const todo = sites.filter((host) => {
@@ -520,65 +590,111 @@ async function report(id) {
 	const { chromium } = await import("playwright");
 	const wanted = probes(technologies);
 	const offline = await reader(chromium);
-	const counts = new Map(technologies.map((tech) => [tech.id, []]));
-	const hosts = saved();
-	let opened = 0;
+	// the technologies each saved site shows, then counted per list
+	const shows = new Map();
+	const here = new Set(saved());
+	const hidden = id ? holdout() : new Set();
+	const hosts = [...new Set([...listed(SITES), ...listed(SAMPLE)])].filter(
+		(host) => here.has(host) && !hidden.has(host),
+	);
+	let matched = 0;
 	for (const [index, host] of hosts.entries()) {
 		if (!id && (index + 1) % 500 === 0)
 			console.log(`${index + 1} of ${hosts.length} read.`);
 		const record = load(host);
 		if (record.error) continue;
-		opened++;
 		const dom = await selectors(offline, record.html ?? "", wanted);
 		const found = detect(
 			rebuild(record, wanted, dom),
 			technologies,
 			categories,
 		);
-		for (const tech of found) {
-			counts.get(tech.id)?.push(host);
-			if (tech.id === id)
-				console.log(
-					`${host}${tech.version ? ` (${tech.version})` : ""}: ${tech.evidence
-						.map(({ kind, text }) => `${kind}: ${text}`)
-						.join("; ")}`,
-				);
+		shows.set(host, new Set(found.map((tech) => tech.id)));
+		const tech = found.find((one) => one.id === id);
+		if (tech) {
+			matched++;
+			console.log(
+				`${host}${tech.version ? ` (${tech.version})` : ""}: ${tech.evidence
+					.map(({ kind, text }) => `${kind}: ${text}`)
+					.join("; ")}`,
+			);
 		}
 	}
 	await offline.browser.close();
 	if (id) {
-		console.log(`${counts.get(id)?.length ?? 0} of ${opened} sites.`);
+		console.log(`${matched} of ${shows.size} sites.`);
 		return;
 	}
+	const table = (sites) => {
+		const opened = sites.filter((host) => shows.has(host));
+		const rows = technologies
+			.map((tech) => ({
+				tech,
+				count: opened.filter((host) => shows.get(host).has(tech.id)).length,
+			}))
+			.sort(
+				(a, b) => b.count - a.count || a.tech.name.localeCompare(b.tech.name),
+			);
+		return {
+			opened: opened.length,
+			none: rows.filter((row) => row.count === 0).length,
+			lines: [
+				"| Technology | Category | Sites |",
+				"| --- | --- | --- |",
+				...rows
+					.filter((row) => row.count > 0)
+					.map(
+						({ tech, count }) =>
+							`| ${tech.name} | ${tech.category} | ${count} |`,
+					),
+			],
+		};
+	};
 	const { list, url } = json(SITES);
-	const rows = technologies
-		.map((tech) => ({ tech, sites: counts.get(tech.id) }))
-		.sort(
-			(a, b) =>
-				b.sites.length - a.sites.length ||
-				a.tech.name.localeCompare(b.tech.name),
-		);
+	const top = listed(SITES).filter((host) => here.has(host));
+	const topTable = table(top);
 	const lines = [
 		"# Crawl",
 		"",
-		`How many of the sites in [\`sites.json\`](sites.json), the top ${json(SITES).sites.length} of Tranco list [${list}](${url}), show each technology. Written by \`pnpm crawl --report\` from the pages \`pnpm crawl\` saved; see [\`scripts/crawl.mjs\`](../scripts/crawl.mjs).`,
+		`How many of the sites in [\`sites.json\`](sites.json), the top ${listed(SITES).length} of Tranco list [${list}](${url}), show each technology, and below, how many of a sample of smaller sites from the same list. Written by \`pnpm crawl --report\` from the pages \`pnpm crawl\` saved; see [\`scripts/crawl.mjs\`](../scripts/crawl.mjs).`,
 		"",
-		`${opened} of ${hosts.length} sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; \`pnpm crawl --report <id>\` lists the sites that show one technology.`,
-		"",
-		`${rows.filter((row) => row.sites.length === 0).length} of ${technologies.length} technologies show on none of them.`,
-		"",
-		"| Technology | Category | Sites |",
-		"| --- | --- | --- |",
-		...rows
-			.filter((row) => row.sites.length > 0)
-			.map(
-				({ tech, sites }) =>
-					`| ${tech.name} | ${tech.category} | ${sites.length} |`,
-			),
+		`${topTable.opened} of ${top.length} sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; \`pnpm crawl --report <id>\` lists the sites that show one technology.`,
 		"",
 	];
+	const sample = existsSync(at(SAMPLE)) ? json(SAMPLE) : undefined;
+	if (sample) {
+		const drawn = sample.sites.filter((host) => here.has(host));
+		const sampleTable = table(drawn);
+		lines.push(
+			"- [Top sites](#top-sites)",
+			"- [Smaller sites](#smaller-sites)",
+			"",
+			"## Smaller sites",
+			"",
+			`${sample.sites.length} sites in [\`sample.json\`](sample.json), drawn at random from ranks ${sample.ranks[0].toLocaleString("en")} to ${sample.ranks[1].toLocaleString("en")} of the same list by \`pnpm crawl --draw\`, with seed ${sample.seed}. ${sampleTable.opened} of ${drawn.length} saved sites opened.`,
+			...(sample.cost
+				? [
+						"",
+						`Measured before the run, on its first ${sample.cost.tried} sites: ${sample.cost.seconds} seconds with 8 sites at a time, and ${(sample.cost.bytesPerSite / 1e6).toFixed(2)} MB saved a site, so about ${Math.round(((sample.cost.seconds / sample.cost.tried) * sample.sites.length) / 60)} minutes and ${((sample.cost.bytesPerSite * sample.sites.length) / 1e9).toFixed(2)} GB for all ${sample.sites.length}. The run took ${sample.cost.minutes} minutes and saved ${(sample.cost.bytes / 1e6).toFixed(0)} MB.`,
+					]
+				: []),
+			"",
+			`${sampleTable.none} of ${technologies.length} technologies show on none of them.`,
+			"",
+			...sampleTable.lines,
+			"",
+			"## Top sites",
+			"",
+		);
+	}
+	lines.push(
+		`${topTable.none} of ${technologies.length} technologies show on none of them.`,
+		"",
+		...topTable.lines,
+		"",
+	);
 	writeFileSync(at(REPORT), lines.join("\n"));
-	console.log(`Wrote ${REPORT.slice(3)}: ${opened} sites.`);
+	console.log(`Wrote ${REPORT.slice(3)}.`);
 }
 
 // One share of the saved sites, searched for each regex: what a worker does.
@@ -635,7 +751,7 @@ function unknownShare(hosts) {
 
 // Reading every saved site is the slow part: shared out across the cores.
 async function shared(data) {
-	const hosts = saved();
+	const hosts = readable();
 	const workers = Math.max(1, availableParallelism());
 	return Promise.all(
 		Array.from(
@@ -861,6 +977,8 @@ if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
 				arg === "--check" ? args[index + 1].split(",").filter(Boolean) : [],
 			),
 		);
+	} else if (args.includes("--draw")) {
+		drawSample(option("--draw"));
 	} else if (args.includes("--report")) {
 		const id = option("--report");
 		await report(id && !id.startsWith("--") ? id : undefined);
@@ -868,6 +986,7 @@ if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
 		await crawl({
 			retry: args.includes("--retry"),
 			limit: Number(option("--limit")) || undefined,
+			list: option("--list"),
 		});
 	}
 }

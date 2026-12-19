@@ -23,7 +23,10 @@
 		"zip": "stylecent build && node scripts/zip.mjs",
 		"readme": "node scripts/readme.mjs",
 		"bench": "node scripts/bench.mjs",
-		"crawl": "node scripts/crawl.mjs"
+		"bench:pick": "node scripts/pick.mjs",
+		"crawl": "node scripts/crawl.mjs",
+		"crawl:keep": "node scripts/keep.mjs",
+		"crawl:restore": "node scripts/keep.mjs --restore"
 	},
 	"devDependencies": {
 		"@ridemountainpig/svgl-react": "^1.0.18",

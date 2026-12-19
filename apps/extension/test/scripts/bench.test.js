@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import {
 	byCategory,
+	byGroup,
 	judge,
 	key,
 	matches,
@@ -139,4 +140,39 @@ test("each category is scored on its own, from the catalog or the verdict", () =
 test("a verdict under * holds on every site, and aliases join two names", () => {
 	const rows = judge(results, verdicts, { Nextjs: "Next.js" });
 	assert.equal(rows.filter((row) => row.name === "Next.js").length, 1);
+});
+
+test("what the hand audit saw and neither tool found is missed by both", () => {
+	const audited = {
+		...verdicts,
+		"https://a.example/": {
+			...verdicts["https://a.example/"],
+			Stimulus: {
+				verdict: "present",
+				evidence: "markup data-controller",
+				audit: true,
+				checked,
+			},
+		},
+	};
+	const total = score(judge(results, audited, {}));
+	assert.equal(total.prisharp.missed, 1);
+	assert.equal(total.wappalyzer.missed, 2, "Tailwind and Stimulus");
+});
+
+test("each group is scored apart in the test set and the holdout", () => {
+	const sites = [
+		{ url: "https://a.example/", group: "Docs" },
+		{ url: "https://b.example/", group: "Docs", holdout: true },
+	];
+	const groups = byGroup(judge(results, verdicts, {}), sites);
+	assert.deepEqual(
+		groups.map(({ group, set, sites: count }) => [group, set, count]),
+		[
+			["Docs", "test", 1],
+			["Docs", "holdout", 1],
+		],
+	);
+	assert.equal(groups[0].score.prisharp.right, 2);
+	assert.equal(groups[1].score.prisharp.right, 0);
 });
