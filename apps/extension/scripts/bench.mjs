@@ -1,8 +1,14 @@
 // The head-to-head: what Prisharp and Wappalyzer each find on a fixed set of
 // sites, scored against verdicts checked by hand.
 //
-//   pnpm bench            visit every site in bench/sites.json with both, then score
-//   pnpm bench --score    score again from bench/results.json, after editing verdicts
+//   pnpm bench            visit every site in bench/sites.json with both, twice:
+//                         once refusing cookie banners, once accepting them
+//         --mode refused  only one of the two runs
+//   pnpm bench --score    score again from bench/results-*.json, after editing verdicts
+//
+// Each site in bench/sites.json has a group, such as "Small WordPress sites",
+// and half of each group drawn from the crawl is a holdout: scored apart, and
+// never read to write a new signal (scripts/crawl.mjs skips it).
 //
 // Wappalyzer is only run and compared against, never copied: its fingerprints
 // are not read, and the extension is downloaded from the Chrome Web Store into
@@ -31,8 +37,102 @@ const json = (path) => JSON.parse(readFileSync(at(path), "utf8"));
 
 const BENCH = "../bench/";
 const CACHE = at("../node_modules/.cache/wappalyzer/");
-// what each site loaded, kept on this machine to check verdicts against
-const PAGES = at("../node_modules/.cache/bench/");
+// what each site loaded in each run, kept on this machine to check verdicts
+const PAGES = (mode) => at(`../node_modules/.cache/bench/${mode}/`);
+export const MODES = ["refused", "accepted"];
+const RESULTS = (mode) => `${BENCH}results-${mode}.json`;
+
+// The buttons of the consent tools most sites use, by their own ids and
+// classes, then any button whose whole label says the same, in the languages
+// of the test set. Labels are read in every frame, as some tools draw the
+// banner in an iframe, and Playwright reads open shadow roots too.
+const BUTTONS = {
+	accepted: [
+		"#onetrust-accept-btn-handler",
+		"#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll",
+		"#CybotCookiebotDialogBodyButtonAccept",
+		"#didomi-notice-agree-button",
+		".cky-btn-accept",
+		".cmplz-accept",
+		"[data-testid=uc-accept-all-button]",
+		"#truste-consent-button",
+		".osano-cm-accept-all",
+		".qc-cmp2-summary-buttons button[mode=primary]",
+		".fc-cta-consent",
+		"#cookie_action_close_header",
+		".moove-gdpr-infobar-allow-all",
+	],
+	refused: [
+		"#onetrust-reject-all-handler",
+		"#CybotCookiebotDialogBodyButtonDecline",
+		"#didomi-notice-disagree-button",
+		".cky-btn-reject",
+		".cmplz-deny",
+		"[data-testid=uc-deny-all-button]",
+		"#truste-consent-required",
+		".osano-cm-denyAll",
+		".qc-cmp2-summary-buttons button[mode=secondary]",
+		".fc-cta-do-not-consent",
+		"#cookie_action_close_header_reject",
+		".moove-gdpr-infobar-reject-btn",
+	],
+};
+const LABELS = {
+	accepted:
+		/^\s*((accept|agree|consent)( all)?( cookies)?( (and|&) (continue|close))?|allow( all)?( cookies)?|i agree|i accept|got it|ok|okay|j'accepte|aceptar( todo)?|accetta( tutto)?|alles accepteren|akzeptieren und weiter|zustimmen und weiter|alle akzeptieren|akzeptieren|alle zulassen|zustimmen|accepter( tout)?|tout accepter|aceitar( todos)?( os cookies)?|aceito|concordo|принять( все)?|согласен|同意する|同意|すべて(の\s*cookie\s*を)?(受け入れる|許可する?)|接受(全部)?|全部接受|同意并继续|允许(所有)?)\s*$/i,
+	refused:
+		/^\s*((reject|decline|refuse|deny)( all)?( cookies)?( (and|&) (continue|close))?|continue without accepting|only (necessary|essential)( cookies)?|(use )?necessary cookies only|alle ablehnen|ablehnen|nur (notwendige|erforderliche)( cookies)?|tout refuser|refuser|rejeitar( todos)?( os cookies)?|recusar|отклонить( все)?|拒否する|すべて拒否|拒绝(全部)?|全部拒绝)\s*$/i,
+};
+
+/**
+ * Looks for a cookie banner and clicks the button that refuses or accepts.
+ * Returns whether a banner's button was seen, and the label clicked.
+ */
+export async function consent(page, mode) {
+	const other = mode === "accepted" ? "refused" : "accepted";
+	let seen = false;
+	for (const frame of page.frames()) {
+		const candidates = [
+			...BUTTONS[mode].map((selector) => ({ mine: true, selector })),
+			...BUTTONS[other].map((selector) => ({ mine: false, selector })),
+		];
+		for (const { mine, selector } of candidates) {
+			const button = frame.locator(selector).first();
+			if (!(await button.isVisible().catch(() => false))) continue;
+			seen = true;
+			if (!mine) continue;
+			const label = (await button.innerText().catch(() => "")).trim();
+			if (
+				await button.click({ timeout: 3000 }).then(
+					() => true,
+					() => false,
+				)
+			)
+				return { banner: true, clicked: label || selector };
+		}
+		const buttons = frame.locator(
+			"button, [role=button], a, input[type=button], input[type=submit]",
+		);
+		for (const [want, regex] of [
+			[mode, LABELS[mode]],
+			[other, LABELS[other]],
+		]) {
+			const button = buttons.filter({ hasText: regex }).first();
+			if (!(await button.isVisible().catch(() => false))) continue;
+			seen = true;
+			if (want !== mode) continue;
+			const label = (await button.innerText().catch(() => "")).trim();
+			if (
+				await button.click({ timeout: 3000 }).then(
+					() => true,
+					() => false,
+				)
+			)
+				return { banner: true, clicked: label };
+		}
+	}
+	return { banner: seen, clicked: null };
+}
 const WAPPALYZER = "gppongmhjkpfnbhagpmjfkannfbllamg";
 
 /** A name both tools would write the same way: "Next.js" and "Nextjs" match. */
@@ -90,7 +190,7 @@ async function settle(read) {
 	return found;
 }
 
-async function run() {
+async function run(mode) {
 	const { chromium } = await import("playwright");
 	const extension = await wappalyzer();
 	const context = await chromium.launchPersistentContext("", {
@@ -118,9 +218,12 @@ async function run() {
 	const results = {
 		wappalyzer: version,
 		date: new Date().toISOString().slice(0, 10),
+		mode,
 		sites: {},
 	};
 	for (const { url } of json(`${BENCH}sites.json`)) {
+		// each site starts with no cookies, so one site's consent can't carry
+		await context.clearCookies();
 		const page = await context.newPage();
 		// the headers of the first response from each host, to check verdicts
 		// on files the page loaded from other hosts
@@ -131,6 +234,10 @@ async function run() {
 		});
 		try {
 			await page.goto(url, { waitUntil: "load", timeout: 30_000 });
+			// a banner is often drawn a moment after the page loads
+			await page.waitForTimeout(3000);
+			const cookies = await consent(page, mode);
+			if (cookies.clicked) await page.waitForTimeout(2000);
 			const theirs = await settle(() =>
 				worker.evaluate(async (address) => {
 					const tab = (await chrome.tabs.query({})).find(
@@ -147,16 +254,22 @@ async function run() {
 			);
 			const snapshot = await page.evaluate(collect, probes(technologies));
 			const ours = detect(snapshot, technologies, categories);
-			results.sites[url] = { prisharp: named(ours), wappalyzer: named(theirs) };
+			results.sites[url] = {
+				consent: cookies,
+				prisharp: named(ours),
+				wappalyzer: named(theirs),
+			};
 			const globals = await page.evaluate(() =>
 				Object.getOwnPropertyNames(window),
 			);
-			mkdirSync(PAGES, { recursive: true });
+			mkdirSync(PAGES(mode), { recursive: true });
 			writeFileSync(
-				`${PAGES}${new URL(url).hostname}.json`,
+				`${PAGES(mode)}${new URL(url).hostname}.json`,
 				JSON.stringify({
 					url,
 					date: results.date,
+					mode,
+					consent: cookies,
 					globals,
 					resources: snapshot.resources,
 					headers: snapshot.headers,
@@ -180,7 +293,7 @@ async function run() {
 				}),
 			);
 			console.log(
-				`${url}: Prisharp ${ours.length}, Wappalyzer ${theirs.length}`,
+				`${url}: Prisharp ${ours.length}, Wappalyzer ${theirs.length}${cookies.clicked ? `, clicked "${cookies.clicked}"` : cookies.banner ? ", banner not clicked" : ""}`,
 			);
 		} catch (error) {
 			results.sites[url] = { error: String(error.message).split("\n")[0] };
@@ -189,10 +302,7 @@ async function run() {
 		await page.close();
 	}
 	await context.close();
-	writeFileSync(
-		at(`${BENCH}results.json`),
-		`${JSON.stringify(results, null, "\t")}\n`,
-	);
+	writeFileSync(at(RESULTS(mode)), `${JSON.stringify(results, null, "\t")}\n`);
 }
 
 /** A verdict that counts: one with evidence. Anything else is unverified. */
@@ -219,6 +329,14 @@ export function judge(results, verdicts, aliases, catalog = []) {
 		};
 		for (const found of site.prisharp) add("prisharp", found);
 		for (const found of site.wappalyzer) add("wappalyzer", found);
+		// what the hand audit saw on the page and neither tool found: missed by both
+		for (const [name, verdict] of Object.entries(verdicts[url] ?? {}))
+			if (
+				verdict.audit &&
+				verdict.verdict === "present" &&
+				!byKey.has(key(name))
+			)
+				byKey.set(key(name), { url, name });
 		for (const row of byKey.values()) {
 			// a verdict for this site, or one for every site under "*"
 			const verdict = settled(
@@ -317,14 +435,48 @@ function listed(rows) {
 		.map(([name, hosts]) => `- ${name} (${hosts.join(", ")})`);
 }
 
-function report(results, rows) {
-	const total = score(rows);
-	const sites = Object.values(results.sites);
-	const opened = sites.filter((site) => !site.error).length;
-	const versions = ({ versions }) =>
-		versions.checked
-			? `${percent(versions.correct / versions.checked)} (${versions.correct} of ${versions.checked})`
-			: "–";
+/** Each site's group and set, from bench/sites.json, by its URL. */
+const groups = (sites) =>
+	new Map(
+		sites.map(({ url, group, holdout }) => [
+			url,
+			{ group, set: holdout ? "holdout" : "test" },
+		]),
+	);
+
+/** The score of each group, in each set, in the order the groups are listed. */
+export function byGroup(rows, sites) {
+	const of = groups(sites);
+	const names = [...new Set(sites.map((site) => site.group))];
+	const out = [];
+	for (const name of names)
+		for (const set of ["test", "holdout"]) {
+			const urls = sites
+				.filter((site) => site.group === name)
+				.filter((site) => (site.holdout ? "holdout" : "test") === set)
+				.map((site) => site.url);
+			if (!urls.length) continue;
+			const mine = rows.filter(
+				(row) =>
+					of.get(row.url)?.group === name && of.get(row.url)?.set === set,
+			);
+			out.push({ group: name, set, sites: urls.length, score: score(mine) });
+		}
+	return out;
+}
+
+const versionsOf = ({ versions }) =>
+	versions.checked
+		? `${percent(versions.correct / versions.checked)} (${versions.correct} of ${versions.checked})`
+		: "–";
+
+function report(runs, verdicts, aliases) {
+	const sites = json(`${BENCH}sites.json`);
+	const of = groups(sites);
+	const judged = runs.map((results) => ({
+		results,
+		rows: judge(results, verdicts, aliases, technologies),
+	}));
 	const line = (name, tool) =>
 		[
 			name,
@@ -333,12 +485,12 @@ function report(results, rows) {
 			tool.right,
 			tool.wrong,
 			tool.missed,
-			versions(tool),
+			versionsOf(tool),
 			tool.versions.reported - tool.versions.checked,
 			tool.unverified,
 		].map(String);
 	const head = [
-		"Tool",
+		"Run",
 		"Precision",
 		"Recall",
 		"Right",
@@ -348,28 +500,90 @@ function report(results, rows) {
 		"Versions unchecked",
 		"Unverified",
 	];
-	const unverified = rows.filter((row) => row.verdict === "unverified");
+	const first = judged[0].results;
 	const lines = [
 		"# Head-to-head",
 		"",
-		"What Prisharp and Wappalyzer each find on the sites in [`sites.json`](sites.json), judged against verdicts checked by hand in [`verdicts.json`](verdicts.json), by the rules in [`DEFINITIONS.md`](DEFINITIONS.md). Written by `pnpm bench`; see [`scripts/bench.mjs`](../scripts/bench.mjs) for how it's counted.",
+		"What Prisharp and Wappalyzer each find on the sites in [`sites.json`](sites.json), judged against verdicts checked by hand in [`verdicts.json`](verdicts.json), by the rules in [`DEFINITIONS.md`](DEFINITIONS.md). Written by `pnpm bench`; see [`scripts/bench.mjs`](../scripts/bench.mjs) for how it's counted. How the sites were picked, and the hand audit, are in [`SITES.md`](SITES.md).",
 		"",
-		`Run on ${results.date}, Prisharp ${json("../manifest.json").version} against Wappalyzer ${results.wappalyzer}, on ${opened} of ${sites.length} sites${opened < sites.length ? " (the rest couldn't be opened)" : ""}.`,
+		`Run on ${first.date}, Prisharp ${json("../manifest.json").version} against Wappalyzer ${first.wappalyzer}. Each site was opened twice, once refusing its cookie banner and once accepting it.`,
 		"",
-		...table(head, [
-			line("Prisharp", total.prisharp),
-			line("Wappalyzer", total.wappalyzer),
-		]),
-		"",
+	];
+	for (const { results } of judged) {
+		const all = Object.values(results.sites);
+		const opened = all.filter((site) => !site.error);
+		const banners = opened.filter((site) => site.consent?.banner).length;
+		const clicked = opened.filter((site) => site.consent?.clicked).length;
+		lines.push(
+			`- **Cookies ${results.mode}:** ${opened.length} of ${all.length} sites opened. A banner's button was seen on ${banners} of them, and the "${results.mode === "accepted" ? "accept" : "refuse"}" button clicked on ${clicked}.`,
+		);
+	}
+	lines.push("", "## Test set and holdout", "");
+	for (const set of ["test", "holdout"]) {
+		const body = [];
+		for (const { results, rows } of judged) {
+			const total = score(rows.filter((row) => of.get(row.url)?.set === set));
+			body.push(
+				line(`Prisharp, cookies ${results.mode}`, total.prisharp),
+				line(`Wappalyzer, cookies ${results.mode}`, total.wappalyzer),
+			);
+		}
+		const count = sites.filter(
+			(site) => (site.holdout ? "holdout" : "test") === set,
+		).length;
+		lines.push(
+			`### ${set === "test" ? "Test set" : "Holdout"}: ${count} sites`,
+			"",
+			...table(head, body),
+			"",
+		);
+	}
+	lines.push(
 		"- **Precision:** right ÷ (right + wrong).",
-		"- **Recall:** right ÷ everything confirmed present, which holds only what at least one tool found.",
+		"- **Recall:** right ÷ everything confirmed present: what at least one tool found, and on the 15 audited sites, what the audit saw that neither found.",
 		"- **Right:** found, and confirmed present.",
 		"- **Wrong:** found, and confirmed absent: a false positive.",
 		"- **Missed:** confirmed present, and not found: a false negative.",
 		"- **Versions right:** reported versions that match the one the page shows, of those checked.",
 		"- **Unverified:** found, with no verdict that has evidence yet. Left out of every score.",
 		"",
-		"## By category",
+		"## By group",
+		"",
+	);
+	for (const { results, rows } of judged) {
+		lines.push(
+			`### Cookies ${results.mode}`,
+			"",
+			...table(
+				[
+					"Group",
+					"Set",
+					"Sites",
+					"Prisharp precision",
+					"Prisharp recall",
+					"Wappalyzer precision",
+					"Wappalyzer recall",
+					"Unverified",
+				],
+				byGroup(rows, sites).map(({ group, set, sites: count, score: s }) =>
+					[
+						group,
+						set,
+						count,
+						percent(s.prisharp.precision),
+						percent(s.prisharp.recall),
+						percent(s.wappalyzer.precision),
+						percent(s.wappalyzer.recall),
+						s.prisharp.unverified + s.wappalyzer.unverified,
+					].map(String),
+				),
+			),
+			"",
+		);
+	}
+	const { rows: refused } = judged[0];
+	lines.push(
+		`## By category, cookies ${judged[0].results.mode}`,
 		"",
 		...table(
 			[
@@ -379,7 +593,7 @@ function report(results, rows) {
 				"Wappalyzer precision",
 				"Wappalyzer recall",
 			],
-			byCategory(rows).map(([name, { prisharp, wappalyzer }]) => [
+			byCategory(refused).map(([name, { prisharp, wappalyzer }]) => [
 				name,
 				percent(prisharp.precision),
 				percent(prisharp.recall),
@@ -388,77 +602,120 @@ function report(results, rows) {
 			]),
 		),
 		"",
-	];
-	for (const [tool, name] of [
-		["prisharp", "Prisharp"],
-		["wappalyzer", "Wappalyzer"],
-	]) {
-		const { falsePositives, falseNegatives } = total[tool];
-		lines.push(
-			`## ${name}: false positives`,
-			"",
-			...(falsePositives.length ? listed(falsePositives) : ["None."]),
-			"",
-			`## ${name}: false negatives`,
-			"",
-			...(falseNegatives.length ? listed(falseNegatives) : ["None."]),
-			"",
-		);
+	);
+	for (const { results, rows } of judged) {
+		const total = score(rows);
+		for (const [tool, name] of [
+			["prisharp", "Prisharp"],
+			["wappalyzer", "Wappalyzer"],
+		]) {
+			const { falsePositives, falseNegatives } = total[tool];
+			lines.push(
+				`## ${name}, cookies ${results.mode}: false positives`,
+				"",
+				...(falsePositives.length ? listed(falsePositives) : ["None."]),
+				"",
+				`## ${name}, cookies ${results.mode}: false negatives`,
+				"",
+				...(falseNegatives.length ? listed(falseNegatives) : ["None."]),
+				"",
+			);
+		}
 	}
+	const unverified = new Map();
+	for (const { rows } of judged)
+		for (const row of rows.filter((one) => one.verdict === "unverified"))
+			unverified.set(`${row.url} ${row.name}`, row);
 	lines.push(
 		"## Unverified",
 		"",
-		...(unverified.length ? listed(unverified) : ["None."]),
+		...(unverified.size ? listed([...unverified.values()]) : ["None."]),
 		"",
 		"## By site",
 		"",
+		"Each tool's findings with cookies refused, then accepted.",
+		"",
 	);
-	for (const [url, site] of Object.entries(results.sites)) {
-		lines.push(`### ${url}`, "");
-		if (site.error) {
-			lines.push(`Couldn't be opened: ${site.error}`, "");
-			continue;
-		}
-		const mark = (value) =>
-			value === undefined ? "" : value === true ? "✓" : value;
+	const mark = (value) =>
+		value === undefined ? "" : value === true ? "✓" : value;
+	for (const { url } of sites) {
+		const { group, set } = of.get(url);
+		lines.push(
+			`### ${url}`,
+			"",
+			`${group}, ${set === "holdout" ? "holdout" : "test set"}.`,
+			"",
+		);
+		const errors = judged
+			.map(({ results }) =>
+				results.sites[url]?.error
+					? `Couldn't be opened with cookies ${results.mode}: ${results.sites[url].error}`
+					: undefined,
+			)
+			.filter(Boolean);
+		if (errors.length) lines.push(...errors, "");
+		const names = new Map();
+		for (const [index, { rows }] of judged.entries())
+			for (const row of rows.filter((one) => one.url === url)) {
+				const merged = names.get(row.name) ?? {
+					name: row.name,
+					verdict: row.verdict,
+					runs: [],
+				};
+				merged.runs[index] = row;
+				names.set(row.name, merged);
+			}
+		if (!names.size) continue;
 		lines.push(
 			...table(
-				["Technology", "Prisharp", "Wappalyzer", "Verdict"],
-				rows
-					.filter((row) => row.url === url)
-					.map((row) => [
-						row.name,
-						mark(row.prisharp),
-						mark(row.wappalyzer),
-						row.verdict,
+				[
+					"Technology",
+					...judged.flatMap(({ results }) => [
+						`Prisharp, ${results.mode}`,
+						`Wappalyzer, ${results.mode}`,
 					]),
+					"Verdict",
+				],
+				[...names.values()].map((merged) => [
+					merged.name,
+					...judged.flatMap((_, index) => [
+						mark(merged.runs[index]?.prisharp),
+						mark(merged.runs[index]?.wappalyzer),
+					]),
+					merged.verdict,
+				]),
 			),
+			"",
 		);
-		lines.push("");
 	}
 	writeFileSync(at(`${BENCH}README.md`), lines.join("\n"));
-	// the score without the rows behind it
 	const brief = (tool) =>
 		Object.fromEntries(
 			Object.entries(tool).filter(([name]) => !name.startsWith("false")),
 		);
-	console.log({
-		prisharp: brief(total.prisharp),
-		wappalyzer: brief(total.wappalyzer),
-		unverified: unverified.length,
-	});
+	for (const { results, rows } of judged) {
+		const total = score(rows);
+		console.log(results.mode, {
+			prisharp: brief(total.prisharp),
+			wappalyzer: brief(total.wappalyzer),
+		});
+	}
+	console.log(`${unverified.size} findings unverified.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-	if (!process.argv.includes("--score")) await run();
-	const results = json(`${BENCH}results.json`);
+	const args = process.argv.slice(2);
+	const only = args.includes("--mode")
+		? args[args.indexOf("--mode") + 1]
+		: undefined;
+	if (!args.includes("--score"))
+		for (const mode of MODES.filter((one) => !only || one === only))
+			await run(mode);
 	report(
-		results,
-		judge(
-			results,
-			json(`${BENCH}verdicts.json`),
-			json(`${BENCH}aliases.json`),
-			technologies,
+		MODES.filter((mode) => existsSync(at(RESULTS(mode)))).map((mode) =>
+			json(RESULTS(mode)),
 		),
+		json(`${BENCH}verdicts.json`),
+		json(`${BENCH}aliases.json`),
 	);
 }

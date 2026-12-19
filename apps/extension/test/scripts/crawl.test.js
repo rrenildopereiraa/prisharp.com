@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { rebuild, search, unlocked } from "../../scripts/crawl.mjs";
+import { draw, rebuild, search, unlocked } from "../../scripts/crawl.mjs";
 import { detect, probes } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
 import { names } from "../helpers.js";
@@ -90,4 +90,17 @@ test("a page's own security policy is taken out before it's read again", () => {
 	const html =
 		'<head><meta http-equiv="Content-Security-Policy" content="require-trusted-types-for \'script\'"><title>x</title></head>';
 	assert.equal(unlocked(html), "<head><title>x</title></head>");
+});
+
+test("the sample is the same draw every time, inside its ranks", () => {
+	const rows = Array.from(
+		{ length: 1000 },
+		(_, index) => `site${index + 1}.example`,
+	);
+	const options = { from: 101, to: 1000, count: 50, seed: 14 };
+	const once = draw(rows, options);
+	assert.deepEqual(draw(rows, options), once);
+	assert.equal(new Set(once).size, 50);
+	assert.ok(once.every((host) => Number(host.match(/\d+/)[0]) >= 101));
+	assert.notDeepEqual(draw(rows, { ...options, seed: 15 }), once);
 });
