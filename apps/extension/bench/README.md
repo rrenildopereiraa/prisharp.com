@@ -13,10 +13,10 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 
 | Run                          | Precision | Recall | Right | Wrong | Missed | Versions right     | Versions unchecked | Unverified |
 | ---------------------------- | --------- | ------ | ----- | ----- | ------ | ------------------ | ------------------ | ---------- |
-| Prisharp, cookies refused    | 98.3%     | 91.9%  | 1749  | 31    | 155    | 97.8% (314 of 321) | 54                 | 22         |
-| Wappalyzer, cookies refused  | 89.4%     | 75.4%  | 1436  | 170   | 468    | 95.0% (228 of 240) | 104                | 134        |
-| Prisharp, cookies accepted   | 98.1%     | 92.5%  | 1830  | 36    | 148    | 97.6% (319 of 327) | 55                 | 23         |
-| Wappalyzer, cookies accepted | 89.5%     | 74.1%  | 1465  | 171   | 513    | 94.7% (233 of 246) | 103                | 136        |
+| Prisharp, cookies refused    | 98.3%     | 91.8%  | 1752  | 31    | 156    | 97.8% (316 of 323) | 52                 | 19         |
+| Wappalyzer, cookies refused  | 89.4%     | 75.5%  | 1440  | 170   | 468    | 95.0% (230 of 242) | 102                | 130        |
+| Prisharp, cookies accepted   | 98.1%     | 92.5%  | 1833  | 36    | 149    | 97.6% (321 of 329) | 53                 | 20         |
+| Wappalyzer, cookies accepted | 89.6%     | 74.1%  | 1469  | 171   | 513    | 94.8% (235 of 248) | 101                | 132        |
 
 ### Holdout: 76 sites
 
@@ -44,11 +44,11 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 | Well-known sites, picked by hand                           | test    | 40    | 99.4%              | 98.4%           | 90.2%                | 76.2%             | 26         |
 | Small WordPress sites                                      | test    | 11    | 99.3%              | 83.7%           | 91.2%                | 74.7%             | 11         |
 | Small WordPress sites                                      | holdout | 11    | 98.2%              | 90.8%           | 91.4%                | 86.4%             | 19         |
-| Shopify and WooCommerce stores                             | test    | 11    | 95.1%              | 87.3%           | 86.8%                | 75.1%             | 42         |
+| Shopify and WooCommerce stores                             | test    | 11    | 95.2%              | 87.1%           | 87.0%                | 75.4%             | 37         |
 | Shopify and WooCommerce stores                             | holdout | 11    | 97.9%              | 92.7%           | 91.4%                | 77.0%             | 28         |
 | B2B software marketing sites                               | test    | 11    | 98.8%              | 92.2%           | 91.4%                | 74.7%             | 24         |
 | B2B software marketing sites                               | holdout | 11    | 96.8%              | 93.8%           | 94.0%                | 76.8%             | 28         |
-| News and media                                             | test    | 11    | 98.1%              | 89.4%           | 87.6%                | 72.0%             | 21         |
+| News and media                                             | test    | 11    | 98.1%              | 89.5%           | 87.6%                | 72.1%             | 19         |
 | News and media                                             | holdout | 11    | 99.1%              | 97.9%           | 88.4%                | 67.2%             | 23         |
 | Sites in German, Japanese, Portuguese, Russian and Chinese | test    | 10    | 99.0%              | 90.7%           | 91.2%                | 76.9%             | 9          |
 | Sites in German, Japanese, Portuguese, Russian and Chinese | holdout | 10    | 99.0%              | 93.5%           | 90.4%                | 70.1%             | 13         |
@@ -64,11 +64,11 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 | Well-known sites, picked by hand                           | test    | 40    | 99.2%              | 98.3%           | 90.5%                | 75.9%             | 24         |
 | Small WordPress sites                                      | test    | 11    | 98.7%              | 85.6%           | 91.3%                | 72.4%             | 11         |
 | Small WordPress sites                                      | holdout | 11    | 98.2%              | 90.8%           | 92.0%                | 86.5%             | 18         |
-| Shopify and WooCommerce stores                             | test    | 11    | 94.7%              | 88.1%           | 85.9%                | 75.0%             | 42         |
+| Shopify and WooCommerce stores                             | test    | 11    | 94.8%              | 87.9%           | 86.1%                | 75.3%             | 37         |
 | Shopify and WooCommerce stores                             | holdout | 11    | 97.2%              | 93.2%           | 91.2%                | 74.2%             | 29         |
 | B2B software marketing sites                               | test    | 11    | 98.8%              | 92.7%           | 91.5%                | 74.8%             | 27         |
 | B2B software marketing sites                               | holdout | 11    | 97.1%              | 94.3%           | 94.4%                | 74.8%             | 29         |
-| News and media                                             | test    | 11    | 98.2%              | 90.1%           | 88.0%                | 70.1%             | 21         |
+| News and media                                             | test    | 11    | 98.2%              | 90.2%           | 88.1%                | 70.2%             | 19         |
 | News and media                                             | holdout | 11    | 99.2%              | 98.0%           | 88.3%                | 67.5%             | 24         |
 | Sites in German, Japanese, Portuguese, Russian and Chinese | test    | 10    | 99.1%              | 92.6%           | 92.6%                | 71.9%             | 11         |
 | Sites in German, Japanese, Portuguese, Russian and Chinese | holdout | 10    | 99.1%              | 94.1%           | 90.0%                | 68.1%             | 13         |
@@ -97,7 +97,7 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 | Component library  | 100.0%             | 100.0%          | 96.6%                | 58.3%             |
 | Cookie consent     | 100.0%             | 94.0%           | 100.0%               | 77.1%             |
 | CSS framework      | 100.0%             | 100.0%          | 74.0%                | 86.4%             |
-| CSS-in-JS          | 100.0%             | 96.9%           | 100.0%               | 78.1%             |
+| CSS-in-JS          | 100.0%             | 97.1%           | 100.0%               | 79.4%             |
 | Customer support   | 100.0%             | 87.5%           | 100.0%               | 87.5%             |
 | E-commerce         | 100.0%             | 90.3%           | 100.0%               | 96.8%             |
 | Email & push       | 100.0%             | 88.0%           | 100.0%               | 100.0%            |
@@ -110,7 +110,7 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 | Maps               | 100.0%             | 100.0%          | 100.0%               | 100.0%            |
 | Monitoring         | 100.0%             | 96.3%           | 100.0%               | 79.3%             |
 | Other              | –                  | 0.0%            | 78.6%                | 98.9%             |
-| Payments           | 100.0%             | 100.0%          | 100.0%               | 86.7%             |
+| Payments           | 100.0%             | 97.8%           | 100.0%               | 87.0%             |
 | Paywall            | 100.0%             | 85.7%           | 100.0%               | 28.6%             |
 | Product tours      | 100.0%             | 100.0%          | –                    | 0.0%              |
 | Reviews            | 100.0%             | 86.4%           | 100.0%               | 90.9%             |
@@ -118,7 +118,7 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 | Server framework   | 100.0%             | 100.0%          | 100.0%               | 75.0%             |
 | Site generator     | 100.0%             | 100.0%          | 100.0%               | 70.0%             |
 | Translation        | 100.0%             | 100.0%          | 100.0%               | 66.7%             |
-| UI framework       | 100.0%             | 94.9%           | 100.0%               | 82.5%             |
+| UI framework       | 100.0%             | 94.9%           | 100.0%               | 82.6%             |
 | UI widget          | 100.0%             | 93.9%           | 100.0%               | 79.8%             |
 | Video player       | 100.0%             | 93.5%           | 85.2%                | 74.2%             |
 | Web server         | 100.0%             | 100.0%          | 91.8%                | 91.8%             |
@@ -145,6 +145,7 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - AdRoll CMP System (plesk.com)
 - Adtraction (vapestore.co.uk)
 - Advanced Ads (inmaricopa.com)
+- Affirm (eufylife.com)
 - AgeChecked (vapestore.co.uk)
 - Algolia (paycomonline.net, cloudinary.com)
 - Alpine.js (august.com)
@@ -633,6 +634,7 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - AdRoll CMP System (plesk.com)
 - Adtraction (vapestore.co.uk)
 - Advanced Ads (inmaricopa.com)
+- Affirm (eufylife.com)
 - AgeChecked (vapestore.co.uk)
 - Algolia (paycomonline.net, cloudinary.com)
 - Alpine.js (august.com)
@@ -1123,7 +1125,6 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Adobe Client Data Layer (esri.com, sbs.com.au)
 - Adobe Fonts (cloudinary.com)
 - AdRoll (bbc.com)
-- Affirm (eufylife.com)
 - Afterpay (gymshark.com, kyliecosmetics.com, wellbeinn.com, august.com)
 - Ahoy (dev.to)
 - Akamai Bot Manager (nike.com, eepurl.com, xero.com)
@@ -1214,7 +1215,7 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Polylang (gamerheadlines.com)
 - Popup Maker (sangoma.net)
 - Post Affiliate Pro (ladesk.com)
-- Preact (docs.astro.build, theguardian.com, wired.com, wordpress.org, comfrt.com, august.com, vee-collective.com, ivycityco.com, esri.com, anonymised.io, onesignal.com, algolianet.com, elle.com, countryliving.com, time.com, macworld.com, livescience.com, kurier.at, chip.de, mos.ru, podscribe.com, dsiglobal.com, vedomosti.ru)
+- Preact (docs.astro.build, theguardian.com, wired.com, wordpress.org, comfrt.com, august.com, vee-collective.com, ivycityco.com, esri.com, anonymised.io, onesignal.com, algolianet.com, elle.com, countryliving.com, time.com, livescience.com, kurier.at, chip.de, mos.ru, podscribe.com, dsiglobal.com, vedomosti.ru)
 - prettyPhoto (ridgewaysprayers.co.uk)
 - Product Hunt (livechatenterprise.com)
 - Pure CSS (docs.rs)
@@ -1247,7 +1248,6 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Social Snowball (algolianet.com)
 - Stackable (niotekint.com)
 - Store Vantage (admaster.cc, ukrainealarm.com, psychprep.com, aylanetworks.com, dmac-solutions.net, tradedoubler.com, nic.ai, programmaticx.ai, mysterium.network)
-- styled-components (crashgate.jp, hinatalife.com)
 - Substack (pensador.com)
 - Supabase (supabase.com, bolt.new)
 - Surge (anonymised.io, dmac-solutions.net, tradedoubler.com)
@@ -3316,7 +3316,7 @@ Shopify and WooCommerce stores, test set.
 | core-js                 | 3.37.0            | 3.37.0              | 3.37.0             | 3.37.0               | present      |
 | Micromodal.js           | ✓                 |                     | ✓                  |                      | present      |
 | Swiper                  | 11.2.10           | ✓                   | 11.2.10            | ✓                    | present      |
-| styled-components       | 5.3.9             | 5.3.9               | 5.3.9              | 5.3.9                | unverified   |
+| styled-components       | 5.3.9             | 5.3.9               | 5.3.9              | 5.3.9                | present      |
 | Google Fonts            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack                 | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3553,7 +3553,7 @@ Shopify and WooCommerce stores, test set.
 | Micromodal.js           | ✓                 |                     | ✓                  |                      | present      |
 | Swiper                  | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | Splide                  | ✓                 |                     | ✓                  |                      | present      |
-| styled-components       | 5.3.9             | 5.3.9               | 5.3.9              | 5.3.9                | unverified   |
+| styled-components       | 5.3.9             | 5.3.9               | 5.3.9              | 5.3.9                | present      |
 | Google Fonts            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack                 | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare              | ✓                 |                     | ✓                  |                      | present      |
@@ -3728,7 +3728,7 @@ Shopify and WooCommerce stores, test set.
 | reCAPTCHA             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Judge.me              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | AddShoppers           |                   | ✓                   |                    |                      | present      |
-| Affirm                |                   | ✓                   |                    | ✓                    | unverified   |
+| Affirm                |                   | ✓                   |                    | ✓                    | present      |
 | Amazon Ads            |                   | ✓                   |                    | ✓                    | absent       |
 | Amazon Webstore       |                   | ✓                   |                    | ✓                    | absent       |
 | AppNexus              |                   | ✓                   |                    | ✓                    | absent       |
@@ -5416,7 +5416,7 @@ News and media, test set.
 | Technology           | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | -------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Preact               | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
+| Preact               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jQuery               | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
 | jQuery Migrate       | 3.4.1             | 3.4.1               | 3.4.1              | 3.4.1                | present      |
 | core-js              | 3.6.5             | 3.6.5               | 3.6.5              | 3.6.5                | present      |

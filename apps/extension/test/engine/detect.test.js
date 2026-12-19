@@ -174,21 +174,6 @@ test("a version ends at the first space", () => {
 	assert.ok(found.includes("jQuery 3.6.3"), found.join(", "));
 });
 
-test("a cookie signal matches a cookie's name and quotes the name alone", () => {
-	const tech = {
-		id: "bm",
-		name: "Bot Manager",
-		category: "bot-protection",
-		signals: [{ cookie: /^_abck$/ }],
-	};
-	const [found] = detect(page({ cookies: ["session", "_abck"] }), [tech]);
-	assert.equal(found?.name, "Bot Manager");
-	assert.equal(found.evidence[0].kind, "Cookie");
-	assert.equal(found.evidence[0].text, "_abck");
-	assert.equal(detect(page({ cookies: ["abck"] }), [tech]).length, 0);
-	assert.equal(detect(page(), [tech]).length, 0);
-});
-
 test("merge keeps each technology once, with every look's evidence", () => {
 	const list = (overrides) => detect(page(overrides), technologies, categories);
 	const early = list({ js: { "next.version": "15.1.0" } });

@@ -171,9 +171,6 @@ function locate(signal, hit, page) {
 			...around(hit.input, hit.index, hit.text.length),
 		};
 	}
-	if (signal.cookie) {
-		return { from: page.url, before: "cookie ", match: hit.input, after: "" };
-	}
 	if (signal.html || signal.url) {
 		return {
 			from: page.url,
@@ -229,7 +226,6 @@ function summary(signal, hit, page, byId) {
 			text: signal.header[0],
 			value: clip(page.headers[signal.header[0]]),
 		};
-	if (signal.cookie) return { kind: "Cookie", text: hit.input };
 	const kinds = {
 		resource: "Resource",
 		html: "HTML",
@@ -290,13 +286,6 @@ function match(signal, page) {
 	}
 	if (signal.header)
 		return test(signal.header[1], page.headers[signal.header[0]]) || false;
-	if (signal.cookie) {
-		for (const name of page.cookies ?? []) {
-			const hit = test(signal.cookie, name);
-			if (hit) return hit;
-		}
-		return false;
-	}
 	for (const kind of ["html", "css", "url"]) {
 		if (signal[kind]) return test(signal[kind], page[kind]) || false;
 	}

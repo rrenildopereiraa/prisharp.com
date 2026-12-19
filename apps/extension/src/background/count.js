@@ -25,6 +25,15 @@ import { drop, recall, remember } from "./looks.js";
 /** How long after a page loads it is read a second time. */
 export const LATER = 5000;
 
+/** The second read waiting for each tab, by tab id. */
+const timers = new Map();
+
+/** Calls off a tab's second read, as when it loads another page or closes. */
+const stop = (tabId) => {
+	clearTimeout(timers.get(tabId));
+	timers.delete(tabId);
+};
+
 /** Whether a tab holds a page Prisharp can try to read. */
 const readable = (url) => /^https?:/.test(url ?? "");
 
@@ -67,11 +76,13 @@ async function count(tab, again = true) {
 	await show(tab.id, found.length).catch(() => {});
 	// much of a page arrives after it loads: read it once more
 	if (again) {
-		const timer = setTimeout(
-			() => void count(tab, false).catch(() => {}),
-			LATER,
-		);
+		stop(tab.id);
+		const timer = setTimeout(() => {
+			timers.delete(tab.id);
+			void count(tab, false).catch(() => {});
+		}, LATER);
 		timer.unref?.();
+		timers.set(tab.id, timer);
 	}
 }
 
@@ -83,12 +94,14 @@ chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
 	if (change.status === "loading") {
 		// while it loads, the popup reads the page itself
 		void loading(tabId, readable(tab.url) ? POPUP : "").catch(() => {});
+		stop(tabId);
 		void drop(tabId);
 	}
 	if (change.status === "complete") void count(tab);
 });
 
 chrome.tabs.onRemoved?.addListener((tabId) => {
+	stop(tabId);
 	void forget(tabId);
 	void drop(tabId);
 });

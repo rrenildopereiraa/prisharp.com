@@ -1,8 +1,9 @@
-// What a second look at a page, and the names of its cookies, add to what
-// Prisharp finds: `pnpm look` opens each site in bench/sites.json once per
-// cookie run, without Wappalyzer, and reads it the way the extension does:
+// What a second look at a page adds to what Prisharp finds, and what the
+// names of its cookies would add: `pnpm look` opens each site in
+// bench/sites.json once per cookie run, without Wappalyzer, and reads it the
+// way the extension does:
 //
-//   load      the moment the page loads, as the toolbar icon's count does
+//   load      the moment the page loads, as the toolbar icon's first count does
 //   2s, 5s, 10s  the same page that long after it loaded
 //   popup     after the cookie banner is answered, as when the popup opens
 //
@@ -17,6 +18,10 @@
 // reading adds over the look at load alone, judged against
 // bench/verdicts.json. Findings on test-set sites that have no verdict yet are
 // listed by name; holdout sites are only counted.
+//
+// `--cookies` prints what reading cookie names would add: for each cookie a
+// vendor documents as its own (COOKIES below), the sites where the page could
+// read it and Prisharp found the vendor no other way, judged the same way.
 
 import {
 	existsSync,
@@ -130,32 +135,22 @@ const median = (values) => {
 };
 
 /** Each way of reading a visit, from its looks. */
-export function ways(looks, catalog = technologies) {
-	const plain = catalog.map((tech) => ({
-		...tech,
-		signals: tech.signals.filter((signal) => !signal.cookie),
-	}));
-	const list = (name, cat) => {
+export function ways(looks) {
+	const list = (name) => {
 		const one = looks.find((look) => look.name === name);
-		return one ? detect(one.page, cat, categories) : [];
+		return one ? detect(one.page, technologies, categories) : [];
 	};
-	const both = (names, cat) =>
-		merge(
-			names.map((name) => list(name, cat)),
-			cat,
-			categories,
-		);
+	const both = (names) => merge(names.map(list), technologies, categories);
 	return {
-		load: list("load", plain),
-		"load, with cookies": list("load", catalog),
+		load: list("load"),
 		...Object.fromEntries(
 			LATER.map((seconds) => [
 				`load + ${seconds}s`,
-				both(["load", `${seconds}s`], plain),
+				both(["load", `${seconds}s`]),
 			]),
 		),
-		"load + popup": both(["load", "popup"], plain),
-		"load + 5s + popup, with cookies": both(["load", "5s", "popup"], catalog),
+		"load + popup": both(["load", "popup"]),
+		"load + 5s + popup": both(["load", "5s", "popup"]),
 	};
 }
 
@@ -179,8 +174,17 @@ function report() {
 			for (const one of visit.looks)
 				times[one.name === "load" ? "load" : "later"].push(one.ms);
 			const all = ways(visit.looks);
-			const base = new Set(all.load.map((tech) => tech.name));
+			const names = (list) => new Set(list.map((tech) => tech.name));
+			const atLoad = names(all.load);
+			// the popup always read the page again when it opened; what is new is
+			// that it now also shows what the earlier looks found
+			const popup = visit.looks.find((look) => look.name === "popup");
+			const own = popup ? detect(popup.page, technologies, categories) : [];
+			all["popup, with the earlier looks (over the popup's own look)"] = popup
+				? all["load + 5s + popup"]
+				: [];
 			for (const [way, found] of Object.entries(all)) {
+				const base = way.startsWith("popup, with") ? names(own) : atLoad;
 				const added = found.filter((tech) => !base.has(tech.name));
 				const rows = judge(added, verdicts, visit.url);
 				const total = ((totals[set] ??= {})[way] ??= {
@@ -197,12 +201,13 @@ function report() {
 				// what has no verdict yet, on test-set sites only
 				if (set === "test")
 					for (const name of [...rows.unverified, ...rows.wrong])
-						missing.set(`${visit.url} ${name}`, {
-							url: visit.url,
-							name,
-							way,
-							wrong: rows.wrong.includes(name),
-						});
+						if (!missing.has(`${visit.url} ${name}`))
+							missing.set(`${visit.url} ${name}`, {
+								url: visit.url,
+								name,
+								way,
+								wrong: rows.wrong.includes(name),
+							});
 			}
 		}
 		console.log(
@@ -220,41 +225,89 @@ function report() {
 	}
 }
 
-/** Cookie names the browser held, on test-set sites only, with how many sites set each. */
+// Cookies each vendor's own documentation names as set by its tag or
+// server, by the name Prisharp's catalog gives the vendor.
+const COOKIES = [
+	[/^_ga$/, "Google Analytics"],
+	[/^_gcl_au$/, "Google Ads"],
+	[/^_fbp$/, "Facebook Pixel"],
+	[/^_ttp$/, "TikTok Pixel"],
+	[/^_scid$/, "Snap Pixel"],
+	[/^_pin_unauth$/, "Pinterest Tag"],
+	[/^_rdt_uuid$/, "Reddit Pixel"],
+	[/^_uetsid$/, "Microsoft Advertising"],
+	[/^_clck$/, "Microsoft Clarity"],
+	[/^cto_bundle$/, "Criteo"],
+	[/^hubspotutk$/, "HubSpot Analytics"],
+	[/^_hjSession_/, "Hotjar"],
+	[/^OptanonConsent$/, "OneTrust"],
+	[/^_parsely_visitor$/, "Parse.ly"],
+	[/^sailthru_visitor$/, "Sailthru"],
+	[/^permutive-id$/, "Permutive"],
+	[/^_mkto_trk$/, "Marketo"],
+	[/^_yjsu_yjad$/, "Yahoo! JAPAN Ads"],
+	[/^datadome$/, "DataDome"],
+	[/^AWSALB(?:CORS)?$/, "Amazon Web Services"],
+];
+
+/** Whether the page itself could read a cookie from the jar. */
+const readable = ({ domain, httpOnly }, url) => {
+	const host = new URL(url).hostname;
+	const base = domain.replace(/^\./, "");
+	return !httpOnly && (host === base || host.endsWith(`.${base}`));
+};
+
+/** What cookie names would add over load + 5s + popup, per run and set. */
 function cookies() {
+	const verdicts = json("../bench/verdicts.json");
 	const sites = new Map(
 		json("../bench/sites.json").map((site) => [site.url, site]),
 	);
-	const seen = new Map();
 	for (const mode of MODES) {
 		if (!existsSync(CACHE(mode))) continue;
+		const totals = {};
+		const lines = [];
 		for (const file of readdirSync(CACHE(mode))) {
 			const visit = JSON.parse(
 				gunzipSync(readFileSync(`${CACHE(mode)}${file}`)),
 			);
-			if (sites.get(visit.url)?.holdout) continue;
-			const readable = new Set(
-				visit.looks.flatMap((one) => one.page.cookies ?? []),
+			const set = sites.get(visit.url)?.holdout ? "holdout" : "test";
+			const found = new Set(
+				ways(visit.looks)["load + 5s + popup"].map((tech) => tech.name),
 			);
-			for (const { name, httpOnly } of visit.jar) {
-				const entry = seen.get(name) ?? {
-					sites: new Set(),
-					httpOnly: 0,
-					readable: 0,
-				};
-				entry.sites.add(visit.url);
-				if (httpOnly) entry.httpOnly++;
-				if (readable.has(name)) entry.readable++;
-				seen.set(name, entry);
+			const names = visit.jar
+				.filter((cookie) => readable(cookie, visit.url))
+				.map((cookie) => cookie.name);
+			const added = new Map();
+			for (const name of names)
+				for (const [pattern, vendor] of COOKIES)
+					if (pattern.test(name) && !found.has(vendor)) added.set(vendor, name);
+			const rows = judge(
+				[...added.keys()].map((name) => ({ name })),
+				verdicts,
+				visit.url,
+			);
+			const total = (totals[set] ??= {
+				added: 0,
+				right: 0,
+				wrong: 0,
+				unverified: 0,
+			});
+			total.added += added.size;
+			for (const kind of ["right", "wrong", "unverified"]) {
+				total[kind] += rows[kind].length;
+				if (set === "test")
+					for (const vendor of rows[kind])
+						lines.push(
+							`  ${kind}: ${visit.url} ${vendor} (cookie ${added.get(vendor)})`,
+						);
 			}
 		}
+		console.log(`\n${mode}: cookie names over load + 5s + popup`);
+		for (const [set, total] of Object.entries(totals))
+			console.log(`  ${set}: ${JSON.stringify(total)}`);
+		for (const line of lines.sort()) console.log(line);
 	}
-	for (const [name, { sites: on, httpOnly, readable }] of [...seen].sort(
-		(a, b) => b[1].sites.size - a[1].sites.size,
-	))
-		console.log(
-			`${on.size}\t${readable ? "page" : httpOnly ? "httpOnly" : "other domain"}\t${name}`,
-		);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

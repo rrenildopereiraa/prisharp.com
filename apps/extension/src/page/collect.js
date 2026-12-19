@@ -400,21 +400,8 @@ export async function collect(probes) {
 		);
 	}
 
-	// The names of the page's cookies, never their values: each `name=value`
-	// is cut at its first "=", and a cookie with no "=" has no name, only a
-	// value, so it is left out.
-	const cookies = [];
-	try {
-		for (const part of document.cookie.split(";")) {
-			const index = part.indexOf("=");
-			const name = index > 0 ? part.slice(0, index).trim() : "";
-			if (name && !cookies.includes(name)) cookies.push(name);
-		}
-	} catch {}
-
 	return {
 		url: location.href,
-		cookies,
 		js,
 		jsPrefix,
 		dom,
