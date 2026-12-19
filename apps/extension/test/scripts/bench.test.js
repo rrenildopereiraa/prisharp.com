@@ -1,69 +1,142 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { judge, key, score } from "../../scripts/bench.mjs";
+import {
+	byCategory,
+	judge,
+	key,
+	matches,
+	score,
+} from "../../scripts/bench.mjs";
 
 const results = {
 	sites: {
 		"https://a.example/": {
 			prisharp: [{ name: "Next.js", version: "15.0.0" }, { name: "Tailwind" }],
-			wappalyzer: [{ name: "Nextjs" }, { name: "HTTP/3" }, { name: "jQuery" }],
+			wappalyzer: [
+				{ name: "Nextjs", version: "15" },
+				{ name: "HTTP/3" },
+				{ name: "jQuery" },
+				{ name: "Varnish" },
+			],
 		},
 		"https://b.example/": { error: "timed out" },
 	},
 };
+
+const checked = "2026-12-19";
+const verdicts = {
+	"*": {
+		"HTTP/3": {
+			verdict: "out of scope",
+			evidence: "Not a technology",
+			checked,
+		},
+	},
+	"https://a.example/": {
+		"Next.js": {
+			verdict: "present",
+			evidence: "global window.next.version = 15.0.0",
+			version: "15.0.0",
+			checked,
+		},
+		Tailwind: { verdict: "present", evidence: 'markup class="flex"', checked },
+		jQuery: {
+			verdict: "absent",
+			evidence: "no jquery file or global",
+			checked,
+		},
+		// no evidence: stays unverified
+		Varnish: { verdict: "present", checked },
+	},
+};
+
+const catalog = [
+	{ name: "Next.js", category: "App framework" },
+	{ name: "Tailwind", category: "CSS framework" },
+];
 
 test("the same technology matches across the two tools' spellings", () => {
 	assert.equal(key("Next.js"), key("Nextjs"));
 	const rows = judge(results, {}, {});
 	const next = rows.find((row) => row.name === "Next.js");
 	assert.equal(next.prisharp, "15.0.0");
-	assert.equal(next.wappalyzer, true);
-	assert.equal(next.verdict, "right", "both found it");
+	assert.equal(next.wappalyzer, "15");
+	assert.equal(rows.length, 5, "a site that couldn't be opened has no rows");
 });
 
-test("what only one tool found waits for a verdict, and the score leaves it out", () => {
+test("agreement between the tools is not a verdict", () => {
 	const rows = judge(results, {}, {});
-	assert.equal(rows.length, 4, "a site that couldn't be opened has no rows");
+	assert.ok(rows.every((row) => row.verdict === "unverified"));
 	const total = score(rows);
-	assert.equal(total.unchecked, 3);
-	assert.deepEqual(total.prisharp, {
-		right: 1,
-		wrong: 0,
-		missed: 0,
-		versions: 1,
-	});
+	assert.equal(total.prisharp.right, 0);
+	assert.equal(total.prisharp.unverified, 2);
+	assert.equal(total.wappalyzer.unverified, 4);
+	assert.equal(total.prisharp.precision, undefined, "nothing to divide by");
 });
 
-test("verdicts score each tool's right, wrong and missed", () => {
-	const verdicts = {
-		"https://a.example/": {
-			Tailwind: "right",
-			"HTTP/3": "ignore",
-			jQuery: "wrong",
-		},
-	};
+test("a verdict without evidence leaves the finding unverified", () => {
+	const rows = judge(results, verdicts, {});
+	assert.equal(
+		rows.find((row) => row.name === "Varnish").verdict,
+		"unverified",
+	);
+	assert.equal(
+		rows.find((row) => row.name === "HTTP/3").verdict,
+		"out of scope",
+	);
+});
+
+test("precision, recall and versions for each tool", () => {
 	const total = score(judge(results, verdicts, {}));
-	assert.equal(total.unchecked, 0);
-	assert.deepEqual(total.prisharp, {
-		right: 2,
-		wrong: 0,
-		missed: 0,
-		versions: 1,
+	assert.equal(total.prisharp.right, 2);
+	assert.equal(total.prisharp.wrong, 0);
+	assert.equal(total.prisharp.missed, 0);
+	assert.equal(total.prisharp.precision, 1);
+	assert.equal(total.prisharp.recall, 1);
+	assert.deepEqual(total.prisharp.versions, {
+		reported: 1,
+		checked: 1,
+		correct: 1,
 	});
-	assert.deepEqual(total.wappalyzer, {
-		right: 1,
-		wrong: 1,
-		missed: 1,
-		versions: 0,
-	});
+
+	assert.equal(total.wappalyzer.right, 1);
+	assert.equal(total.wappalyzer.wrong, 1);
+	assert.equal(total.wappalyzer.missed, 1);
+	assert.equal(total.wappalyzer.unverified, 1, "Varnish");
+	assert.equal(total.wappalyzer.precision, 0.5);
+	assert.equal(total.wappalyzer.recall, 0.5);
+	assert.deepEqual(
+		total.wappalyzer.falsePositives.map((row) => row.name),
+		["jQuery"],
+	);
+	assert.deepEqual(
+		total.wappalyzer.falseNegatives.map((row) => row.name),
+		["Tailwind"],
+	);
+	assert.equal(
+		total.wappalyzer.versions.correct,
+		1,
+		"15 is the start of 15.0.0",
+	);
+});
+
+test("a reported version matches the one shown, or its start", () => {
+	assert.ok(matches("15", "15.0.0"));
+	assert.ok(matches("15.0.0", "15.0.0"));
+	assert.ok(!matches("1", "15.0.0"));
+	assert.ok(!matches("GA4", "15.0.0"));
+});
+
+test("each category is scored on its own, from the catalog or the verdict", () => {
+	const categories = Object.fromEntries(
+		byCategory(judge(results, verdicts, {}, catalog)),
+	);
+	assert.equal(categories["CSS framework"].wappalyzer.recall, 0);
+	assert.equal(categories["App framework"].wappalyzer.recall, 1);
+	assert.ok(categories.Other, "jQuery is outside this catalog");
 });
 
 test("a verdict under * holds on every site, and aliases join two names", () => {
-	const rows = judge(
-		results,
-		{ "*": { "HTTP/3": "ignore" } },
-		{ Nextjs: "Next.js" },
-	);
-	assert.equal(rows.find((row) => row.name === "HTTP/3").verdict, "ignore");
+	const rows = judge(results, verdicts, { Nextjs: "Next.js" });
 	assert.equal(rows.filter((row) => row.name === "Next.js").length, 1);
 });
