@@ -162,7 +162,7 @@ function report() {
 	for (const mode of MODES) {
 		if (!existsSync(CACHE(mode))) continue;
 		const totals = {};
-		const times = { load: [], later: [] };
+		const times = { load: [], "5s": [] };
 		const missing = new Map();
 		let read = 0;
 		for (const file of readdirSync(CACHE(mode))) {
@@ -171,8 +171,7 @@ function report() {
 			);
 			const set = sites.get(visit.url)?.holdout ? "holdout" : "test";
 			read++;
-			for (const one of visit.looks)
-				times[one.name === "load" ? "load" : "later"].push(one.ms);
+			for (const one of visit.looks) times[one.name]?.push(one.ms);
 			const all = ways(visit.looks);
 			const names = (list) => new Set(list.map((tech) => tech.name));
 			const atLoad = names(all.load);
@@ -211,7 +210,7 @@ function report() {
 			}
 		}
 		console.log(
-			`\n${mode}: ${read} sites; collect took ${median(times.load)} ms at load and ${median(times.later)} ms later (medians)`,
+			`\n${mode}: ${read} sites; reading the page took ${median(times.load)} ms at load and ${median(times["5s"])} ms 5 s later (medians)`,
 		);
 		for (const [set, rows] of Object.entries(totals)) {
 			console.log(`  ${set}`);
@@ -252,6 +251,7 @@ const COOKIES = [
 
 /** Whether the page itself could read a cookie from the jar. */
 const readable = ({ domain, httpOnly }, url) => {
+	// the address the visit ended on, after any redirect
 	const host = new URL(url).hostname;
 	const base = domain.replace(/^\./, "");
 	return !httpOnly && (host === base || host.endsWith(`.${base}`));
@@ -276,7 +276,7 @@ function cookies() {
 				ways(visit.looks)["load + 5s + popup"].map((tech) => tech.name),
 			);
 			const names = visit.jar
-				.filter((cookie) => readable(cookie, visit.url))
+				.filter((cookie) => readable(cookie, visit.looks.at(-1).page.url))
 				.map((cookie) => cookie.name);
 			const added = new Map();
 			for (const name of names)
