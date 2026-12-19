@@ -1,7 +1,8 @@
 // What the toolbar icon shows for a tab, shared by the popup and the
 // background, which keeps it up to date (see count.js): how many technologies
-// the page uses in a square tag over the mark, a red cross when the page can't
-// be read, or the mark alone. The tag is drawn into the icon (see icon.js).
+// the page uses in a circle in the upper right of the mark, a red cross when the
+// page can't be read, or the mark alone. The circle is drawn into the icon (see
+// icon.js).
 //
 // Each tab's tag is kept for the session, so the icons can be drawn again when
 // the browser turns light or dark.

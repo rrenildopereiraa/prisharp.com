@@ -1,17 +1,17 @@
-// Draws the toolbar icon: Prisharp's mark, with a square tag over its lower
-// right that holds the count, or a cross on a page that can't be read.
-// Chrome's own badge is a rounded pill whose shape can't be changed, so the
-// tag is drawn into the icon itself.
+// Draws the toolbar icon: Prisharp's mark, with a circle in the upper right
+// that holds the count, or a cross on a page that can't be read. Chrome's own
+// badge sits in the lower right and its shape can't be changed, so the circle
+// is drawn into the icon itself.
 
 /** The sizes Chrome and Firefox ask for. */
 const SIZES = [16, 32];
 
-// The tag's colors, the accent from prisharp.com and a red for the cross. On
+// The circle's colors, the accent from prisharp.com and a red for the cross. On
 // a dark toolbar the accent is lighter, as the mark is.
 const ACCENT = { light: "#2b44ff", dark: "#6a7dff" };
 const RED = "#e5484d";
 const TEXT = "#ffffff";
-// The toolbar behind the icon, drawn as a thin edge around the tag.
+// The toolbar behind the icon, drawn as a thin edge around the circle.
 const TOOLBAR = { light: "#f1f3f4", dark: "#35363a" };
 
 let font;
@@ -55,32 +55,24 @@ async function draw(label, tone, size) {
 		ctx.drawImage(image, 0, 0, size, size);
 		return ctx.getImageData(0, 0, size, size);
 	}
-	// the mark moves up and left to make room for the tag
-	ctx.drawImage(image, 0, 0, size * 0.8, size * 0.8);
+	// the mark moves down and left to make room for the circle
+	ctx.drawImage(image, 0, size * 0.2, size * 0.8, size * 0.8);
 	const cross = label === "x";
-	const height = Math.round(size * 0.6);
-	const type = Math.round(height * 0.82);
-	ctx.font = `600 ${type}px Outfit, sans-serif`;
-	const width = cross
-		? height
-		: Math.min(
-				size,
-				Math.max(
-					height,
-					Math.ceil(ctx.measureText(label).width) + Math.round(size * 0.16),
-				),
-			);
-	const x = size - width;
-	const y = size - height;
+	const radius = size * 0.31;
+	const middle = [size - radius, radius];
+	const circle = (r) => {
+		ctx.beginPath();
+		ctx.arc(middle[0], middle[1], r, 0, Math.PI * 2);
+		ctx.fill();
+	};
 	ctx.fillStyle = TOOLBAR[tone];
-	ctx.fillRect(x - 1, y - 1, width + 2, height + 2);
+	circle(radius + 1);
 	ctx.fillStyle = cross ? RED : ACCENT[tone];
-	ctx.fillRect(x, y, width, height);
-	const middle = [x + width / 2, y + height / 2];
+	circle(radius);
 	if (cross) {
-		const arm = type * 0.3;
+		const arm = radius * 0.42;
 		ctx.strokeStyle = TEXT;
-		ctx.lineWidth = Math.max(1.5, type * 0.13);
+		ctx.lineWidth = Math.max(1.5, radius * 0.22);
 		ctx.beginPath();
 		ctx.moveTo(middle[0] - arm, middle[1] - arm);
 		ctx.lineTo(middle[0] + arm, middle[1] + arm);
@@ -88,10 +80,15 @@ async function draw(label, tone, size) {
 		ctx.lineTo(middle[0] - arm, middle[1] + arm);
 		ctx.stroke();
 	} else {
+		// a longer count is set smaller, so it stays inside the circle
+		const type = Math.round(
+			radius * (label.length > 2 ? 1 : label.length > 1 ? 1.2 : 1.45),
+		);
+		ctx.font = `600 ${type}px Outfit, sans-serif`;
 		ctx.fillStyle = TEXT;
 		ctx.textAlign = "center";
 		ctx.textBaseline = "middle";
-		ctx.fillText(label, middle[0], middle[1] + type * 0.05, size);
+		ctx.fillText(label, middle[0], middle[1] + type * 0.05, radius * 1.8);
 	}
 	return ctx.getImageData(0, 0, size, size);
 }
