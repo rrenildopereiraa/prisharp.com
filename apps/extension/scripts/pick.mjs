@@ -5,7 +5,7 @@
 //                      to node_modules/.cache/bench-pick.json
 //
 // A site joins a group by what its saved page shows on its face: the hosts
-// and paths of the files it loaded, its <html lang>, and its title. What
+// and paths of the files it loaded (never links in its HTML), its <html lang>, and its title. What
 // either tool found is never read, so neither is picked for its own
 // findings. A candidate is then read by hand, in that order, and kept when it
 // fits the group; bench/SITES.md says which were kept and which skipped, and
@@ -19,23 +19,24 @@ const at = (path) => fileURLToPath(new URL(path, import.meta.url));
 const json = (path) => JSON.parse(readFileSync(at(path), "utf8"));
 const OUT = at("../node_modules/.cache/bench-pick.json");
 
-/** The same order every time for the same seed: a seeded Fisher-Yates shuffle. */
-export function shuffle(items, seed) {
-	const next = random(seed);
-	const out = [...items];
-	for (let index = out.length - 1; index > 0; index--) {
-		const other = Math.floor(next() * (index + 1));
-		[out[index], out[other]] = [out[other], out[index]];
-	}
-	return out;
+/**
+ * A fixed random order: each host's place comes from the seed and its own
+ * name, so a rule that adds or drops a candidate leaves the others in order.
+ */
+export function shuffle(hosts, seed) {
+	const place = (host) => {
+		let hash = 2166136261;
+		for (const char of host)
+			hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+		return random((seed ^ hash) >>> 0)();
+	};
+	const places = new Map(hosts.map((host) => [host, place(host)]));
+	return [...hosts].sort((a, b) => places.get(a) - places.get(b));
 }
 
-/** The text of the files a page loaded and of its HTML, to match hosts in. */
+/** The files a page loaded, to match hosts and paths in: never links in its HTML. */
 const loaded = (record) =>
-	[
-		...(record.resources ?? []).filter((one) => typeof one === "string"),
-		record.html ?? "",
-	].join("\n");
+	(record.resources ?? []).filter((one) => typeof one === "string").join("\n");
 
 const has = (text, ...needles) =>
 	needles.some((needle) => text.includes(needle));
@@ -96,7 +97,15 @@ export const GROUPS = [
 				"strikinglycdn.com",
 				"jimcdn.com",
 				"zyrosite.com",
-				"assets.zyrosite.com",
+				"assets-global.website-files.com",
+				"cdn.prod.website-files.com",
+				"framerusercontent.com",
+				"static.tildacdn.com",
+				"webnode.page",
+				"static.webnode.com",
+				"cdn-cms.f-static.com",
+				"carrd.co/assets",
+				"site123.me",
 			),
 	},
 	{
@@ -126,7 +135,14 @@ export function face(record) {
 	const lang = (
 		html.match(/<html[^>]*\slang=["']?([a-zA-Z-]+)/i)?.[1] ?? ""
 	).toLowerCase();
-	return { host: record.host, title, lang, text: loaded(record) };
+	const seen = { host: record.host, title, lang, text: loaded(record) };
+	// only the groups it fits are kept: the text of every page won't fit in memory
+	return {
+		host: record.host,
+		title,
+		lang,
+		fits: GROUPS.filter((group) => group.test(seen)).map((group) => group.name),
+	};
 }
 
 function pick() {
@@ -135,9 +151,10 @@ function pick() {
 		sample: json("../crawl/sample.json").sites,
 	};
 	const bench = new Set(
-		json("../bench/sites.json").map((site) =>
-			new URL(site.url).hostname.replace(/^www\./, ""),
-		),
+		// the well-known sites picked by hand for the first head-to-head
+		json("../bench/sites.json")
+			.filter((site) => site.kind)
+			.map((site) => new URL(site.url).hostname.replace(/^www\./, "")),
 	);
 	const here = new Set(saved());
 	const faces = {};
@@ -155,9 +172,12 @@ function pick() {
 			group.list === "sample"
 				? faces.sample
 				: [...faces.sample, ...faces.sites];
-		const fits = pool.filter(group.test);
+		const fits = pool.filter((seen) => seen.fits.includes(group.name));
 		// a fixed random order, with the crawl's seed for the sample
-		const order = shuffle(fits, 14 + index);
+		const hosts = new Map(fits.map((seen) => [seen.host, seen]));
+		const order = shuffle([...hosts.keys()], 14 + index).map((host) =>
+			hosts.get(host),
+		);
 		out[group.name] = order.map(({ host, title, lang, list }) => ({
 			host,
 			list,

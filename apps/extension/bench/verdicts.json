@@ -916,12 +916,15 @@
 			"verdict": "present",
 			"version": "15.1.12",
 			"evidence": "global window.next.version = \"15.1.12\"",
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"audit": true
 		},
 		"React": {
 			"verdict": "present",
 			"evidence": "https://react.dev/_next/static/chunks/framework-76ad44d61c11f057.js: \"oString(36).slice(2),eM=\"__reactFiber$\"+eF,eI=\"__reactProps$\"+eF,eU=\"__reactCont\"",
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"audit": true,
+			"version": "19.0.0"
 		},
 		"Radix UI": {
 			"verdict": "present",
@@ -932,22 +935,26 @@
 			"verdict": "present",
 			"version": "3.4.1",
 			"evidence": "https://react.dev/_next/static/css/60bf68a92a5cf55a.css: \"-text-opacity))} /* ! tailwindcss v3.4.1 | MIT License | https://tailwindcss.com\"",
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"audit": true
 		},
 		"Webpack": {
 			"verdict": "present",
 			"evidence": "global window.webpackChunk_N_E",
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"audit": true
 		},
 		"Vercel": {
 			"verdict": "present",
 			"evidence": "https://react.dev/: \"x-vercel-id: cle1::wv7qk-1797673822942-6cadc099bc12\"",
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"audit": true
 		},
 		"Google Analytics": {
 			"verdict": "present",
 			"evidence": "https://www.googletagmanager.com/gtag/js?id=G-B1E83PJ3RT: \"https://www.googletagmanager.com/gtag/js?id=G-B1E83PJ3RT\"",
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"audit": true
 		},
 		"Google Tag Manager": {
 			"verdict": "present",
@@ -957,11 +964,21 @@
 		"Algolia": {
 			"verdict": "present",
 			"evidence": "comes with Algolia DocSearch: https://react.dev/_next/static/css/60bf68a92a5cf55a.css: \"rch.algolia.com */:root{--docsearch-primary-color:#5468ff;--docsearch-text-c\"",
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"audit": true
 		},
 		"Algolia DocSearch": {
 			"verdict": "present",
 			"evidence": "https://react.dev/_next/static/css/60bf68a92a5cf55a.css: \"rch.algolia.com */:root{--docsearch-primary-color:#5468ff;--docsearch-text-c\"",
+			"checked": "2026-12-19",
+			"audit": true,
+			"version": "3.8.3"
+		},
+		"Sandpack": {
+			"verdict": "present",
+			"evidence": "Audit: markup class=\"sandpack sandpack--codeblock\"; package.json @codesandbox/sandpack-react 2.13.5",
+			"version": "2.13.5",
+			"audit": true,
 			"checked": "2026-12-19"
 		}
 	},
@@ -1155,27 +1172,33 @@
 			"verdict": "present",
 			"version": "2.0.0-alpha.21",
 			"evidence": "https://vite.dev/: \"generator: VitePress v2.0.0-alpha.21\"",
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"audit": true
 		},
 		"Vue": {
 			"verdict": "present",
 			"evidence": "global window.__VUE__",
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"audit": true,
+			"version": "3.5.47"
 		},
 		"Tailwind": {
 			"verdict": "present",
 			"evidence": "https://vite.dev/assets/style.BTDH_ZK9.css: \"l;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw\"",
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"audit": true
 		},
 		"Vite": {
 			"verdict": "present",
 			"evidence": "comes with VitePress: https://vite.dev/: \"generator: VitePress v2.0.0-alpha.21\"",
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"audit": true
 		},
 		"Netlify": {
 			"verdict": "present",
 			"evidence": "https://vite.dev/: \"x-nf-request-id: 01MA6VCN34JSSPKNNRXYWY6GV9\"",
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"audit": true
 		},
 		"Algolia": {
 			"verdict": "present",
@@ -1190,6 +1213,33 @@
 		"Google Fonts": {
 			"verdict": "absent",
 			"evidence": "only <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">; no stylesheet from fonts.googleapis.com and no font file",
+			"checked": "2026-12-19"
+		},
+		"VueUse": {
+			"verdict": "present",
+			"evidence": "Audit: global __vueuse_ssr_handlers__",
+			"category": "JS library",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Iconify": {
+			"verdict": "present",
+			"evidence": "Audit: https://api.iconify.design/simple-icons.json and markup class=\"iconify iconify--simple-icons\"",
+			"category": "Icon set",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Lucide": {
+			"verdict": "present",
+			"evidence": "Audit: https://api.iconify.design/lucide.json",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Simple Icons": {
+			"verdict": "present",
+			"evidence": "Audit: https://api.iconify.design/simple-icons.json",
+			"category": "Icon set",
+			"audit": true,
 			"checked": "2026-12-19"
 		}
 	},
@@ -3686,6 +3736,1326 @@
 		"PyScript": {
 			"verdict": "absent",
 			"evidence": "no pyscript file, global or <py-script> markup",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://guedelon.fr/": {
+		"WordPress": {
+			"verdict": "present",
+			"evidence": "Audit: files under /wp-content/ and /wp-includes/, such as /wp-includes/js/dist/hooks.min.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"WPML": {
+			"verdict": "present",
+			"evidence": "Audit: markup <meta name=\"generator\" content=\"WPML ver:5.4.2 stt:1,4;\">",
+			"version": "5.4.2",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Slider Revolution": {
+			"verdict": "present",
+			"evidence": "Audit: markup <meta name=\"generator\" content=\"Powered by Slider Revolution 7.2.8 …\">; /wp-content/plugins/revslider/core/public/js/sr7.js",
+			"version": "7.2.8",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"GSAP": {
+			"verdict": "present",
+			"evidence": "Audit: globals gsapVersions and tpGS, from Slider Revolution's tptools.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "Audit: /wp-includes/js/dist/vendor/react.min.js?ver=18.3.1.1 and global React",
+			"version": "18.3.1",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "Audit: global webpackChunkSmartfireJSBlockEngine",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"evidence": "Audit: global __core-js_shared__",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"styled-components": {
+			"verdict": "present",
+			"evidence": "Audit: markup data-styled-version attribute",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Axeptio": {
+			"verdict": "present",
+			"evidence": "Audit: https://static.axept.io/sdk.js and global axeptioSettings",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.googletagmanager.com/gtm.js?id=GTM-TTX9XWK",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"YouTube": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.youtube.com/iframe_api",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "present",
+			"evidence": "Audit: https://fonts.googleapis.com/css2",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Nginx": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.guedelon.fr/: \"server: nginx\"",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"PHP": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.guedelon.fr/: \"x-powered-by: PHP/8.4.29\"",
+			"version": "8.4.29",
+			"category": "Backend",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Plesk": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.guedelon.fr/: \"x-powered-by: PleskLin\"",
+			"category": "Hosting platform",
+			"audit": true,
+			"checked": "2026-12-19"
+		}
+	},
+	"https://tourdesuisse.ch/": {
+		"WordPress": {
+			"verdict": "present",
+			"evidence": "Audit: files under /wp-content/ and /wp-includes/, such as /wp-includes/js/jquery/jquery.min.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"WPML": {
+			"verdict": "present",
+			"evidence": "Audit: markup <meta name=\"generator\" content=\"WPML ver:5.4.2 stt:1,4,3,27;\">",
+			"version": "5.4.2",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.tourdesuisse.ch/: \"server: cloudflare\", \"cf-ray: …-ORD\"",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Cloudflare Web Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://static.cloudflareinsights.com/beacon.min.js and global __cfBeacon",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"PHP": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.tourdesuisse.ch/: \"x-powered-by: PHP/8.3.38\"",
+			"version": "8.3.38",
+			"category": "Backend",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Plesk": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.tourdesuisse.ch/: \"x-powered-by: PleskLin\"",
+			"category": "Hosting platform",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"TikTok Pixel": {
+			"verdict": "present",
+			"evidence": "Audit: https://analytics.tiktok.com/i18n/pixel/events.js and global ttq",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Smash Balloon": {
+			"verdict": "present",
+			"evidence": "Audit: /wp-content/plugins/instagram-feed-pro/js/sbi-scripts.min.js?ver=6.5.1",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"jQuery": {
+			"verdict": "present",
+			"evidence": "Audit: /wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+			"version": "3.7.1",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"jQuery Migrate": {
+			"verdict": "present",
+			"evidence": "Audit: /wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0",
+			"version": "3.6.0",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Alpine.js": {
+			"verdict": "present",
+			"evidence": "Audit: global Alpine and x-data attributes",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Swiper": {
+			"verdict": "present",
+			"evidence": "Audit: /wp-content/themes/tourdesuisse.ch/dist/vendor.swiper.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "Audit: global webpackChunkWPDT",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Ownbit Consent Manager": {
+			"verdict": "present",
+			"evidence": "Audit: /wp-content/plugins/ownbit-consent-manager/frontend-manager.js and global obConsentManager",
+			"category": "Cookie consent",
+			"audit": true,
+			"checked": "2026-12-19"
+		}
+	},
+	"https://vapestore.co.uk/": {
+		"Shopify": {
+			"verdict": "present",
+			"evidence": "Audit: files from cdn.shopify.com and /cdn/shop/t/104/assets/; global Shopify",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.vapestore.co.uk/: \"cf-ray: …-ORD\"",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Cookiebot": {
+			"verdict": "present",
+			"evidence": "Audit: https://consent.cookiebot.com/uc.js and global Cookiebot",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "present",
+			"evidence": "Audit: https://fonts.googleapis.com/css2",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.googletagmanager.com/gtm.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.google-analytics.com/g/collect",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Microsoft Clarity": {
+			"verdict": "present",
+			"evidence": "Audit: https://scripts.clarity.ms/0.8.78/clarity.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Ometria": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn.ometria.com/tags/4da185e8be430666.js",
+			"category": "Email & push",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Seal Subscriptions": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn-app.sealsubscriptions.com/shopify/public/js/sealsubscriptions.js",
+			"category": "E-commerce",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Trustpilot": {
+			"verdict": "present",
+			"evidence": "Audit: https://invitejs.trustpilot.com/tp.min.js and https://ecommplugins-scripts.trustpilot.com/v2.1/js/header.min.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Judge.me": {
+			"verdict": "present",
+			"evidence": "Audit: globals jdgm, jdgmSettings and judgeme",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Tagalys": {
+			"verdict": "present",
+			"evidence": "Audit: globals loadTagalysScripts and onTagalysReady",
+			"category": "Search engine",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Appstle Loyalty": {
+			"verdict": "present",
+			"evidence": "Audit: global appstleLoyaltyQueue",
+			"category": "E-commerce",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"AgeChecked": {
+			"verdict": "present",
+			"evidence": "Audit: https://agechecked.verifico.io/tr/",
+			"category": "Other",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Adtraction": {
+			"verdict": "present",
+			"evidence": "Audit: https://static.adtrcdn.io/adtraction-shopify.js",
+			"category": "Ads & tags",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Swiper": {
+			"verdict": "present",
+			"evidence": "Audit: /cdn/shop/t/104/assets/swiper-bundle.min.css",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"jQuery": {
+			"verdict": "present",
+			"evidence": "Audit: global jQuery360088278975759680161: the expando of jQuery 3.6.0",
+			"version": "3.6.0",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"evidence": "Audit: global __core-js_shared__",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Micromodal.js": {
+			"verdict": "present",
+			"evidence": "Audit: global MicroModal",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Shop Pay": {
+			"verdict": "present",
+			"evidence": "Audit: https://shop.app/pay/hop",
+			"audit": true,
+			"checked": "2026-12-19"
+		}
+	},
+	"https://poshhaus.com/": {
+		"Shopify": {
+			"verdict": "present",
+			"evidence": "Audit: files from cdn.shopify.com and /cdn/shop/t/55/assets/main.css; global Shopify",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "Audit: https://poshhaus.com/: \"cf-ray: …-ORD\"",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Shop Pay": {
+			"verdict": "present",
+			"evidence": "Audit: https://shop.app/pay/hop",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"evidence": "Audit: https://connect.facebook.net/en_US/fbevents.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.googletagmanager.com/gtag/js and https://www.google-analytics.com/g/collect",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.googleadservices.com/pagead/conversion/1001967484/",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Pinterest Tag": {
+			"verdict": "present",
+			"evidence": "Audit: https://ct.pinterest.com/v3/",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Microsoft Advertising": {
+			"verdict": "present",
+			"evidence": "Audit: https://bat.bing.com/action/0",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"OverlayScrollbars": {
+			"verdict": "present",
+			"evidence": "Audit: global OverlayScrollbarsGlobal",
+			"category": "JS library",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"evidence": "Audit: global __core-js_shared__",
+			"audit": true,
+			"checked": "2026-12-19"
+		}
+	},
+	"https://redis.io/": {
+		"Next.js": {
+			"verdict": "present",
+			"evidence": "Audit: global __next_f and files under /_next/static/; global _sentryNextJsVersion=16.4.6",
+			"version": "16.4.6",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "Audit: Next.js runs on it",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Turbopack": {
+			"verdict": "present",
+			"evidence": "Audit: global TURBOPACK",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Vercel": {
+			"verdict": "present",
+			"evidence": "Audit: global NEXT_DEPLOYMENT_ID=dpl_FXjUdZDC4pyzm3Eed2U8mgobgs: a Vercel deployment id",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "Audit: https://redis.io/: \"cf-ray: …-ORD\"",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Cloudflare Web Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://static.cloudflareinsights.com/beacon.min.js and global __cfBeacon",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Sentry": {
+			"verdict": "present",
+			"evidence": "Audit: globals __SENTRY__ and _sentryRouteManifest",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Sanity": {
+			"verdict": "present",
+			"evidence": "Audit: images from https://cdn.sanity.io/images/sy1jschh/production/",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.googletagmanager.com/gtm.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"TrustArc": {
+			"verdict": "present",
+			"evidence": "Audit: https://consent.trustarc.com/notice and global truste",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google AdSense": {
+			"verdict": "present",
+			"evidence": "Audit: https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "Audit: https://googleads.g.doubleclick.net/pagead/viewthroughconversion/943135215/",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://analytics.google.com/g/s/collect",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Rive": {
+			"verdict": "present",
+			"evidence": "Audit: https://unpkg.com/@rive-app/canvas@2.27.1/rive.wasm",
+			"version": "2.27.1",
+			"category": "JS library",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"unpkg": {
+			"verdict": "present",
+			"evidence": "Audit: https://unpkg.com/@rive-app/canvas@2.27.1/rive.wasm",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Prism": {
+			"verdict": "present",
+			"evidence": "Audit: global Prism",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Motion": {
+			"verdict": "present",
+			"evidence": "Audit: global MotionIsMounted",
+			"audit": true,
+			"checked": "2026-12-19"
+		}
+	},
+	"https://paycomonline.net/": {
+		"jQuery": {
+			"verdict": "present",
+			"evidence": "Audit: global jQuery3700213628820754125151: the expando of jQuery 3.7.0",
+			"version": "3.7.0",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"OneTrust": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn.cookielaw.org/scripttemplates/otSDKStub.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.googletagmanager.com/gtm.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://analytics.google.com/g/collect",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "Audit: https://googleads.g.doubleclick.net/pagead/viewthroughconversion/1025213832/",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Algolia": {
+			"verdict": "present",
+			"evidence": "Audit: global algoliasearch and @algolia/autocomplete-js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Algolia Insights": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn.jsdelivr.net/npm/search-insights@2.15.0/dist/search-insights.min.js",
+			"version": "2.15.0",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"jsDelivr": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn.jsdelivr.net/npm/search-insights@2.15.0/",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Vidyard": {
+			"verdict": "present",
+			"evidence": "Audit: https://play.vidyard.com/embed/v4.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"LinkedIn Insight Tag": {
+			"verdict": "present",
+			"evidence": "Audit: https://snap.licdn.com/li.lms-analytics/insight.min.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"X Pixel": {
+			"verdict": "present",
+			"evidence": "Audit: https://static.ads-twitter.com/uwt.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Marketo": {
+			"verdict": "present",
+			"evidence": "Audit: https://munchkin.marketo.net/munchkin.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Microsoft Advertising": {
+			"verdict": "present",
+			"evidence": "Audit: https://bat.bing.com/bat.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"TikTok Pixel": {
+			"verdict": "present",
+			"evidence": "Audit: https://analytics.tiktok.com/i18n/pixel/events.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"evidence": "Audit: https://connect.facebook.net/en_US/fbevents.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Campaign Manager 360": {
+			"verdict": "present",
+			"evidence": "Audit: https://15036603.fls.doubleclick.net/activityi;src=15036603;type=pageview;cat=allpages",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"The Trade Desk": {
+			"verdict": "present",
+			"evidence": "Audit: https://js.adsrvr.org/up_loader.1.1.0.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"G2": {
+			"verdict": "present",
+			"evidence": "Audit: https://tracking.g2crowd.com/attribution_tracking/conversions/404.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"VideoAmp": {
+			"verdict": "present",
+			"evidence": "Audit: https://b.videoamp.com/d2/…/imp",
+			"category": "Ads & tags",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Salesloft": {
+			"verdict": "present",
+			"evidence": "Audit: https://scout-cdn.salesloft.com/sl.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"ZoomInfo": {
+			"verdict": "present",
+			"evidence": "Audit: https://js.zi-scripts.com/zi-tag.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Podscribe": {
+			"verdict": "present",
+			"evidence": "Audit: https://verifi.podscribe.com/tag and global podscribe",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Bootstrap": {
+			"verdict": "present",
+			"evidence": "Audit: global bootstrap",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Slick": {
+			"verdict": "present",
+			"evidence": "Audit: markup data-slick-index attributes",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Animate.css": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.paycom.com/css/animate.min.css",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"evidence": "Audit: global __core-js_shared__",
+			"audit": true,
+			"checked": "2026-12-19"
+		}
+	},
+	"https://elle.com/": {
+		"Next.js": {
+			"verdict": "present",
+			"evidence": "Audit: globals __NEXT_DATA__ and next",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "Audit: Next.js runs on it",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Rspack": {
+			"verdict": "present",
+			"evidence": "Audit: global rspackChunk_N_E",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Emotion": {
+			"verdict": "present",
+			"evidence": "Audit: markup data-emotion attributes",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"OneTrust": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn.cookielaw.org/scripttemplates/otSDKStub.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"DataDome": {
+			"verdict": "present",
+			"evidence": "Audit: https://js.datadome.co/tags.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Publisher Tag": {
+			"verdict": "present",
+			"evidence": "Audit: https://securepubads.g.doubleclick.net/tag/js/gpt.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://analytics.google.com/g/collect",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Comscore": {
+			"verdict": "present",
+			"evidence": "Audit: https://sb.scorecardresearch.com/beacon.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Parse.ly": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn.parsely.com/keys/elle.com/p.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"SpeedCurve": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn.speedcurve.com/js/lux.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Amplitude": {
+			"verdict": "present",
+			"evidence": "Audit: https://api.lab.amplitude.com/v1/vardata",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Amazon Ads": {
+			"verdict": "present",
+			"evidence": "Audit: https://c.amazon-adsystem.com/bao-csm/aps-comm/aps_csm.js and global apstag",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"evidence": "Audit: https://connect.facebook.net/en_US/fbevents.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Permutive": {
+			"verdict": "present",
+			"evidence": "Audit: https://0272ac85-….edge.permutive.app/…-web.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Blockthrough": {
+			"verdict": "present",
+			"evidence": "Audit: https://btloader.com/tag",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Optable": {
+			"verdict": "present",
+			"evidence": "Audit: https://hearst.solutions.cdn.optable.co/public-assets/hearst-sdk.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Sailthru": {
+			"verdict": "present",
+			"evidence": "Audit: https://ak.sail-horizon.com/spm/spm.v1.min.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Prebid.js": {
+			"verdict": "present",
+			"evidence": "Audit: globals pbjs and _pbjsGlobals",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Integral Ad Science": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn.adsafeprotected.com/iasPET.1.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Lotame": {
+			"verdict": "present",
+			"evidence": "Audit: https://tags.crwdcntrl.net/lt/c/16576/sync.min.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Brandmetrics": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn.brandmetrics.com/tag/…/elle.com",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Pushly": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn.p-n.io/pushly-sdk.min.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Optimizely": {
+			"verdict": "present",
+			"evidence": "Audit: global optimizely",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Piano": {
+			"verdict": "present",
+			"evidence": "Audit: globals tp and __pianoAwaitPersonalizationOwned",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Jotai": {
+			"verdict": "present",
+			"evidence": "Audit: global __JOTAI_DEFAULT_STORE__",
+			"category": "JS library",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"evidence": "Audit: global __core-js_shared__",
+			"audit": true,
+			"checked": "2026-12-19"
+		}
+	},
+	"https://inmaricopa.com/": {
+		"WordPress": {
+			"verdict": "present",
+			"evidence": "Audit: markup <meta name=\"generator\" content=\"WordPress 7.2\">",
+			"version": "7.2",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "Audit: https://inmaricopa.com/: \"cf-ray: …-ORD\"",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Cloudflare Web Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://static.cloudflareinsights.com/beacon.min.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Elementor": {
+			"verdict": "present",
+			"evidence": "Audit: globals elementorFrontend and elementorFrontendConfig",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Elementor Pro": {
+			"verdict": "present",
+			"evidence": "Audit: globals elementorProFrontend and ElementorProFrontendConfig",
+			"category": "WordPress plugin",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"ElementsKit": {
+			"verdict": "present",
+			"evidence": "Audit: global elementskit",
+			"category": "WordPress plugin",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Advanced Ads": {
+			"verdict": "present",
+			"evidence": "Audit: globals advancedAds and advads",
+			"category": "WordPress plugin",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Breeze": {
+			"verdict": "present",
+			"evidence": "Audit: global breeze_prefetch",
+			"category": "WordPress plugin",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Mediavine": {
+			"verdict": "present",
+			"evidence": "Audit: https://scripts.mediavine.com/tags/InMaricopa.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Font Awesome": {
+			"verdict": "present",
+			"evidence": "Audit: global ___FONT_AWESOME___",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"jQuery": {
+			"verdict": "present",
+			"evidence": "Audit: global jQuery371058440842671642411: the expando of jQuery 3.7.1",
+			"version": "3.7.1",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Hosted Libraries": {
+			"verdict": "present",
+			"evidence": "Audit: https://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"The Events Calendar": {
+			"verdict": "present",
+			"evidence": "Audit: globals tribe_l10n_datatables and tec",
+			"category": "WordPress plugin",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Formidable Forms": {
+			"verdict": "present",
+			"evidence": "Audit: globals frm_js and frmFrontForm",
+			"category": "WordPress plugin",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Post Views Counter": {
+			"verdict": "present",
+			"evidence": "Audit: /wp-content/plugins/post-views-counter/css/frontend.css",
+			"category": "WordPress plugin",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Flatpickr": {
+			"verdict": "present",
+			"evidence": "Audit: global flatpickr",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"intl-tel-input": {
+			"verdict": "present",
+			"evidence": "Audit: global intlTelInput",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.googletagmanager.com/gtm.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://analytics.google.com/g/collect",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Publisher Tag": {
+			"verdict": "present",
+			"evidence": "Audit: https://securepubads.g.doubleclick.net/tag/js/gpt.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"YouTube": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.youtube.com/iframe_api",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Facebook SDK for JavaScript": {
+			"verdict": "present",
+			"evidence": "Audit: https://connect.facebook.net/en_US/sdk.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "present",
+			"evidence": "Audit: https://fonts.googleapis.com/css",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "Audit: global __webpack_public_path__",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"evidence": "Audit: global __core-js_shared__",
+			"audit": true,
+			"checked": "2026-12-19"
+		}
+	},
+	"https://kurier.at/": {
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "Audit: https://kurier.at/: \"server: cloudflare\", \"cf-ray: …-ORD\"",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Cloud": {
+			"verdict": "present",
+			"evidence": "Audit: https://kurier.at/: \"via: 1.1 google\"",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Didomi": {
+			"verdict": "present",
+			"evidence": "Audit: https://sdk.privacy-center.org/893c340d-…/loader.js and global Didomi",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Funding Choices": {
+			"verdict": "present",
+			"evidence": "Audit: https://fundingchoicesmessages.google.com/i/pub-2054845248966079",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Piano": {
+			"verdict": "present",
+			"evidence": "Audit: markup \"piano\": {\"aid\":\"r1QtomDmj6\" …} and <link rel=\"dns-prefetch\" href=\"https://id.tinypass.com\">; global tp",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"LazySizes": {
+			"verdict": "present",
+			"evidence": "Audit: global lazySizes",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"INFOnline": {
+			"verdict": "present",
+			"evidence": "Audit: https://data-e0cdc680c2.kurier.at/iomm/latest/bootstrap/stub.js and global IOMm",
+			"category": "Analytics",
+			"audit": true,
+			"checked": "2026-12-19"
+		}
+	},
+	"https://value-domain.com/": {
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.value-domain.com/: \"cf-ray: …-ORD\"",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Cloudflare Web Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://static.cloudflareinsights.com/beacon.min.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"jQuery": {
+			"verdict": "present",
+			"evidence": "Audit: global jQuery3510033545788436846411: the expando of jQuery 3.5.1",
+			"version": "3.5.1",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Slick": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js",
+			"version": "1.8.1",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"jsDelivr": {
+			"verdict": "present",
+			"evidence": "Audit: https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "present",
+			"evidence": "Audit: https://fonts.googleapis.com/css2",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Translate": {
+			"verdict": "present",
+			"evidence": "Audit: https://translate.google.com/translate_a/element.js",
+			"category": "UI widget",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.googletagmanager.com/gtm.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://analytics.google.com/g/collect",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "Audit: https://googleads.g.doubleclick.net/pagead/viewthroughconversion/964065619/",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"X Pixel": {
+			"verdict": "present",
+			"evidence": "Audit: https://static.ads-twitter.com/uwt.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Ahrefs Web Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://analytics.ahrefs.com/analytics.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"OpenAI Ads": {
+			"verdict": "present",
+			"evidence": "Audit: https://bzrcdn.openai.com/sdk/oaiq.min.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Microsoft Clarity": {
+			"verdict": "present",
+			"evidence": "Audit: https://scripts.clarity.ms/0.8.78/clarity.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"evidence": "Audit: https://connect.facebook.net/en_US/fbevents.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Yahoo! JAPAN Ads": {
+			"verdict": "present",
+			"evidence": "Audit: https://s.yimg.jp/images/listing/tool/cv/ytag.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"DocsBot": {
+			"verdict": "present",
+			"evidence": "Audit: global DocsBotAI",
+			"category": "Customer support",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"evidence": "Audit: global __core-js_shared__",
+			"audit": true,
+			"checked": "2026-12-19"
+		}
+	},
+	"https://wiki.gg/": {
+		"Wix": {
+			"verdict": "present",
+			"evidence": "Audit: markup <meta name=\"generator\" content=\"Wix.com Website Builder\">; files from static.parastorage.com",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.wiki.gg/: \"cf-ray: …-ORD\"",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Cloudflare Web Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://static.cloudflareinsights.com/beacon.min.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "Audit: globals React and ReactDOM",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Sentry": {
+			"verdict": "present",
+			"evidence": "Audit: https://browser.sentry-cdn.com/7.120.3/bundle.tracing.es5.min.js",
+			"version": "7.120.3",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google AdSense": {
+			"verdict": "present",
+			"evidence": "Audit: https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.google-analytics.com/g/collect",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"GSAP": {
+			"verdict": "present",
+			"evidence": "Audit: global gsapVersions",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Zod": {
+			"verdict": "present",
+			"evidence": "Audit: global __zod_globalRegistry",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "Audit: global webpackJsonp__wix_thunderbolt_app",
+			"audit": true,
+			"checked": "2026-12-19"
+		}
+	},
+	"https://digimedia.com/": {
+		"Squarespace": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.digimedia.com/: \"server: Squarespace\"; files from static1.squarespace.com",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"YUI": {
+			"verdict": "present",
+			"evidence": "Audit: global YUI_CONFIG and id=yui_3_17_2_…",
+			"version": "3.17.2",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Modernizr": {
+			"verdict": "present",
+			"evidence": "Audit: global Modernizr",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"evidence": "Audit: global __core-js_shared__",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Rspack": {
+			"verdict": "present",
+			"evidence": "Audit: global rspackChunkextract_css",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "Audit: global webpackChunk_sqs_polyfiller",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "present",
+			"evidence": "Audit: https://fonts.googleapis.com/css2",
+			"audit": true,
+			"checked": "2026-12-19"
+		}
+	},
+	"https://snapkit.com/": {
+		"Docusaurus": {
+			"verdict": "present",
+			"evidence": "Audit: markup <meta name=\"generator\" content=\"Docusaurus v3.9.2\">",
+			"version": "3.9.2",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "Audit: Docusaurus runs on it",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "Audit: global webpackChunksnap_docs",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Emotion": {
+			"verdict": "present",
+			"evidence": "Audit: markup data-emotion attributes",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Apollo Client": {
+			"verdict": "present",
+			"evidence": "Audit: global __APOLLO_CLIENT__",
+			"category": "JS library",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Contentful": {
+			"verdict": "present",
+			"evidence": "Audit: https://graphql.contentful.com/content/v1/spaces/kp51zybwznx4/",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Cloud": {
+			"verdict": "present",
+			"evidence": "Audit: https://developers.snap.com/: \"server: Google Frontend\", \"x-cloud-trace-context: …\"",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "Audit: https://www.googletagmanager.com/gtm.js",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "Audit: https://analytics.google.com/g/collect",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "present",
+			"evidence": "Audit: https://fonts.googleapis.com/css2",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"Font Awesome": {
+			"verdict": "present",
+			"evidence": "Audit: https://developers.snap.com/fontawesome/css/brands.css",
+			"audit": true,
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"evidence": "Audit: global __core-js_shared__",
+			"audit": true,
 			"checked": "2026-12-19"
 		}
 	}
