@@ -9,12 +9,12 @@
 // node_modules/.cache on each machine, never committed. The owner accepted its
 // terms for this, and its tracking is turned off, so it sends nothing back.
 //
-// A finding both tools agree on counts as right unless a verdict says it's
-// wrong. A finding only one tool made waits for a verdict in bench/verdicts.json:
-// "right", "wrong", or "ignore" for something that isn't a technology in
-// Prisharp's sense, such as HTTP/3, or a bidder seen only in a site's ad
-// auction, through its bid requests and ID syncs. Until then it's listed as unchecked and
-// left out of the score. Verdicts under "*" hold on every site.
+// Every finding is judged by a verdict in bench/verdicts.json: "present",
+// "absent" or "out of scope", with the evidence it rests on and the date it was
+// checked. A finding with no verdict, or one with no evidence, is unverified:
+// listed by name and left out of the score. Agreement between the two tools
+// counts for nothing. bench/DEFINITIONS.md has the rules each verdict follows.
+// Verdicts under "*" hold on every site.
 //
 // bench/aliases.json maps a Wappalyzer name to Prisharp's, where the two name
 // the same technology differently: "Google Font API" is Google Fonts.
@@ -122,6 +122,13 @@ async function run() {
 	};
 	for (const { url } of json(`${BENCH}sites.json`)) {
 		const page = await context.newPage();
+		// the headers of the first response from each host, to check verdicts
+		// on files the page loaded from other hosts
+		const hosts = {};
+		page.on("response", (response) => {
+			const host = new URL(response.url()).hostname;
+			if (host && !hosts[host]) hosts[host] = response.headers();
+		});
 		try {
 			await page.goto(url, { waitUntil: "load", timeout: 30_000 });
 			const theirs = await settle(() =>
@@ -149,15 +156,25 @@ async function run() {
 				`${PAGES}${new URL(url).hostname}.json`,
 				JSON.stringify({
 					url,
+					date: results.date,
 					globals,
 					resources: snapshot.resources,
 					headers: snapshot.headers,
+					hosts,
 					meta: snapshot.meta,
 					html: snapshot.html,
 					evidence: Object.fromEntries(
 						ours.map(({ name, evidence }) => [
 							name,
-							evidence.map(({ kind, text }) => `${kind}: ${text}`),
+							// what each finding rests on, and where: the file, and the
+							// text around the match
+							evidence.map(({ kind, text, value, where }) => ({
+								line: `${kind}: ${text}${value ? ` = ${value}` : ""}`,
+								...(where?.from && {
+									from: where.from,
+									quote: `${where.before ?? ""}${where.match ?? ""}${where.after ?? ""}`,
+								}),
+							})),
 						]),
 					),
 				}),
@@ -178,8 +195,18 @@ async function run() {
 	);
 }
 
-/** Each site's findings, matched across the two tools and judged. */
-export function judge(results, verdicts, aliases) {
+/** A verdict that counts: one with evidence. Anything else is unverified. */
+const settled = (verdict) =>
+	verdict?.evidence &&
+	["present", "absent", "out of scope"].includes(verdict.verdict)
+		? verdict
+		: undefined;
+
+/** Each site's findings, matched across the two tools and given their verdict. */
+export function judge(results, verdicts, aliases, catalog = []) {
+	const category = new Map(
+		catalog.map((tech) => [key(tech.name), tech.category]),
+	);
 	const rows = [];
 	for (const [url, site] of Object.entries(results.sites)) {
 		if (site.error) continue;
@@ -194,38 +221,70 @@ export function judge(results, verdicts, aliases) {
 		for (const found of site.wappalyzer) add("wappalyzer", found);
 		for (const row of byKey.values()) {
 			// a verdict for this site, or one for every site under "*"
-			const verdict = verdicts[url]?.[row.name] ?? verdicts["*"]?.[row.name];
-			row.verdict =
-				verdict ?? (row.prisharp && row.wappalyzer ? "right" : "unchecked");
+			const verdict = settled(
+				verdicts[url]?.[row.name] ?? verdicts["*"]?.[row.name],
+			);
+			row.verdict = verdict?.verdict ?? "unverified";
+			if (verdict?.version) row.version = verdict.version;
+			row.category =
+				category.get(key(row.name)) ?? verdict?.category ?? "Other";
 			rows.push(row);
 		}
 	}
 	return rows;
 }
 
-/** Right, wrong and missed for each tool, from judged rows. */
+/** A reported version matches the one the page shows, or is the start of it. */
+export const matches = (reported, shown) => {
+	const bare = reported.replace(/^v/, "");
+	return bare === shown || shown.startsWith(`${bare}.`);
+};
+
+// a label such as "GA4" is not a version
+const isVersion = (value) => typeof value === "string" && /^v?\d/.test(value);
+
+const ratio = (part, whole) => (whole ? part / whole : undefined);
+
+/** Each tool's right, wrong, missed and unverified findings, from judged rows. */
 export function score(rows) {
 	const tally = (tool) => {
-		const counted = rows.filter(
-			(row) => row.verdict === "right" || row.verdict === "wrong",
+		const found = rows.filter((row) => row[tool]);
+		const right = found.filter((row) => row.verdict === "present");
+		const wrong = found.filter((row) => row.verdict === "absent");
+		const missed = rows.filter(
+			(row) => !row[tool] && row.verdict === "present",
 		);
+		const versions = right.filter((row) => isVersion(row[tool]));
+		const checked = versions.filter((row) => row.version);
+		const correct = checked.filter((row) => matches(row[tool], row.version));
 		return {
-			right: counted.filter((row) => row[tool] && row.verdict === "right")
-				.length,
-			wrong: counted.filter((row) => row[tool] && row.verdict === "wrong")
-				.length,
-			missed: counted.filter((row) => !row[tool] && row.verdict === "right")
-				.length,
-			versions: counted.filter(
-				(row) => typeof row[tool] === "string" && row.verdict === "right",
-			).length,
+			right: right.length,
+			wrong: wrong.length,
+			missed: missed.length,
+			unverified: found.filter((row) => row.verdict === "unverified").length,
+			precision: ratio(right.length, right.length + wrong.length),
+			recall: ratio(right.length, right.length + missed.length),
+			versions: {
+				reported: found.filter((row) => isVersion(row[tool])).length,
+				checked: checked.length,
+				correct: correct.length,
+			},
+			falsePositives: wrong,
+			falseNegatives: missed,
 		};
 	};
-	return {
-		prisharp: tally("prisharp"),
-		wappalyzer: tally("wappalyzer"),
-		unchecked: rows.filter((row) => row.verdict === "unchecked").length,
-	};
+	return { prisharp: tally("prisharp"), wappalyzer: tally("wappalyzer") };
+}
+
+/** The score of each category, by its name. */
+export function byCategory(rows) {
+	const names = [...new Set(rows.map((row) => row.category))].toSorted((a, b) =>
+		a.localeCompare(b),
+	);
+	return names.map((name) => [
+		name,
+		score(rows.filter((row) => row.category === name)),
+	]);
 }
 
 // A Markdown table with its columns padded, as the formatter writes one.
@@ -243,33 +302,117 @@ function table(head, body) {
 	];
 }
 
+const percent = (value) =>
+	value === undefined ? "–" : `${(value * 100).toFixed(1)}%`;
+
+// "Fastly (bbc.com, etsy.com)": each name once, with the sites it's on
+function listed(rows) {
+	const sites = new Map();
+	for (const row of rows) {
+		const host = new URL(row.url).hostname.replace(/^www\./, "");
+		sites.set(row.name, [...(sites.get(row.name) ?? []), host]);
+	}
+	return [...sites]
+		.sort(([a], [b]) => a.localeCompare(b))
+		.map(([name, hosts]) => `- ${name} (${hosts.join(", ")})`);
+}
+
 function report(results, rows) {
 	const total = score(rows);
 	const sites = Object.values(results.sites);
 	const opened = sites.filter((site) => !site.error).length;
-	const line = (name, { right, wrong, missed, versions }) =>
-		[name, right, wrong, missed, versions].map(String);
+	const versions = ({ versions }) =>
+		versions.checked
+			? `${percent(versions.correct / versions.checked)} (${versions.correct} of ${versions.checked})`
+			: "–";
+	const line = (name, tool) =>
+		[
+			name,
+			percent(tool.precision),
+			percent(tool.recall),
+			tool.right,
+			tool.wrong,
+			tool.missed,
+			versions(tool),
+			tool.versions.reported - tool.versions.checked,
+			tool.unverified,
+		].map(String);
+	const head = [
+		"Tool",
+		"Precision",
+		"Recall",
+		"Right",
+		"Wrong",
+		"Missed",
+		"Versions right",
+		"Versions unchecked",
+		"Unverified",
+	];
+	const unverified = rows.filter((row) => row.verdict === "unverified");
 	const lines = [
 		"# Head-to-head",
 		"",
-		"What Prisharp and Wappalyzer each find on the sites in [`sites.json`](sites.json), checked by hand. Written by `pnpm bench`; see [`scripts/bench.mjs`](../scripts/bench.mjs) for how it's counted.",
+		"What Prisharp and Wappalyzer each find on the sites in [`sites.json`](sites.json), judged against verdicts checked by hand in [`verdicts.json`](verdicts.json), by the rules in [`DEFINITIONS.md`](DEFINITIONS.md). Written by `pnpm bench`; see [`scripts/bench.mjs`](../scripts/bench.mjs) for how it's counted.",
 		"",
 		`Run on ${results.date}, Prisharp ${json("../manifest.json").version} against Wappalyzer ${results.wappalyzer}, on ${opened} of ${sites.length} sites${opened < sites.length ? " (the rest couldn't be opened)" : ""}.`,
 		"",
+		...table(head, [
+			line("Prisharp", total.prisharp),
+			line("Wappalyzer", total.wappalyzer),
+		]),
+		"",
+		"- **Precision:** right ÷ (right + wrong).",
+		"- **Recall:** right ÷ everything confirmed present, which holds only what at least one tool found.",
+		"- **Right:** found, and confirmed present.",
+		"- **Wrong:** found, and confirmed absent: a false positive.",
+		"- **Missed:** confirmed present, and not found: a false negative.",
+		"- **Versions right:** reported versions that match the one the page shows, of those checked.",
+		"- **Unverified:** found, with no verdict that has evidence yet. Left out of every score.",
+		"",
+		"## By category",
+		"",
 		...table(
-			["Tool", "Right", "Wrong", "Missed", "Right, with a version"],
-			[line("Prisharp", total.prisharp), line("Wappalyzer", total.wappalyzer)],
+			[
+				"Category",
+				"Prisharp precision",
+				"Prisharp recall",
+				"Wappalyzer precision",
+				"Wappalyzer recall",
+			],
+			byCategory(rows).map(([name, { prisharp, wappalyzer }]) => [
+				name,
+				percent(prisharp.precision),
+				percent(prisharp.recall),
+				percent(wappalyzer.precision),
+				percent(wappalyzer.recall),
+			]),
 		),
 		"",
-		"- **Right:** found, and really on the site.",
-		"- **Wrong:** found, but not on the site: a false positive.",
-		"- **Missed:** on the site, found by the other tool only.",
+	];
+	for (const [tool, name] of [
+		["prisharp", "Prisharp"],
+		["wappalyzer", "Wappalyzer"],
+	]) {
+		const { falsePositives, falseNegatives } = total[tool];
+		lines.push(
+			`## ${name}: false positives`,
+			"",
+			...(falsePositives.length ? listed(falsePositives) : ["None."]),
+			"",
+			`## ${name}: false negatives`,
+			"",
+			...(falseNegatives.length ? listed(falseNegatives) : ["None."]),
+			"",
+		);
+	}
+	lines.push(
+		"## Unverified",
 		"",
-		`${total.unchecked} findings are still unchecked and left out of the score.`,
+		...(unverified.length ? listed(unverified) : ["None."]),
 		"",
 		"## By site",
 		"",
-	];
+	);
 	for (const [url, site] of Object.entries(results.sites)) {
 		lines.push(`### ${url}`, "");
 		if (site.error) {
@@ -294,7 +437,16 @@ function report(results, rows) {
 		lines.push("");
 	}
 	writeFileSync(at(`${BENCH}README.md`), lines.join("\n"));
-	console.log(total);
+	// the score without the rows behind it
+	const brief = (tool) =>
+		Object.fromEntries(
+			Object.entries(tool).filter(([name]) => !name.startsWith("false")),
+		);
+	console.log({
+		prisharp: brief(total.prisharp),
+		wappalyzer: brief(total.wappalyzer),
+		unverified: unverified.length,
+	});
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -302,6 +454,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const results = json(`${BENCH}results.json`);
 	report(
 		results,
-		judge(results, json(`${BENCH}verdicts.json`), json(`${BENCH}aliases.json`)),
+		judge(
+			results,
+			json(`${BENCH}verdicts.json`),
+			json(`${BENCH}aliases.json`),
+			technologies,
+		),
 	);
 }

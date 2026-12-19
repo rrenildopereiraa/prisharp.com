@@ -1,12 +1,12 @@
 {
-	"wappalyzer": "6.12.9",
-	"date": "2026-12-14",
+	"wappalyzer": "6.12.12",
+	"date": "2026-12-19",
 	"sites": {
 		"https://vercel.com/": {
 			"prisharp": [
 				{
 					"name": "Next.js",
-					"version": "16.6.0-canary.15"
+					"version": "16.6.0-canary.24"
 				},
 				{
 					"name": "Next.js App Router"
@@ -44,45 +44,35 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Base UI"
+				},
+				{
 					"name": "Next.js"
 				},
 				{
-					"name": "Open Graph"
-				},
-				{
-					"name": "Priority Hints"
-				},
-				{
-					"name": "PWA"
-				},
-				{
-					"name": "Radix UI"
+					"name": "Payload CMS"
 				},
 				{
 					"name": "React"
 				},
 				{
-					"name": "React Aria"
+					"name": "Vercel"
 				},
 				{
-					"name": "Sentry"
-				},
-				{
-					"name": "Sift"
-				},
-				{
-					"name": "Tailwind CSS"
+					"name": "Vercel Analytics"
 				}
 			]
 		},
 		"https://stripe.com/": {
 			"prisharp": [
 				{
-					"name": "Next.js",
-					"version": "14.2.32"
+					"name": "TanStack Start"
 				},
 				{
 					"name": "React"
+				},
+				{
+					"name": "TanStack Router"
 				},
 				{
 					"name": "Three.js",
@@ -91,9 +81,6 @@
 				{
 					"name": "core-js",
 					"version": "3.6.5"
-				},
-				{
-					"name": "Webpack"
 				},
 				{
 					"name": "Nginx"
@@ -120,10 +107,6 @@
 					"name": "Google Analytics"
 				},
 				{
-					"name": "Next.js",
-					"version": "14.2.32"
-				},
-				{
 					"name": "Nginx"
 				},
 				{
@@ -137,6 +120,9 @@
 				},
 				{
 					"name": "Sentry"
+				},
+				{
+					"name": "TanStack"
 				},
 				{
 					"name": "Three.js",
@@ -231,7 +217,7 @@
 				},
 				{
 					"name": "Lit",
-					"version": "1.3.0"
+					"version": "1.4.1"
 				},
 				{
 					"name": "Turbo"
@@ -242,10 +228,17 @@
 				},
 				{
 					"name": "GSAP",
-					"version": "3.13.0"
+					"version": "3.15.1"
 				},
 				{
 					"name": "Zod"
+				},
+				{
+					"name": "detectIncognito"
+				},
+				{
+					"name": "Tailwind",
+					"version": "4.3.5"
 				}
 			],
 			"wappalyzer": [
@@ -263,7 +256,7 @@
 				},
 				{
 					"name": "lit-html",
-					"version": "1.3.0"
+					"version": "1.4.1"
 				},
 				{
 					"name": "Open Graph"
@@ -280,6 +273,9 @@
 				{
 					"name": "React Router",
 					"version": "8"
+				},
+				{
+					"name": "Tailwind CSS"
 				},
 				{
 					"name": "Three.js",
@@ -344,7 +340,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "LinkedIn Insight Tag"
@@ -370,9 +366,6 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Base UI"
-				},
-				{
 					"name": "core-js",
 					"version": "3.32.2"
 				},
@@ -381,7 +374,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "Google Analytics",
@@ -514,6 +507,9 @@
 					"name": "HTTP/3"
 				},
 				{
+					"name": "Microsoft Advertising"
+				},
+				{
 					"name": "Netlify"
 				},
 				{
@@ -548,7 +544,7 @@
 			"prisharp": [
 				{
 					"name": "Next.js",
-					"version": "16.4.6"
+					"version": "16.5.1"
 				},
 				{
 					"name": "Next.js App Router"
@@ -625,7 +621,7 @@
 				},
 				{
 					"name": "Next.js",
-					"version": "16.4.6"
+					"version": "16.5.1"
 				},
 				{
 					"name": "Open Graph"
@@ -804,7 +800,7 @@
 				},
 				{
 					"name": "Clerk",
-					"version": "6.50.1"
+					"version": "6.50.6"
 				},
 				{
 					"name": "Google Analytics"
@@ -955,12 +951,6 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Amazon S3"
-				},
-				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "core-js",
 					"version": "3.49.0"
 				},
@@ -969,9 +959,6 @@
 				},
 				{
 					"name": "Framer Motion"
-				},
-				{
-					"name": "hCaptcha"
 				},
 				{
 					"name": "Next.js",
@@ -1004,9 +991,6 @@
 				},
 				{
 					"name": "Turbopack"
-				},
-				{
-					"name": "Vercel"
 				}
 			]
 		},
@@ -1087,7 +1071,7 @@
 			"prisharp": [
 				{
 					"name": "Next.js",
-					"version": "16.6.0-canary.15"
+					"version": "16.6.0-canary.24"
 				},
 				{
 					"name": "Next.js App Router"
@@ -1398,6 +1382,9 @@
 					"name": "Google Cloud Trace"
 				},
 				{
+					"name": "HTTP/3"
+				},
+				{
 					"name": "lit-element",
 					"version": "4.2.2"
 				},
@@ -1525,6 +1512,9 @@
 					"version": "3.5.31"
 				},
 				{
+					"name": "Solid"
+				},
+				{
 					"name": "GSAP",
 					"version": "3.14.2"
 				},
@@ -1572,10 +1562,6 @@
 					"name": "Google Analytics"
 				},
 				{
-					"name": "Microsoft Clarity",
-					"version": "0.8.78"
-				},
-				{
 					"name": "Amplitude"
 				},
 				{
@@ -1584,9 +1570,6 @@
 				},
 				{
 					"name": "Google Tag Manager"
-				},
-				{
-					"name": "Elevar"
 				},
 				{
 					"name": "OneTrust"
@@ -1625,12 +1608,6 @@
 					"name": "GSAP"
 				},
 				{
-					"name": "Microsoft Clarity"
-				},
-				{
-					"name": "OneTrust"
-				},
-				{
 					"name": "Open Graph"
 				},
 				{
@@ -1638,6 +1615,9 @@
 				},
 				{
 					"name": "Priority Hints"
+				},
+				{
+					"name": "React"
 				},
 				{
 					"name": "Shop Pay"
@@ -1711,7 +1691,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "Microsoft Advertising"
@@ -1737,6 +1717,12 @@
 					"name": "Algolia"
 				},
 				{
+					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Braze"
 				},
 				{
@@ -1754,7 +1740,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "Google Analytics"
@@ -1764,6 +1750,9 @@
 				},
 				{
 					"name": "Intercom"
+				},
+				{
+					"name": "Linkedin Insight Tag"
 				},
 				{
 					"name": "Loop Returns"
@@ -1873,7 +1862,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "TikTok Pixel"
@@ -1970,7 +1959,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "Firework"
@@ -2130,7 +2119,7 @@
 				},
 				{
 					"name": "New Relic",
-					"version": "1.324.1"
+					"version": "1.325.1"
 				},
 				{
 					"name": "Akamai mPulse"
@@ -2150,7 +2139,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "TikTok Pixel"
@@ -2180,6 +2169,9 @@
 					"name": "Campaign Manager 360"
 				},
 				{
+					"name": "Video.js"
+				},
+				{
 					"name": "Kasada"
 				}
 			],
@@ -2195,6 +2187,9 @@
 				},
 				{
 					"name": "Amazon Advertising"
+				},
+				{
+					"name": "Amazon Web Services"
 				},
 				{
 					"name": "Amazon Webstore"
@@ -2223,7 +2218,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "Google Analytics",
@@ -2392,6 +2387,9 @@
 					"name": "PhotoSwipe"
 				},
 				{
+					"name": "X for Websites"
+				},
+				{
 					"name": "Headless UI"
 				},
 				{
@@ -2437,7 +2435,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "Criteo"
@@ -2489,9 +2487,6 @@
 					"version": "1.9.1"
 				},
 				{
-					"name": "YouTube"
-				},
-				{
 					"name": "reCAPTCHA"
 				},
 				{
@@ -2533,6 +2528,9 @@
 					"name": "comScore"
 				},
 				{
+					"name": "Concert"
+				},
+				{
 					"name": "core-js",
 					"version": "3.36.1"
 				},
@@ -2547,10 +2545,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
-				},
-				{
-					"name": "Fastly"
+					"version": "2.9.451"
 				},
 				{
 					"name": "Google Analytics",
@@ -2564,9 +2559,6 @@
 				},
 				{
 					"name": "Headless UI"
-				},
-				{
-					"name": "HTTP/3"
 				},
 				{
 					"name": "Index Exchange"
@@ -2640,11 +2632,10 @@
 					"name": "TripleLift"
 				},
 				{
-					"name": "Twitter Ads"
+					"name": "Turbopack"
 				},
 				{
-					"name": "Varnish",
-					"version": "1.1"
+					"name": "Twitter Ads"
 				},
 				{
 					"name": "Vox Media"
@@ -2653,7 +2644,7 @@
 					"name": "WordPress"
 				},
 				{
-					"name": "YouTube"
+					"name": "WordPress Multisite"
 				}
 			]
 		},
@@ -2661,12 +2652,6 @@
 			"prisharp": [
 				{
 					"name": "Fastly"
-				},
-				{
-					"name": "Envoy"
-				},
-				{
-					"name": "Zipkin"
 				},
 				{
 					"name": "DataDome"
@@ -2756,12 +2741,6 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "AdRoll"
-				},
-				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "Bootstrap"
 				},
 				{
@@ -2784,6 +2763,9 @@
 					"name": "DoubleClick Floodlight"
 				},
 				{
+					"name": "Fastly"
+				},
+				{
 					"name": "Font Awesome"
 				},
 				{
@@ -2797,6 +2779,9 @@
 				},
 				{
 					"name": "Google Tag Manager"
+				},
+				{
+					"name": "HTTP/3"
 				},
 				{
 					"name": "Integral Ad Science"
@@ -2852,6 +2837,10 @@
 				},
 				{
 					"name": "Turbopack"
+				},
+				{
+					"name": "Varnish",
+					"version": "1.1"
 				}
 			]
 		},
@@ -2870,10 +2859,6 @@
 				},
 				{
 					"name": "Day.js"
-				},
-				{
-					"name": "Polyfill.io",
-					"version": "3.111.0"
 				},
 				{
 					"name": "Zod"
@@ -2909,10 +2894,6 @@
 					"name": "HTTP/3"
 				},
 				{
-					"name": "Polyfill",
-					"version": "3"
-				},
-				{
 					"name": "Preact"
 				},
 				{
@@ -2933,7 +2914,7 @@
 			"prisharp": [
 				{
 					"name": "WordPress",
-					"version": "6.9.12"
+					"version": "7.1.5"
 				},
 				{
 					"name": "Yoast SEO"
@@ -2980,7 +2961,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"version": "0.8.82-beta"
 				},
 				{
 					"name": "HubSpot Analytics"
@@ -3000,7 +2981,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "LinkedIn Insight Tag"
@@ -3022,9 +3003,6 @@
 				},
 				{
 					"name": "reCAPTCHA"
-				},
-				{
-					"name": "HUMAN"
 				},
 				{
 					"name": "Funding Choices"
@@ -3068,7 +3046,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "Funding Choices"
@@ -3107,8 +3085,7 @@
 					"name": "LiveIntent"
 				},
 				{
-					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"name": "Microsoft Clarity"
 				},
 				{
 					"name": "MySQL"
@@ -3118,9 +3095,6 @@
 				},
 				{
 					"name": "Parse.ly"
-				},
-				{
-					"name": "PerimeterX"
 				},
 				{
 					"name": "PHP"
@@ -3155,7 +3129,7 @@
 				},
 				{
 					"name": "WordPress",
-					"version": "6.9.12"
+					"version": "7.1.5"
 				},
 				{
 					"name": "WordPress VIP"
@@ -3204,9 +3178,6 @@
 					"name": "Parcel"
 				},
 				{
-					"name": "Cloudflare"
-				},
-				{
 					"name": "Amazon Web Services"
 				},
 				{
@@ -3252,7 +3223,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "TikTok Pixel"
@@ -3352,7 +3323,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "FingerprintJS"
@@ -3403,6 +3374,9 @@
 					"name": "Open Graph"
 				},
 				{
+					"name": "OpenX"
+				},
+				{
 					"name": "parcel"
 				},
 				{
@@ -3423,6 +3397,9 @@
 				},
 				{
 					"name": "PubMatic"
+				},
+				{
+					"name": "reCAPTCHA"
 				},
 				{
 					"name": "Reddit Ads"
@@ -3736,6 +3713,12 @@
 		"https://www.smashingmagazine.com/": {
 			"prisharp": [
 				{
+					"name": "React"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
 					"name": "Netlify"
 				},
 				{
@@ -3810,6 +3793,9 @@
 					"version": "3.32.2"
 				},
 				{
+					"name": "Zod"
+				},
+				{
 					"name": "Base UI"
 				},
 				{
@@ -3853,7 +3839,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "TikTok Pixel"
@@ -3879,6 +3865,9 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Cloudflare"
+				},
+				{
 					"name": "core-js",
 					"version": "3.32.2"
 				},
@@ -3887,7 +3876,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "Framer Motion"
@@ -3975,7 +3964,7 @@
 			"prisharp": [
 				{
 					"name": "Next.js",
-					"version": "16.6.0-canary.15"
+					"version": "16.6.0-canary.24"
 				},
 				{
 					"name": "Next.js App Router"
@@ -3985,9 +3974,6 @@
 				},
 				{
 					"name": "Motion"
-				},
-				{
-					"name": "Prism"
 				},
 				{
 					"name": "KaTeX"
@@ -4054,9 +4040,6 @@
 					"name": "Priority Hints"
 				},
 				{
-					"name": "Prism"
-				},
-				{
 					"name": "Pusher"
 				},
 				{
@@ -4070,9 +4053,6 @@
 				},
 				{
 					"name": "shadcn/ui"
-				},
-				{
-					"name": "Snowplow Analytics"
 				},
 				{
 					"name": "Tailwind CSS"
@@ -4244,7 +4224,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "LinkedIn Insight Tag"
@@ -4299,7 +4279,7 @@
 				},
 				{
 					"name": "Facebook Pixel",
-					"version": "2.9.447"
+					"version": "2.9.451"
 				},
 				{
 					"name": "Google Analytics",

@@ -1,510 +1,3692 @@
 {
 	"*": {
-		"Cart Functionality": "ignore",
-		"HTTP/3": "ignore",
-		"MySQL": "ignore",
-		"Open Graph": "ignore",
-		"PHP": "ignore",
-		"PostgreSQL": "ignore",
-		"Priority Hints": "ignore",
-		"PWA": "ignore",
-		"Python": "ignore",
-		"RSS": "ignore",
-		"Vox Media": "ignore"
-	},
-	"https://blog.cloudflare.com/": {
-		"Cloudflare Zaraz": "right",
-		"EmDash": "right",
-		"Linkedin Ads": "wrong",
-		"Linkedin Insight Tag": "wrong",
-		"Vite": "right",
-		"Zod": "right"
-	},
-	"https://bolt.new/": {
-		"Base UI": "right",
-		"Campaign Manager 360": "wrong",
-		"Cloudflare": "right",
-		"Goober": "right",
-		"Google Ads": "right",
-		"LaunchDarkly": "right",
-		"Motion": "right",
-		"Segment": "wrong",
-		"Shopify": "wrong",
-		"Supabase": "wrong",
-		"Webpack": "right",
-		"HubSpot Cookie Banner": "right"
-	},
-	"https://clerk.com/": {
-		"Bootstrap": "wrong",
-		"Campaign Manager 360": "wrong",
-		"Google Ads": "right",
-		"Monaco Editor": "right",
-		"Motion": "right",
-		"Next.js App Router": "right",
-		"Rspack": "right",
-		"Vercel": "right",
-		"Vercel Speed Insights": "right",
-		"Zod": "right",
-		"Dub": "right"
-	},
-	"https://developer.mozilla.org/": {
-		"Fastly": "right",
-		"Fred": "right",
-		"Google Cloud": "right",
-		"Google Cloud Load Balancing": "right",
-		"Google Cloud Storage": "right",
-		"Google Cloud Trace": "right",
-		"Varnish": "right"
-	},
-	"https://docs.astro.build/": {
-		"Algolia": "right",
-		"Algolia DocSearch": "right",
-		"Preact": "right",
-		"Rolldown": "right",
-		"Starlight": "right",
-		"Vite": "right"
-	},
-	"https://ghost.org/": {
-		"Ahrefs Web Analytics": "right",
-		"FirstPromoter": "right",
-		"Plausible": "right",
-		"Dub": "right"
-	},
-	"https://github.com/": {
-		"Amazon S3": "wrong",
-		"Amazon Web Services": "wrong",
-		"Contentful": "right",
-		"daisyUI": "wrong",
-		"GitHub Pages": "wrong",
-		"GSAP": "right",
-		"Tailwind": "wrong",
-		"Zod": "right"
-	},
-	"https://kyliecosmetics.com/": {
-		"AB Tasty": "right",
-		"Afterpay": "right",
-		"Algolia Insights": "right",
-		"Amazon S3": "right",
-		"Amazon Web Services": "right",
-		"Apple Pay": "right",
-		"Campaign Manager 360": "right",
-		"DoubleClick Floodlight": "right",
-		"Firework": "right",
-		"Font Awesome": "wrong",
-		"Forter": "right",
-		"Foursixty": "right",
-		"Global-e": "right",
-		"Google Ads": "right",
-		"Google Fonts": "right",
-		"Instant.Page": "right",
-		"ip-api": "right",
-		"Klarna": "right",
-		"Klaviyo Reviews": "right",
-		"LazySizes": "wrong",
-		"Lit": "right",
-		"PayPal": "right",
-		"Pinterest Ads": "right",
-		"Rakuten": "right",
-		"Rakuten Advertising": "right",
-		"Shop Pay": "right",
-		"ShopMy": "right",
-		"Snap Pixel": "right",
-		"theTradeDesk": "right",
-		"Treasure Data": "right",
-		"Venmo": "right",
-		"Webpack": "right",
-		"Yotpo Loyalty & Referrals": "right"
-	},
-	"https://linear.app/": {
-		"Algolia": "wrong",
-		"Base UI": "right",
-		"Cloudflare": "right",
-		"Google Cloud": "right",
-		"Linkedin Insight Tag": "wrong",
-		"Motion": "right",
-		"PostHog": "right",
-		"Sanity": "wrong",
-		"Zod": "right"
-	},
-	"https://lovable.dev/": {
-		"AngularJS": "wrong"
-	},
-	"https://nextjs.org/docs": {
-		"Base UI": "right",
-		"Fumadocs": "right",
-		"Leafly": "wrong",
-		"Next.js App Router": "right",
-		"shadcn/ui": "right",
-		"Vercel": "right",
-		"Vercel Analytics": "right"
-	},
-	"https://overreacted.io/": {
-		"Next.js App Router": "right",
-		"Webpack": "right"
-	},
-	"https://posthog.com/": {
-		"Bootstrap": "wrong",
-		"Day.js": "right",
-		"Motion": "right",
-		"Naver Analytics": "wrong",
-		"Strapi": "right"
-	},
-	"https://react.dev/": {
-		"Radix UI": "right",
-		"Webpack": "right"
-	},
-	"https://resend.com/": {
-		"Base UI": "right",
-		"cmdk": "right",
-		"core-js": "right",
-		"Datadog": "right",
-		"Motion": "right",
-		"Next.js App Router": "right",
-		"PostHog": "right",
-		"Prism": "right",
-		"Radix UI": "right",
-		"React Aria": "right",
-		"RxJS": "wrong",
-		"Snowplow": "wrong",
-		"Tailwind": "right",
-		"Three.js": "right",
-		"Vercel": "right",
-		"Zod": "right",
-		"Amazon S3": "wrong",
-		"Amazon Web Services": "wrong",
-		"hCaptcha": "wrong"
-	},
-	"https://stripe.com/": {
-		"Amazon S3": "wrong",
-		"Amazon Web Services": "wrong",
-		"Google Analytics": "right",
-		"Nginx": "right",
-		"Webpack": "right"
-	},
-	"https://supabase.com/": {
-		"Base UI": "right",
-		"cmdk": "right",
-		"Google Analytics": "right",
-		"hCaptcha": "wrong",
-		"Microsoft Advertising": "right",
-		"Monaco Editor": "wrong",
-		"Motion": "right",
-		"Next.js App Router": "right",
-		"PostHog": "right",
-		"React Aria": "right",
-		"shadcn/ui": "right",
-		"Supabase": "wrong",
-		"Usercentrics": "right",
-		"Vercel": "right",
-		"Webpack": "right"
-	},
-	"https://tailwindcss.com/": {
-		"Algolia": "right",
-		"Algolia DocSearch": "right",
-		"Base UI": "wrong",
-		"Cloudflare": "right",
-		"Motion": "right",
-		"Next.js App Router": "right",
-		"Vercel": "right"
-	},
-	"https://techcrunch.com/": {
-		"Adform": "ignore",
-		"Admiral": "right",
-		"Amazon Ads": "ignore",
-		"Bidmatic": "wrong",
-		"Brandmetrics": "right",
-		"Campaign Manager 360": "wrong",
-		"DoubleClick for Publishers (DFP)": "right",
-		"Google Ads": "right",
-		"Google AdSense": "right",
-		"GumGum": "ignore",
-		"HubSpot Forms": "right",
-		"HUMAN": "right",
-		"iframe-resizer": "right",
-		"Index Exchange": "ignore",
-		"LiveIntent": "ignore",
-		"Magnite": "ignore",
-		"PubMatic": "ignore",
-		"RxJS": "right",
-		"Sailthru": "right",
-		"Shopify": "wrong",
-		"StackAdapt": "ignore",
-		"The Trade Desk": "ignore",
-		"Twitter Emoji (Twemoji)": "right",
-		"web-vitals": "right",
-		"Webpack": "right",
-		"WordPress VIP": "right"
-	},
-	"https://v0.app/": {
-		"Ahrefs Web Analytics": "wrong",
-		"Amazon S3": "wrong",
-		"Amazon Web Services": "wrong",
-		"Base UI": "right",
-		"cmdk": "right",
-		"DOMPurify": "right",
-		"KaTeX": "right",
-		"Motion": "right",
-		"Next.js App Router": "right",
-		"Pusher": "right",
-		"Vercel Speed Insights": "right",
-		"Zod": "right",
-		"Snowplow": "wrong"
+		"Cart Functionality": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
+			"checked": "2026-12-19"
+		},
+		"HTTP/3": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
+			"checked": "2026-12-19"
+		},
+		"MySQL": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: inferred only, nothing on the page names it (DEFINITIONS.md, What counts as present)",
+			"checked": "2026-12-19"
+		},
+		"Open Graph": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
+			"checked": "2026-12-19"
+		},
+		"PHP": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: inferred only, nothing on the page names it (DEFINITIONS.md, What counts as present)",
+			"checked": "2026-12-19"
+		},
+		"PWA": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
+			"checked": "2026-12-19"
+		},
+		"PostgreSQL": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: inferred only, nothing on the page names it (DEFINITIONS.md, What counts as present)",
+			"checked": "2026-12-19"
+		},
+		"Priority Hints": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
+			"checked": "2026-12-19"
+		},
+		"Python": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: inferred only, nothing on the page names it (DEFINITIONS.md, What counts as present)",
+			"checked": "2026-12-19"
+		},
+		"RSS": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
+			"checked": "2026-12-19"
+		},
+		"Vox Media": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: the company that owns the site (DEFINITIONS.md, What counts as present)",
+			"checked": "2026-12-19"
+		}
 	},
 	"https://vercel.com/": {
-		"Base UI": "right",
-		"Next.js App Router": "right",
-		"Payload": "right",
-		"Radix UI": "right",
-		"Sift": "right",
-		"Vercel": "right",
-		"Vercel Analytics": "right"
+		"Next.js": {
+			"verdict": "present",
+			"version": "16.6.0-canary.24",
+			"evidence": "global window.next.version = \"16.6.0-canary.24\"",
+			"checked": "2026-12-19"
+		},
+		"Next.js App Router": {
+			"verdict": "present",
+			"evidence": "global window.__next_f",
+			"checked": "2026-12-19"
+		},
+		"Payload": {
+			"verdict": "present",
+			"evidence": "https://vercel.com/: \"x-powered-by: Next.js, Payload\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0n3frqlh5-y9f.js: \"oString(36).slice(2),aX=\"__reactFiber$\"+aW,aY=\"__reactProps$\"+aW,aZ=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Base UI": {
+			"verdict": "present",
+			"evidence": "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0x7tx8r205uw0.js: \"}function q(a){return a.preventBaseUIHandler=()=>{a.baseUIHandlerPrevented=!0},a}func\"",
+			"checked": "2026-12-19"
+		},
+		"Radix UI": {
+			"verdict": "present",
+			"evidence": "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3le0llikt0khr.js: \");return a.setAttribute(\"data-radix-focus-guard\",\"\"),a.tabIndex=0,a.style.outline=\"none\"\"",
+			"checked": "2026-12-19"
+		},
+		"React Aria": {
+			"verdict": "present",
+			"evidence": "markup data-react-aria-pressable",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"evidence": "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1zxtcqkvi2i08.css: \"efore,:after,::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate\"",
+			"checked": "2026-12-19"
+		},
+		"Vercel": {
+			"verdict": "present",
+			"evidence": "https://vercel.com/: \"x-vercel-id: cle1::xg8gq-1797673636997-4e008ea63d07\"",
+			"checked": "2026-12-19"
+		},
+		"Vercel Analytics": {
+			"verdict": "present",
+			"evidence": "global window.va",
+			"checked": "2026-12-19"
+		},
+		"Sentry": {
+			"verdict": "present",
+			"evidence": "global window.__SENTRY__",
+			"checked": "2026-12-19"
+		},
+		"Sift": {
+			"verdict": "present",
+			"evidence": "global window._sift",
+			"checked": "2026-12-19"
+		}
 	},
-	"https://vite.dev/": {
-		"Algolia": "right",
-		"Algolia DocSearch": "right",
-		"Google Fonts": "wrong"
+	"https://stripe.com/": {
+		"React": {
+			"verdict": "present",
+			"evidence": "https://b.stripecdn.com/mkt-ssr-statics/assets/entry.client-oldjumxz.js: \"oString(36).slice(2),Dn=\"__reactFiber$\"+Fo,Ts=\"__reactProps$\"+Fo,tr=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"TanStack Router": {
+			"verdict": "present",
+			"evidence": "global window.__TSR_ROUTER__",
+			"checked": "2026-12-19"
+		},
+		"Three.js": {
+			"verdict": "present",
+			"version": "178",
+			"evidence": "global window.__THREE__ = \"178\"",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.6.5",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.6.5\"",
+			"checked": "2026-12-19"
+		},
+		"Nginx": {
+			"verdict": "present",
+			"evidence": "https://stripe.com/: \"server: nginx\"",
+			"checked": "2026-12-19"
+		},
+		"Sentry": {
+			"verdict": "present",
+			"evidence": "global window.__SENTRY__",
+			"checked": "2026-12-19"
+		},
+		"Amazon S3": {
+			"verdict": "absent",
+			"evidence": "no server: AmazonS3 or x-amz-bucket-region from stripe.com or its asset hosts; b.stripecdn.com answers from CloudFront",
+			"checked": "2026-12-19"
+		},
+		"Amazon Web Services": {
+			"verdict": "present",
+			"evidence": "header via: 1.1 a2a585373599290561da4a6f497c4a98.cloudfront.net (CloudFront), from b.stripecdn.com, Stripe's own asset host",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "absent",
+			"evidence": "no googletagmanager.com/gtag, google-analytics.com or /g/collect request, and no G- measurement ID",
+			"checked": "2026-12-19"
+		}
 	},
-	"https://vuejs.org/": {
-		"Algolia": "right",
-		"Algolia DocSearch": "right",
-		"Google Fonts": "right"
+	"https://linear.app/": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "1.4.5",
+			"evidence": "global window.next.version = \"1.4.5\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://static.linear.app/web/_next/static/chunks/8tyjgJiF.js: \"oString(36).slice(2),jt=`__reactFiber$`+At,Mt=`__reactProps$`+At,Nt=`__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Motion": {
+			"verdict": "present",
+			"evidence": "global window.MotionIsMounted",
+			"checked": "2026-12-19"
+		},
+		"MobX": {
+			"verdict": "present",
+			"evidence": "global window.__mobxGlobals",
+			"checked": "2026-12-19"
+		},
+		"Zod": {
+			"verdict": "present",
+			"evidence": "global window.__zod_globalRegistry",
+			"checked": "2026-12-19"
+		},
+		"Base UI": {
+			"verdict": "present",
+			"evidence": "markup data-base-ui-navigation-menu-trigger=\"\"",
+			"checked": "2026-12-19"
+		},
+		"styled-components": {
+			"verdict": "present",
+			"version": "6.1.24",
+			"evidence": "markup <style data-styled=\"active\" data-styled-version=\"6.1.24\"> (version 6.1.24)",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://linear.app/: \"cf-ray: a6c57d6e08019048-ORD\"",
+			"checked": "2026-12-19"
+		},
+		"Google Cloud": {
+			"verdict": "present",
+			"evidence": "https://linear.app/: \"via: 1.1 google\"",
+			"checked": "2026-12-19"
+		},
+		"PostHog": {
+			"verdict": "present",
+			"evidence": "global window._POSTHOG_REMOTE_CONFIG",
+			"checked": "2026-12-19"
+		},
+		"Sentry": {
+			"verdict": "present",
+			"evidence": "global window.__SENTRY__",
+			"checked": "2026-12-19"
+		}
 	},
-	"https://webflow.com/": {
-		"Amazon S3": "right",
-		"Amazon Web Services": "right",
-		"Campaign Manager 360": "wrong",
-		"Clay": "right",
-		"Clearbit": "right",
-		"Common Room": "right",
-		"Datadog": "right",
-		"Google Ads": "right",
-		"Intellimize": "right",
-		"Jetboost": "right",
-		"Marketo Forms": "right",
-		"PartnerStack": "right",
-		"PyScript": "wrong",
-		"StackAdapt": "right",
-		"Transcend": "right"
-	},
-	"https://www.allbirds.com/": {
-		"Amplitude": "right",
-		"Apple Pay": "right",
-		"Cloudflare": "right",
-		"Datadog": "right",
-		"Elevar": "right",
-		"GSAP": "right",
-		"jsrsasign": "right",
-		"Material UI": "wrong",
-		"Motion": "right",
-		"PayPal": "right",
-		"React": "right",
-		"Shop Pay": "right",
-		"Vite": "right",
-		"Webpack": "right",
-		"Zod": "right"
-	},
-	"https://www.bbc.com/": {
-		"AdRoll": "wrong",
-		"Amazon Web Services": "wrong",
-		"Bootstrap": "wrong",
-		"Campaign Manager 360": "wrong",
-		"CUE": "wrong",
-		"DoubleVerify": "right",
-		"Fastly": "right",
-		"Font Awesome": "wrong",
-		"Fourthwall": "wrong",
-		"Google Ads": "right",
-		"Google AdSense": "right",
-		"Integral Ad Science": "wrong",
-		"Kaltura": "wrong",
-		"reCAPTCHA": "wrong",
-		"RequireJS": "right",
-		"RxJS": "wrong",
-		"Shopify": "wrong",
-		"Sourcepoint": "right",
-		"Taboola": "wrong",
-		"Varnish": "right"
-	},
-	"https://www.etsy.com/": {
-		"Varnish": "right"
-	},
-	"https://www.figma.com/": {
-		"Amazon CloudFront": "right",
-		"Amazon Web Services": "right",
-		"Day.js": "right",
-		"JSON3": "right",
-		"Microsoft Advertising": "right",
-		"Motion": "right",
-		"Netlify": "right",
-		"Next.js App Router": "right",
-		"RxJS": "right",
-		"Sign in with Google": "right",
-		"Statsig": "right",
-		"Vimeo": "right",
-		"Webpack": "right"
-	},
-	"https://www.framer.com/": {
-		"Google Fonts": "right",
-		"LinkedIn Insight Tag": "right",
-		"Motion": "right",
-		"OpenAI Ads Measurement Pixel": "right",
-		"Shopify": "right",
-		"Dub": "right"
-	},
-	"https://www.gymshark.com/": {
-		"Afterpay": "right",
-		"Algolia Insights": "right",
-		"Amazon CloudFront": "right",
-		"Amazon Web Services": "right",
-		"Contentful": "right",
-		"Dynamic Yield": "right",
-		"Google Analytics": "right",
-		"jQuery": "wrong",
-		"Linkedin Insight Tag": "wrong",
-		"Loop Returns": "right",
-		"Microsoft Advertising": "right",
-		"Slick": "wrong",
-		"Webpack": "right"
-	},
-	"https://www.ikea.com/": {
-		"focus-visible": "right",
-		"js-xss": "right",
-		"Rolldown": "right",
-		"Vite": "right"
-	},
-	"https://www.nike.com/": {
-		"Akamai Bot Manager": "right",
-		"Amazon Web Services": "wrong",
-		"Amazon Webstore": "wrong",
-		"Boomerang": "right",
-		"Bootstrap": "right",
-		"Campaign Manager 360": "right",
-		"cdnjs": "wrong",
-		"Cloudflare": "wrong",
-		"Google Ads": "right",
-		"Google Analytics": "right",
-		"Kasada": "right",
-		"OpenAI Ads Measurement Pixel": "right",
-		"Pinterest Ads": "right",
-		"Radix UI": "right",
-		"Snap Pixel": "right",
-		"theTradeDesk": "right",
-		"VideoJS": "wrong",
-		"Webpack": "right",
-		"Zipkin": "right"
+	"https://github.com/": {
+		"React Router": {
+			"verdict": "present",
+			"version": "8",
+			"evidence": "global window.__reactRouterVersion = \"8\"",
+			"checked": "2026-12-19"
+		},
+		"Contentful": {
+			"verdict": "present",
+			"evidence": "https://videos.ctfassets.net/8aevphvgewt8/2JnqcWo7XnsQEtzWTW5lGu/3c0f537b6d0be0a46609467369fc7b66/copilot-fusion-light-a…: \"https://videos.ctfassets.net/8aevphvgewt8/2JnqcWo7XnsQEtzWTW5lGu/3c0f537b6d0be0a46\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://github.githubassets.com/assets/react-dom-client-1601a12e3a58714f.js: \"oString(36).slice(2),eJ=\"__reactFiber$\"+eZ,e0=\"__reactProps$\"+eZ,e1=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Lit": {
+			"verdict": "present",
+			"version": "1.4.1",
+			"evidence": "global window.litHtmlVersions = \"1.4.1\"",
+			"checked": "2026-12-19"
+		},
+		"Turbo": {
+			"verdict": "present",
+			"evidence": "global window.Turbo.session",
+			"checked": "2026-12-19"
+		},
+		"Three.js": {
+			"verdict": "present",
+			"version": "148",
+			"evidence": "global window.__THREE__ = \"148\"",
+			"checked": "2026-12-19"
+		},
+		"GSAP": {
+			"verdict": "present",
+			"version": "3.15.1",
+			"evidence": "global window.gsapVersions.0 = \"3.15.1\"",
+			"checked": "2026-12-19"
+		},
+		"Zod": {
+			"verdict": "present",
+			"evidence": "global window.__zod_globalRegistry",
+			"checked": "2026-12-19"
+		},
+		"detectIncognito": {
+			"verdict": "present",
+			"evidence": "global window.detectIncognito",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"version": "4.3.5",
+			"evidence": "https://github.githubassets.com/assets/tailwind-d68648b235857863.css: \"828e726de.css.map*/ /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com\"",
+			"checked": "2026-12-19"
+		},
+		"Amazon S3": {
+			"verdict": "absent",
+			"evidence": "only videos.ctfassets.net, Contentful's asset host, answers from S3; github.com answers as server: github.com and github.githubassets.com from Fastly",
+			"checked": "2026-12-19"
+		},
+		"Amazon Web Services": {
+			"verdict": "absent",
+			"evidence": "only videos.ctfassets.net and images.ctfassets.net, Contentful's asset hosts, answer from CloudFront; github.com answers as server: github.com and github.githubassets.com from Fastly",
+			"checked": "2026-12-19"
+		},
+		"GitHub Pages": {
+			"verdict": "absent",
+			"evidence": "github.com answers from GitHub's own servers (server: github.com); GitHub Pages serves *.github.io sites, and none is loaded",
+			"checked": "2026-12-19"
+		}
 	},
 	"https://www.notion.com/": {
-		"Algolia": "wrong",
-		"Amazon Web Services": "right",
-		"Amplitude": "right",
-		"Base UI": "right",
-		"Campaign Manager 360": "wrong",
-		"Cloudflare": "right",
-		"Contentful": "right",
-		"Google Ads": "right",
-		"hCaptcha": "wrong",
-		"Naver Analytics": "right",
-		"OpenAI Ads Measurement Pixel": "right",
-		"PyScript": "wrong",
-		"Statsig": "right",
-		"Tailwind": "right",
-		"Transcend": "right",
-		"Vercel": "right",
-		"Vercel Speed Insights": "right",
-		"Metadata.io": "right"
+		"Next.js": {
+			"verdict": "present",
+			"version": "16.4.6",
+			"evidence": "global window.next.version = \"16.4.6\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://www.notion.com/_next/static/chunks/3b496kag2ijxk.js: \"oString(36).slice(2),ez=\"__reactFiber$\"+eO,eM=\"__reactProps$\"+eO,eI=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.32.2",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.32.2\"",
+			"checked": "2026-12-19"
+		},
+		"Base UI": {
+			"verdict": "present",
+			"evidence": "https://www.notion.com/_next/static/chunks/44m_50m5ct4pn.js: \"}function a(e){return e.preventBaseUIHandler=()=>{e.baseUIHandlerPrevented=!0},e}func\"",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"evidence": "https://www.notion.com/_next/static/chunks/07edzbfxa2xsx.css: \"ntax:\"*\";inherits:false}@property --tw-border-spacing-x{syntax:\"<length>\";inher\"",
+			"checked": "2026-12-19"
+		},
+		"Turbopack": {
+			"verdict": "present",
+			"evidence": "global window.TURBOPACK",
+			"checked": "2026-12-19"
+		},
+		"Vercel": {
+			"verdict": "present",
+			"evidence": "https://www.notion.com/: \"x-vercel-id: cle1::cle1::f62kd-1797673705513-74046d93f31b\"",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://www.notion.com/: \"cf-ray: a6c57dd35b1472eb-ORD\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtag/js?id=G-9ZJ8CB186L&cx=c&gtm=4e6cg1: \"https://www.googletagmanager.com/gtag/js?id=G-9ZJ8CB186L&cx=c&gtm=4e6cg1\"",
+			"checked": "2026-12-19"
+		},
+		"Microsoft Clarity": {
+			"verdict": "present",
+			"evidence": "https://www.clarity.ms/tag/uet/343272399?conversions=1: \"https://www.clarity.ms/tag/uet/343272399?conversions=1\"",
+			"checked": "2026-12-19"
+		},
+		"Amplitude": {
+			"verdict": "present",
+			"evidence": "global window.analyticsConnectorInstances",
+			"checked": "2026-12-19"
+		},
+		"Naver Analytics": {
+			"verdict": "present",
+			"evidence": "https://wcs.naver.net/wcslog.js: \"https://wcs.naver.net/wcslog.js\"",
+			"checked": "2026-12-19"
+		},
+		"Statsig": {
+			"verdict": "present",
+			"evidence": "global window.__STATSIG__",
+			"checked": "2026-12-19"
+		},
+		"Sentry": {
+			"verdict": "present",
+			"evidence": "global window.__SENTRY__",
+			"checked": "2026-12-19"
+		},
+		"Vercel Speed Insights": {
+			"verdict": "present",
+			"evidence": "https://www.notion.com/_vercel/speed-insights/script.js: \"https://www.notion.com/_vercel/speed-insights/script.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtm.js?id=GTM-MTWKTL4: \"https://www.googletagmanager.com/gtm.js?id=GTM-MTWKTL4\"",
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"version": "2.9.451",
+			"evidence": "global window.fbq.version = \"2.9.451\"",
+			"checked": "2026-12-19"
+		},
+		"LinkedIn Insight Tag": {
+			"verdict": "present",
+			"evidence": "https://snap.licdn.com/li.lms-analytics/insight.min.js: \"https://snap.licdn.com/li.lms-analytics/insight.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Microsoft Advertising": {
+			"verdict": "present",
+			"evidence": "https://bat.bing.com/bat.js: \"https://bat.bing.com/bat.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10930095205/?random=1797673707909&cv=11&fst=17976737079…: \"https://googleads.g.doubleclick.net/pagead/viewthroughconversion/10930095205/?random=1797673707909&cv=11&fst=17976737\"",
+			"checked": "2026-12-19"
+		},
+		"X Pixel": {
+			"verdict": "present",
+			"evidence": "https://static.ads-twitter.com/uwt.js: \"https://static.ads-twitter.com/uwt.js\"",
+			"checked": "2026-12-19"
+		},
+		"OpenAI Ads": {
+			"verdict": "present",
+			"evidence": "https://bzrcdn.openai.com/sdk/oaiq.min.js: \"https://bzrcdn.openai.com/sdk/oaiq.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Metadata.io": {
+			"verdict": "present",
+			"evidence": "https://cdn.metadata.io/site-insights.js: \"https://cdn.metadata.io/site-insights.js\"",
+			"checked": "2026-12-19"
+		},
+		"Transcend": {
+			"verdict": "present",
+			"evidence": "https://transcend-cdn.com/cm/a36a42ad-3a71-444f-9e8a-b19950129dc6/airgap.js: \"https://transcend-cdn.com/cm/a36a42ad-3a71-444f-9e8a-b19950129dc6/airgap.js\"",
+			"checked": "2026-12-19"
+		},
+		"Campaign Manager 360": {
+			"verdict": "absent",
+			"evidence": "only ad.doubleclick.net/ccm/s/collect, the conversion ping the Google tag sends for Google Ads; no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net)",
+			"checked": "2026-12-19"
+		}
 	},
-	"https://www.nytimes.com/": {
-		"Envoy": "right",
-		"Fastly": "right",
-		"Zipkin": "right"
+	"https://www.figma.com/": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "15.5.24",
+			"evidence": "global window.next.version = \"15.5.24\"",
+			"checked": "2026-12-19"
+		},
+		"Next.js App Router": {
+			"verdict": "present",
+			"evidence": "global window.__next_f",
+			"checked": "2026-12-19"
+		},
+		"Sanity": {
+			"verdict": "present",
+			"evidence": "https://cdn.sanity.io/images/599r6htc/regionalized/717af6633a6896341b7c95807c05f449597ef769-98x32.svg?q=75&fit=max&auto=…: \"https://cdn.sanity.io/images/599r6htc/regionalized/717af6633a6896341b\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://www.figma.com/_netlify/_next/static/chunks/4bd1b696-9fccba3997040021.js: \"oString(36).slice(2),eR=\"__reactFiber$\"+eA,eI=\"__reactProps$\"+eA,eU=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Motion": {
+			"verdict": "present",
+			"evidence": "global window.MotionIsMounted",
+			"checked": "2026-12-19"
+		},
+		"Day.js": {
+			"verdict": "present",
+			"evidence": "https://www.figma.com/_netlify/_next/static/chunks/6986-8e875bb9ca424092.js: \"t[n]||t[0])+\"]\"}};var g=\"$isDayjsObject\",E=function(e){return e instanceof T||!(\"",
+			"checked": "2026-12-19"
+		},
+		"RxJS": {
+			"verdict": "present",
+			"evidence": "https://www.figma.com/_netlify/_next/static/chunks/1293-9bcdee7d05c7a94e.js: \"tUnsubscribedError\",this.message=\"object unsubscribed\"}}),a=r(12668),u=r(75968),c=function(e){\"",
+			"checked": "2026-12-19"
+		},
+		"JSON3": {
+			"verdict": "present",
+			"evidence": "global window.JSON3.runInContext",
+			"checked": "2026-12-19"
+		},
+		"Emotion": {
+			"verdict": "present",
+			"evidence": "markup <style data-emotion=\"css 14r34si\" data-s=\"\">",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunk_N_E",
+			"checked": "2026-12-19"
+		},
+		"Netlify": {
+			"verdict": "present",
+			"evidence": "https://www.figma.com/: \"x-nf-request-id: 01MA6V8D0RQ4BZ60H90AGH5YRQ\"",
+			"checked": "2026-12-19"
+		},
+		"Amazon Web Services": {
+			"verdict": "present",
+			"evidence": "comes with Amazon CloudFront: https://www.figma.com/: \"x-amz-cf-id: 2DaOYj60fF5xSYz4Qg48B79vJVmBtq2aoX84f_gFhQ2HEODpR1TmEw==\"",
+			"checked": "2026-12-19"
+		},
+		"Amazon CloudFront": {
+			"verdict": "present",
+			"evidence": "https://www.figma.com/: \"x-amz-cf-id: 2DaOYj60fF5xSYz4Qg48B79vJVmBtq2aoX84f_gFhQ2HEODpR1TmEw==\"",
+			"checked": "2026-12-19"
+		},
+		"Sign in with Google": {
+			"verdict": "present",
+			"evidence": "https://accounts.google.com/gsi/client: \"https://accounts.google.com/gsi/client\"",
+			"checked": "2026-12-19"
+		},
+		"Statsig": {
+			"verdict": "present",
+			"evidence": "global window.__STATSIG__",
+			"checked": "2026-12-19"
+		},
+		"Sentry": {
+			"verdict": "present",
+			"evidence": "global window.__SENTRY__",
+			"checked": "2026-12-19"
+		},
+		"Vimeo": {
+			"verdict": "present",
+			"evidence": "https://player.vimeo.com/video/1106141794?controls=0&loop=1&muted=1&playsinline=1&preload=auto&transparent=1&autopause=0…: \"https://player.vimeo.com/video/1106141794?controls=0&loop=1&muted=1&play\"",
+			"checked": "2026-12-19"
+		},
+		"Microsoft Advertising": {
+			"verdict": "absent",
+			"evidence": "no bat.bing.com file and no window.uetq; the only bing.com request is c.bing.com/c.gif, Microsoft Clarity's cookie sync",
+			"checked": "2026-12-19"
+		}
 	},
-	"https://www.smashingmagazine.com/": {
-		"React": "right",
-		"Webpack": "right"
+	"https://supabase.com/": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "16.5.1",
+			"evidence": "global window.next.version = \"16.5.1\"",
+			"checked": "2026-12-19"
+		},
+		"Next.js App Router": {
+			"verdict": "present",
+			"evidence": "global window.__next_f",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://supabase.com/_next/static/chunks/f720a036-7c7c356b524b3737.js?dpl=dpl_44bPm8PWo9LjQCJLH5wtCRxRJyyL: \"oString(36).slice(2),eZ=\"__reactFiber$\"+eX,eJ=\"__reactProps$\"+eX,e0=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Motion": {
+			"verdict": "present",
+			"evidence": "global window.MotionIsMounted",
+			"checked": "2026-12-19"
+		},
+		"cmdk": {
+			"verdict": "present",
+			"evidence": "https://supabase.com/_next/static/chunks/3653-c2d37b9c4b0c636f.js?dpl=dpl_44bPm8PWo9LjQCJLH5wtCRxRJyyL: \"ia-disabled=\"true\"])`,m=\"cmdk-item-select\",y=\"data-value\",b=(e,t,r)=>{var u;return\"",
+			"checked": "2026-12-19"
+		},
+		"Base UI": {
+			"verdict": "present",
+			"evidence": "https://supabase.com/_next/static/chunks/5506-57e5b572062e6451.js?dpl=dpl_44bPm8PWo9LjQCJLH5wtCRxRJyyL: \"on(t,...e){let a=new URL(\"https://base-ui.com/production-error\");return a.searchParams.set(\"code\",t.toS\"",
+			"checked": "2026-12-19"
+		},
+		"Radix UI": {
+			"verdict": "present",
+			"evidence": "markup <button id=\"radix-_R_ipebstalb_-trigger-radix-_R_1bipebstalb_\" data-state=\"closed\" aria-expanded=\"false\" aria-controls=\"radix-_R_ipebstalb_-content-radix-_R_1bi…",
+			"checked": "2026-12-19"
+		},
+		"shadcn/ui": {
+			"verdict": "present",
+			"evidence": "https://supabase.com/_next/static/css/62287eca5e297190.css?dpl=dpl_44bPm8PWo9LjQCJLH5wtCRxRJyyL: \"er-foreground{color:var(--popover-foreground)}.text-primary{color:var(--primary)}.tex\"",
+			"checked": "2026-12-19"
+		},
+		"React Aria": {
+			"verdict": "present",
+			"evidence": "markup data-react-aria-top-layer=\"true\"",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"version": "4.2.4",
+			"evidence": "https://supabase.com/_next/static/css/62287eca5e297190.css?dpl=dpl_44bPm8PWo9LjQCJLH5wtCRxRJyyL: \"tted;color:inherit} /*! tailwindcss v4.2.4 | MIT License | https://tailwindcss.com\"",
+			"checked": "2026-12-19"
+		},
+		"Lucide": {
+			"verdict": "present",
+			"evidence": "markup <svg … class=\"lucide lucide-chevron-down …\">",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunk_N_E",
+			"checked": "2026-12-19"
+		},
+		"Vercel": {
+			"verdict": "present",
+			"evidence": "https://supabase.com/: \"x-vercel-id: cle1::5w5jh-1797673744412-0d2153689930\"",
+			"checked": "2026-12-19"
+		},
+		"PostHog": {
+			"verdict": "present",
+			"evidence": "global window.__PosthogExtensions__",
+			"checked": "2026-12-19"
+		},
+		"Sentry": {
+			"verdict": "present",
+			"evidence": "global window.__SENTRY__",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "global window.google_tag_manager",
+			"checked": "2026-12-19"
+		},
+		"Microsoft Advertising": {
+			"verdict": "present",
+			"evidence": "global window.uetq",
+			"checked": "2026-12-19"
+		},
+		"Usercentrics": {
+			"verdict": "present",
+			"evidence": "https://app.usercentrics.eu/session/1px.png?settingsId=650dpbAjfyAypn: \"https://app.usercentrics.eu/session/1px.png?settingsId=650dpbAjfyAyp\"",
+			"checked": "2026-12-19"
+		},
+		"Monaco Editor": {
+			"verdict": "absent",
+			"evidence": "no monaco file, global or markup",
+			"checked": "2026-12-19"
+		}
 	},
-	"https://www.theguardian.com/": {
-		"Adjust": "right",
-		"Day.js": "right",
-		"Polyfill": "right",
-		"Sourcepoint": "right",
-		"Webpack": "right",
-		"Zod": "right"
+	"https://posthog.com/": {
+		"Gatsby": {
+			"verdict": "present",
+			"version": "4.25.9",
+			"evidence": "https://posthog.com/: \"generator: Gatsby 4.25.9\"",
+			"checked": "2026-12-19"
+		},
+		"Strapi": {
+			"verdict": "present",
+			"evidence": "https://posthog.com/app-6209a5d718025fc51c89.js: \"d));const o=await fetch(\"https://better-animal-d658c56969.strapiapp.com/api/upload\",{method:\"POST\",body:r,headers:{A\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://posthog.com/app-6209a5d718025fc51c89.js: \"oString(36).slice(2),ho=\"__reactFiber$\"+po,fo=\"__reactProps$\"+po,mo=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Motion": {
+			"verdict": "present",
+			"evidence": "global window.MotionIsMounted",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.45.1",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.45.1\"",
+			"checked": "2026-12-19"
+		},
+		"Prism": {
+			"verdict": "present",
+			"evidence": "global window.Prism.languages",
+			"checked": "2026-12-19"
+		},
+		"Day.js": {
+			"verdict": "present",
+			"evidence": "https://posthog.com/app-6209a5d718025fc51c89.js: \"=\"en\",x={};x[b]=g;var w=\"$isDayjsObject\",j=function(e){return e instanceof N||!(\"",
+			"checked": "2026-12-19"
+		},
+		"Radix UI": {
+			"verdict": "present",
+			"evidence": "https://posthog.com/app-6209a5d718025fc51c89.js: \");return e.setAttribute(\"data-radix-focus-guard\",\"\"),e.tabIndex=0,e.style.outline=\"none\"\"",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"version": "3.4.17",
+			"evidence": "https://posthog.com/: \"-contain-style: } /* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com\"",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunkposthog_com",
+			"checked": "2026-12-19"
+		},
+		"Vercel": {
+			"verdict": "present",
+			"evidence": "https://posthog.com/: \"x-vercel-id: cle1::4pqtc-1797673764786-0d416dc89aec\"",
+			"checked": "2026-12-19"
+		},
+		"Cloudinary": {
+			"verdict": "present",
+			"evidence": "https://res.cloudinary.com/dmukukwp6/image/upload/w_800,q_auto,f_auto/9000_hedge_light_42c729131e.png: \"https://res.cloudinary.com/dmukukwp6/image/upload/w_800,q_auto,f_auto/9000_hedge_light_42c\"",
+			"checked": "2026-12-19"
+		},
+		"PostHog": {
+			"verdict": "present",
+			"evidence": "global window.posthog.__loaded",
+			"checked": "2026-12-19"
+		},
+		"Bootstrap": {
+			"verdict": "absent",
+			"evidence": "only posthog.com/scripts/posthog-bootstrap.js, PostHog's own loader; no Bootstrap stylesheet or script",
+			"checked": "2026-12-19"
+		},
+		"Naver Analytics": {
+			"verdict": "absent",
+			"evidence": "only <meta name=\"naver-site-verification\">; no wcs.naver.net file",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://clerk.com/": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "16.4.6",
+			"evidence": "global window.next.version = \"16.4.6\"",
+			"checked": "2026-12-19"
+		},
+		"Next.js App Router": {
+			"verdict": "present",
+			"evidence": "global window.__next_f",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://clerk.com/_next/static/immutable/chunks/3048ybb4v--t_.js: \"oString(36).slice(2),eY=\"__reactFiber$\"+eK,eG=\"__reactProps$\"+eK,eX=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Motion": {
+			"verdict": "present",
+			"evidence": "global window.MotionIsMounted",
+			"checked": "2026-12-19"
+		},
+		"Zod": {
+			"verdict": "present",
+			"evidence": "global window.__zod_globalRegistry",
+			"checked": "2026-12-19"
+		},
+		"Radix UI": {
+			"verdict": "present",
+			"evidence": "markup <button id=\"radix-_R_16b5tabdb_-trigger-Products\" data-state=\"closed\" aria-expanded=\"false\" aria-controls=\"radix-_R_16b5tabdb_-content-Products\" class=\"group re…",
+			"checked": "2026-12-19"
+		},
+		"React Aria": {
+			"verdict": "present",
+			"evidence": "markup data-react-aria-pressable",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"evidence": "https://clerk.com/_next/static/immutable/chunks/2u8-iu9b1ap6s.css: \"efore,:after,::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate\"",
+			"checked": "2026-12-19"
+		},
+		"Turbopack": {
+			"verdict": "present",
+			"evidence": "global window.TURBOPACK",
+			"checked": "2026-12-19"
+		},
+		"Rspack": {
+			"verdict": "present",
+			"evidence": "global window.rspackChunk_clerk_clerk_js",
+			"checked": "2026-12-19"
+		},
+		"Vercel": {
+			"verdict": "present",
+			"evidence": "https://clerk.com/: \"x-vercel-id: cle1::8t5gz-1797673780070-97b4f9c650e7\"",
+			"checked": "2026-12-19"
+		},
+		"Clerk": {
+			"verdict": "present",
+			"version": "6.50.6",
+			"evidence": "global window.Clerk.version = \"6.50.6\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "absent",
+			"evidence": "only www.googletagmanager.com/gtag/js?id=AW-11313383806, a Google Ads tag; no G- measurement ID and no /g/collect request",
+			"checked": "2026-12-19"
+		},
+		"PostHog": {
+			"verdict": "present",
+			"evidence": "global window.posthog.__loaded",
+			"checked": "2026-12-19"
+		},
+		"Dub": {
+			"verdict": "present",
+			"evidence": "global window._dubAnalytics",
+			"checked": "2026-12-19"
+		},
+		"Vercel Speed Insights": {
+			"verdict": "present",
+			"evidence": "https://clerk.com/_vercel/speed-insights/script.js: \"https://clerk.com/_vercel/speed-insights/script.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "global window.google_tag_manager",
+			"checked": "2026-12-19"
+		},
+		"LinkedIn Insight Tag": {
+			"verdict": "present",
+			"evidence": "global window._linkedin_data_partner_ids = \"7098116\"",
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/11313383806/?random=1797673782378&cv=11&fst=17976737823…: \"https://googleads.g.doubleclick.net/pagead/viewthroughconversion/11313383806/?random=1797673782378&cv=11&fst=17976737\"",
+			"checked": "2026-12-19"
+		},
+		"Reddit Pixel": {
+			"verdict": "present",
+			"evidence": "https://www.redditstatic.com/ads/pixel.js: \"https://www.redditstatic.com/ads/pixel.js\"",
+			"checked": "2026-12-19"
+		},
+		"X Pixel": {
+			"verdict": "present",
+			"evidence": "https://static.ads-twitter.com/uwt.js: \"https://static.ads-twitter.com/uwt.js\"",
+			"checked": "2026-12-19"
+		},
+		"Bootstrap": {
+			"verdict": "absent",
+			"evidence": "only cdn.protect.clerk.com/…/bootstrap.js, Clerk's bot-protection loader; no Bootstrap stylesheet or script",
+			"checked": "2026-12-19"
+		},
+		"Campaign Manager 360": {
+			"verdict": "absent",
+			"evidence": "only ad.doubleclick.net/ccm/s/collect, the conversion ping the Google tag sends for Google Ads; no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net)",
+			"checked": "2026-12-19"
+		},
+		"Monaco Editor": {
+			"verdict": "absent",
+			"evidence": "no monaco file, global or markup",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://resend.com/": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "16.5.0",
+			"evidence": "global window.next.version = \"16.5.0\"",
+			"checked": "2026-12-19"
+		},
+		"Next.js App Router": {
+			"verdict": "present",
+			"evidence": "global window.__next_f",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://resend.com/_next/static/immutable/chunks/0khoktv0kde5v.js: \"oString(36).slice(2),aX=\"__reactFiber$\"+aW,aY=\"__reactProps$\"+aW,aZ=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Three.js": {
+			"verdict": "present",
+			"version": "149",
+			"evidence": "global window.__THREE__ = \"149\"",
+			"checked": "2026-12-19"
+		},
+		"Motion": {
+			"verdict": "present",
+			"evidence": "global window.MotionIsMounted",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.49.0",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.49.0\"",
+			"checked": "2026-12-19"
+		},
+		"Prism": {
+			"verdict": "present",
+			"evidence": "global window.Prism.languages",
+			"checked": "2026-12-19"
+		},
+		"Zod": {
+			"verdict": "present",
+			"evidence": "global window.__zod_globalRegistry",
+			"checked": "2026-12-19"
+		},
+		"cmdk": {
+			"verdict": "present",
+			"evidence": "https://resend.com/_next/static/immutable/chunks/43ghv8uintsxi.js: \"a-disabled=\"true\"])`,aN=\"cmdk-item-select\",aO=\"data-value\",aP=(a,b,c)=>{var d;retu\"",
+			"checked": "2026-12-19"
+		},
+		"Base UI": {
+			"verdict": "present",
+			"evidence": "markup data-base-ui-navigation-menu-trigger=\"\"",
+			"checked": "2026-12-19"
+		},
+		"Radix UI": {
+			"verdict": "present",
+			"evidence": "https://resend.com/_next/static/immutable/chunks/43ghv8uintsxi.js: \");return a.setAttribute(\"data-radix-focus-guard\",\"\"),a.tabIndex=0,a.style.outline=\"none\"\"",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"evidence": "https://resend.com/_next/static/immutable/chunks/3ceqhrbjwejtz.css: \"efore,:after,::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate\"",
+			"checked": "2026-12-19"
+		},
+		"Turbopack": {
+			"verdict": "present",
+			"evidence": "global window.TURBOPACK",
+			"checked": "2026-12-19"
+		},
+		"Vercel": {
+			"verdict": "present",
+			"evidence": "https://resend.com/: \"x-vercel-id: cle1::iad1::zphdb-1797673800086-75fc80a6048f\"",
+			"checked": "2026-12-19"
+		},
+		"PostHog": {
+			"verdict": "present",
+			"evidence": "global window._POSTHOG_REMOTE_CONFIG",
+			"checked": "2026-12-19"
+		},
+		"Datadog": {
+			"verdict": "present",
+			"version": "7.5.0",
+			"evidence": "global window.DD_RUM.version = \"7.5.0\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://react.dev/": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "15.1.12",
+			"evidence": "global window.next.version = \"15.1.12\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://react.dev/_next/static/chunks/framework-76ad44d61c11f057.js: \"oString(36).slice(2),eM=\"__reactFiber$\"+eF,eI=\"__reactProps$\"+eF,eU=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Radix UI": {
+			"verdict": "present",
+			"evidence": "https://react.dev/_next/static/chunks/668-9be9de6fa7660277.js: \"+\"CollectionItemSlot\",d=\"data-radix-collection-item\";return[{Provider:e=>{let{scope:t,childr\"",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"version": "3.4.1",
+			"evidence": "https://react.dev/_next/static/css/60bf68a92a5cf55a.css: \"-text-opacity))} /* ! tailwindcss v3.4.1 | MIT License | https://tailwindcss.com\"",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunk_N_E",
+			"checked": "2026-12-19"
+		},
+		"Vercel": {
+			"verdict": "present",
+			"evidence": "https://react.dev/: \"x-vercel-id: cle1::wv7qk-1797673822942-6cadc099bc12\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtag/js?id=G-B1E83PJ3RT: \"https://www.googletagmanager.com/gtag/js?id=G-B1E83PJ3RT\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "global window.google_tag_manager",
+			"checked": "2026-12-19"
+		},
+		"Algolia": {
+			"verdict": "present",
+			"evidence": "comes with Algolia DocSearch: https://react.dev/_next/static/css/60bf68a92a5cf55a.css: \"rch.algolia.com */:root{--docsearch-primary-color:#5468ff;--docsearch-text-c\"",
+			"checked": "2026-12-19"
+		},
+		"Algolia DocSearch": {
+			"verdict": "present",
+			"evidence": "https://react.dev/_next/static/css/60bf68a92a5cf55a.css: \"rch.algolia.com */:root{--docsearch-primary-color:#5468ff;--docsearch-text-c\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://nextjs.org/docs": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "16.6.0-canary.24",
+			"evidence": "global window.next.version = \"16.6.0-canary.24\"",
+			"checked": "2026-12-19"
+		},
+		"Next.js App Router": {
+			"verdict": "present",
+			"evidence": "global window.__next_f",
+			"checked": "2026-12-19"
+		},
+		"Fumadocs": {
+			"verdict": "present",
+			"evidence": "https://nextjs.org/_next/static/immutable/chunks/14-1k3rp0u0uh.css: \"dy{background-color:var(--color-fd-background);color:var(--color-fd-foreground)}:wher\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://nextjs.org/_next/static/immutable/chunks/2m6ms_nm2ak2p.js: \"oString(36).slice(2),aX=\"__reactFiber$\"+aW,aY=\"__reactProps$\"+aW,aZ=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Base UI": {
+			"verdict": "present",
+			"evidence": "https://nextjs.org/_next/static/immutable/chunks/2a0pe3fg6jj9x.js: \"guments[d];let e=new URL(\"https://base-ui.com/production-error\");return e.searchParams.set(\"code\",a.toS\"",
+			"checked": "2026-12-19"
+		},
+		"Radix UI": {
+			"verdict": "present",
+			"evidence": "markup <button id=\"radix-_R_6d2qlb_-trigger-oss-products\" data-state=\"closed\" aria-expanded=\"false\" class=\"group gap-1 text-sm transition-colors hover:text-gray-1000 f…",
+			"checked": "2026-12-19"
+		},
+		"shadcn/ui": {
+			"verdict": "present",
+			"evidence": "markup <button aria-label=\"Select router\" class=\"group flex w-full items-center gap-2 rounded-md px-2 py-2 text-left outline-none transition-colors duration-150 ease-[…",
+			"checked": "2026-12-19"
+		},
+		"React Aria": {
+			"verdict": "present",
+			"evidence": "markup data-react-aria-pressable",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"evidence": "https://nextjs.org/_next/static/immutable/chunks/14-1k3rp0u0uh.css: \"--tw-border-style:solid;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw\"",
+			"checked": "2026-12-19"
+		},
+		"Turbopack": {
+			"verdict": "present",
+			"evidence": "global window.TURBOPACK",
+			"checked": "2026-12-19"
+		},
+		"Vercel": {
+			"verdict": "present",
+			"evidence": "https://nextjs.org/docs: \"x-vercel-id: cle1::cle1::wj2sz-1797673833400-d1b45806eb45\"",
+			"checked": "2026-12-19"
+		},
+		"Vercel Analytics": {
+			"verdict": "present",
+			"evidence": "global window.va",
+			"checked": "2026-12-19"
+		},
+		"Leafly": {
+			"verdict": "absent",
+			"evidence": "no leafly file, global or markup",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://docs.astro.build/": {
+		"Astro": {
+			"verdict": "present",
+			"version": "7.4.2",
+			"evidence": "https://docs.astro.build/en/getting-started/: \"generator: Astro v7.4.2\"",
+			"checked": "2026-12-19"
+		},
+		"Starlight": {
+			"verdict": "present",
+			"version": "0.42.7",
+			"evidence": "https://docs.astro.build/en/getting-started/: \"generator: Starlight v0.42.7\"",
+			"checked": "2026-12-19"
+		},
+		"Vite": {
+			"verdict": "present",
+			"evidence": "comes with Astro: https://docs.astro.build/en/getting-started/: \"generator: Astro v7.4.2\"",
+			"checked": "2026-12-19"
+		},
+		"Rolldown": {
+			"verdict": "present",
+			"evidence": "https://docs.astro.build/_astro/page.cNngjUgL.js: \")){if(t.add(n),document.createElement(`link`).relList?.supports?.(`prefetch`)){let e=document\"",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://docs.astro.build/en/getting-started/: \"cf-ray: a6c5814e0baef60f-ORD\"",
+			"checked": "2026-12-19"
+		},
+		"Fathom": {
+			"verdict": "present",
+			"evidence": "https://cdn.usefathom.com/script.js: \"https://cdn.usefathom.com/script.js\"",
+			"checked": "2026-12-19"
+		},
+		"Algolia": {
+			"verdict": "present",
+			"evidence": "comes with Algolia DocSearch: https://docs.astro.build/_astro/middleware.CYwIqR2d.css: \"er{background-color:var(--docsearch-container-background);z-index:200;width:\"",
+			"checked": "2026-12-19"
+		},
+		"Algolia DocSearch": {
+			"verdict": "present",
+			"evidence": "https://docs.astro.build/_astro/middleware.CYwIqR2d.css: \"er{background-color:var(--docsearch-container-background);z-index:200;width:\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://tailwindcss.com/": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "16.2.6",
+			"evidence": "global window.next.version = \"16.2.6\"",
+			"checked": "2026-12-19"
+		},
+		"Next.js App Router": {
+			"verdict": "present",
+			"evidence": "global window.__next_f",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://tailwindcss.com/_next/static/chunks/0z_50l.zjgt03.js: \"oString(36).slice(2),eW=\"__reactFiber$\"+eQ,eq=\"__reactProps$\"+eQ,eK=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Motion": {
+			"verdict": "present",
+			"evidence": "global window.MotionIsMounted",
+			"checked": "2026-12-19"
+		},
+		"Headless UI": {
+			"verdict": "present",
+			"evidence": "markup <button … aria-label=\"Select version of library\" id=\"headlessui-menu-button-_R_ualudb_\" type=\"button\" aria-haspopup=\"menu\" …>",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"evidence": "https://tailwindcss.com/_next/static/chunks/017r-ibrf-le-.css: \"efore,:after,::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate\"",
+			"checked": "2026-12-19"
+		},
+		"Turbopack": {
+			"verdict": "present",
+			"evidence": "global window.TURBOPACK",
+			"checked": "2026-12-19"
+		},
+		"Vercel": {
+			"verdict": "present",
+			"evidence": "https://tailwindcss.com/: \"x-vercel-id: cle1::sfo1::lp976-1797673854143-890998dbce35\"",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://tailwindcss.com/: \"cf-ray: a6c581744dd61103-ORD\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtag/js?id=G-TMR96VNVMT: \"https://www.googletagmanager.com/gtag/js?id=G-TMR96VNVMT\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "global window.google_tag_manager",
+			"checked": "2026-12-19"
+		},
+		"Algolia": {
+			"verdict": "present",
+			"evidence": "comes with Algolia DocSearch: https://tailwindcss.com/_next/static/chunks/0wixf9kntow24.js: \"ment(\"kbd\",{className:a?\"DocSearch-Button-Key DocSearch-Button-Key--pressed\":\"DocSearch-Button-Key\"},n)}function k(e\"",
+			"checked": "2026-12-19"
+		},
+		"Algolia DocSearch": {
+			"verdict": "present",
+			"evidence": "https://tailwindcss.com/_next/static/chunks/0wixf9kntow24.js: \"ment(\"kbd\",{className:a?\"DocSearch-Button-Key DocSearch-Button-Key--pressed\":\"DocSearch-Button-Key\"},n)}function k(e\"",
+			"checked": "2026-12-19"
+		},
+		"Base UI": {
+			"verdict": "absent",
+			"evidence": "only a sponsor link, <a href=\"https://base-ui.com/?utm_source=tailwindcss\" …>; no data-base-ui attribute or Base UI code",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://vite.dev/": {
+		"VitePress": {
+			"verdict": "present",
+			"version": "2.0.0-alpha.21",
+			"evidence": "https://vite.dev/: \"generator: VitePress v2.0.0-alpha.21\"",
+			"checked": "2026-12-19"
+		},
+		"Vue": {
+			"verdict": "present",
+			"evidence": "global window.__VUE__",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"evidence": "https://vite.dev/assets/style.BTDH_ZK9.css: \"l;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw\"",
+			"checked": "2026-12-19"
+		},
+		"Vite": {
+			"verdict": "present",
+			"evidence": "comes with VitePress: https://vite.dev/: \"generator: VitePress v2.0.0-alpha.21\"",
+			"checked": "2026-12-19"
+		},
+		"Netlify": {
+			"verdict": "present",
+			"evidence": "https://vite.dev/: \"x-nf-request-id: 01MA6VCN34JSSPKNNRXYWY6GV9\"",
+			"checked": "2026-12-19"
+		},
+		"Algolia": {
+			"verdict": "present",
+			"evidence": "comes with Algolia DocSearch: https://vite.dev/assets/style.BTDH_ZK9.css: \"et;border:1px solid var(--docsearch-subtle-color);background-color:var(--doc\"",
+			"checked": "2026-12-19"
+		},
+		"Algolia DocSearch": {
+			"verdict": "present",
+			"evidence": "https://vite.dev/assets/style.BTDH_ZK9.css: \"et;border:1px solid var(--docsearch-subtle-color);background-color:var(--doc\"",
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "absent",
+			"evidence": "only <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">; no stylesheet from fonts.googleapis.com and no font file",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://developer.mozilla.org/": {
+		"Fred": {
+			"verdict": "present",
+			"evidence": "markup <mdn-dropdown data-glean-toggle-open=\"menu_toggle: html\" loaded=\"\">, one of Fred's mdn- elements",
+			"checked": "2026-12-19"
+		},
+		"Lit": {
+			"verdict": "present",
+			"version": "3.3.3",
+			"evidence": "global window.litHtmlVersions = \"3.3.3\", window.litElementVersions = \"4.2.2\": Lit 3 ships lit-html 3 and lit-element 4",
+			"checked": "2026-12-19"
+		},
+		"Google Cloud": {
+			"verdict": "present",
+			"evidence": "https://developer.mozilla.org/en-US/: \"via: 1.1 google, 1.1 varnish, 1.1 varnish, 1.1 varnish\"",
+			"checked": "2026-12-19"
+		},
+		"Fastly": {
+			"verdict": "present",
+			"evidence": "https://developer.mozilla.org/en-US/: \"x-served-by: cache-bfi-krnt7300047-BFI, cache-bfi-krnt7300047-BFI, cache-bfi-krnt7300047-BFI,\"",
+			"checked": "2026-12-19"
+		},
+		"Varnish": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: Fastly's headers are on the response (x-served-by: cache-…), so the product is Fastly (DEFINITIONS.md, One name for products that overlap)",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://svelte.dev/": {
+		"SvelteKit": {
+			"verdict": "present",
+			"evidence": "global window.__sveltekit_gg6gk7",
+			"checked": "2026-12-19"
+		},
+		"Svelte": {
+			"verdict": "present",
+			"version": "5",
+			"evidence": "global window.__svelte.v = \"5\"",
+			"checked": "2026-12-19"
+		},
+		"Vite": {
+			"verdict": "present",
+			"evidence": "comes with SvelteKit: global window.__sveltekit_gg6gk7",
+			"checked": "2026-12-19"
+		},
+		"Vercel": {
+			"verdict": "present",
+			"evidence": "https://svelte.dev/: \"x-vercel-id: cle1::jpqmw-1797673878806-d56fd0f8b43b\"",
+			"checked": "2026-12-19"
+		},
+		"Vercel Analytics": {
+			"verdict": "present",
+			"evidence": "https://svelte.dev/_vercel/insights/script.js: \"https://svelte.dev/_vercel/insights/script.js\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://vuejs.org/": {
+		"VitePress": {
+			"verdict": "present",
+			"version": "2.0.0-alpha.17",
+			"evidence": "https://vuejs.org/: \"generator: VitePress v2.0.0-alpha.17\"",
+			"checked": "2026-12-19"
+		},
+		"Vue": {
+			"verdict": "present",
+			"evidence": "global window.__VUE__",
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "present",
+			"evidence": "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap: \"https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32\"",
+			"checked": "2026-12-19"
+		},
+		"Vite": {
+			"verdict": "present",
+			"evidence": "comes with VitePress: https://vuejs.org/: \"generator: VitePress v2.0.0-alpha.17\"",
+			"checked": "2026-12-19"
+		},
+		"Netlify": {
+			"verdict": "present",
+			"evidence": "https://vuejs.org/: \"x-nf-request-id: 01MA6VD7RYYAAAY3XH7KC3CG1F\"",
+			"checked": "2026-12-19"
+		},
+		"Fathom": {
+			"verdict": "present",
+			"evidence": "https://cdn.usefathom.com/script.js: \"https://cdn.usefathom.com/script.js\"",
+			"checked": "2026-12-19"
+		},
+		"Algolia": {
+			"verdict": "present",
+			"evidence": "comes with Algolia DocSearch: https://vuejs.org/assets/style.Dx8eLWZJ.css: \"x;font-weight:500}:root{--docsearch-primary-color:#5468ff;--docsearch-text-c\"",
+			"checked": "2026-12-19"
+		},
+		"Algolia DocSearch": {
+			"verdict": "present",
+			"evidence": "https://vuejs.org/assets/style.Dx8eLWZJ.css: \"x;font-weight:500}:root{--docsearch-primary-color:#5468ff;--docsearch-text-c\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://www.allbirds.com/": {
+		"Shopify": {
+			"verdict": "present",
+			"evidence": "global window.Shopify.shop = \"weareallbirds.myshopify.com\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-client-DUseS0pa.js: \"oString(36).slice(2),$e=\"__reactFiber$\"+Ve,Be=\"__reactProps$\"+Ve,He=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Vue": {
+			"verdict": "present",
+			"version": "3.5.31",
+			"evidence": "markup <div class=\"relative\" style=\"background-color: #212121\" data-section-type=\"global-banner\" data-section-id=\"sections--16476871000144__global-banner\" data-analyti… (version 3.5.31)",
+			"checked": "2026-12-19"
+		},
+		"Solid": {
+			"verdict": "present",
+			"evidence": "https://cdn.shopify.com/extensions/01a28995-5ef2-7da0-9c93-12f9a71ce762/gdpr-backpack-1015-d67207de3ded1fa7e32a011837688…: \"=>(0,o.To)((()=>e())),f=\"_$DX_DELEGATE\";function p(e,t,n,r={}){let i;return(0,o\"",
+			"checked": "2026-12-19"
+		},
+		"GSAP": {
+			"verdict": "present",
+			"version": "3.14.2",
+			"evidence": "global window.gsapVersions.0 = \"3.14.2\"",
+			"checked": "2026-12-19"
+		},
+		"Motion": {
+			"verdict": "present",
+			"evidence": "global window.MotionIsMounted",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "2.6.12",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"2.6.12\"",
+			"checked": "2026-12-19"
+		},
+		"Zod": {
+			"verdict": "present",
+			"evidence": "global window.__zod_globalRegistry",
+			"checked": "2026-12-19"
+		},
+		"jsrsasign": {
+			"verdict": "present",
+			"evidence": "global window.KJUR.asn1",
+			"checked": "2026-12-19"
+		},
+		"Swiper": {
+			"verdict": "present",
+			"evidence": "file https://www.allbirds.com/cdn/shop/t/4159/assets/swiper.js",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"evidence": "https://www.allbirds.com/cdn/shop/t/4159/assets/theme.css: \"l;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw\"",
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "present",
+			"evidence": "https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,…: \"https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;\"",
+			"checked": "2026-12-19"
+		},
+		"Vite": {
+			"verdict": "present",
+			"evidence": "https://www.allbirds.com/cdn/shop/t/4159/assets/ScrollTrigger.js: \"t.createElement(\"link\").relList;if(e&&e.supports&&e.supports(\"modulepreload\"))return;for(const n of document.queryS\"",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunk_redotech_redo_shopify_extension",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://www.allbirds.com/: \"cf-ray: a6c582ad4ce0e133-ORD\"",
+			"checked": "2026-12-19"
+		},
+		"PayPal": {
+			"verdict": "present",
+			"evidence": "markup <meta id=\"in-context-paypal-metadata\" data-shop-id=\"11044168\" …>",
+			"checked": "2026-12-19"
+		},
+		"Shop Pay": {
+			"verdict": "present",
+			"evidence": "https://shop.app/pay/session?v=1: \"https://shop.app/pay/session?v=1\"",
+			"checked": "2026-12-19"
+		},
+		"Apple Pay": {
+			"verdict": "present",
+			"evidence": "markup <script id=\"apple-pay-shop-capabilities\" type=\"application/json\">{\"shopId\":11044168,…",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "absent",
+			"evidence": "only www.googletagmanager.com/gtag/js?id=AW-736740096, a Google Ads tag; no G- measurement ID and no /g/collect request",
+			"checked": "2026-12-19"
+		},
+		"Amplitude": {
+			"verdict": "present",
+			"evidence": "global window.experimentInstances",
+			"checked": "2026-12-19"
+		},
+		"Datadog": {
+			"verdict": "present",
+			"version": "6.22.0",
+			"evidence": "global window.DD_LOGS.version = \"6.22.0\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtm.js?id=GTM-TH8KRSBJ: \"https://www.googletagmanager.com/gtm.js?id=GTM-TH8KRSBJ\"",
+			"checked": "2026-12-19"
+		},
+		"OneTrust": {
+			"verdict": "present",
+			"evidence": "global window.OptanonWrapper",
+			"checked": "2026-12-19"
+		},
+		"Attentive": {
+			"verdict": "present",
+			"evidence": "https://cdn.attn.tv/allbirds/dtag.js?shop=weareallbirds.myshopify.com: \"https://cdn.attn.tv/allbirds/dtag.js?shop=weareallbirds.myshopify.com\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://www.gymshark.com/": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "15.5.28",
+			"evidence": "global window.next.version = \"15.5.28\"",
+			"checked": "2026-12-19"
+		},
+		"Contentful": {
+			"verdict": "present",
+			"evidence": "https://www.gymshark.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fwl6q2in9o7k3%2F5Qdz99Tw6aDGnFxJyC79Hr%2F2d…: \"_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fwl6q2in9o7k3%2F5Qdz99Tw6aDGnFxJyC79Hr%2F2dd5f0bade59fe8\"",
+			"checked": "2026-12-19"
+		},
+		"Shopify": {
+			"verdict": "present",
+			"evidence": "https://cdn.shopify.com/s/files/1/0156/6146/files/Seasonal_Ecom_PDP_ProductImage_27870062_384x.jpg?v=1796133029: \"https://cdn.shopify.com/s/files/1/0156/6146/files/Seasonal_Ecom\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://www.gymshark.com/_next/static/chunks/framework-a07e17fc51f42ee2.js: \"oString(36).slice(2),rN=\"__reactFiber$\"+rP,rz=\"__reactProps$\"+rP,rT=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.32.2",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.32.2\"",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunk_N_E",
+			"checked": "2026-12-19"
+		},
+		"Amazon Web Services": {
+			"verdict": "present",
+			"evidence": "comes with Amazon CloudFront: https://www.gymshark.com/: \"x-amz-cf-id: vOpTpo40woBhqvOe5ApJZ1UjsAQBLYG7CcTlwPJOFBMOQIOcDLyUnA==\"",
+			"checked": "2026-12-19"
+		},
+		"Amazon CloudFront": {
+			"verdict": "present",
+			"evidence": "https://www.gymshark.com/: \"x-amz-cf-id: vOpTpo40woBhqvOe5ApJZ1UjsAQBLYG7CcTlwPJOFBMOQIOcDLyUnA==\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://www.google-analytics.com/g/s/collect?v=2&_gsid=kiQEFPlKLpASHGoyevkgBl0pQtWjArDA2g&gtm=45g92e6cg1v874493459z87760…: \"https://www.google-analytics.com/g/s/collect?v=2&_gsid=kiQEFPlKLpASHGoyevkgBl0pQtWjA\"",
+			"checked": "2026-12-19"
+		},
+		"mParticle": {
+			"verdict": "present",
+			"evidence": "global window.mParticle.Identity",
+			"checked": "2026-12-19"
+		},
+		"Algolia Insights": {
+			"verdict": "present",
+			"evidence": "global window.AlgoliaAnalyticsObject = \"3b868d7f-ff5a-4e59-b774-39250ae2f5e9\"",
+			"checked": "2026-12-19"
+		},
+		"Dynamic Yield": {
+			"verdict": "present",
+			"evidence": "https://cdn.dynamicyield.com/api/8786363/api_dynamic.js: \"https://cdn.dynamicyield.com/api/8786363/api_dynamic.js\"",
+			"checked": "2026-12-19"
+		},
+		"Datadog": {
+			"verdict": "present",
+			"version": "6.7.0",
+			"evidence": "global window.DD_RUM.version = \"6.7.0\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtm.js?id=GTM-WQXVFFG&gtg_health=1: \"https://www.googletagmanager.com/gtm.js?id=GTM-WQXVFFG&gtg_health=1\"",
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"version": "2.9.451",
+			"evidence": "global window.fbq.version = \"2.9.451\"",
+			"checked": "2026-12-19"
+		},
+		"Microsoft Advertising": {
+			"verdict": "present",
+			"evidence": "global window.uetq = \"consent\"",
+			"checked": "2026-12-19"
+		},
+		"Algolia": {
+			"verdict": "present",
+			"evidence": "https://2deaes0cuo-dsn.algolia.net/1/indexes/production_us_products_v2_popularity/query?x-algolia-agent=Algolia%20for%20…: \"https://2deaes0cuo-dsn.algolia.net/1/indexes/production_us_products_v2_popu\"",
+			"checked": "2026-12-19"
+		},
+		"OneTrust": {
+			"verdict": "present",
+			"evidence": "https://cdn.cookielaw.org/scripttemplates/6.33.0/otBannerSdk.js: \"https://cdn.cookielaw.org/scripttemplates/6.33.0/otBannerSdk.js\"",
+			"checked": "2026-12-19"
+		},
+		"Intercom": {
+			"verdict": "present",
+			"evidence": "https://widget.intercom.io/widget/r2v7ynki: \"https://widget.intercom.io/widget/r2v7ynki\"",
+			"checked": "2026-12-19"
+		},
+		"Braze": {
+			"verdict": "present",
+			"evidence": "global window.braze.BrazeSdkMetadata",
+			"checked": "2026-12-19"
+		},
+		"Linkedin Insight Tag": {
+			"verdict": "absent",
+			"evidence": "only linkedin.com and licdn.com in the content-security-policy header; no snap.licdn.com file and no _linkedin_partner_id",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://kyliecosmetics.com/": {
+		"Shopify": {
+			"verdict": "present",
+			"evidence": "global window.Shopify.shop = \"kylie-jenner-us.myshopify.com\"",
+			"checked": "2026-12-19"
+		},
+		"Nosto": {
+			"verdict": "present",
+			"evidence": "https://connect.nosto.com/script/shopify/market/nosto.js?merchant=shopify-66245984498&market=11907105010&locale=en: \"https://connect.nosto.com/script/shopify/market/nosto.js?merchant=shopify\"",
+			"checked": "2026-12-19"
+		},
+		"Global-e": {
+			"verdict": "present",
+			"evidence": "https://crossborder-integration.global-e.com/resources/js/app?shop=kylie-jenner-us.myshopify.com: \"https://crossborder-integration.global-e.com/resources/js/app?shop=kylie-jenner-us.my\"",
+			"checked": "2026-12-19"
+		},
+		"Yotpo Loyalty": {
+			"verdict": "present",
+			"evidence": "https://cdn-loyalty.yotpo.com/loader/k9U3ir6NipYghgdtZL7sTQ.js?shop=kylie-jenner-us.myshopify.com: \"https://cdn-loyalty.yotpo.com/loader/k9U3ir6NipYghgdtZL7sTQ.js?shop=ky\"",
+			"checked": "2026-12-19"
+		},
+		"Vue": {
+			"verdict": "present",
+			"version": "3.5.38",
+			"evidence": "markup <announcement-bar data-vue=\"announcement-bar\" class=\"ge-hide\" data-v-app=\"\"> (version 3.5.38)",
+			"checked": "2026-12-19"
+		},
+		"Lit": {
+			"verdict": "present",
+			"version": "3.3.3",
+			"evidence": "global window.litHtmlVersions = \"3.3.3\", window.litElementVersions = \"4.2.2\": Lit 3 ships lit-html 3 and lit-element 4",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "2.6.12",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"2.6.12\"",
+			"checked": "2026-12-19"
+		},
+		"Instant.page": {
+			"verdict": "present",
+			"version": "5.2.0",
+			"evidence": "https://instant.page/5.2.0: \"https://instant.page/5.2.0\"",
+			"checked": "2026-12-19"
+		},
+		"Swiper": {
+			"verdict": "present",
+			"evidence": "markup <div class=\"swiper swiper-initialized swiper-horizontal swiper-autoheight …\">",
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "present",
+			"evidence": "https://fonts.googleapis.com/css?family=Open%20Sans:300,400,700: \"https://fonts.googleapis.com/css?family=Open%20Sans:300,400,700\"",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunkfoxpad",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://kyliecosmetics.com/: \"cf-ray: a6c5836e5fa0c7a2-ORD\"",
+			"checked": "2026-12-19"
+		},
+		"jsDelivr": {
+			"verdict": "present",
+			"evidence": "https://cdn.jsdelivr.net/npm/search-insights@2.7.0: \"https://cdn.jsdelivr.net/npm/search-insights@2.7.0\"",
+			"checked": "2026-12-19"
+		},
+		"ip-api": {
+			"verdict": "present",
+			"evidence": "https://pro.ip-api.com/json?key=hMiilpfECMHjB77: \"https://pro.ip-api.com/json?key=hMiilpfECMHjB77\"",
+			"checked": "2026-12-19"
+		},
+		"PayPal": {
+			"verdict": "present",
+			"evidence": "markup <meta id=\"in-context-paypal-metadata\" data-shop-id=\"66245984498\" …>",
+			"checked": "2026-12-19"
+		},
+		"Venmo": {
+			"verdict": "present",
+			"evidence": "markup <meta id=\"in-context-paypal-metadata\" data-shop-id=\"66245984498\" data-venmo-supported=\"true\" …>",
+			"checked": "2026-12-19"
+		},
+		"Klarna": {
+			"verdict": "present",
+			"evidence": "https://js.klarna.com/web-sdk/v1/klarna.js: \"https://js.klarna.com/web-sdk/v1/klarna.js\"",
+			"checked": "2026-12-19"
+		},
+		"Shop Pay": {
+			"verdict": "present",
+			"evidence": "https://shop.app/pay/session?v=1&token=6f7bf1ee-a30e-4021-933c-9cbafdb64794&shop_id=66245984498: \"https://shop.app/pay/session?v=1&token=6f7bf1ee-a30e-4021-933c-9cbaf\"",
+			"checked": "2026-12-19"
+		},
+		"Apple Pay": {
+			"verdict": "present",
+			"evidence": "markup <script id=\"apple-pay-shop-capabilities\" type=\"application/json\">{\"shopId\":66245984498,…",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtag/js?id=G-7NZX5MX55K&cx=c&gtm=4e6cg1: \"https://www.googletagmanager.com/gtag/js?id=G-7NZX5MX55K&cx=c&gtm=4e6cg1\"",
+			"checked": "2026-12-19"
+		},
+		"Treasure Data": {
+			"verdict": "present",
+			"evidence": "https://cdn.treasuredata.com/sdk/4.1/td.min.js: \"https://cdn.treasuredata.com/sdk/4.1/td.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Algolia Insights": {
+			"verdict": "present",
+			"evidence": "global window.AlgoliaAnalyticsObject = \"aa\"",
+			"checked": "2026-12-19"
+		},
+		"AB Tasty": {
+			"verdict": "present",
+			"evidence": "https://try.abtasty.com/7d655db3779c4ddeb8db201448618389.js: \"https://try.abtasty.com/7d655db3779c4ddeb8db201448618389.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtm.js?id=GTM-PZXP34Q6: \"https://www.googletagmanager.com/gtm.js?id=GTM-PZXP34Q6\"",
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"version": "2.9.451",
+			"evidence": "global window.fbq.version = \"2.9.451\"",
+			"checked": "2026-12-19"
+		},
+		"TikTok Pixel": {
+			"verdict": "present",
+			"evidence": "global window.TiktokAnalyticsObject = \"ttq\"",
+			"checked": "2026-12-19"
+		},
+		"Microsoft Advertising": {
+			"verdict": "present",
+			"evidence": "https://bat.bing.com/bat.js: \"https://bat.bing.com/bat.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/741669020/?random=1797673926133&cv=11&fst=1797673926133…: \"https://googleads.g.doubleclick.net/pagead/viewthroughconversion/741669020/?random=1797673926133&cv=11&fst=17976739\"",
+			"checked": "2026-12-19"
+		},
+		"Pinterest Tag": {
+			"verdict": "present",
+			"evidence": "https://s.pinimg.com/ct/core.js: \"https://s.pinimg.com/ct/core.js\"",
+			"checked": "2026-12-19"
+		},
+		"Snap Pixel": {
+			"verdict": "present",
+			"evidence": "https://sc-static.net/scevent.min.js: \"https://sc-static.net/scevent.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Reddit Pixel": {
+			"verdict": "present",
+			"evidence": "https://www.redditstatic.com/ads/pixel.js: \"https://www.redditstatic.com/ads/pixel.js\"",
+			"checked": "2026-12-19"
+		},
+		"ShopMy": {
+			"verdict": "present",
+			"evidence": "https://static.shopmy.us/Affiliates/sms_aff_clicktrack.js?domain=kyliecosmetics.com&expires=30: \"https://static.shopmy.us/Affiliates/sms_aff_clicktrack.js?domain=kyliecosmet\"",
+			"checked": "2026-12-19"
+		},
+		"The Trade Desk": {
+			"verdict": "present",
+			"evidence": "https://js.adsrvr.org/up_loader.3.0.0.js: \"https://js.adsrvr.org/up_loader.3.0.0.js\"",
+			"checked": "2026-12-19"
+		},
+		"Campaign Manager 360": {
+			"verdict": "present",
+			"evidence": "https://ad.doubleclick.net/activity;src=12716976;type=visit;cat=visitall;rcb=9;ord=1;num=8198283728494;npa=0;auiddc=9530…: \"https://ad.doubleclick.net/activity;src=12716976;type=visit;cat=visitall;rcb=9;o\"",
+			"checked": "2026-12-19"
+		},
+		"Rakuten Advertising": {
+			"verdict": "present",
+			"evidence": "https://tag.rmp.rakuten.com/123214.ct.js: \"https://tag.rmp.rakuten.com/123214.ct.js\"",
+			"checked": "2026-12-19"
+		},
+		"Firework": {
+			"verdict": "present",
+			"evidence": "https://asset.fwcdn3.com/js/module/integrations/shopify.js: \"https://asset.fwcdn3.com/js/module/integrations/shopify.js\"",
+			"checked": "2026-12-19"
+		},
+		"Forter": {
+			"verdict": "present",
+			"evidence": "https://7ce243a1e1a2.cdn4.forter.com/sn/7ce243a1e1a2/script.js: \"https://7ce243a1e1a2.cdn4.forter.com/sn/7ce243a1e1a2/script.js\"",
+			"checked": "2026-12-19"
+		},
+		"OneTrust": {
+			"verdict": "present",
+			"evidence": "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js: \"https://cdn.cookielaw.org/scripttemplates/otSDKStub.js\"",
+			"checked": "2026-12-19"
+		},
+		"Yotpo": {
+			"verdict": "present",
+			"evidence": "global window.yotpoWidgetsContainer",
+			"checked": "2026-12-19"
+		},
+		"Klaviyo Reviews": {
+			"verdict": "present",
+			"evidence": "https://kyliecosmetics.com/: \"<script> window.klaviyoReviewsProductDesignMode = false </script> <!-- END app b\"",
+			"checked": "2026-12-19"
+		},
+		"Bazaarvoice": {
+			"verdict": "present",
+			"evidence": "https://apps.bazaarvoice.com/deployments/kyliebeauty/main_site/production/en_US/bv.js: \"https://apps.bazaarvoice.com/deployments/kyliebeauty/main_site/production/en_US/bv.js\"",
+			"checked": "2026-12-19"
+		},
+		"Foursixty": {
+			"verdict": "present",
+			"evidence": "https://foursixty.com/media/scripts/fs.embed.v2.5.js: \"https://foursixty.com/media/scripts/fs.embed.v2.5.js\"",
+			"checked": "2026-12-19"
+		},
+		"Klaviyo": {
+			"verdict": "present",
+			"evidence": "global window.klaviyoModulesObject",
+			"checked": "2026-12-19"
+		},
+		"Attentive": {
+			"verdict": "present",
+			"evidence": "https://cdn.attn.tv/kyliecosmetics/dtag.js?shop=kylie-jenner-us.myshopify.com: \"https://cdn.attn.tv/kyliecosmetics/dtag.js?shop=kylie-jenner-us.myshopify.com\"",
+			"checked": "2026-12-19"
+		},
+		"Amazon S3": {
+			"verdict": "absent",
+			"evidence": "only Klarna's bucket (s3.eu-west-1.amazonaws.com/production-klarna-il-shopify-osm/…) and Firework's asset.fwcdn3.com; the store's pages and files come from Cloudflare and Shopify",
+			"checked": "2026-12-19"
+		},
+		"Amazon Web Services": {
+			"verdict": "absent",
+			"evidence": "only Klarna's bucket (s3.eu-west-1.amazonaws.com/production-klarna-il-shopify-osm/…) and Firework's asset.fwcdn3.com; the store's pages and files come from Cloudflare and Shopify",
+			"checked": "2026-12-19"
+		},
+		"LazySizes": {
+			"verdict": "absent",
+			"evidence": "only window.lazySizesConfig and an inline \"Shim for lazysizes' lazyload function\"; no lazysizes file",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://www.nike.com/": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "15.5.11",
+			"evidence": "global window.next.version = \"15.5.11\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"version": "18.3.1",
+			"evidence": "https://www.nike.com/assets/vendor/react-dom/18.3.1/react-dom.production.min.js: \"oString(36).slice(2),Da=\"__reactFiber$\"+Zb,uc=\"__reactProps$\"+Zb,Ja=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.47.0",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.47.0\"",
+			"checked": "2026-12-19"
+		},
+		"Lodash": {
+			"verdict": "present",
+			"version": "4.17.21",
+			"evidence": "global window._.VERSION = \"4.17.21\"",
+			"checked": "2026-12-19"
+		},
+		"Radix UI": {
+			"verdict": "present",
+			"evidence": "https://www.nike.com/static/bellotti/playcard/_reco/public/08ea7f1abffe9047d46e/index.umd.js: \"+\"CollectionItemSlot\",u=\"data-radix-collection-item\",A=Yr(p),m=n.forwardRef((e,t)=>{const{sc\"",
+			"checked": "2026-12-19"
+		},
+		"Bootstrap": {
+			"verdict": "present",
+			"evidence": "https://nikeconsumerservices.my.site.com/ESWWebEnglishUSGuest1712823616920/assets/styles/bootstrap.min.css: \"2823616920/assets/styles/bootstrap.min.css\"",
+			"checked": "2026-12-19"
+		},
+		"Emotion": {
+			"verdict": "present",
+			"evidence": "markup <style data-emotion-css=\"e8ra7o 1k7g084 vhpoxs 1rhjrcc 14n2y3j 1m2rxfq p61h82 7vq5hu of85v2 1dlnbfj 4pwgxo\">",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunk:NRBA-1.325.1.PROD",
+			"checked": "2026-12-19"
+		},
+		"Akamai": {
+			"verdict": "present",
+			"evidence": "https://www.nike.com/: \"x-akamai-transformed: 9 - 0 pmb=mNONE,1mRUM,3\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://collect.nike.com/g/collect?v=2&tid=G-QTVTHYLBQS&gtm=45g92e6cg1v885602126za20szb831367757zd831367757xf4&_p=179767…: \"https://collect.nike.com/g/collect?v=2&tid=G-QTVTHYLBQS&gtm=45g92e6cg1v885602126za20s\"",
+			"checked": "2026-12-19"
+		},
+		"New Relic": {
+			"verdict": "present",
+			"version": "1.325.1.min.js",
+			"evidence": "global window.NREUM",
+			"checked": "2026-12-19"
+		},
+		"Akamai mPulse": {
+			"verdict": "present",
+			"evidence": "https://s.go-mpulse.net/boomerang/AERUL-JUD3H-8RUDQ-SABVF-2UCEG?20200601: \"https://s.go-mpulse.net/boomerang/AERUL-JUD3H-8RUDQ-SABVF-2UCEG?20200601\"",
+			"checked": "2026-12-19"
+		},
+		"Boomerang": {
+			"verdict": "present",
+			"version": "1.792.20",
+			"evidence": "global window.BOOMR.version = \"1.792.20\"",
+			"checked": "2026-12-19"
+		},
+		"Zipkin": {
+			"verdict": "present",
+			"evidence": "https://www.nike.com/: \"x-b3-traceid: 5ca8bd1812d1c40623f366d02f3582ca\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtm.js?id=GTM-NTF2X45&gtg_health=1: \"https://www.googletagmanager.com/gtm.js?id=GTM-NTF2X45&gtg_health=1\"",
+			"checked": "2026-12-19"
+		},
+		"Amazon Ads": {
+			"verdict": "present",
+			"evidence": "https://c.amazon-adsystem.com/aat/amzn.js: \"https://c.amazon-adsystem.com/aat/amzn.js\"",
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"version": "2.9.451",
+			"evidence": "global window.fbq.version = \"2.9.451\"",
+			"checked": "2026-12-19"
+		},
+		"TikTok Pixel": {
+			"verdict": "present",
+			"evidence": "global window.TiktokAnalyticsObject = \"ttq\"",
+			"checked": "2026-12-19"
+		},
+		"Microsoft Advertising": {
+			"verdict": "present",
+			"evidence": "https://bat.bing.com/bat.js: \"https://bat.bing.com/bat.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/947143981/?random=754277480&fst=1797673940754&cv=10&fmt…: \"https://googleads.g.doubleclick.net/pagead/viewthroughconversion/947143981/?random=754277480&fst=1797673940754&cv=1\"",
+			"checked": "2026-12-19"
+		},
+		"Pinterest Tag": {
+			"verdict": "present",
+			"evidence": "https://s.pinimg.com/ct/core.js: \"https://s.pinimg.com/ct/core.js\"",
+			"checked": "2026-12-19"
+		},
+		"Snap Pixel": {
+			"verdict": "present",
+			"evidence": "https://sc-static.net/scevent.min.js: \"https://sc-static.net/scevent.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Reddit Pixel": {
+			"verdict": "present",
+			"evidence": "https://www.redditstatic.com/ads/pixel.js: \"https://www.redditstatic.com/ads/pixel.js\"",
+			"checked": "2026-12-19"
+		},
+		"OpenAI Ads": {
+			"verdict": "present",
+			"evidence": "https://bzrcdn.openai.com/sdk/oaiq.min.js: \"https://bzrcdn.openai.com/sdk/oaiq.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"The Trade Desk": {
+			"verdict": "present",
+			"evidence": "https://js.adsrvr.org/up_loader.1.1.0.js: \"https://js.adsrvr.org/up_loader.1.1.0.js\"",
+			"checked": "2026-12-19"
+		},
+		"Campaign Manager 360": {
+			"verdict": "present",
+			"evidence": "https://ad.doubleclick.net/activity;src=4171764;type=category;cat=pdppages;qty=1;gtm=45g91e6cg1v885602126z8831367757z992…: \"https://ad.doubleclick.net/activity;src=4171764;type=category;cat=pdppages;qty=1\"",
+			"checked": "2026-12-19"
+		},
+		"Video.js": {
+			"verdict": "present",
+			"evidence": "markup <div data-vjs-player=\"true\" id=\"vjs_video_3\" class=\"video-js rvp-v…\">",
+			"checked": "2026-12-19"
+		},
+		"Kasada": {
+			"verdict": "present",
+			"evidence": "global window.KPSDK",
+			"checked": "2026-12-19"
+		},
+		"Amazon Web Services": {
+			"verdict": "present",
+			"evidence": "header server: AmazonS3, from static-assets.nike.com",
+			"checked": "2026-12-19"
+		},
+		"Amazon Webstore": {
+			"verdict": "absent",
+			"evidence": "only Amazon's ad scripts (c.amazon-adsystem.com/aat/amzn.js); no Amazon Webstore storefront",
+			"checked": "2026-12-19"
+		},
+		"cdnjs": {
+			"verdict": "absent",
+			"evidence": "only <link href=\"https://cdnjs.cloudflare.com/\" rel=\"dns-prefetch\">; no file from cdnjs",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "absent",
+			"evidence": "only other companies' hosts answer from Cloudflare, such as nikeconsumerservices.my.site.com; www.nike.com answers from Akamai (x-akamai-transformed)",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://www.ikea.com/": {
+		"Astro": {
+			"verdict": "present",
+			"evidence": "https://www.ikea.com/global/en/esi/common/_astro/ikea-font-styles.d5068e7c.css: \"com/global/en/esi/common/_astro/ikea-font-styles.d5068e7c.css\"",
+			"checked": "2026-12-19"
+		},
+		"Svelte": {
+			"verdict": "present",
+			"version": "5",
+			"evidence": "global window.__svelte.v = \"5\"",
+			"checked": "2026-12-19"
+		},
+		"js-xss": {
+			"verdict": "present",
+			"evidence": "global window.filterXSS.whiteList",
+			"checked": "2026-12-19"
+		},
+		"focus-visible": {
+			"verdict": "present",
+			"evidence": "global window.applyFocusVisiblePolyfill",
+			"checked": "2026-12-19"
+		},
+		"Vite": {
+			"verdict": "present",
+			"evidence": "comes with Astro: https://www.ikea.com/global/en/esi/common/_astro/ikea-font-styles.d5068e7c.css: \"com/global/en/esi/common/_astro/ikea-font-styles.d5068e7c.css\"",
+			"checked": "2026-12-19"
+		},
+		"Rolldown": {
+			"verdict": "present",
+			"evidence": "https://www.ikea.com/global/en/esi/common/_astro/FragmentCommon.astro_astro_type_script_index_0_lang.CB6qL8u8.js: \"document<`u`&&document.createElement(`link`).relList;return e&&e.supports&&e.supports(`modul\"",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://www.ikea.com/: \"cf-ray: a6c58402bed413f1-ORD\"",
+			"checked": "2026-12-19"
+		},
+		"Sentry": {
+			"verdict": "present",
+			"version": "9.12.0",
+			"evidence": "https://browser.sentry-cdn.com/9.12.0/bundle.tracing.min.js: \"https://browser.sentry-cdn.com/9.12.0/bundle.tracing.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"OneTrust": {
+			"verdict": "present",
+			"evidence": "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js: \"https://cdn.cookielaw.org/scripttemplates/otSDKStub.js\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://www.etsy.com/": {
+		"Fastly": {
+			"verdict": "present",
+			"evidence": "https://www.etsy.com/: \"x-served-by: cache-chi-kigq8000111-CHI\"",
+			"checked": "2026-12-19"
+		},
+		"DataDome": {
+			"verdict": "present",
+			"evidence": "https://ct.captcha-delivery.com/i.js: \"https://ct.captcha-delivery.com/i.js\"",
+			"checked": "2026-12-19"
+		},
+		"Varnish": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: Fastly's headers are on the response (x-served-by: cache-…), so the product is Fastly (DEFINITIONS.md, One name for products that overlap)",
+			"checked": "2026-12-19"
+		}
 	},
 	"https://www.theverge.com/": {
-		"33Across": "right",
-		"Admiral": "right",
-		"Amazon ALB": "wrong",
-		"Amazon Web Services": "wrong",
-		"AppNexus": "ignore",
-		"Blockthrough": "right",
-		"Campaign Manager 360": "wrong",
-		"Cloudflare": "wrong",
-		"Concert": "right",
-		"Coral": "right",
-		"Criteo": "right",
-		"DoubleClick for Publishers (DFP)": "right",
-		"DoubleVerify": "right",
-		"Fastly": "right",
-		"Google Ads": "right",
-		"Google Analytics": "right",
-		"Index Exchange": "ignore",
-		"LiveRamp": "right",
-		"Magnite": "right",
-		"OpenX": "ignore",
-		"PhotoSwipe": "right",
-		"PubMatic": "ignore",
-		"Rubicon Project": "right",
-		"Sailthru": "right",
-		"SHE Media": "wrong",
-		"Shopify": "wrong",
-		"Tailwind": "right",
-		"Tapad": "ignore",
-		"The Trade Desk": "ignore",
-		"TripleLift": "ignore",
-		"Turbopack": "right",
-		"Varnish": "right",
-		"Webpack": "right",
-		"WordPress Multisite": "right",
-		"Zephr": "right",
-		"Optable": "right",
-		"Audigent": "right",
-		"Bombora": "right",
-		"Epsilon": "right"
+		"Next.js": {
+			"verdict": "present",
+			"version": "16.3.0",
+			"evidence": "global window.next.version = \"16.3.0\"",
+			"checked": "2026-12-19"
+		},
+		"WordPress": {
+			"verdict": "present",
+			"evidence": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268891_Snap_Specs_JSoares_0021.jpg?quality=90&strip=all…: \"://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268891_Snap_Spec\"",
+			"checked": "2026-12-19"
+		},
+		"WordPress Multisite": {
+			"verdict": "present",
+			"evidence": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268891_Snap_Specs_JSoares_0021.jpg?quality=90&strip=all…: \"://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268891_Snap_Specs_JSoares_0021.j\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://www.theverge.com/_next/static/chunks/001weln5n2jwt.js: \"oString(36).slice(2),rP=\"__reactFiber$\"+rN,rT=\"__reactProps$\"+rN,rL=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"MobX": {
+			"verdict": "present",
+			"evidence": "global window.__mobxGlobals",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.36.1",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.36.1\"",
+			"checked": "2026-12-19"
+		},
+		"PhotoSwipe": {
+			"verdict": "present",
+			"evidence": "markup <a … href=\"https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/even.jpg?…\" data-pswp-height=\"600\" data-pswp-width=\"900\" …>",
+			"checked": "2026-12-19"
+		},
+		"X for Websites": {
+			"verdict": "present",
+			"evidence": "https://platform.x.com/widgets.js: \"https://platform.x.com/widgets.js\"",
+			"checked": "2026-12-19"
+		},
+		"Headless UI": {
+			"verdict": "present",
+			"evidence": "markup <button class=\"_17jblij1\" aria-label=\"Collapse 'Tech' Section\" id=\"headlessui-disclosure-button-:Rgp6k5mn6:\" type=\"button\" aria-expanded=\"false\" data-headlessui…",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"evidence": "https://www.theverge.com/_next/static/chunks/2whmwcf_gjg4l.css: \";border:0 solid}:before,:after{--tw-content:\"\"}html{-webkit-text-size-adjust:100%;tab-\"",
+			"checked": "2026-12-19"
+		},
+		"Turbopack": {
+			"verdict": "present",
+			"evidence": "global window.TURBOPACK",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunkConcertAds",
+			"checked": "2026-12-19"
+		},
+		"Fastly": {
+			"verdict": "present",
+			"evidence": "https://www.theverge.com/: \"x-served-by: cache-iad-kiad7000122-IAD, cache-chi-klot8100165-CHI\"",
+			"checked": "2026-12-19"
+		},
+		"cdnjs": {
+			"verdict": "present",
+			"evidence": "https://cdnjs.cloudflare.com/ajax/libs/blueimp-md5/2.19.0/js/md5.min.js: \"https://cdnjs.cloudflare.com/ajax/libs/blueimp-md5/2.19.0/js/md5.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://stats.g.doubleclick.net/g/collect?v=2&tid=G-9GXHZT6RVE&cid=1284333335.1797673973&gtm=45g92e6cg1v888673821z885916…: \"/stats.g.doubleclick.net/g/collect?v=2&tid=G-9GXHZT6RVE&cid=1284333335.1797673973&gtm\"",
+			"checked": "2026-12-19"
+		},
+		"Parse.ly": {
+			"verdict": "present",
+			"version": "2.3.0",
+			"evidence": "global window.PARSELY.version = \"2.3.0\"",
+			"checked": "2026-12-19"
+		},
+		"Comscore": {
+			"verdict": "present",
+			"evidence": "https://sb.scorecardresearch.com/cs/7976662/beacon.js: \"https://sb.scorecardresearch.com/cs/7976662/beacon.js\"",
+			"checked": "2026-12-19"
+		},
+		"Sentry": {
+			"verdict": "present",
+			"evidence": "global window.__SENTRY__",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtm.js?id=GTM-WQ5FM5W&gtg_health=1: \"https://www.googletagmanager.com/gtm.js?id=GTM-WQ5FM5W&gtg_health=1\"",
+			"checked": "2026-12-19"
+		},
+		"Google Publisher Tag": {
+			"verdict": "present",
+			"evidence": "https://securepubads.g.doubleclick.net/tag/js/gpt.js: \"https://securepubads.g.doubleclick.net/tag/js/gpt.js\"",
+			"checked": "2026-12-19"
+		},
+		"Prebid.js": {
+			"verdict": "present",
+			"version": "11.37.0",
+			"evidence": "global window.pbjs.version = \"v11.37.0\"",
+			"checked": "2026-12-19"
+		},
+		"Amazon Ads": {
+			"verdict": "present",
+			"evidence": "https://c.amazon-adsystem.com/aax2/apstag.js: \"https://c.amazon-adsystem.com/aax2/apstag.js\"",
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"version": "2.9.451",
+			"evidence": "global window.fbq.version = \"2.9.451\"",
+			"checked": "2026-12-19"
+		},
+		"Criteo": {
+			"verdict": "present",
+			"evidence": "https://static.criteo.net/js/ld/publishertag.ids.js: \"https://static.criteo.net/js/ld/publishertag.ids.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/926030959/?random=1797673972042&cv=11&fst=1797673972042…: \"https://googleads.g.doubleclick.net/pagead/viewthroughconversion/926030959/?random=1797673972042&cv=11&fst=17976739\"",
+			"checked": "2026-12-19"
+		},
+		"Permutive": {
+			"verdict": "present",
+			"evidence": "https://cdn.permutive.app/1812271f-f24c-484e-91a8-7aec48c41ede-web.js: \"https://cdn.permutive.app/1812271f-f24c-484e-91a8-7aec48c41ede-web\"",
+			"checked": "2026-12-19"
+		},
+		"X Pixel": {
+			"verdict": "present",
+			"evidence": "https://static.ads-twitter.com/uwt.js: \"https://static.ads-twitter.com/uwt.js\"",
+			"checked": "2026-12-19"
+		},
+		"DoubleVerify": {
+			"verdict": "present",
+			"evidence": "https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js: \"https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js\"",
+			"checked": "2026-12-19"
+		},
+		"LiveRamp": {
+			"verdict": "present",
+			"evidence": "https://launchpad-wrapper.privacymanager.io/0d9544c1-e3df-40e3-9e69-f6a687c30eeb/launchpad-liveramp.js: \"https://launchpad-wrapper.privacymanager.io/0d9544c1-e3df-40e3-9e69-f6a687c30eeb/launc\"",
+			"checked": "2026-12-19"
+		},
+		"Magnite": {
+			"verdict": "present",
+			"evidence": "https://micro.rubiconproject.com/prebid/dynamic/7470.js: \"https://micro.rubiconproject.com/prebid/dynamic/7470.js\"",
+			"checked": "2026-12-19"
+		},
+		"Blockthrough": {
+			"verdict": "present",
+			"evidence": "https://btloader.com/tag?o=6315858775244800&upapi=true: \"https://btloader.com/tag?o=6315858775244800&upapi=true\"",
+			"checked": "2026-12-19"
+		},
+		"33Across": {
+			"verdict": "present",
+			"evidence": "https://cdn-ima.33across.com/ima.js: \"https://cdn-ima.33across.com/ima.js\"",
+			"checked": "2026-12-19"
+		},
+		"Concert": {
+			"verdict": "present",
+			"evidence": "https://cdn.concert.io/lib/concert-ads/v2-latest/concert_ads.js: \"https://cdn.concert.io/lib/concert-ads/v2-latest/concert_ads.js\"",
+			"checked": "2026-12-19"
+		},
+		"Admiral": {
+			"verdict": "present",
+			"evidence": "global window.admiral.loaded",
+			"checked": "2026-12-19"
+		},
+		"Optable": {
+			"verdict": "present",
+			"evidence": "global window.optable.cmd",
+			"checked": "2026-12-19"
+		},
+		"Audigent": {
+			"verdict": "present",
+			"evidence": "https://cdn.hadronid.net/hadron.js?partner_id=917&sync=1&url=https%3A%2F%2Fwww.theverge.com%2F: \"https://cdn.hadronid.net/hadron.js?partner_id=917&sync=1&url=https%3A%2F%2\"",
+			"checked": "2026-12-19"
+		},
+		"Bombora": {
+			"verdict": "present",
+			"evidence": "https://ml314.com/tag.aspx?1911: \"https://ml314.com/tag.aspx?1911\"",
+			"checked": "2026-12-19"
+		},
+		"Epsilon": {
+			"verdict": "present",
+			"evidence": "https://secure.cdn.fastclick.net/js/pubcid/latest/pubcid.min.js: \"https://secure.cdn.fastclick.net/js/pubcid/latest/pubcid.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Zephr": {
+			"verdict": "present",
+			"version": "1.9.1",
+			"evidence": "https://assets.zephr.com/zephr-browser/1.9.1/zephr-browser.umd.js: \"https://assets.zephr.com/zephr-browser/1.9.1/zephr-browser.umd.js\"",
+			"checked": "2026-12-19"
+		},
+		"reCAPTCHA": {
+			"verdict": "present",
+			"evidence": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js: \"https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recapt\"",
+			"checked": "2026-12-19"
+		},
+		"OneTrust": {
+			"verdict": "present",
+			"evidence": "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js: \"https://cdn.cookielaw.org/scripttemplates/otSDKStub.js\"",
+			"checked": "2026-12-19"
+		},
+		"Coral": {
+			"verdict": "present",
+			"evidence": "https://theverge.coral.coralproject.net/api/story/active.js?callback=coralActiveConversationsLoaded&siteID=1ba90103-bcfc…: \"https://theverge.coral.coralproject.net/api/story/active.js?callback=coralActive\"",
+			"checked": "2026-12-19"
+		},
+		"Sailthru": {
+			"verdict": "present",
+			"evidence": "https://ak.sail-horizon.com/spm/spm.v1.min.js: \"https://ak.sail-horizon.com/spm/spm.v1.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Amazon ALB": {
+			"verdict": "absent",
+			"evidence": "only prebid.sv.rkdms.com, an ad partner's host, answers as server: awselb/2.0; www.theverge.com answers from Fastly and platform.theverge.com from nginx",
+			"checked": "2026-12-19"
+		},
+		"Amazon Web Services": {
+			"verdict": "absent",
+			"evidence": "only c.amazon-adsystem.com (Amazon's ad script) and prebid.sv.rkdms.com answer from AWS; www.theverge.com answers from Fastly and platform.theverge.com from nginx",
+			"checked": "2026-12-19"
+		},
+		"AppNexus": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): ib.adnxs.com/getuidj and secure.adnxs.com/getuid, ID syncs",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "absent",
+			"evidence": "only cdnjs.cloudflare.com and vendors' hosts (cdn.cookielaw.org, pub.doubleverify.com) answer from Cloudflare; www.theverge.com answers from Fastly",
+			"checked": "2026-12-19"
+		},
+		"Campaign Manager 360": {
+			"verdict": "absent",
+			"evidence": "only ad.doubleclick.net/ccm/s/collect, the conversion ping the Google tag sends for Google Ads; no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net)",
+			"checked": "2026-12-19"
+		},
+		"Index Exchange": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): htlb.casalemedia.com/openrtb/pbjs, a Prebid bid request, and casalemedia.com ID syncs",
+			"checked": "2026-12-19"
+		},
+		"OpenX": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): u.openx.net/w/1.0/cm, an ID sync",
+			"checked": "2026-12-19"
+		},
+		"PubMatic": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): hbopenbid.pubmatic.com/translator?source=prebid-client, a Prebid bid request, and pubmatic.com ID syncs",
+			"checked": "2026-12-19"
+		},
+		"SHE Media": {
+			"verdict": "absent",
+			"evidence": "no shemedia or sheknows file, global or markup",
+			"checked": "2026-12-19"
+		},
+		"Tapad": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): pixel.tapad.com/idsync, an ID sync",
+			"checked": "2026-12-19"
+		},
+		"TripleLift": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): tlx.3lift.com/header/auction?lib=prebid, a Prebid bid request",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://www.nytimes.com/": {
+		"Fastly": {
+			"verdict": "present",
+			"evidence": "https://www.nytimes.com/: \"x-served-by: cache-chi-klot8100096-CHI\"",
+			"checked": "2026-12-19"
+		},
+		"DataDome": {
+			"verdict": "present",
+			"evidence": "https://ct.captcha-delivery.com/i.js: \"https://ct.captcha-delivery.com/i.js\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://www.bbc.com/": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "16.2.6",
+			"evidence": "global window.next.version = \"16.2.6\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://static.files.bbci.co.uk/bbcdotcom/web/20261214-134836-85fa41079a-web-3.33.0-1/_next/static/chunks/15r9_5lb6p5un.…: \"oString(36).slice(2),rR=\"__reactFiber$\"+rO,rT=\"__reactProps$\"+rO,rL=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.10.2",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.10.2\"",
+			"checked": "2026-12-19"
+		},
+		"RequireJS": {
+			"verdict": "present",
+			"version": "2.0.5",
+			"evidence": "global window.requirejs.version = \"2.0.5\"",
+			"checked": "2026-12-19"
+		},
+		"styled-components": {
+			"verdict": "present",
+			"version": "6.1.19",
+			"evidence": "markup <style data-styled=\"active\" data-styled-version=\"6.1.19\"> (version 6.1.19)",
+			"checked": "2026-12-19"
+		},
+		"Turbopack": {
+			"verdict": "present",
+			"evidence": "global window.TURBOPACK",
+			"checked": "2026-12-19"
+		},
+		"Fastly": {
+			"verdict": "present",
+			"evidence": "https://www.bbc.com/: \"x-served-by: cache-chi-klot8100148-CHI\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "absent",
+			"evidence": "only www.googletagmanager.com/gtag/js?id=AW-417091839, a Google Ads tag; no G- measurement ID and no /g/collect request",
+			"checked": "2026-12-19"
+		},
+		"Chartbeat": {
+			"verdict": "present",
+			"evidence": "global window._sf_async_config",
+			"checked": "2026-12-19"
+		},
+		"Comscore": {
+			"verdict": "present",
+			"evidence": "https://sb.scorecardresearch.com/b?c1=2&c2=19293874&cs_it=b1&cv=4.14.0%2B2608070551&ns__t=1797674005631&ns_c=UTF-8&cs_cf…: \"https://sb.scorecardresearch.com/b?c1=2&c2=19293874&cs_it=b1&cv=4.14.0%2B2608070551&ns__t=1\"",
+			"checked": "2026-12-19"
+		},
+		"Cxense": {
+			"verdict": "present",
+			"evidence": "https://cdn.cxense.com/cx.js: \"https://cdn.cxense.com/cx.js\"",
+			"checked": "2026-12-19"
+		},
+		"mParticle": {
+			"verdict": "present",
+			"evidence": "global window.mParticle.Identity",
+			"checked": "2026-12-19"
+		},
+		"Optimizely": {
+			"verdict": "present",
+			"evidence": "global window.optimizely.initialized",
+			"checked": "2026-12-19"
+		},
+		"SpeedCurve": {
+			"verdict": "present",
+			"evidence": "global window.LUX_ae",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "global window.google_tag_manager",
+			"checked": "2026-12-19"
+		},
+		"Google Publisher Tag": {
+			"verdict": "present",
+			"evidence": "https://securepubads.g.doubleclick.net/tag/js/gpt.js: \"https://securepubads.g.doubleclick.net/tag/js/gpt.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/417091839/?random=1797674005682&cv=11&fst=1797674005682…: \"https://googleads.g.doubleclick.net/pagead/viewthroughconversion/417091839/?random=1797674005682&cv=11&fst=17976740\"",
+			"checked": "2026-12-19"
+		},
+		"Permutive": {
+			"verdict": "present",
+			"evidence": "https://cdn.permutive.app/e488cdb0-e7cb-4d91-9648-60d437d8e491-web.js: \"https://cdn.permutive.app/e488cdb0-e7cb-4d91-9648-60d437d8e491-web\"",
+			"checked": "2026-12-19"
+		},
+		"DoubleVerify": {
+			"verdict": "present",
+			"evidence": "https://pub.doubleverify.com/dvtag/29028254/DV1298722/pub.js: \"https://pub.doubleverify.com/dvtag/29028254/DV1298722/pub.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google AdSense": {
+			"verdict": "present",
+			"evidence": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js: \"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"",
+			"checked": "2026-12-19"
+		},
+		"Piano": {
+			"verdict": "present",
+			"evidence": "https://cdn.tinypass.com/api/tinypass.min.js: \"https://cdn.tinypass.com/api/tinypass.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Sourcepoint": {
+			"verdict": "present",
+			"evidence": "https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js: \"https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js\"",
+			"checked": "2026-12-19"
+		},
+		"Bootstrap": {
+			"verdict": "absent",
+			"evidence": "only gn-web-assets.api.bbc.com/ngas/latest/dotcom-bootstrap.js, the BBC's ad loader; no Bootstrap stylesheet or script",
+			"checked": "2026-12-19"
+		},
+		"CUE": {
+			"verdict": "absent",
+			"evidence": "no CUE file, global or markup; the only matches are the browser's VTTCue and article text",
+			"checked": "2026-12-19"
+		},
+		"Campaign Manager 360": {
+			"verdict": "absent",
+			"evidence": "only ad.doubleclick.net/ccm/s/collect, the conversion ping the Google tag sends for Google Ads; no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net)",
+			"checked": "2026-12-19"
+		},
+		"Font Awesome": {
+			"verdict": "absent",
+			"evidence": "no font-awesome or fontawesome file, class or global",
+			"checked": "2026-12-19"
+		},
+		"Fourthwall": {
+			"verdict": "absent",
+			"evidence": "no fourthwall file, global or markup",
+			"checked": "2026-12-19"
+		},
+		"Integral Ad Science": {
+			"verdict": "absent",
+			"evidence": "only <link href=\"https://cdn.adsafeprotected.com\" rel=\"preconnect\">; no adsafeprotected.com file",
+			"checked": "2026-12-19"
+		},
+		"Kaltura": {
+			"verdict": "absent",
+			"evidence": "no kaltura file, global or markup",
+			"checked": "2026-12-19"
+		},
+		"Taboola": {
+			"verdict": "absent",
+			"evidence": "only an empty window._taboola queue, and the page's settings say \"taboola\":false; no cdn.taboola.com file",
+			"checked": "2026-12-19"
+		},
+		"Varnish": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: Fastly's headers are on the response (x-served-by: cache-…), so the product is Fastly (DEFINITIONS.md, One name for products that overlap)",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://www.theguardian.com/": {
+		"Svelte": {
+			"verdict": "present",
+			"version": "5",
+			"evidence": "global window.__svelte.v = \"5\"",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.10.2",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.10.2\"",
+			"checked": "2026-12-19"
+		},
+		"Day.js": {
+			"verdict": "present",
+			"evidence": "https://assets.guim.co.uk/assets/2667.client.web.c52d613bd89e5f09f2d6.js: \"=\"en\",x={};x[b]=g;var y=\"$isDayjsObject\",R=function(t){return t instanceof C||!(\"",
+			"checked": "2026-12-19"
+		},
+		"Zod": {
+			"verdict": "present",
+			"evidence": "global window.__zod_globalRegistry",
+			"checked": "2026-12-19"
+		},
+		"Emotion": {
+			"verdict": "present",
+			"evidence": "markup <style data-emotion=\"dcr-global 0\" data-s=\"\">",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunk_guardian_dotcom_rendering",
+			"checked": "2026-12-19"
+		},
+		"Sourcepoint": {
+			"verdict": "present",
+			"evidence": "https://cdn.privacy-mgmt.com/wrapper/v2/meta-data?accountId=1257&env=prod&metadata={%22gdpr%22:{},%22usnat%22:{},%22glob…: \"https://cdn.privacy-mgmt.com/wrapper/v2/meta-data?accountId=1257&env=prod&met\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://techcrunch.com/": {
+		"WordPress": {
+			"verdict": "present",
+			"version": "7.1.5",
+			"evidence": "https://techcrunch.com/: \"generator: WordPress 7.1.5\"",
+			"checked": "2026-12-19"
+		},
+		"Yoast SEO": {
+			"verdict": "present",
+			"evidence": "markup <!-- This site is optimized with the Yoast SEO Premium plugin v25.1 (Yoast SEO v25.1) - https://yoast.com/wordpress/plugin…",
+			"checked": "2026-12-19"
+		},
+		"Preact": {
+			"verdict": "present",
+			"evidence": "file https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/newsletter-signup-compact/preact/index.js",
+			"checked": "2026-12-19"
+		},
+		"jQuery": {
+			"verdict": "present",
+			"version": "3.7.1",
+			"evidence": "global window.jQuery.fn.jquery = \"3.7.1\"",
+			"checked": "2026-12-19"
+		},
+		"jQuery Migrate": {
+			"verdict": "present",
+			"version": "3.4.1",
+			"evidence": "global window.jQuery.migrateVersion = \"3.4.1\"",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.38.0",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.38.0\"",
+			"checked": "2026-12-19"
+		},
+		"web-vitals": {
+			"verdict": "present",
+			"version": "4",
+			"evidence": "global window.webVitals.onLCP",
+			"checked": "2026-12-19"
+		},
+		"Twemoji": {
+			"verdict": "present",
+			"evidence": "global window.twemoji.parse",
+			"checked": "2026-12-19"
+		},
+		"iframe-resizer": {
+			"verdict": "present",
+			"evidence": "global window.iFrameResize",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunktc_24",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://techcrunch.com/: \"cf-ray: a6c585d0c9d1c4bb-ORD\"",
+			"checked": "2026-12-19"
+		},
+		"WordPress VIP": {
+			"verdict": "present",
+			"evidence": "https://techcrunch.com/: \"x-powered-by: WordPress VIP <https://wpvip.com>\"",
+			"checked": "2026-12-19"
+		},
+		"unpkg": {
+			"verdict": "present",
+			"evidence": "https://unpkg.com/web-vitals@4/dist/web-vitals.iife.js: \"https://unpkg.com/web-vitals@4/dist/web-vitals.iife.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtag/js?id=G-KJR3C2ZQN6&cx=c&gtm=4e6cg1: \"https://www.googletagmanager.com/gtag/js?id=G-KJR3C2ZQN6&cx=c&gtm=4e6cg1\"",
+			"checked": "2026-12-19"
+		},
+		"Microsoft Clarity": {
+			"verdict": "present",
+			"version": "0.8.82-beta",
+			"evidence": "https://www.clarity.ms/tag/vr323owht5?ref=gtm: \"https://www.clarity.ms/tag/vr323owht5?ref=gtm\"",
+			"checked": "2026-12-19"
+		},
+		"HubSpot Analytics": {
+			"verdict": "present",
+			"evidence": "global window._hsq",
+			"checked": "2026-12-19"
+		},
+		"Parse.ly": {
+			"verdict": "present",
+			"version": "2.3.0",
+			"evidence": "global window.PARSELY.version = \"2.3.0\"",
+			"checked": "2026-12-19"
+		},
+		"Comscore": {
+			"verdict": "present",
+			"evidence": "https://sb.scorecardresearch.com/beacon.js: \"https://sb.scorecardresearch.com/beacon.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtm.js?id=GTM-M24PKK8: \"https://www.googletagmanager.com/gtm.js?id=GTM-M24PKK8\"",
+			"checked": "2026-12-19"
+		},
+		"Google Publisher Tag": {
+			"verdict": "present",
+			"evidence": "https://www.googletagservices.com/tag/js/gpt.js: \"https://www.googletagservices.com/tag/js/gpt.js\"",
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"version": "2.9.451",
+			"evidence": "global window.fbq.version = \"2.9.451\"",
+			"checked": "2026-12-19"
+		},
+		"LinkedIn Insight Tag": {
+			"verdict": "present",
+			"evidence": "global window._linkedin_data_partner_ids = \"1279732\"",
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/816022932/?random=1797674034223&cv=11&fst=1797674034223…: \"https://googleads.g.doubleclick.net/pagead/viewthroughconversion/816022932/?random=1797674034223&cv=11&fst=17976740\"",
+			"checked": "2026-12-19"
+		},
+		"Admiral": {
+			"verdict": "present",
+			"evidence": "global window.admiral.loaded",
+			"checked": "2026-12-19"
+		},
+		"Brandmetrics": {
+			"verdict": "present",
+			"evidence": "https://cdn.brandmetrics.com/tag/204b1189-5d4d-4bcd-a0a6-cefefc2b747d/TechCrunch.js: \"https://cdn.brandmetrics.com/tag/204b1189-5d4d-4bcd-a0a6-cefefc2b747d/Tec\"",
+			"checked": "2026-12-19"
+		},
+		"LiveIntent": {
+			"verdict": "present",
+			"evidence": "global window.liQ_instances",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare Turnstile": {
+			"verdict": "present",
+			"evidence": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit: \"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit\"",
+			"checked": "2026-12-19"
+		},
+		"reCAPTCHA": {
+			"verdict": "present",
+			"evidence": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js: \"https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recapt\"",
+			"checked": "2026-12-19"
+		},
+		"Funding Choices": {
+			"verdict": "present",
+			"evidence": "https://fundingchoicesmessages.google.com/i/23293943471?ers=3: \"https://fundingchoicesmessages.google.com/i/23293943471?ers=3\"",
+			"checked": "2026-12-19"
+		},
+		"HubSpot Forms": {
+			"verdict": "present",
+			"evidence": "https://forms-na2.hsforms.com/embed/v3/counters.gif?key=collected-forms-embed-js-form-bind&count=2: \"https://forms-na2.hsforms.com/embed/v3/counters.gif?key=collected-forms-embe\"",
+			"checked": "2026-12-19"
+		},
+		"Sailthru": {
+			"verdict": "present",
+			"evidence": "https://ak.sail-horizon.com/spm/spm.v1.min.js?ver=7.1.5: \"https://ak.sail-horizon.com/spm/spm.v1.min.js?ver=7.1.5\"",
+			"checked": "2026-12-19"
+		},
+		"Amazon Ads": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): aax.amazon-adsystem.com/e/dtb/bid/…/prebid, a Prebid bid request",
+			"checked": "2026-12-19"
+		},
+		"Bidmatic": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): sync.bidmatic.io, an ID sync",
+			"checked": "2026-12-19"
+		},
+		"Campaign Manager 360": {
+			"verdict": "absent",
+			"evidence": "only ad.doubleclick.net/ccm/s/collect, the conversion ping the Google tag sends for Google Ads; no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net)",
+			"checked": "2026-12-19"
+		},
+		"Index Exchange": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): htlb.casalemedia.com/openrtb/pbjs, a Prebid bid request, and casalemedia.com ID syncs",
+			"checked": "2026-12-19"
+		},
+		"PubMatic": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): hbopenbid.pubmatic.com/translator?source=prebid-client, a Prebid bid request, and pubmatic.com ID syncs",
+			"checked": "2026-12-19"
+		}
 	},
 	"https://www.wired.com/": {
-		"Boomerang": "right",
-		"Bootstrap": "wrong",
-		"Campaign Manager 360": "right",
-		"cdnjs": "right",
-		"DotMetrics": "right",
-		"DoubleClick Floodlight": "right",
-		"FingerprintJS": "right",
-		"Firework": "right",
-		"Google Ads": "right",
-		"Google API Client": "right",
-		"Google Fonts": "right",
-		"Index Exchange": "ignore",
-		"JSON3": "right",
-		"Magnite": "ignore",
-		"OpenX": "ignore",
-		"PubMatic": "ignore",
-		"React": "right",
-		"reCAPTCHA": "wrong",
-		"Rokt": "right",
-		"Rubicon Project": "right",
-		"Sailthru": "right",
-		"Sign in with Google": "wrong",
-		"Skimlinks": "right",
-		"Snap Pixel": "right",
-		"Sophi": "right",
-		"SWC": "wrong",
-		"theTradeDesk": "right",
-		"Trackonomics": "right",
-		"Treasure Data": "right",
-		"TripleLift": "ignore",
-		"web-vitals": "right",
-		"Webpack": "right",
-		"Yahoo Ads": "right",
-		"Google Reader Revenue Manager": "right"
+		"React": {
+			"verdict": "present",
+			"evidence": "https://www.wired.com/verso/static/7298.8be2b32c20f066a55675.js: \"oString(36).slice(2),po=\"__reactFiber$\"+fo,ho=\"__reactProps$\"+fo,mo=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Lit": {
+			"verdict": "present",
+			"version": "3.1.4",
+			"evidence": "global window.litHtmlVersions = \"3.1.4\", window.litElementVersions = \"4.0.6\": Lit 3 ships lit-html 3 and lit-element 4",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.35.1",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.35.1\"",
+			"checked": "2026-12-19"
+		},
+		"web-vitals": {
+			"verdict": "present",
+			"evidence": "global window.webVitals.onLCP",
+			"checked": "2026-12-19"
+		},
+		"JSON3": {
+			"verdict": "present",
+			"evidence": "global window.JSON3.runInContext",
+			"checked": "2026-12-19"
+		},
+		"Google API Client": {
+			"verdict": "present",
+			"evidence": "global window.gapi.load",
+			"checked": "2026-12-19"
+		},
+		"styled-components": {
+			"verdict": "present",
+			"version": "6.3.8",
+			"evidence": "markup <style data-styled=\"active\" data-styled-version=\"6.3.8\"> (version 6.3.8)",
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "absent",
+			"evidence": "only news.google.com/swg/js/v1/swg-button.css, Google's subscribe button, pointing at a logo image on fonts.gstatic.com; no stylesheet from fonts.googleapis.com and no font file",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunkverso",
+			"checked": "2026-12-19"
+		},
+		"Parcel": {
+			"verdict": "present",
+			"evidence": "global window.parcelRequire",
+			"checked": "2026-12-19"
+		},
+		"Amazon Web Services": {
+			"verdict": "present",
+			"evidence": "comes with Amazon CloudFront: https://www.wired.com/: \"x-amz-cf-id: 10iIwTYQZ2CMuiwePFfUSmAQOOuOOMLYp3hbhuFQJpqTlAq_uXTgHQ==\"",
+			"checked": "2026-12-19"
+		},
+		"Amazon CloudFront": {
+			"verdict": "present",
+			"evidence": "https://www.wired.com/: \"x-amz-cf-id: 10iIwTYQZ2CMuiwePFfUSmAQOOuOOMLYp3hbhuFQJpqTlAq_uXTgHQ==\"",
+			"checked": "2026-12-19"
+		},
+		"cdnjs": {
+			"verdict": "present",
+			"evidence": "https://cdnjs.cloudflare.com/ajax/libs/snowplow/2.16.3/sp.min.js: \"https://cdnjs.cloudflare.com/ajax/libs/snowplow/2.16.3/sp.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtag/js?id=G-D4708NJLD1&cx=c&gtm=4e6cg1: \"https://www.googletagmanager.com/gtag/js?id=G-D4708NJLD1&cx=c&gtm=4e6cg1\"",
+			"checked": "2026-12-19"
+		},
+		"Snowplow": {
+			"verdict": "present",
+			"evidence": "global window.GlobalSnowplowNamespace",
+			"checked": "2026-12-19"
+		},
+		"Parse.ly": {
+			"verdict": "present",
+			"version": "2.3.0",
+			"evidence": "global window.PARSELY.version = \"2.3.0\"",
+			"checked": "2026-12-19"
+		},
+		"Comscore": {
+			"verdict": "present",
+			"evidence": "https://sb.scorecardresearch.com/cs/6035094/beacon.js: \"https://sb.scorecardresearch.com/cs/6035094/beacon.js\"",
+			"checked": "2026-12-19"
+		},
+		"Treasure Data": {
+			"verdict": "present",
+			"evidence": "https://cdn.treasuredata.com/sdk/2.2/td.min.js: \"https://cdn.treasuredata.com/sdk/2.2/td.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"DotMetrics": {
+			"verdict": "present",
+			"evidence": "https://uk-script.dotmetrics.net/door.js?d=www.wired.com&t=homepage: \"https://uk-script.dotmetrics.net/door.js?d=www.wired.com&t=homepage\"",
+			"checked": "2026-12-19"
+		},
+		"Boomerang": {
+			"verdict": "present",
+			"evidence": "global window.BOOMR_mq",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtm.js?id=GTM-PVBXQMCR&gtm=4e6cg1: \"https://www.googletagmanager.com/gtm.js?id=GTM-PVBXQMCR&gtm=4e6cg1\"",
+			"checked": "2026-12-19"
+		},
+		"Google Publisher Tag": {
+			"verdict": "present",
+			"evidence": "https://securepubads.g.doubleclick.net/tag/js/gpt.js: \"https://securepubads.g.doubleclick.net/tag/js/gpt.js\"",
+			"checked": "2026-12-19"
+		},
+		"Prebid.js": {
+			"verdict": "present",
+			"version": "11.55.0",
+			"evidence": "global window.pbjs.version = \"v11.55.0\"",
+			"checked": "2026-12-19"
+		},
+		"Amazon Ads": {
+			"verdict": "present",
+			"evidence": "https://c.amazon-adsystem.com/bao-csm/aps-comm/aps_csm.js: \"https://c.amazon-adsystem.com/bao-csm/aps-comm/aps_csm.js\"",
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"version": "2.9.451",
+			"evidence": "global window.fbq.version = \"2.9.451\"",
+			"checked": "2026-12-19"
+		},
+		"TikTok Pixel": {
+			"verdict": "present",
+			"evidence": "global window.TiktokAnalyticsObject = \"ttq\"",
+			"checked": "2026-12-19"
+		},
+		"LinkedIn Insight Tag": {
+			"verdict": "present",
+			"evidence": "global window._linkedin_data_partner_ids = \"8025481\"",
+			"checked": "2026-12-19"
+		},
+		"Microsoft Advertising": {
+			"verdict": "present",
+			"evidence": "https://bat.bing.com/bat.js: \"https://bat.bing.com/bat.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/1043790215/?random=1797674055519&cv=11&fst=179767405551…: \"https://googleads.g.doubleclick.net/pagead/viewthroughconversion/1043790215/?random=1797674055519&cv=11&fst=17976740\"",
+			"checked": "2026-12-19"
+		},
+		"Snap Pixel": {
+			"verdict": "present",
+			"evidence": "https://sc-static.net/scevent.min.js: \"https://sc-static.net/scevent.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Reddit Pixel": {
+			"verdict": "present",
+			"evidence": "https://www.redditstatic.com/ads/pixel.js?pixel_id=t2_bn0mvswd: \"https://www.redditstatic.com/ads/pixel.js?pixel_id=t2_bn0mvswd\"",
+			"checked": "2026-12-19"
+		},
+		"Permutive": {
+			"verdict": "present",
+			"evidence": "https://bd1cec50-00d1-4ce9-9572-785857419a1e.edge.permutive.app/1dfc40bb-d155-4f15-970e-99450dbfa0e2-web.js: \"https://bd1cec50-00d1-4ce9-9572-785857419a1e.edge.permutive.app/1dfc40bb-d155-4f15-970e-99450dbfa0e2-web\"",
+			"checked": "2026-12-19"
+		},
+		"X Pixel": {
+			"verdict": "present",
+			"evidence": "https://static.ads-twitter.com/uwt.js: \"https://static.ads-twitter.com/uwt.js\"",
+			"checked": "2026-12-19"
+		},
+		"Integral Ad Science": {
+			"verdict": "present",
+			"evidence": "https://static.adsafeprotected.com/iasPET.1.js: \"https://static.adsafeprotected.com/iasPET.1.js\"",
+			"checked": "2026-12-19"
+		},
+		"The Trade Desk": {
+			"verdict": "present",
+			"evidence": "https://js.adsrvr.org/up_loader.1.1.0.js: \"https://js.adsrvr.org/up_loader.1.1.0.js\"",
+			"checked": "2026-12-19"
+		},
+		"Campaign Manager 360": {
+			"verdict": "present",
+			"evidence": "file https://www.googletagmanager.com/gtag/js?id=DC-12275089, a Floodlight tag",
+			"checked": "2026-12-19"
+		},
+		"Rokt": {
+			"verdict": "present",
+			"evidence": "https://apps.rokt.com/integrations/referral-tag/referral-tag.js: \"https://apps.rokt.com/integrations/referral-tag/referral-tag.js\"",
+			"checked": "2026-12-19"
+		},
+		"Skimlinks": {
+			"verdict": "present",
+			"evidence": "https://s.skimresources.com/js/100099X1555751.skimlinks.js: \"https://s.skimresources.com/js/100099X1555751.skimlinks.js\"",
+			"checked": "2026-12-19"
+		},
+		"Yahoo Ads": {
+			"verdict": "present",
+			"evidence": "https://s.yimg.com/wi/ytc.js: \"https://s.yimg.com/wi/ytc.js\"",
+			"checked": "2026-12-19"
+		},
+		"Trackonomics": {
+			"verdict": "present",
+			"evidence": "https://cdn-magiclinks.trackonomics.net/client/static/v2/condenast_eujdmc753_wired.js: \"https://cdn-magiclinks.trackonomics.net/client/static/v2/condenast_eujdmc753_wired.js\"",
+			"checked": "2026-12-19"
+		},
+		"Sophi": {
+			"verdict": "present",
+			"evidence": "https://cdn.sophi.io/assets/demeter/1/stable/2057487818.js?isConsented=true: \"https://cdn.sophi.io/assets/demeter/1/stable/2057487818.js?isConsented=true\"",
+			"checked": "2026-12-19"
+		},
+		"Google Reader Revenue Manager": {
+			"verdict": "present",
+			"evidence": "https://news.google.com/swg/js/v1/swg.js: \"https://news.google.com/swg/js/v1/swg.js\"",
+			"checked": "2026-12-19"
+		},
+		"Firework": {
+			"verdict": "present",
+			"evidence": "https://asset.fwpub1.com/js/fwn.js: \"https://asset.fwpub1.com/js/fwn.js\"",
+			"checked": "2026-12-19"
+		},
+		"FingerprintJS": {
+			"verdict": "present",
+			"evidence": "global window.__fpjs_p_l_b",
+			"checked": "2026-12-19"
+		},
+		"Gladly": {
+			"verdict": "present",
+			"evidence": "https://cdn.gladly.com/chat-sdk/widget.js?q=1797674052199: \"https://cdn.gladly.com/chat-sdk/widget.js?q=1797674052199\"",
+			"checked": "2026-12-19"
+		},
+		"Wunderkind": {
+			"verdict": "present",
+			"evidence": "https://tag.bounceexchange.com/2825/i.js: \"https://tag.bounceexchange.com/2825/i.js\"",
+			"checked": "2026-12-19"
+		},
+		"Sailthru": {
+			"verdict": "present",
+			"evidence": "https://ak.sail-horizon.com/spm/spm.v1.min.js: \"https://ak.sail-horizon.com/spm/spm.v1.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "absent",
+			"evidence": "only cdnjs.cloudflare.com and vendors' hosts (cdn.permutive.app, lil.condenastdigital.com) answer from Cloudflare; www.wired.com answers from CloudFront",
+			"checked": "2026-12-19"
+		},
+		"Sign in with Google": {
+			"verdict": "absent",
+			"evidence": "no accounts.google.com/gsi file and no g_id_onload markup",
+			"checked": "2026-12-19"
+		},
+		"Index Exchange": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): htlb.casalemedia.com/openrtb/pbjs, a Prebid bid request, and casalemedia.com ID syncs",
+			"checked": "2026-12-19"
+		},
+		"OpenX": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): rtb.openx.net/openrtbb/prebidjs, a Prebid bid request",
+			"checked": "2026-12-19"
+		},
+		"PubMatic": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): hbopenbid.pubmatic.com/translator?source=prebid-client, a Prebid bid request, and pubmatic.com ID syncs",
+			"checked": "2026-12-19"
+		},
+		"reCAPTCHA": {
+			"verdict": "absent",
+			"evidence": "no recaptcha file, frame or global",
+			"checked": "2026-12-19"
+		},
+		"Magnite": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): fastlane.rubiconproject.com bid requests and pixel.rubiconproject.com ID syncs",
+			"checked": "2026-12-19"
+		},
+		"SWC": {
+			"verdict": "absent",
+			"evidence": "nothing on the page names SWC, a compiler that runs before the page is built",
+			"checked": "2026-12-19"
+		},
+		"TripleLift": {
+			"verdict": "out of scope",
+			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): tlx.3lift.com/header/auction?lib=prebid, a Prebid bid request",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://wordpress.org/news/": {
+		"WordPress": {
+			"verdict": "present",
+			"version": "7.3-alpha-66084",
+			"evidence": "https://wordpress.org/news/: \"generator: WordPress 7.3-alpha-66084\"",
+			"checked": "2026-12-19"
+		},
+		"Jetpack": {
+			"verdict": "present",
+			"evidence": "https://wordpress.org/news/wp-content/plugins/jetpack/_inc/blocks/subscriptions/view.js?minify=false&ver=16.5: \"tps://wordpress.org/news/wp-content/plugins/jetpack/_inc/blocks/subscriptions/view.js?minify\"",
+			"checked": "2026-12-19"
+		},
+		"Nginx": {
+			"verdict": "present",
+			"evidence": "https://wordpress.org/news/: \"server: nginx\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtag/js?id=G-CG6GJ50G8J&cx=c&gtm=4e6cg1: \"https://www.googletagmanager.com/gtag/js?id=G-CG6GJ50G8J&cx=c&gtm=4e6cg1\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtm.js?id=GTM-P24PF4B: \"https://www.googletagmanager.com/gtm.js?id=GTM-P24PF4B\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://ghost.org/": {
+		"Hugo": {
+			"verdict": "present",
+			"version": "0.119.0",
+			"evidence": "https://ghost.org/: \"generator: Hugo 0.119.0\"",
+			"checked": "2026-12-19"
+		},
+		"Alpine.js": {
+			"verdict": "present",
+			"version": "3.10.0",
+			"evidence": "global window.Alpine.version = \"3.10.0\"",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"version": "4.3.5",
+			"evidence": "https://ghost.org/css/main.min.71882c8d3f1dea859f51a6f81a30c831ec0aee55abe20119334a1faee466c5b9.css: \"rollbar{display:none}/*!tailwindcss v4.3.5 | MIT License | https://tailwindcss.com\"",
+			"checked": "2026-12-19"
+		},
+		"Netlify": {
+			"verdict": "present",
+			"evidence": "https://ghost.org/: \"x-nf-request-id: 01MA6VK0YN9D3ZZFSTSNRZHQVG\"",
+			"checked": "2026-12-19"
+		},
+		"Plausible": {
+			"verdict": "present",
+			"evidence": "markup <script defer=\"\" data-domain=\"ghost.org\" src=\"/js/script.js\"></script>, with window.plausible",
+			"checked": "2026-12-19"
+		},
+		"Ahrefs Web Analytics": {
+			"verdict": "present",
+			"evidence": "https://analytics.ahrefs.com/analytics.js: \"https://analytics.ahrefs.com/analytics.js\"",
+			"checked": "2026-12-19"
+		},
+		"Dub": {
+			"verdict": "present",
+			"evidence": "https://www.dubcdn.com/analytics/script.js: \"https://www.dubcdn.com/analytics/script.js\"",
+			"checked": "2026-12-19"
+		},
+		"FirstPromoter": {
+			"verdict": "present",
+			"evidence": "https://cdn.firstpromoter.com/fpr.js: \"https://cdn.firstpromoter.com/fpr.js\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://blog.cloudflare.com/": {
+		"Astro": {
+			"verdict": "present",
+			"evidence": "https://blog.cloudflare.com/_astro/fonts/bf8887ab33ce7a1e.woff2: \"ps://blog.cloudflare.com/_astro/fonts/bf8887ab33ce7a1e.woff2\"",
+			"checked": "2026-12-19"
+		},
+		"EmDash": {
+			"verdict": "present",
+			"evidence": "https://blog.cloudflare.com/_astro/html-block-frame-csp.BrI9DshK.css: \"tro-cid-xqkfmf52]{color:var(--emdash-caption-color,var(--color-muted,#666));text-align:cen\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://blog.cloudflare.com/_astro/client.1LqqsHEh.js: \"oString(36).slice(2),yt=`__reactFiber$`+vt,bt=`__reactProps$`+vt,xt=`__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Zod": {
+			"verdict": "present",
+			"evidence": "global window.__zod_globalConfig",
+			"checked": "2026-12-19"
+		},
+		"Radix UI": {
+			"verdict": "present",
+			"evidence": "markup <button id=\"radix-_r_0_-trigger-radix-_r_1_\" data-state=\"closed\" aria-expanded=\"false\" class=\"group inline-flex h-7 w-max items-center justify-center rounded-md…",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"version": "4.3.3",
+			"evidence": "https://blog.cloudflare.com/: \"Arial\",sans-serif;} /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com\"",
+			"checked": "2026-12-19"
+		},
+		"Vite": {
+			"verdict": "present",
+			"evidence": "comes with Astro: https://blog.cloudflare.com/_astro/fonts/bf8887ab33ce7a1e.woff2: \"ps://blog.cloudflare.com/_astro/fonts/bf8887ab33ce7a1e.woff2\"",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://blog.cloudflare.com/: \"cf-ray: a6c586ff3b7eb165-ORD\"",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare Web Analytics": {
+			"verdict": "present",
+			"evidence": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092: \"https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d873\"",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare Zaraz": {
+			"verdict": "present",
+			"evidence": "global window.zarazData",
+			"checked": "2026-12-19"
+		},
+		"OneTrust": {
+			"verdict": "present",
+			"evidence": "https://ot.www.cloudflare.com/public/vendor/onetrust/scripttemplates/otSDKStub.js: \"netrust/scripttemplates/otSDKStub.js\"",
+			"checked": "2026-12-19"
+		},
+		"Linkedin Insight Tag": {
+			"verdict": "absent",
+			"evidence": "only a link, <a href=\"https://www.linkedin.com/company/cloudflare-inc-\" …>; no snap.licdn.com file",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://overreacted.io/": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "15.4.0-canary.23",
+			"evidence": "global window.next.version = \"15.4.0-canary.23\"",
+			"checked": "2026-12-19"
+		},
+		"Next.js App Router": {
+			"verdict": "present",
+			"evidence": "global window.__next_f",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://overreacted.io/_next/static/chunks/f5e865f6-35351beb05ed8edf.js: \"oString(36).slice(2),eH=\"__reactFiber$\"+eB,e$=\"__reactProps$\"+eB,eQ=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"version": "3.3.5",
+			"evidence": "https://overreacted.io/_next/static/css/32243486fa3c683e.css: \"/* ! tailwindcss v3.3.5 | MIT License | https://tailwindcss.com\"",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunk_N_E",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://overreacted.io/: \"cf-ray: a6c58739387e8b11-ORD\"",
+			"checked": "2026-12-19"
+		},
+		"Plausible": {
+			"verdict": "present",
+			"evidence": "https://plausible.io/js/script.js: \"https://plausible.io/js/script.js\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://www.smashingmagazine.com/": {
+		"React": {
+			"verdict": "present",
+			"evidence": "file https://www.smashingmagazine.com/js/vendors-node_modules_react-ladda_dist_index_js.a4ca27ad299e5563595e.js, a React component's bundle",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunk",
+			"checked": "2026-12-19"
+		},
+		"Netlify": {
+			"verdict": "present",
+			"evidence": "https://www.smashingmagazine.com/: \"x-nf-request-id: 01MA6VKQ88A7JNDZNG5BKPVR1J\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtag/js?id=G-CXX395KXNG: \"https://www.googletagmanager.com/gtag/js?id=G-CXX395KXNG\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "global window.google_tag_manager",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://lovable.dev/": {
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://lovable.dev/: \"cf-ray: a6c58792a96df849-ORD\"",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare Turnstile": {
+			"verdict": "present",
+			"evidence": "https://challenges.cloudflare.com/turnstile/v0/g/17ee31ac63b7/api.js?onload=_197e9638b9934ef2a31a5a8b&render=explicit: \"https://challenges.cloudflare.com/turnstile/v0/g/17ee31ac63b7/api.js?onload=_197e963\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://bolt.new/": {
+		"React Router": {
+			"verdict": "present",
+			"version": "7.18.7",
+			"evidence": "global window.__reactRouterContext",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://bolt.new/assets/react-vendor-BbPs3ANn.js: \"toString(36).slice(2),P=`__reactFiber$`+Oe,F=`__reactProps$`+Oe,ke=`__reactConta\"",
+			"checked": "2026-12-19"
+		},
+		"Motion": {
+			"verdict": "present",
+			"evidence": "global window.MotionIsMounted",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.32.2",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.32.2\"",
+			"checked": "2026-12-19"
+		},
+		"Zod": {
+			"verdict": "present",
+			"evidence": "global window.__zod_globalRegistry",
+			"checked": "2026-12-19"
+		},
+		"Base UI": {
+			"verdict": "present",
+			"evidence": "https://bolt.new/assets/src-6VWEc7he.js: \"createFormatErrorMessage(`https://base-ui.com/production-error`,`Base UI`),am=y.createContext(void 0);f\"",
+			"checked": "2026-12-19"
+		},
+		"Radix UI": {
+			"verdict": "present",
+			"evidence": "markup <button id=\"radix-_r_0_-trigger-solutions\" data-state=\"closed\" aria-expanded=\"false\" aria-controls=\"radix-_r_0_-content-solutions\" class=\"mkt-nav-link\" data-rad…",
+			"checked": "2026-12-19"
+		},
+		"UnoCSS": {
+			"verdict": "present",
+			"evidence": "https://bolt.new/assets/root-BAzmdMlj.css: \"nitial}*,:before,:after{--un-rotate:0;--un-rotate-x:0;--un-rotate-y:0;--un-r\"",
+			"checked": "2026-12-19"
+		},
+		"Goober": {
+			"verdict": "present",
+			"evidence": "markup <style id=\"_goober\"> .go2933276541{position:fixed;…",
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "present",
+			"evidence": "https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap: \"https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&displ\"",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunkDestination",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://bolt.new/: \"cf-ray: a6c58833d9012273-ORD\"",
+			"checked": "2026-12-19"
+		},
+		"Sign in with Google": {
+			"verdict": "present",
+			"evidence": "https://accounts.google.com/gsi/client: \"https://accounts.google.com/gsi/client\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtag/js?id=G-2BD72Z74YY&cx=c&_slc=1: \"https://www.googletagmanager.com/gtag/js?id=G-2BD72Z74YY&cx=c&_slc=1\"",
+			"checked": "2026-12-19"
+		},
+		"HubSpot Analytics": {
+			"verdict": "present",
+			"evidence": "global window._hsq",
+			"checked": "2026-12-19"
+		},
+		"Mixpanel": {
+			"verdict": "present",
+			"evidence": "global window.mixpanel.__loaded",
+			"checked": "2026-12-19"
+		},
+		"LaunchDarkly": {
+			"verdict": "present",
+			"evidence": "https://bolt.new/assets/client-BwETeZRe.js: \"tedResponseError`),Nt=e(`LaunchDarklyInvalidEnvironmentIdError`),Lt=e(`LaunchDarklyInvalidUserError`),R\"",
+			"checked": "2026-12-19"
+		},
+		"Sentry": {
+			"verdict": "present",
+			"evidence": "global window.__SENTRY__",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtm.js?id=GTM-58KJM59B: \"https://www.googletagmanager.com/gtm.js?id=GTM-58KJM59B\"",
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"version": "2.9.451",
+			"evidence": "global window.fbq.version = \"2.9.451\"",
+			"checked": "2026-12-19"
+		},
+		"TikTok Pixel": {
+			"verdict": "present",
+			"evidence": "global window.TiktokAnalyticsObject = \"ttq\"",
+			"checked": "2026-12-19"
+		},
+		"LinkedIn Insight Tag": {
+			"verdict": "present",
+			"evidence": "https://snap.licdn.com/li.lms-analytics/insight.min.js: \"https://snap.licdn.com/li.lms-analytics/insight.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Microsoft Advertising": {
+			"verdict": "present",
+			"evidence": "https://bat.bing.com/bat.js: \"https://bat.bing.com/bat.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/16735431429/?random=1797674114476&cv=11&fst=17976741144…: \"https://googleads.g.doubleclick.net/pagead/viewthroughconversion/16735431429/?random=1797674114476&cv=11&fst=17976741\"",
+			"checked": "2026-12-19"
+		},
+		"Reddit Pixel": {
+			"verdict": "present",
+			"evidence": "https://www.redditstatic.com/ads/pixel.js: \"https://www.redditstatic.com/ads/pixel.js\"",
+			"checked": "2026-12-19"
+		},
+		"X Pixel": {
+			"verdict": "present",
+			"evidence": "https://static.ads-twitter.com/uwt.js: \"https://static.ads-twitter.com/uwt.js\"",
+			"checked": "2026-12-19"
+		},
+		"HubSpot Cookie Banner": {
+			"verdict": "present",
+			"evidence": "https://js.hs-banner.com/v2/45403856/banner.js: \"https://js.hs-banner.com/v2/45403856/banner.js\"",
+			"checked": "2026-12-19"
+		},
+		"Campaign Manager 360": {
+			"verdict": "absent",
+			"evidence": "no ad.doubleclick.net or fls.doubleclick.net request and no DC- tag",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://v0.app/": {
+		"Next.js": {
+			"verdict": "present",
+			"version": "16.6.0-canary.24",
+			"evidence": "global window.next.version = \"16.6.0-canary.24\"",
+			"checked": "2026-12-19"
+		},
+		"Next.js App Router": {
+			"verdict": "present",
+			"evidence": "global window.__next_f",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://v0.app/chat-static/_next/static/immutable/chunks/0-9c_sxge02yr.js: \"oString(36).slice(2),a_=\"__reactFiber$\"+a$,a0=\"__reactProps$\"+a$,a1=\"__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Motion": {
+			"verdict": "present",
+			"evidence": "global window.MotionIsMounted",
+			"checked": "2026-12-19"
+		},
+		"KaTeX": {
+			"verdict": "present",
+			"evidence": "https://v0.app/chat-static/_next/static/immutable/chunks/187gv3ocbsla2.css: \"face{font-display:block;font-family:KaTeX_AMS;font-style:normal;font-weight:400;sr\"",
+			"checked": "2026-12-19"
+		},
+		"Zod": {
+			"verdict": "present",
+			"evidence": "global window.__zod_globalRegistry",
+			"checked": "2026-12-19"
+		},
+		"DOMPurify": {
+			"verdict": "present",
+			"version": "3.4.17",
+			"evidence": "global window.DOMPurify.removed",
+			"checked": "2026-12-19"
+		},
+		"cmdk": {
+			"verdict": "present",
+			"evidence": "https://v0.app/chat-static/_next/static/immutable/chunks/30xuy752pn3mk.js: \"ia-disabled=\"true\"])`,A=\"cmdk-item-select\",B=\"data-value\",C=(a,b,c)=>{var d;return\"",
+			"checked": "2026-12-19"
+		},
+		"Base UI": {
+			"verdict": "present",
+			"evidence": "https://v0.app/chat-static/_next/static/immutable/chunks/31u_abmws941p.js: \"}function q(a){return a.preventBaseUIHandler=()=>{a.baseUIHandlerPrevented=!0},a}func\"",
+			"checked": "2026-12-19"
+		},
+		"Radix UI": {
+			"verdict": "present",
+			"evidence": "markup <button id=\"radix-_R_5inpfiv5ubr5ivb9d39fivb_-trigger-radix-_R_1linpfiv5ubr5ivb9d39fivb_\" data-state=\"closed\" aria-expanded=\"false\" data-slot=\"navigation-menu-t…",
+			"checked": "2026-12-19"
+		},
+		"shadcn/ui": {
+			"verdict": "present",
+			"evidence": "https://v0.app/chat-static/_next/static/immutable/chunks/1ptoiw-y4e54v.css: \"over-foreground:hsl(var(--popover-foreground));--color-card:hsl(var(--card));--color-\"",
+			"checked": "2026-12-19"
+		},
+		"Tailwind": {
+			"verdict": "present",
+			"evidence": "https://v0.app/chat-static/_next/static/immutable/chunks/1ptoiw-y4e54v.css: \"-tw-font-weight:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw\"",
+			"checked": "2026-12-19"
+		},
+		"Turbopack": {
+			"verdict": "present",
+			"evidence": "global window.TURBOPACK",
+			"checked": "2026-12-19"
+		},
+		"Vercel": {
+			"verdict": "present",
+			"evidence": "https://v0.app/: \"x-vercel-id: cle1::cg642-1797674131821-d2b00a40d311\"",
+			"checked": "2026-12-19"
+		},
+		"Pusher": {
+			"verdict": "present",
+			"version": "7.0.3",
+			"evidence": "https://v0.app/chat-static/_next/static/immutable/chunks/1h2sai_e42y0s.js: \"new s(\"_pusher_script_\",\"Pusher.ScriptReceivers\"),u=\"7.0.3\",v=function(){function a(a){this.options\"",
+			"checked": "2026-12-19"
+		},
+		"Vercel Analytics": {
+			"verdict": "present",
+			"evidence": "https://v0.app/_vercel/insights/script.js: \"https://v0.app/_vercel/insights/script.js\"",
+			"checked": "2026-12-19"
+		},
+		"Vercel Speed Insights": {
+			"verdict": "present",
+			"evidence": "https://v0.app/_vercel/speed-insights/script.js: \"https://v0.app/_vercel/speed-insights/script.js\"",
+			"checked": "2026-12-19"
+		},
+		"Ahrefs Web Analytics": {
+			"verdict": "absent",
+			"evidence": "only <meta name=\"ahrefs-site-verification\">, which proves ownership to Ahrefs' SEO tools; no analytics.ahrefs.com script",
+			"checked": "2026-12-19"
+		},
+		"Amazon S3": {
+			"verdict": "absent",
+			"evidence": "only vercel.fides-cdn.ethyca.com, Ethyca's consent host, answers from CloudFront; v0.app answers from Vercel",
+			"checked": "2026-12-19"
+		},
+		"Amazon Web Services": {
+			"verdict": "absent",
+			"evidence": "only vercel.fides-cdn.ethyca.com, Ethyca's consent host, answers from CloudFront; v0.app answers from Vercel",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://www.framer.com/": {
+		"Framer": {
+			"verdict": "present",
+			"evidence": "https://www.framer.com/: \"generator: Framer 155f824\"",
+			"checked": "2026-12-19"
+		},
+		"Shopify": {
+			"verdict": "present",
+			"evidence": "https://frmrspply.myshopify.com/api/2026-10/graphql.json: \"https://frmrspply.myshopify.com/api/2026-10/graphql.json\"",
+			"checked": "2026-12-19"
+		},
+		"React": {
+			"verdict": "present",
+			"evidence": "https://framerusercontent.com/sites/3BJ9zINIeWtEEVRMAcoTL8/react.DGR1Wp1I.mjs: \"oString(36).slice(2),Ad=`__reactFiber$`+kd,jd=`__reactProps$`+kd,Md=`__reactCont\"",
+			"checked": "2026-12-19"
+		},
+		"Motion": {
+			"verdict": "present",
+			"evidence": "global window.MotionIsMounted",
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "present",
+			"evidence": "https://www.framer.com/: \"t-display: swap; src: url(https://fonts.gstatic.com/s/ebgaramond/v33/SlGDmQSNjdsmc35JDF1K5E55Y\"",
+			"checked": "2026-12-19"
+		},
+		"Sign in with Google": {
+			"verdict": "present",
+			"evidence": "https://accounts.google.com/gsi/client: \"https://accounts.google.com/gsi/client\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtag/js?id=G-QZ2MPXED80&cx=c&gtm=4e6cg1h1: \"https://www.googletagmanager.com/gtag/js?id=G-QZ2MPXED80&cx=c&gtm=4e6cg1h1\"",
+			"checked": "2026-12-19"
+		},
+		"HubSpot Analytics": {
+			"verdict": "present",
+			"evidence": "global window._hsq",
+			"checked": "2026-12-19"
+		},
+		"Dub": {
+			"verdict": "present",
+			"evidence": "https://www.dubcdn.com/analytics/script.js: \"https://www.dubcdn.com/analytics/script.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtm.js?id=GTM-KQFN6BX: \"https://www.googletagmanager.com/gtm.js?id=GTM-KQFN6BX\"",
+			"checked": "2026-12-19"
+		},
+		"LinkedIn Insight Tag": {
+			"verdict": "present",
+			"evidence": "global window._linkedin_data_partner_ids = \"399826\"",
+			"checked": "2026-12-19"
+		},
+		"OpenAI Ads": {
+			"verdict": "present",
+			"evidence": "https://bzrcdn.openai.com/sdk/oaiq.min.js: \"https://bzrcdn.openai.com/sdk/oaiq.min.js\"",
+			"checked": "2026-12-19"
+		}
+	},
+	"https://webflow.com/": {
+		"Webflow": {
+			"verdict": "present",
+			"evidence": "markup <html data-wf-domain=\"webflowmarketingmain.com\" data-wf-page=\"686294e363eb7e215bd2334b\" data-wf-site=\"686294e263eb7e215bd232f7\" data-wf-intellimize-customer-id=…",
+			"checked": "2026-12-19"
+		},
+		"jQuery": {
+			"verdict": "present",
+			"version": "3.5.1",
+			"evidence": "global window.jQuery.fn.jquery = \"3.5.1\"",
+			"checked": "2026-12-19"
+		},
+		"Three.js": {
+			"verdict": "present",
+			"version": "128",
+			"evidence": "global window.__THREE__ = \"128\"",
+			"checked": "2026-12-19"
+		},
+		"GSAP": {
+			"verdict": "present",
+			"version": "3.15.0",
+			"evidence": "global window.gsap.version = \"3.15.0\"",
+			"checked": "2026-12-19"
+		},
+		"core-js": {
+			"verdict": "present",
+			"version": "3.32.2",
+			"evidence": "global window.__core-js_shared__.versions.0.version = \"3.32.2\"",
+			"checked": "2026-12-19"
+		},
+		"Swiper": {
+			"verdict": "present",
+			"version": "11.2.10",
+			"evidence": "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js: \"/** * Swiper 11.2.10 * Most modern mobile touch slider and framework with hardware accelerated\"",
+			"checked": "2026-12-19"
+		},
+		"Jetboost": {
+			"verdict": "present",
+			"evidence": "https://cdn.jetboost.io/jetboost.js: \"https://cdn.jetboost.io/jetboost.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Fonts": {
+			"verdict": "present",
+			"evidence": "https://fonts.googleapis.com/css?family=Inconsolata:400,700: \"https://fonts.googleapis.com/css?family=Inconsolata:400,700\"",
+			"checked": "2026-12-19"
+		},
+		"Webpack": {
+			"verdict": "present",
+			"evidence": "global window.webpackChunk",
+			"checked": "2026-12-19"
+		},
+		"Cloudflare": {
+			"verdict": "present",
+			"evidence": "https://webflow.com/: \"cf-ray: a6c588f41fbc3529-IAD\"",
+			"checked": "2026-12-19"
+		},
+		"cdnjs": {
+			"verdict": "present",
+			"evidence": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js: \"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"jsDelivr": {
+			"verdict": "present",
+			"evidence": "https://cdn.jsdelivr.net/gh/webflow/brand_studio@00f6b61/global-brand-code/brand-color-modes.min.js: \"https://cdn.jsdelivr.net/gh/webflow/brand_studio@00f6b61/global-b\"",
+			"checked": "2026-12-19"
+		},
+		"Google Hosted Libraries": {
+			"verdict": "present",
+			"evidence": "https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js: \"https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js\"",
+			"checked": "2026-12-19"
+		},
+		"Sign in with Google": {
+			"verdict": "present",
+			"evidence": "https://accounts.google.com/gsi/client: \"https://accounts.google.com/gsi/client\"",
+			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtag/js?id=G-ZVKWSS7ZRF&cx=c&gtm=4e6cg1: \"https://www.googletagmanager.com/gtag/js?id=G-ZVKWSS7ZRF&cx=c&gtm=4e6cg1\"",
+			"checked": "2026-12-19"
+		},
+		"Marketo": {
+			"verdict": "present",
+			"version": "165",
+			"evidence": "https://munchkin.marketo.net/165/munchkin.js: \"https://munchkin.marketo.net/165/munchkin.js\"",
+			"checked": "2026-12-19"
+		},
+		"Clearbit": {
+			"verdict": "present",
+			"evidence": "https://tag.clearbitscripts.com/v1/pk_20eeae0e76798e8f9f12a8dbfcfe1a72/tags.js: \"https://tag.clearbitscripts.com/v1/pk_20eeae0e76798e8f9f12a8dbfcfe1a72/tags\"",
+			"checked": "2026-12-19"
+		},
+		"Clay": {
+			"verdict": "present",
+			"evidence": "https://cdn.claydar.com/releases/latest/radar.min.js: \"https://cdn.claydar.com/releases/latest/radar.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"Common Room": {
+			"verdict": "present",
+			"evidence": "https://cdn.cr-relay.com/v1/site/0dd640af-a3a0-4b0e-9c9d-5321d5c2a2a7/signals.js: \"https://cdn.cr-relay.com/v1/site/0dd640af-a3a0-4b0e-9c9d-5321d5c2a2a7/signals.js\"",
+			"checked": "2026-12-19"
+		},
+		"Intellimize": {
+			"verdict": "present",
+			"evidence": "https://cdn.intellimize.co/snippet/117761985.js: \"https://cdn.intellimize.co/snippet/117761985.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Tag Manager": {
+			"verdict": "present",
+			"evidence": "https://www.googletagmanager.com/gtm.js?id=GTM-55XXQM3F: \"https://www.googletagmanager.com/gtm.js?id=GTM-55XXQM3F\"",
+			"checked": "2026-12-19"
+		},
+		"Facebook Pixel": {
+			"verdict": "present",
+			"version": "2.9.451",
+			"evidence": "global window.fbq.version = \"2.9.451\"",
+			"checked": "2026-12-19"
+		},
+		"LinkedIn Insight Tag": {
+			"verdict": "present",
+			"evidence": "global window._linkedin_data_partner_ids = \"2435004\"",
+			"checked": "2026-12-19"
+		},
+		"Microsoft Advertising": {
+			"verdict": "present",
+			"evidence": "https://bat.bing.com/bat.js: \"https://bat.bing.com/bat.js\"",
+			"checked": "2026-12-19"
+		},
+		"Google Ads": {
+			"verdict": "present",
+			"evidence": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/990123219/?random=1797674164592&cv=11&fst=1797674164592…: \"https://googleads.g.doubleclick.net/pagead/viewthroughconversion/990123219/?random=1797674164592&cv=11&fst=17976741\"",
+			"checked": "2026-12-19"
+		},
+		"Reddit Pixel": {
+			"verdict": "present",
+			"evidence": "https://www.redditstatic.com/ads/pixel.js?pixel_id=a2_eogag02okcx5: \"https://www.redditstatic.com/ads/pixel.js?pixel_id=a2_eogag02okcx5\"",
+			"checked": "2026-12-19"
+		},
+		"PartnerStack": {
+			"verdict": "present",
+			"evidence": "https://snippet.growsumo.com/growsumo.min.js: \"https://snippet.growsumo.com/growsumo.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"StackAdapt": {
+			"verdict": "present",
+			"evidence": "https://tags.srv.stackadapt.com/events.js: \"https://tags.srv.stackadapt.com/events.js\"",
+			"checked": "2026-12-19"
+		},
+		"reCAPTCHA": {
+			"verdict": "present",
+			"evidence": "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js: \"https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recapt\"",
+			"checked": "2026-12-19"
+		},
+		"Transcend": {
+			"verdict": "present",
+			"evidence": "https://transcend-cdn.com/cm/8088b5a5-758a-405d-b0f7-015c7b573b7f/airgap.js: \"https://transcend-cdn.com/cm/8088b5a5-758a-405d-b0f7-015c7b573b7f/airgap.js\"",
+			"checked": "2026-12-19"
+		},
+		"Qualified": {
+			"verdict": "present",
+			"evidence": "https://js.qualified.com/qualified.js?token=ZQCVn5UgeVpBmW9s: \"https://js.qualified.com/qualified.js?token=ZQCVn5UgeVpBmW9s\"",
+			"checked": "2026-12-19"
+		},
+		"Marketo Forms": {
+			"verdict": "present",
+			"evidence": "global window.MktoForms2.loadForm",
+			"checked": "2026-12-19"
+		},
+		"Amazon S3": {
+			"verdict": "present",
+			"evidence": "header server: AmazonS3, from dhygzobemt712.cloudfront.net, which serves Webflow's own logo files (/Web/logos/light/…)",
+			"checked": "2026-12-19"
+		},
+		"Amazon Web Services": {
+			"verdict": "present",
+			"evidence": "header via: 1.1 8f90e8840cc7cce861ac12fced383300.cloudfront.net (CloudFront), from d3e54v103j8qbb.cloudfront.net, Webflow's own copy of jQuery",
+			"checked": "2026-12-19"
+		},
+		"Campaign Manager 360": {
+			"verdict": "absent",
+			"evidence": "only ad.doubleclick.net/ccm/s/collect, the conversion ping the Google tag sends for Google Ads; no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net)",
+			"checked": "2026-12-19"
+		},
+		"PyScript": {
+			"verdict": "absent",
+			"evidence": "no pyscript file, global or <py-script> markup",
+			"checked": "2026-12-19"
+		}
 	}
 }
