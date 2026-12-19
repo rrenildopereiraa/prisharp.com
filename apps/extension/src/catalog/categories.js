@@ -19,6 +19,8 @@
 //   css       the page's stylesheets match
 //   meta      [name, regex] against a <meta name> or <meta property>
 //   header    [name, regex] against a response header of the page
+//   cookie    the name of a cookie the page can read; its value never
+//             leaves the page:          { cookie: /^_abck$/ }
 //   classes   at least `min` of these class names are in the DOM
 //   url       the page URL matches
 //   file      on a dev server, a file at the root whose content matches:

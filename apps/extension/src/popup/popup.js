@@ -1,6 +1,7 @@
 import { blocked, idle, show as badge } from "../background/badge.js";
 import { collect, offers } from "../page/collect.js";
-import { detect, probes } from "../engine/detect.js";
+import { detect, merge, probes } from "../engine/detect.js";
+import { recall, remember } from "../background/looks.js";
 import { icons } from "../catalog/icons.js";
 import { markdown } from "./markdown.js";
 import { offered } from "../engine/offers.js";
@@ -707,7 +708,13 @@ async function run() {
 	offerTab = tab;
 	if (setting("showOffers")) void readOffers();
 
-	const all = detect(page, technologies, categories);
+	// with what the background found on this page since it loaded
+	const all = merge(
+		[await recall(tab.id, tab.url), detect(page, technologies, categories)],
+		technologies,
+		categories,
+	);
+	void remember(tab.id, tab.url, all);
 	// keep the icon's count in step with the list
 	void badge(tab.id, all.length).catch(() => {});
 	if (all.length === 0) {

@@ -20,6 +20,7 @@ export const page = (overrides = {}) => ({
 	css: "",
 	script: {},
 	file: [],
+	cookies: [],
 	...overrides,
 });
 

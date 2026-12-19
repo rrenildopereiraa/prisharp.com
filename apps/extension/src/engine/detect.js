@@ -171,6 +171,9 @@ function locate(signal, hit, page) {
 			...around(hit.input, hit.index, hit.text.length),
 		};
 	}
+	if (signal.cookie) {
+		return { from: page.url, before: "cookie ", match: hit.input, after: "" };
+	}
 	if (signal.html || signal.url) {
 		return {
 			from: page.url,
@@ -226,6 +229,7 @@ function summary(signal, hit, page, byId) {
 			text: signal.header[0],
 			value: clip(page.headers[signal.header[0]]),
 		};
+	if (signal.cookie) return { kind: "Cookie", text: hit.input };
 	const kinds = {
 		resource: "Resource",
 		html: "HTML",
@@ -286,6 +290,13 @@ function match(signal, page) {
 	}
 	if (signal.header)
 		return test(signal.header[1], page.headers[signal.header[0]]) || false;
+	if (signal.cookie) {
+		for (const name of page.cookies ?? []) {
+			const hit = test(signal.cookie, name);
+			if (hit) return hit;
+		}
+		return false;
+	}
 	for (const kind of ["html", "css", "url"]) {
 		if (signal[kind]) return test(signal[kind], page[kind]) || false;
 	}
@@ -360,4 +371,39 @@ export function detect(page, technologies, categories = []) {
 		.sort(
 			(a, b) => order(a) - order(b) || position.get(a.id) - position.get(b.id),
 		);
+}
+
+// One list from several looks at the same page, such as one at load and one
+// a few seconds later: each technology once, with the evidence of every
+// look and the first version any of them read. Each look is scored on its
+// own first, so one look's `unless` can't act on another's signals.
+export function merge(looks, technologies, categories = []) {
+	const byId = new Map(technologies.map((tech) => [tech.id, tech]));
+	const position = new Map(technologies.map((tech, index) => [tech.id, index]));
+	const found = new Map();
+	for (const look of looks) {
+		for (const { id, version, evidence = [] } of look) {
+			const tech = byId.get(id);
+			if (!tech) continue;
+			const known = found.get(id);
+			if (!known) {
+				found.set(id, { ...tech, version, evidence: [...evidence] });
+				continue;
+			}
+			known.version ??= version;
+			for (const item of evidence) {
+				const same = known.evidence.some(
+					(one) => one.kind === item.kind && one.text === item.text,
+				);
+				if (!same) known.evidence.push(item);
+			}
+		}
+	}
+	const order = (tech) => {
+		const index = categories.indexOf(tech.category);
+		return index === -1 ? categories.length : index;
+	};
+	return [...found.values()].sort(
+		(a, b) => order(a) - order(b) || position.get(a.id) - position.get(b.id),
+	);
 }
