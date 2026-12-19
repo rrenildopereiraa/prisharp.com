@@ -4,6 +4,7 @@
 - Name a branch for what it holds, as `type/what-it-does`: `feat/` for something new, `fix/` for a bug, `ui/` for how something looks, `docs/` for writing, `chore/` for versions, tooling and upkeep. For example `feat/detect-umami` or `fix/stale-zip-cache`.
 - A PR that settles an issue says so in its body (`Closes #53`), so the issue closes on merge.
 - After opening a PR, watch it until it's merged or closed: answer review comments and fix failed checks without waiting to be asked. Sessions are cleared after each PR, so nothing can be left for later.
+- When a PR is merged or closed, or a task ends with no PR, end with one line: "Safe to clear" when everything is pushed, merged or written in an issue, or else what would be lost and how to keep it.
 - One issue at a time. Work only on the issue the owner agreed to, and leave alone any PR this session didn't open.
 - Open issues are titled in the order to do them: `Phase 1: …`, `Phase 2: …`. When the PR is merged, or when asked what's next, suggest the lowest phase still open, then wait for a yes before starting.
   - Skip a phase only the owner can do, such as billing or a store upload, or one that needs access this session lacks, such as a blocked host. Say so in a line, and take the next.
