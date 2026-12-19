@@ -120,11 +120,6 @@
 		}
 	},
 	"https://stripe.com/": {
-		"TanStack Start": {
-			"verdict": "present",
-			"evidence": "global window.__TSR_ROUTER__",
-			"checked": "2026-12-19"
-		},
 		"React": {
 			"verdict": "present",
 			"evidence": "https://b.stripecdn.com/mkt-ssr-statics/assets/entry.client-oldjumxz.js: \"oString(36).slice(2),Dn=\"__reactFiber$\"+Fo,Ts=\"__reactProps$\"+Fo,tr=\"__reactCont\"",
@@ -1106,7 +1101,7 @@
 		},
 		"Headless UI": {
 			"verdict": "present",
-			"evidence": "markup <button class=\"flex items-center gap-0.5 rounded-2xl bg-gray-950/5 py-0.5 pr-1.5 pl-2.5 text-xs/5 font-medium text-gray-950 tabular-nums hover:bg-gray-950/7.5 d…",
+			"evidence": "markup <button … aria-label=\"Select version of library\" id=\"headlessui-menu-button-_R_ualudb_\" type=\"button\" aria-haspopup=\"menu\" …>",
 			"checked": "2026-12-19"
 		},
 		"Tailwind": {
@@ -2046,7 +2041,7 @@
 		},
 		"PhotoSwipe": {
 			"verdict": "present",
-			"evidence": "markup <a class=\"_1pegheu1\" href=\"https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/even.jpg?quality=90&amp;strip=all&amp;crop=0,0,100,100\" data-pswp-he…",
+			"evidence": "markup <a … href=\"https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/even.jpg?…\" data-pswp-height=\"600\" data-pswp-width=\"900\" …>",
 			"checked": "2026-12-19"
 		},
 		"X for Websites": {

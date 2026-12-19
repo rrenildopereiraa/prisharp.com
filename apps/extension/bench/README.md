@@ -6,8 +6,8 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12, on 40 of 40 sites.
 
 | Tool       | Precision | Recall | Right | Wrong | Missed | Versions right    | Versions unchecked | Unverified |
 | ---------- | --------- | ------ | ----- | ----- | ------ | ----------------- | ------------------ | ---------- |
-| Prisharp   | 99.4%     | 99.4%  | 617   | 4     | 4      | 94.1% (95 of 101) | 0                  | 8          |
-| Wappalyzer | 90.2%     | 75.2%  | 467   | 51    | 154    | 98.5% (67 of 68)  | 11                 | 14         |
+| Prisharp   | 99.4%     | 99.4%  | 616   | 4     | 4      | 94.1% (95 of 101) | 0                  | 9          |
+| Wappalyzer | 90.2%     | 75.3%  | 467   | 51    | 153    | 98.5% (67 of 68)  | 11                 | 14         |
 
 - **Precision:** right ÷ (right + wrong).
 - **Recall:** right ÷ everything confirmed present, which holds only what at least one tool found.
@@ -24,7 +24,7 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12, on 40 of 40 sites.
 | A/B testing        | 100.0%             | 100.0%          | 100.0%               | 100.0%            |
 | Ads & tags         | 100.0%             | 100.0%          | 88.5%                | 75.4%             |
 | Analytics          | 95.4%              | 100.0%          | 89.3%                | 80.6%             |
-| App framework      | 100.0%             | 100.0%          | 100.0%               | 69.7%             |
+| App framework      | 100.0%             | 100.0%          | 100.0%               | 71.9%             |
 | Authentication     | 100.0%             | 100.0%          | 83.3%                | 100.0%            |
 | Backend            | 100.0%             | 100.0%          | 100.0%               | 100.0%            |
 | Bot protection     | 100.0%             | 100.0%          | 90.9%                | 90.9%             |
@@ -169,7 +169,6 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12, on 40 of 40 sites.
 - Sophi (wired.com)
 - Sourcepoint (bbc.com, theguardian.com)
 - Tailwind (vercel.com)
-- TanStack Start (stripe.com)
 - Trackonomics (wired.com)
 - Usercentrics (supabase.com)
 - Vercel (notion.com, supabase.com, clerk.com, resend.com)
@@ -194,6 +193,7 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12, on 40 of 40 sites.
 - reCAPTCHA (bbc.com)
 - Segment (bolt.new)
 - Supabase (supabase.com, bolt.new)
+- TanStack Start (stripe.com)
 
 ## By site
 
@@ -218,7 +218,7 @@ Run on 2026-12-19, Prisharp 1.5.0 against Wappalyzer 6.12.12, on 40 of 40 sites.
 
 | Technology          | Prisharp | Wappalyzer | Verdict      |
 | ------------------- | -------- | ---------- | ------------ |
-| TanStack Start      | ✓        |            | present      |
+| TanStack Start      | ✓        |            | unverified   |
 | React               | ✓        | ✓          | present      |
 | TanStack Router     | ✓        | ✓          | present      |
 | Three.js            | 178      | 178        | present      |

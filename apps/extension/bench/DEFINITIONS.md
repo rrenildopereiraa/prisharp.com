@@ -61,7 +61,7 @@ The category is the one Prisharp's catalog gives the technology. A name outside 
 
 ## How verdicts were checked
 
-- A finding Prisharp made was checked against the file, header or global Prisharp quoted, read again in the saved page: that it is there, and that it belongs to that technology rather than to something with a similar name, such as an `AW-` Google Ads tag taken for Google Analytics.
+- A finding Prisharp made was checked against the file, header, global or markup Prisharp quoted, looked up again in the saved page: the file among the page's requests, the header among its responses, the global on `window`, the markup in its HTML. The contents of script and style files are not saved, so a quote from inside one rests on the file being requested. Each was then read to make sure it belongs to that technology rather than to something with a similar name, such as an `AW-` Google Ads tag taken for Google Analytics.
 - A finding only Wappalyzer made was looked for in the saved page by the technology's own hosts, file names, globals and headers, since Wappalyzer's own evidence is not read.
 - A finding neither search settles, such as one that rests on a cookie the run doesn't save, stays unverified.
 
