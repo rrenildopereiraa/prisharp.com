@@ -89,7 +89,20 @@ const LABELS = {
  * Looks for a cookie banner and clicks the button that refuses or accepts.
  * Returns whether a banner's button was seen, and the label clicked.
  */
-export async function consent(page, mode) {
+export function consent(page, mode) {
+	// a page that keeps its banner busy is given up on after 15 seconds
+	return Promise.race([
+		look(page, mode),
+		new Promise((resolve) =>
+			setTimeout(
+				() => resolve({ banner: false, clicked: null, gaveUp: true }),
+				15_000,
+			),
+		),
+	]);
+}
+
+async function look(page, mode) {
 	const other = mode === "accepted" ? "refused" : "accepted";
 	let seen = false;
 	for (const frame of page.frames()) {
@@ -99,10 +112,13 @@ export async function consent(page, mode) {
 		];
 		for (const { mine, selector } of candidates) {
 			const button = frame.locator(selector).first();
-			if (!(await button.isVisible().catch(() => false))) continue;
+			if (!(await button.isVisible({ timeout: 2000 }).catch(() => false)))
+				continue;
 			seen = true;
 			if (!mine) continue;
-			const label = (await button.innerText().catch(() => "")).trim();
+			const label = (
+				await button.innerText({ timeout: 2000 }).catch(() => "")
+			).trim();
 			if (
 				await button.click({ timeout: 3000 }).then(
 					() => true,
@@ -119,10 +135,13 @@ export async function consent(page, mode) {
 			[other, LABELS[other]],
 		]) {
 			const button = buttons.filter({ hasText: regex }).first();
-			if (!(await button.isVisible().catch(() => false))) continue;
+			if (!(await button.isVisible({ timeout: 2000 }).catch(() => false)))
+				continue;
 			seen = true;
 			if (want !== mode) continue;
-			const label = (await button.innerText().catch(() => "")).trim();
+			const label = (
+				await button.innerText({ timeout: 2000 }).catch(() => "")
+			).trim();
 			if (
 				await button.click({ timeout: 3000 }).then(
 					() => true,
@@ -316,7 +335,10 @@ async function run(mode, resume) {
 			results.sites[url] = { error: String(error.message).split("\n")[0] };
 			console.log(`${url}: ${results.sites[url].error}`);
 		}
-		await page.close().catch(() => {});
+		await Promise.race([
+			page.close().catch(() => {}),
+			new Promise((resolve) => setTimeout(resolve, 10_000)),
+		]);
 		// saved after each site, so a stopped run can resume
 		writeFileSync(
 			at(RESULTS(mode)),
@@ -535,8 +557,9 @@ function report(runs, verdicts, aliases) {
 		const opened = all.filter((site) => !site.error);
 		const banners = opened.filter((site) => site.consent?.banner).length;
 		const clicked = opened.filter((site) => site.consent?.clicked).length;
+		const gaveUp = opened.filter((site) => site.consent?.gaveUp).length;
 		lines.push(
-			`- **Cookies ${results.mode}:** ${opened.length} of ${all.length} sites opened. A banner's button was seen on ${banners} of them, and the "${results.mode === "accepted" ? "accept" : "refuse"}" button clicked on ${clicked}.`,
+			`- **Cookies ${results.mode}:** ${opened.length} of ${all.length} sites opened. A banner's button was seen on ${banners} of them, and the "${results.mode === "accepted" ? "accept" : "refuse"}" button clicked on ${clicked}. The search for a banner was given up on after 15 seconds on ${gaveUp}.`,
 		);
 	}
 	lines.push("", "## Test set and holdout", "");
