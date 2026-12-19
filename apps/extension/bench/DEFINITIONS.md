@@ -15,6 +15,10 @@ A service of a larger platform makes the platform present too: a CloudFront head
 
 A host, CDN or web server counts for a site only when it serves the site's own page or files, on the site's domain or an asset domain it runs, such as `b.stripecdn.com` for Stripe. Firework's script coming from CloudFront does not make the site that loads it an AWS site.
 
+A library that runs inside another company's script, such as RxJS inside Amplitude's, is present on the page that loads that script. Hosts, CDNs and servers follow the rule above instead.
+
+A tag's queue alone, such as `window.uetq` or `window._taboola` set up by the site's own code while the tag's file never loads, is not the tag.
+
 A technology that another one cannot run without is present when that one is: React with Next.js, Vite with Astro or VitePress, Algolia with Algolia DocSearch.
 
 A technology is **absent** when it was looked for in the saved page and nothing above was found, or when what a tool matched belongs to something else. An absent verdict says what was searched, or what misled the tool.
@@ -64,7 +68,9 @@ The category is the one Prisharp's catalog gives the technology. A name outside 
 ## How verdicts were checked
 
 - A finding Prisharp made was checked against the file, header, global or markup Prisharp quoted, looked up again in the saved page: the file among the page's requests, the header among its responses, the global on `window`, the markup in its HTML. The contents of script and style files are not saved, so a quote from inside one rests on the file being requested. Each was then read to make sure it belongs to that technology rather than to something with a similar name, such as an `AW-` Google Ads tag taken for Google Analytics.
-- A finding only Wappalyzer made was looked for in the saved page by the technology's own hosts, file names, globals and headers, since Wappalyzer's own evidence is not read.
+- A finding only Wappalyzer made was looked for in the saved page by the technology's own hosts, file names, globals and headers, since Wappalyzer's own evidence is not read. Where no such search was written for a technology, Wappalyzer's own patterns for it were searched instead: a script, request, header or meta tag one of them names makes it present, and no match leaves it unverified, since its other patterns (cookies, the live page) can't be read from the saved file.
+- Both tools' findings are held to the same test: reCAPTCHA needs its `api.js` or `enterprise.js`, or the `grecaptcha` global, not the frame Google's ad scripts load; Google Tag Manager needs a `gtm.js` container, not only the `google_tag_manager` global the Google tag also sets.
+- A version is recorded only when the quoted evidence shows it.
 - A finding neither search settles, such as one that rests on a cookie the run doesn't save, stays unverified.
 
 ## A verdict

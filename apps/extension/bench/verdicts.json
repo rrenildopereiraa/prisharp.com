@@ -231,19 +231,9 @@
 			"evidence": "global window.__SENTRY__",
 			"checked": "2026-12-19"
 		},
-		"Algolia": {
-			"verdict": "absent",
-			"evidence": "no Algolia file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"Linkedin Insight Tag": {
 			"verdict": "absent",
 			"evidence": "no snap.licdn.com or px.ads.linkedin.com request",
-			"checked": "2026-12-19"
-		},
-		"Sanity": {
-			"verdict": "absent",
-			"evidence": "no Sanity file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -452,16 +442,6 @@
 			"verdict": "absent",
 			"evidence": "only ad.doubleclick.net/ccm/s/collect, the conversion ping the Google tag sends for Google Ads; no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net)",
 			"checked": "2026-12-19"
-		},
-		"Algolia": {
-			"verdict": "absent",
-			"evidence": "no Algolia file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"hCaptcha": {
-			"verdict": "absent",
-			"evidence": "no hCaptcha file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://www.figma.com/": {
@@ -658,16 +638,6 @@
 		"Google Analytics": {
 			"verdict": "present",
 			"evidence": "https://analytics.google.com/g/collect?a=adblocker_check: \"https://analytics.google.com/g/collect?a=adblocker_check\"",
-			"checked": "2026-12-19"
-		},
-		"hCaptcha": {
-			"verdict": "absent",
-			"evidence": "no hCaptcha file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Supabase": {
-			"verdict": "absent",
-			"evidence": "no Supabase file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -1914,11 +1884,6 @@
 			"verdict": "absent",
 			"evidence": "only window.lazySizesConfig and an inline \"Shim for lazysizes' lazyload function\"; no lazysizes file",
 			"checked": "2026-12-19"
-		},
-		"Afterpay": {
-			"verdict": "absent",
-			"evidence": "no Afterpay file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://www.nike.com/": {
@@ -2087,11 +2052,6 @@
 		"Cloudflare": {
 			"verdict": "absent",
 			"evidence": "only other companies' hosts answer from Cloudflare, such as nikeconsumerservices.my.site.com; www.nike.com answers from Akamai (x-akamai-transformed)",
-			"checked": "2026-12-19"
-		},
-		"Akamai Bot Manager": {
-			"verdict": "present",
-			"evidence": "https://www.nike.com/: \"akamai-grn: 0.9751c317.1797705269.242fa0b6\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -2626,11 +2586,6 @@
 			"evidence": "Out of scope: Fastly's headers are on the response (x-served-by: cache-…), so the product is Fastly (DEFINITIONS.md, One name for products that overlap)",
 			"checked": "2026-12-19"
 		},
-		"AdRoll": {
-			"verdict": "absent",
-			"evidence": "no AdRoll file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"Amazon Web Services": {
 			"verdict": "present",
 			"evidence": "https://gn-web-assets.api.bbc.com/: \"x-amz-cf-id: Csox2RO2RIPzyxukYhFcJiSxv6iO524gE3EfcptasrF8pNq80tOhyg==\"",
@@ -2639,11 +2594,6 @@
 		"reCAPTCHA": {
 			"verdict": "absent",
 			"evidence": "no recaptcha/api.js or enterprise.js and no grecaptcha global; at most www.google.com/recaptcha/api2/aframe, a frame Google's ad scripts load",
-			"checked": "2026-12-19"
-		},
-		"Shopify": {
-			"verdict": "absent",
-			"evidence": "no Shopify file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -3369,11 +3319,6 @@
 			"verdict": "present",
 			"evidence": "global window.google_tag_manager",
 			"checked": "2026-12-19"
-		},
-		"Swell": {
-			"verdict": "present",
-			"evidence": "https://smashing-magazine.swell.store/api/cart: \"swell\"",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://lovable.dev/": {
@@ -3535,16 +3480,6 @@
 		"Campaign Manager 360": {
 			"verdict": "absent",
 			"evidence": "no ad.doubleclick.net or fls.doubleclick.net request and no DC- tag",
-			"checked": "2026-12-19"
-		},
-		"Segment": {
-			"verdict": "absent",
-			"evidence": "no Segment file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Supabase": {
-			"verdict": "absent",
-			"evidence": "no Supabase file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -4379,16 +4314,6 @@
 			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
 			"checked": "2026-12-19"
 		},
-		"Apple Pay": {
-			"verdict": "absent",
-			"evidence": "no Apple Pay file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Google Pay": {
-			"verdict": "absent",
-			"evidence": "no Google Pay file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"Mastercard": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
@@ -4715,11 +4640,6 @@
 		"Akamai Connected Cloud": {
 			"verdict": "absent",
 			"evidence": "no Linode header on the site's page or files",
-			"checked": "2026-12-19"
-		},
-		"PyScript": {
-			"verdict": "absent",
-			"evidence": "no PyScript file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -5173,11 +5093,6 @@
 			"evidence": "only other companies' hosts show x-amz-cf-id, x-amz-request-id or server: AmazonS3/awselb, such as d3o95m4hf22wfr.cloudfront.net, d1vg5xiq7qffdj.cloudfront.net; the site's own hosts do not",
 			"checked": "2026-12-19"
 		},
-		"Formidable Form": {
-			"verdict": "present",
-			"evidence": "https://inmaricopa.com/wp-content/plugins/formidable/css/formidableforms.css?ver=20261212083202: \"formidableform\"",
-			"checked": "2026-12-19"
-		},
 		"Hello Elementor": {
 			"verdict": "present",
 			"evidence": "https://inmaricopa.com/wp-content/themes/hello-elementor/assets/css/reset.css?ver=3.5.2: \"themes/hello-elementor\"",
@@ -5489,6 +5404,11 @@
 			"verdict": "present",
 			"evidence": "https://assets.squarespace.com/universal/scripts-compressed/common-466e5ee26d658f10-min.en-US.js: \"oString(36).slice(2),Cr=\"__reactFiber$\"+Oa,yi=\"__reactProps$\"+Oa,Si=\"__reactCont\"",
 			"checked": "2026-12-19"
+		},
+		"Squarespace Commerce": {
+			"verdict": "present",
+			"evidence": "https://digimedia.com/: \"server: Squarespace\"",
+			"checked": "2026-12-19"
 		}
 	},
 	"https://snapkit.com/": {
@@ -5696,16 +5616,6 @@
 			"verdict": "absent",
 			"evidence": "no cnnx.link request",
 			"checked": "2026-12-19"
-		},
-		"Kochava": {
-			"verdict": "absent",
-			"evidence": "no Kochava file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"WP-PageNavi": {
-			"verdict": "absent",
-			"evidence": "no WP-PageNavi file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://ucu.ac.ug/": {
@@ -5826,12 +5736,12 @@
 		},
 		"MonsterInsights": {
 			"verdict": "present",
-			"evidence": "global window.MonsterInsightsDefaultLocations",
+			"evidence": "https://ucu.ac.ug/wp-content/plugins/google-analytics-for-wordpress/assets/js/frontend-gtag.min.js?ver=11.3.1: \"/wp-content/plugins/google-analytics-for-wordpress/assets/js…\"",
 			"checked": "2026-12-19"
 		},
-		"Webpushr": {
+		"Translate WordPress": {
 			"verdict": "present",
-			"evidence": "https://cdn.webpushr.com/app.min.js: \"webpushr\"",
+			"evidence": "https://ucu.ac.ug/wp-content/plugins/google-language-translator/js/scripts.js?ver=7.0.2: \"/wp-content/plugins/google-language-translator/js/scripts.js…\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -5934,7 +5844,7 @@
 		},
 		"BeTheme": {
 			"verdict": "present",
-			"evidence": "https://www.udoym.edu.do/wp-content/themes/betheme/style.css?ver=21.9: \"betheme\"",
+			"evidence": "https://www.udoym.edu.do/noticias-articulos/wp-content/themes/betheme/js/scripts.js?ver=21.9: \"/betheme/js/scripts.js?ver=21.9\"",
 			"checked": "2026-12-19"
 		},
 		"Masonry": {
@@ -6139,11 +6049,6 @@
 			"verdict": "present",
 			"evidence": "https://snap.licdn.com/li.lms-analytics/insight.min.js: \"snap.licdn.com\"",
 			"checked": "2026-12-19"
-		},
-		"SnatchBot": {
-			"verdict": "absent",
-			"evidence": "no SnatchBot file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://openexo.com/": {
@@ -6269,7 +6174,6 @@
 		},
 		"WP Rocket": {
 			"verdict": "present",
-			"version": "3.24.3",
 			"evidence": "https://www.marinerschurch.org/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js: \"//www.marinerschurch.org/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js\"",
 			"checked": "2026-12-19"
 		},
@@ -6384,12 +6288,7 @@
 		},
 		"Buttonizer": {
 			"verdict": "present",
-			"evidence": "https://cdn.buttonizer.io/embed.js: \"buttonizer\"",
-			"checked": "2026-12-19"
-		},
-		"Cloudflare Bot Management": {
-			"verdict": "absent",
-			"evidence": "no Cloudflare Bot Management file, global or markup",
+			"evidence": "https://cdn.buttonizer.io/embed.js: \"cdn.buttonizer.io/\"",
 			"checked": "2026-12-19"
 		},
 		"Campaign Manager 360": {
@@ -6397,19 +6296,9 @@
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
 			"checked": "2026-12-19"
 		},
-		"Plyr": {
-			"verdict": "absent",
-			"evidence": "no Plyr file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"SharpSpring": {
 			"verdict": "present",
-			"evidence": "global window.sharpspring_tracking_installed",
-			"checked": "2026-12-19"
-		},
-		"Shopify": {
-			"verdict": "absent",
-			"evidence": "no Shopify file, global or markup",
+			"evidence": "https://koi-3qntih30iy.marketingautomation.services/client/ss.js?ver=2.4.0: \".marketingautomation.services/client/ss.js?ver=2.4.0\"",
 			"checked": "2026-12-19"
 		},
 		"WP Engine": {
@@ -6438,11 +6327,6 @@
 		"Cloudflare Web Analytics": {
 			"verdict": "present",
 			"evidence": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092: \"https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d873\"",
-			"checked": "2026-12-19"
-		},
-		"Polylang": {
-			"verdict": "absent",
-			"evidence": "no Polylang file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -6541,7 +6425,7 @@
 		},
 		"Bricks": {
 			"verdict": "present",
-			"evidence": "https://dirxion.com/wp-content/themes/bricks/assets/css/frontend-layer.min.css?ver=1795556469: \"bricks\"",
+			"evidence": "https://dirxion.com/wp-content/themes/bricks/assets/css/frontend-layer.min.css?ver=1795556469: \"/wp-content/themes/bricks/assets/\"",
 			"checked": "2026-12-19"
 		},
 		"Campaign Manager 360": {
@@ -6603,7 +6487,6 @@
 		},
 		"DOMPurify": {
 			"verdict": "present",
-			"version": "3.5.1",
 			"evidence": "global window.DOMPurify.removed",
 			"checked": "2026-12-19"
 		},
@@ -6637,7 +6520,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.78",
 			"evidence": "https://www.clarity.ms/tag/rvd4w0s8za?ref=gtm: \"https://www.clarity.ms/tag/rvd4w0s8za?ref=gtm\"",
 			"checked": "2026-12-19"
 		},
@@ -6693,7 +6575,7 @@
 		},
 		"Astra": {
 			"verdict": "present",
-			"evidence": "https://www.signiosbio.com/wp-content/themes/astra/assets/css/minified/main.min.css: \"astra\"",
+			"evidence": "https://www.signiosbio.com/wp-content/themes/astra/assets/js/minified/frontend.min.js: \"themes/astra/assets/js/minified/frontend.min.js\"",
 			"checked": "2026-12-19"
 		},
 		"Campaign Manager 360": {
@@ -6876,7 +6758,6 @@
 		},
 		"DOMPurify": {
 			"verdict": "present",
-			"version": "3.3.1",
 			"evidence": "global window.DOMPurify.removed",
 			"checked": "2026-12-19"
 		},
@@ -6964,11 +6845,6 @@
 			"evidence": "no stylesheet from fonts.googleapis.com and no font file from fonts.gstatic.com",
 			"checked": "2026-12-19"
 		},
-		"Lodash": {
-			"verdict": "absent",
-			"evidence": "no Lodash file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"Masonry": {
 			"verdict": "present",
 			"evidence": "global window.Masonry",
@@ -7043,11 +6919,6 @@
 			"verdict": "present",
 			"evidence": "https://www.halledelamachine.fr/wp-includes/js/jquery/jquery-migrate.min.js: \"jquery-migrate\"",
 			"checked": "2026-12-19"
-		},
-		"Twenty Twenty-One": {
-			"verdict": "present",
-			"evidence": "global window.twentytwentyoneResponsiveEmbeds",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://pratico-pratiques.com/": {
@@ -7082,7 +6953,6 @@
 		},
 		"ScrollMagic": {
 			"verdict": "present",
-			"version": "2.0.8",
 			"evidence": "global window.ScrollMagic.Controller",
 			"checked": "2026-12-19"
 		},
@@ -7178,11 +7048,6 @@
 			"verdict": "absent",
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
 			"checked": "2026-12-19"
-		},
-		"GSAP": {
-			"verdict": "absent",
-			"evidence": "no GSAP file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://nintendo-town.fr/": {
@@ -7260,6 +7125,11 @@
 		"Teads": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): https://at.teads.tv/fpc?analytics_tag_id=PUB_9400&tfpvi=&gdpr_consent=… and https://at.teads.tv/fpc?analytics_tag_id=PUB_9400&tfpvi=&gdpr_consent=…",
+			"checked": "2026-12-19"
+		},
+		"wpBakery": {
+			"verdict": "present",
+			"evidence": "markup <meta name=\"generator\" content=\"Powered by WPBakery Page Builder - drag and drop page builder for WordPress.\">",
 			"checked": "2026-12-19"
 		}
 	},
@@ -7376,9 +7246,9 @@
 			"evidence": "https://cdn.userway.org/widget.js: \"https://cdn.userway.org/widget.js\"",
 			"checked": "2026-12-19"
 		},
-		"Vue": {
+		"The Events Calendar": {
 			"verdict": "present",
-			"evidence": "https://saultstemarie.com/wp-content/plugins/TS-Poll/public/js/vue.js?ver=11.0.0: \"vue\"",
+			"evidence": "https://saultstemarie.com/wp-content/plugins/the-events-calendar/common/build/js/user-agent.js?ver=da75d0bdea6…: \"/wp-content/plugins/the-events-calendar/\"",
 			"checked": "2026-12-19"
 		},
 		"WP Engine": {
@@ -7522,11 +7392,6 @@
 			"verdict": "present",
 			"evidence": "https://feliciadarling.com/: \"server: Apache\"",
 			"checked": "2026-12-19"
-		},
-		"MailChimp": {
-			"verdict": "present",
-			"evidence": "global window.MailChimpTopBar",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://lecrazyhorseparis.com/": {
@@ -7559,6 +7424,11 @@
 		"LiteSpeed": {
 			"verdict": "absent",
 			"evidence": "no server: LiteSpeed on the site's page or files",
+			"checked": "2026-12-19"
+		},
+		"LiteSpeed Cache": {
+			"verdict": "present",
+			"evidence": "https://www.lecrazyhorseparis.com/wp-content/plugins/litespeed-cache/guest.vary.php: \"wp-content/plugins/litespeed-cache/\"",
 			"checked": "2026-12-19"
 		},
 		"Site Kit": {
@@ -7659,7 +7529,7 @@
 		},
 		"D.Engage": {
 			"verdict": "present",
-			"evidence": "https://cdn.shopify.com/extensions/01a25577-c10e-760d-a566-d0937be9f755/dengage-public-app-70/assets/dengage-s…: \"dengage\"",
+			"evidence": "https://pcdn.dengage.com/p/push/481/944081fe-48b1-443a-b512-66805b60fc10/dengage_sdk_loader.js: \"pcdn.dengage.com\"",
 			"checked": "2026-12-19"
 		},
 		"Campaign Manager 360": {
@@ -7691,7 +7561,6 @@
 		},
 		"Vue": {
 			"verdict": "present",
-			"version": "3.5.44",
 			"evidence": "global window.__VUE__",
 			"checked": "2026-12-19"
 		},
@@ -7749,7 +7618,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.78",
 			"evidence": "https://www.clarity.ms/tag/r8cre253ps?ref=shopify: \"https://www.clarity.ms/tag/r8cre253ps?ref=shopify\"",
 			"checked": "2026-12-19"
 		},
@@ -7765,7 +7633,6 @@
 		},
 		"Rollbar": {
 			"verdict": "present",
-			"version": "2.26.4",
 			"evidence": "global window._rollbarConfig.accessToken = \"0f7aba4958d34f52a045d54515d150cd\"",
 			"checked": "2026-12-19"
 		},
@@ -7977,12 +7844,12 @@
 		},
 		"Black Crow": {
 			"verdict": "present",
-			"evidence": "https://shopify-init.blackcrow.ai/js/core/comfrtclothing.js?shop=comfrtclothing.myshopify.com&tagSrc=ShopifyTh…: \"blackcrow\"",
+			"evidence": "https://shopify-init.blackcrow.ai/js/core/comfrtclothing.js?shop=comfrtclothing.myshopify.com&tagSrc=ShopifyTh…: \".blackcrow.ai\"",
 			"checked": "2026-12-19"
 		},
 		"BlokID": {
 			"verdict": "present",
-			"evidence": "https://pixel.blokid.com/static/js/pixel.js: \"blokid\"",
+			"evidence": "https://pixel.blokid.com/static/js/pixel.js: \"pixel.blokid.com/\"",
 			"checked": "2026-12-19"
 		},
 		"Campaign Manager 360": {
@@ -7997,12 +7864,12 @@
 		},
 		"Recart": {
 			"verdict": "present",
-			"evidence": "https://storefront.recart.com/212.576ffdbdc42cea1ce832.js: \"recart\"",
+			"evidence": "https://api.recart.com/tracking/v1/699dfa5ee3461cfa705e5b1e/sessions: \"api.recart.com\"",
 			"checked": "2026-12-19"
 		},
 		"Wair": {
 			"verdict": "present",
-			"evidence": "https://predict-v4.getwair.com/default/predict.js: \"wair\"",
+			"evidence": "https://predict-v4.getwair.com/default/predict.js: \"getwair.com\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -8060,7 +7927,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/wk6t1mwhjk?ref=shopify: \"https://www.clarity.ms/tag/wk6t1mwhjk?ref=shopify\"",
 			"checked": "2026-12-19"
 		},
@@ -8078,16 +7944,6 @@
 		"Google Tag Manager": {
 			"verdict": "absent",
 			"evidence": "only window.google_tag_manager, which the Google tag (gtag.js) also defines; no gtm.js request and no GTM- container",
-			"checked": "2026-12-19"
-		},
-		"Rapid Search": {
-			"verdict": "present",
-			"evidence": "https://static2.rapidsearch.dev/resultpage.js?shop=diecutsmart.myshopify.com: \"rapidsearch\"",
-			"checked": "2026-12-19"
-		},
-		"SeedGrow": {
-			"verdict": "present",
-			"evidence": "global window.seedgrow_widget_setting",
 			"checked": "2026-12-19"
 		},
 		"WhatsApp Business Chat": {
@@ -8167,7 +8023,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/uet/343048508: \"https://www.clarity.ms/tag/uet/343048508\"",
 			"checked": "2026-12-19"
 		},
@@ -8212,19 +8067,9 @@
 			"evidence": "only other companies' hosts show x-amz-cf-id, x-amz-request-id or server: AmazonS3/awselb, such as static.sk-bridge.online, www.visumo.jp, statics.a8.net; the site's own hosts do not",
 			"checked": "2026-12-19"
 		},
-		"Channel.io": {
-			"verdict": "present",
-			"evidence": "global window.ChannelIO",
-			"checked": "2026-12-19"
-		},
 		"Campaign Manager 360": {
 			"verdict": "absent",
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
-			"checked": "2026-12-19"
-		},
-		"ecbeing": {
-			"verdict": "absent",
-			"evidence": "no ecbeing file, global or markup",
 			"checked": "2026-12-19"
 		},
 		"Fastly": {
@@ -8287,7 +8132,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.78",
 			"evidence": "https://www.clarity.ms/tag/wglzerctj7?ref=shopify: \"https://www.clarity.ms/tag/wglzerctj7?ref=shopify\"",
 			"checked": "2026-12-19"
 		},
@@ -8357,39 +8201,14 @@
 			"evidence": "only window.google_tag_manager, which the Google tag (gtag.js) also defines; no gtm.js request and no GTM- container",
 			"checked": "2026-12-19"
 		},
-		"Afterpay": {
-			"verdict": "absent",
-			"evidence": "no Afterpay file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"American Express": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
 			"checked": "2026-12-19"
 		},
-		"Google Pay": {
-			"verdict": "absent",
-			"evidence": "no Google Pay file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"Mastercard": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
-			"checked": "2026-12-19"
-		},
-		"Pinterest Tag": {
-			"verdict": "absent",
-			"evidence": "no Pinterest Tag file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"SeQura": {
-			"verdict": "present",
-			"evidence": "https://sma.lis.sequra.com/scripts/widgets?shop=0k0t7y-48.myshopify.com: \"sequra\"",
-			"checked": "2026-12-19"
-		},
-		"Shoplift": {
-			"verdict": "present",
-			"evidence": "global window.shopliftInstance",
 			"checked": "2026-12-19"
 		},
 		"TikTok Pixel": {
@@ -8400,11 +8219,6 @@
 		"Visa": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
-			"checked": "2026-12-19"
-		},
-		"WhatsApp Business Chat": {
-			"verdict": "absent",
-			"evidence": "no WhatsApp Business Chat file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -8588,6 +8402,11 @@
 			"evidence": "only Amazon's ad scripts or links; no Amazon Webstore storefront",
 			"checked": "2026-12-19"
 		},
+		"BigDataCloud IP Geolocation": {
+			"verdict": "present",
+			"evidence": "https://api.bigdatacloud.net/data/client-ip: \"bigdatacloud.net\"",
+			"checked": "2026-12-19"
+		},
 		"Cookie Control": {
 			"verdict": "present",
 			"evidence": "global window.CookieControl",
@@ -8598,11 +8417,6 @@
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
 			"checked": "2026-12-19"
 		},
-		"Impact": {
-			"verdict": "present",
-			"evidence": "https://utt.impactcdn.com/A4809520-6d4c-4a3c-8cc7-5b452e03e75b1.js: \"impact\"",
-			"checked": "2026-12-19"
-		},
 		"Phusion Passenger": {
 			"verdict": "present",
 			"evidence": "https://pushd.com/: \"x-powered-by: Phusion Passenger(R)\"",
@@ -8611,16 +8425,6 @@
 		"Ruby": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: inferred only, nothing on the page names it (DEFINITIONS.md, What counts as present)",
-			"checked": "2026-12-19"
-		},
-		"Tatari": {
-			"verdict": "present",
-			"evidence": "global window.tatari",
-			"checked": "2026-12-19"
-		},
-		"Wootric": {
-			"verdict": "absent",
-			"evidence": "no Wootric file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -8721,7 +8525,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/rqts6gbfpi: \"https://www.clarity.ms/tag/rqts6gbfpi\"",
 			"checked": "2026-12-19"
 		},
@@ -8748,7 +8551,6 @@
 		},
 		"Ketch": {
 			"verdict": "present",
-			"version": "2.12",
 			"evidence": "https://global.ketchcdn.com/web/v3/config/fortune_brands/august/boot.js: \"https://global.ketchcdn.com/web/v3/config/fortune_brands/august/boot.js\"",
 			"checked": "2026-12-19"
 		},
@@ -8792,14 +8594,9 @@
 			"evidence": "only window.google_tag_manager, which the Google tag (gtag.js) also defines; no gtm.js request and no GTM- container",
 			"checked": "2026-12-19"
 		},
-		"Afterpay": {
-			"verdict": "absent",
-			"evidence": "no Afterpay file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Amazon Pay": {
-			"verdict": "absent",
-			"evidence": "no Amazon Pay file, global or markup",
+		"Alpine.js": {
+			"verdict": "present",
+			"evidence": "https://august.com/cdn/shop/t/387/assets/alpine.js?v=68222516534791761981796670543: \"/alpine.js\"",
 			"checked": "2026-12-19"
 		},
 		"Amazon S3": {
@@ -8819,32 +8616,17 @@
 		},
 		"Extend": {
 			"verdict": "present",
-			"evidence": "https://sdk.helloextend.com/extend-sdk-client/v1/extend-sdk-client.min.js: \"extend\"",
-			"checked": "2026-12-19"
-		},
-		"Onsen UI": {
-			"verdict": "absent",
-			"evidence": "no Onsen UI file, global or markup",
+			"evidence": "https://sdk.helloextend.com/extend-sdk-client/v1/extend-sdk-client.min.js: \"sdk.helloextend.com/extend-sdk-client/v1/extend-sdk-client.m…\"",
 			"checked": "2026-12-19"
 		},
 		"Riskified": {
 			"verdict": "present",
-			"evidence": "https://beacon.riskified.com/?shop=august-home.myshopify.com: \"riskified\"",
-			"checked": "2026-12-19"
-		},
-		"Shoplift": {
-			"verdict": "present",
-			"evidence": "global window.shopliftInstance",
-			"checked": "2026-12-19"
-		},
-		"Talkable": {
-			"verdict": "present",
-			"evidence": "global window.talkablePlacementsConfig",
+			"evidence": "https://beacon.riskified.com/?shop=august-home.myshopify.com: \".riskified.com\"",
 			"checked": "2026-12-19"
 		},
 		"UpSellit": {
 			"verdict": "present",
-			"evidence": "https://www.upsellit.com/active/augusthome.jsp: \"upsellit\"",
+			"evidence": "https://www.upsellit.com/active/augusthome.jsp: \"www.upsellit.com/\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -8990,7 +8772,7 @@
 		},
 		"Riskified": {
 			"verdict": "present",
-			"evidence": "https://beacon.riskified.com/?shop=eu-therabody.myshopify.com: \"riskified\"",
+			"evidence": "https://beacon.riskified.com/?shop=eu-therabody.myshopify.com: \".riskified.com\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -9053,7 +8835,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/w78ayh10qk?ref=shopify: \"https://www.clarity.ms/tag/w78ayh10qk?ref=shopify\"",
 			"checked": "2026-12-19"
 		},
@@ -9099,11 +8880,6 @@
 			"evidence": "only other companies' hosts show x-amz-cf-id, x-amz-request-id or server: AmazonS3/awselb, such as d.line-scdn.net, cax.channel.io, ltag.jp; the site's own hosts do not",
 			"checked": "2026-12-19"
 		},
-		"Channel.io": {
-			"verdict": "present",
-			"evidence": "global window.ChannelIO",
-			"checked": "2026-12-19"
-		},
 		"jQuery": {
 			"verdict": "present",
 			"evidence": "https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js: \"jquery.min.js\"",
@@ -9118,11 +8894,6 @@
 			"verdict": "absent",
 			"evidence": "no analytics.tiktok.com request",
 			"checked": "2026-12-19"
-		},
-		"U-KOMI": {
-			"verdict": "present",
-			"evidence": "https://api.u-komi.com/reviews?api_key=065a8f3f0e78cfe6cdbae77cbab4a4f1b4a9fc410a6964053edcb31bf2b99f07&action…: \"Ukomi\"",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://vee-collective.com/": {
@@ -9133,7 +8904,6 @@
 		},
 		"Vue": {
 			"verdict": "present",
-			"version": "3.2.37",
 			"evidence": "global window.__VUE__",
 			"checked": "2026-12-19"
 		},
@@ -9270,24 +9040,9 @@
 			"evidence": "markup <script id=\"apple-pay-shop-capabilities\" type=\"application/json\">",
 			"checked": "2026-12-19"
 		},
-		"libphonenumber": {
-			"verdict": "present",
-			"evidence": "https://unpkg.com/libphonenumber-js@1.12.31/bundle/libphonenumber-min.js: \"libphonenumber\"",
-			"checked": "2026-12-19"
-		},
-		"Tangiblee": {
-			"verdict": "present",
-			"evidence": "https://cdn.tangiblee.com/integration/5.0/managed/vee-collective.com/revision_1/variation_original/tangiblee-b…: \"tangiblee\"",
-			"checked": "2026-12-19"
-		},
 		"Varify": {
 			"verdict": "present",
-			"evidence": "https://app.varify.io/varify.js: \"varify\"",
-			"checked": "2026-12-19"
-		},
-		"Pinterest Tag": {
-			"verdict": "absent",
-			"evidence": "no Pinterest Tag file, global or markup",
+			"evidence": "https://app.varify.io/varify.js: \"app.varify.io/\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -9320,7 +9075,6 @@
 		},
 		"Mustache.js": {
 			"verdict": "present",
-			"version": "3.0.1",
 			"evidence": "global window.Mustache.tags = \"{{\"",
 			"checked": "2026-12-19"
 		},
@@ -9366,7 +9120,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/uet/187162878: \"https://www.clarity.ms/tag/uet/187162878\"",
 			"checked": "2026-12-19"
 		},
@@ -9483,32 +9236,22 @@
 		},
 		"Foursixty": {
 			"verdict": "present",
-			"evidence": "https://foursixty.com/media/styles/embed/slider_v2_5.css: \"foursixty\"",
+			"evidence": "https://foursixty.com/media/styles/embed/slider_v2_5.css: \"foursixty.com\"",
 			"checked": "2026-12-19"
 		},
 		"NoFraud": {
 			"verdict": "present",
-			"evidence": "https://services.nofraud.com/js/device.js?shop=ivy-city-co.myshopify.com: \"nofraud\"",
-			"checked": "2026-12-19"
-		},
-		"Pinterest Tag": {
-			"verdict": "absent",
-			"evidence": "no Pinterest Tag file, global or markup",
+			"evidence": "https://services.nofraud.com/js/device.js?shop=ivy-city-co.myshopify.com: \"services.nofraud.com/\"",
 			"checked": "2026-12-19"
 		},
 		"Tapcart": {
 			"verdict": "present",
-			"evidence": "https://cdn.tapcart.com/webbridge-sdk/webbridge.umd.js?shop=ivy-city-co.myshopify.com: \"tapcart\"",
+			"evidence": "https://cdn.tapcart.com/webbridge-sdk/webbridge.umd.js?shop=ivy-city-co.myshopify.com: \"cdn.tapcart.com/\"",
 			"checked": "2026-12-19"
 		},
 		"Trustpilot": {
 			"verdict": "present",
-			"evidence": "https://invitejs.trustpilot.com/tp.min.js: \"trustpilot\"",
-			"checked": "2026-12-19"
-		},
-		"Underscore.js": {
-			"verdict": "absent",
-			"evidence": "no Underscore.js file, global or markup",
+			"evidence": "https://invitejs.trustpilot.com/tp.min.js: \".trustpilot.com\"",
 			"checked": "2026-12-19"
 		},
 		"Amazon Web Services": {
@@ -9610,7 +9353,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/4ufb04fc20: \"https://www.clarity.ms/tag/4ufb04fc20\"",
 			"checked": "2026-12-19"
 		},
@@ -9732,12 +9474,7 @@
 		},
 		"AddShoppers": {
 			"verdict": "present",
-			"evidence": "https://app.shop.pe/app/init/params?siteid=64104d45bc4c8803dcf40212&product=www.eufy.com&product_url=https%3A%…: \"AddShoppers\"",
-			"checked": "2026-12-19"
-		},
-		"Affirm": {
-			"verdict": "present",
-			"evidence": "global window.affirm",
+			"evidence": "https://shop.pe/widget/widget_async.js#64104d45bc4c8803dcf40212: \"shop.pe/widget/\"",
 			"checked": "2026-12-19"
 		},
 		"Amazon Ads": {
@@ -9755,14 +9492,9 @@
 			"evidence": "no adnxs.com request",
 			"checked": "2026-12-19"
 		},
-		"Emarsys": {
-			"verdict": "present",
-			"evidence": "global window.emarsysThirdPartyCookiesEnabled",
-			"checked": "2026-12-19"
-		},
 		"Everflow": {
 			"verdict": "present",
-			"evidence": "https://www.tp88trk.com/scripts/sdk/everflow.js: \"everflow\"",
+			"evidence": "https://www.tp88trk.com/scripts/sdk/everflow.js: \"everflow.js\"",
 			"checked": "2026-12-19"
 		},
 		"ID5": {
@@ -9770,19 +9502,9 @@
 			"evidence": "no id5-sync.com request",
 			"checked": "2026-12-19"
 		},
-		"Impact": {
-			"verdict": "present",
-			"evidence": "https://utt.impactcdn.com/A2690562-7bff-4bde-9728-039ff3a21d1e1.js: \"impact\"",
-			"checked": "2026-12-19"
-		},
-		"ResolvePay": {
-			"verdict": "absent",
-			"evidence": "no ResolvePay file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"Seel": {
 			"verdict": "present",
-			"evidence": "https://cdn.seel.com/prod/scripts/anker/1.0.0/anker.marketplace-embedded.min.js: \"seel\"",
+			"evidence": "https://cdn.seel.com/prod/scripts/anker/1.0.0/anker.marketplace-embedded.min.js: \"cdn.seel.com\"",
 			"checked": "2026-12-19"
 		},
 		"Sensors Data": {
@@ -9887,7 +9609,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/tu74bsld4e?ref=gtm: \"https://www.clarity.ms/tag/tu74bsld4e?ref=gtm\"",
 			"checked": "2026-12-19"
 		},
@@ -9911,14 +9632,9 @@
 			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
 			"checked": "2026-12-19"
 		},
-		"FiboSearch": {
-			"verdict": "absent",
-			"evidence": "no FiboSearch file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"FlyingPress": {
-			"verdict": "absent",
-			"evidence": "no FlyingPress file, global or markup",
+			"verdict": "present",
+			"evidence": "https://sistemas24h.com/wp-content/plugins/flying-press/assets/vitals.min.js?ver=def2a6433a78: \"/wp-content/plugins/flying-press/\"",
 			"checked": "2026-12-19"
 		},
 		"GLS": {
@@ -9926,14 +9642,9 @@
 			"evidence": "Out of scope: not a technology, a feature or a standard (DEFINITIONS.md, What counts as present)",
 			"checked": "2026-12-19"
 		},
-		"Oxygen": {
+		"Google Tag Manager for WordPress": {
 			"verdict": "present",
-			"evidence": "https://sistemas24h.com/wp-content/cache/flying-press/1b9220b26278.oxygen.css: \"oxygen\"",
-			"checked": "2026-12-19"
-		},
-		"PayPal": {
-			"verdict": "absent",
-			"evidence": "no PayPal file, global or markup",
+			"evidence": "https://sistemas24h.com/wp-content/plugins/duracelltomi-google-tag-manager/build/gtm4wp-form-move-tracker.js?v…: \"/wp-content/plugins/duracelltomi-google-tag-manager/build/gt…\"",
 			"checked": "2026-12-19"
 		},
 		"Tipsa": {
@@ -10022,14 +9733,9 @@
 			"evidence": "only window.google_tag_manager, which the Google tag (gtag.js) also defines; no gtm.js request and no GTM- container",
 			"checked": "2026-12-19"
 		},
-		"FiboSearch": {
-			"verdict": "absent",
-			"evidence": "no FiboSearch file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"prettyPhoto": {
+		"Google for WooCommerce": {
 			"verdict": "present",
-			"evidence": "https://ridgewaysprayers.co.uk/wp-content/plugins/woocommerce/assets/css/prettyPhoto.css?ver=3.1.6: \"prettyPhoto\"",
+			"evidence": "https://ridgewaysprayers.co.uk/wp-content/plugins/google-listings-and-ads/js/build/gtag-events.js?ver=db1cca4d…: \"/wp-content/plugins/google-listings-and-ads/js/build/gtag-ev…\"",
 			"checked": "2026-12-19"
 		},
 		"StackPath": {
@@ -10094,17 +9800,12 @@
 		},
 		"Blocksy": {
 			"verdict": "present",
-			"evidence": "https://niotekint.com/wp-content/themes/blocksy/style.css?ver=7.2: \"blocksy\"",
+			"evidence": "https://niotekint.com/wp-content/themes/blocksy/style.css?ver=7.2: \"/wp-content/themes/blocksy/\"",
 			"checked": "2026-12-19"
 		},
-		"Gutenberg": {
+		"Blocksy Companion": {
 			"verdict": "present",
-			"evidence": "https://niotekint.com/wp-content/plugins/stackable-ultimate-gutenberg-blocks/dist/frontend_blocks.css?ver=3.20…: \"gutenberg\"",
-			"checked": "2026-12-19"
-		},
-		"Stackable": {
-			"verdict": "present",
-			"evidence": "https://niotekint.com/wp-content/plugins/stackable-ultimate-gutenberg-blocks/dist/frontend_blocks.css?ver=3.20…: \"stackable\"",
+			"evidence": "https://niotekint.com/wp-content/plugins/blocksy-companion-pro/framework/premium/extensions/woocommerce-extra/…: \"/wp-content/plugins/blocksy-companion-pro/\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -10116,7 +9817,6 @@
 		},
 		"React": {
 			"verdict": "present",
-			"version": "18.3.1",
 			"evidence": "https://personalelectrictransport.co.uk/wp-includes/js/dist/vendor/react-dom.min.js: \"oString(36).slice(2),Da=\"__reactFiber$\"+Zb,uc=\"__reactProps$\"+Zb,Ja=\"__reactCont\"",
 			"checked": "2026-12-19"
 		},
@@ -10208,7 +9908,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.78",
 			"evidence": "https://www.clarity.ms/tag/yvq0d02b9c?ref=wordpress: \"https://www.clarity.ms/tag/yvq0d02b9c?ref=wordpress\"",
 			"checked": "2026-12-19"
 		},
@@ -10231,11 +9930,6 @@
 		"Contact Form 7": {
 			"verdict": "present",
 			"evidence": "https://personalelectrictransport.co.uk/wp-content/fiszu-plugin-releases/09cf78a2-0594-4691-ad6d-1ddf3f05440f/…: \"contact-form-7\"",
-			"checked": "2026-12-19"
-		},
-		"Skrollr": {
-			"verdict": "present",
-			"evidence": "https://personalelectrictransport.co.uk/wp-content/fiszu-plugin-releases/09cf78a2-0594-4691-ad6d-1ddf3f05440f/…: \"skrollr\"",
 			"checked": "2026-12-19"
 		},
 		"WooCommerce": {
@@ -10406,19 +10100,9 @@
 			"evidence": "https://persistentcasting.com/www.google.com/recaptcha/apief03.js?render=6LfISsYZAAAAAEPojyZQNtHypRkB4Asgh3_rJb62&ver=3.…: \"rsistentcasting.com/www.google.com/recaptcha/apief03.js?render=6LfISsYZAAAAAEPojyZQNt\"",
 			"checked": "2026-12-19"
 		},
-		"Joinchat": {
-			"verdict": "present",
-			"evidence": "https://persistentcasting.com/wp-content/plugins/creame-whatsapp-me/public/css/joinchat-btn.min801b.css?ver=4.…: \"joinchat\"",
-			"checked": "2026-12-19"
-		},
 		"Masonry": {
 			"verdict": "present",
 			"evidence": "global window.Masonry",
-			"checked": "2026-12-19"
-		},
-		"WhatsApp Business Chat": {
-			"verdict": "absent",
-			"evidence": "no WhatsApp Business Chat file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -10442,7 +10126,6 @@
 		},
 		"Vue": {
 			"verdict": "present",
-			"version": "3.5.42",
 			"evidence": "global window.__VUE__",
 			"checked": "2026-12-19"
 		},
@@ -10549,9 +10232,9 @@
 			"evidence": "only window.google_tag_manager, which the Google tag (gtag.js) also defines; no gtm.js request and no GTM- container",
 			"checked": "2026-12-19"
 		},
-		"Borlabs Cookie": {
+		"Kadence WP Kadence": {
 			"verdict": "present",
-			"evidence": "global window.borlabsCookieConfig",
+			"evidence": "https://tessloff.com/wp-content/themes/kadence/assets/js/navigation.min.js?ver=1.6.0.2: \"/wp-content/themes/kadence/assets/js/navigation.min.js?ver=1…\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -10600,7 +10283,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/tfnasxqw54: \"https://www.clarity.ms/tag/tfnasxqw54\"",
 			"checked": "2026-12-19"
 		},
@@ -10737,7 +10419,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/odbzu6bq07?ref=gtm: \"https://www.clarity.ms/tag/odbzu6bq07?ref=gtm\"",
 			"checked": "2026-12-19"
 		},
@@ -10825,22 +10506,7 @@
 		},
 		"Blocksy": {
 			"verdict": "present",
-			"evidence": "https://www.plesk.com/wp-content/themes/blocksy/static/bundle/main.js?ver=2.1.65: \"blocksy\"",
-			"checked": "2026-12-19"
-		},
-		"GSAP": {
-			"verdict": "absent",
-			"evidence": "no GSAP file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"JetTabs": {
-			"verdict": "present",
-			"evidence": "global window.JetTabsSettings",
-			"checked": "2026-12-19"
-		},
-		"NitroPack": {
-			"verdict": "present",
-			"evidence": "https://to.getnitropack.com/p: \"nitropack\"",
+			"evidence": "https://www.plesk.com/wp-content/themes/blocksy/static/bundle/main.js?ver=2.1.65: \"/wp-content/themes/blocksy/static/bundle/main.js?ver=2.1.65\"",
 			"checked": "2026-12-19"
 		},
 		"Plesk": {
@@ -10883,7 +10549,6 @@
 		},
 		"DOMPurify": {
 			"verdict": "present",
-			"version": "3.5.0",
 			"evidence": "global window.DOMPurify.removed",
 			"checked": "2026-12-19"
 		},
@@ -11005,17 +10670,17 @@
 		},
 		"Ceros": {
 			"verdict": "present",
-			"evidence": "https://view.ceros.com/scroll-proxy.min.js: \"ceros\"",
+			"evidence": "https://view.ceros.com/scroll-proxy.min.js: \".ceros.com\"",
 			"checked": "2026-12-19"
 		},
 		"Coveo": {
 			"verdict": "present",
-			"evidence": "https://static.cloud.coveo.com/coveo.analytics.js/2/coveoua.js: \"coveo\"",
+			"evidence": "https://static.cloud.coveo.com/coveo.analytics.js/2/coveoua.js: \"static.cloud.coveo.com\"",
 			"checked": "2026-12-19"
 		},
 		"Dreamdata": {
-			"verdict": "absent",
-			"evidence": "no Dreamdata file, global or markup",
+			"verdict": "present",
+			"evidence": "https://cdn.bizible.com/xdc.js?_biz_u=f0798aa4c59b4050b2c2b71783d822ca&_biz_h=-1719904874&cdn_o=a&jsVer=4.26.1…: \".bizible.com/\"",
 			"checked": "2026-12-19"
 		},
 		"F5 Distributed Cloud Services": {
@@ -11026,16 +10691,6 @@
 		"ID5": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): https://id5-sync.com/bounce and https://id5-sync.com/gm/v3",
-			"checked": "2026-12-19"
-		},
-		"PyScript": {
-			"verdict": "absent",
-			"evidence": "no PyScript file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Sanity": {
-			"verdict": "absent",
-			"evidence": "no Sanity file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -11101,7 +10756,6 @@
 		},
 		"Adobe Analytics": {
 			"verdict": "present",
-			"version": "2.27.0",
 			"evidence": "global window.s_c_il",
 			"checked": "2026-12-19"
 		},
@@ -11161,34 +10815,19 @@
 			"evidence": "only d.adroll.com/consent/check, the consent lookup every AdRoll pixel makes, if anything; no AdRoll consent banner script",
 			"checked": "2026-12-19"
 		},
+		"ArcGIS API for JavaScript": {
+			"verdict": "present",
+			"evidence": "https://js.arcgis.com/calcite-components/1.8.0/calcite.esm.js: \"js.arcgis.com\"",
+			"checked": "2026-12-19"
+		},
 		"Fastly": {
 			"verdict": "present",
 			"evidence": "https://esri.com/: \"x-served-by: cache-chi-kigq8000085-CHI\"",
 			"checked": "2026-12-19"
 		},
-		"Fathom": {
-			"verdict": "present",
-			"evidence": "global window.fathom",
-			"checked": "2026-12-19"
-		},
-		"Instant.page": {
-			"verdict": "present",
-			"evidence": "https://webapps-cdn.esri.com/CDN/packages/instant.page/instantpage.min.js: \"instantpage\"",
-			"checked": "2026-12-19"
-		},
 		"Java": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: inferred only, nothing on the page names it (DEFINITIONS.md, What counts as present)",
-			"checked": "2026-12-19"
-		},
-		"PyScript": {
-			"verdict": "absent",
-			"evidence": "no PyScript file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"ServiceNow": {
-			"verdict": "absent",
-			"evidence": "no ServiceNow file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -11234,7 +10873,6 @@
 		},
 		"web-vitals": {
 			"verdict": "present",
-			"version": "5.0.1",
 			"evidence": "global window.webVitals.onLCP",
 			"checked": "2026-12-19"
 		},
@@ -11420,29 +11058,19 @@
 			"evidence": "https://c.amazon-adsystem.com/aat/amzn.js: \"https://c.amazon-adsystem.com/aat/amzn.js\"",
 			"checked": "2026-12-19"
 		},
-		"Akamai Bot Manager": {
-			"verdict": "present",
-			"evidence": "https://eepurl.com/: \"akamai-grn: 0.0d192117.1797706571.793a92d5\"",
-			"checked": "2026-12-19"
-		},
 		"Amazon Webstore": {
 			"verdict": "absent",
 			"evidence": "only Amazon's ad scripts or links; no Amazon Webstore storefront",
 			"checked": "2026-12-19"
 		},
-		"BugSnag": {
-			"verdict": "present",
-			"evidence": "global window.bugsnagQueue",
-			"checked": "2026-12-19"
-		},
 		"Nativo": {
-			"verdict": "absent",
-			"evidence": "no Nativo file, global or markup",
+			"verdict": "present",
+			"evidence": "https://jadserve.postrelease.com/conversion?ntv_pixel_id=1bf092aaf64b4761ac8b1292696d3e9a&ntv_pixel_value=0.0&…: \".postrelease.com/\"",
 			"checked": "2026-12-19"
 		},
 		"Podsights": {
-			"verdict": "absent",
-			"evidence": "no Podsights file, global or markup",
+			"verdict": "present",
+			"evidence": "https://cdn.pdst.fm/ping.min.js: \"cdn.pdst.fm\"",
 			"checked": "2026-12-19"
 		},
 		"Amazon Web Services": {
@@ -11480,11 +11108,6 @@
 		"Vite": {
 			"verdict": "present",
 			"evidence": "comes with Astro, present on this page (DEFINITIONS.md: a technology another cannot run without)",
-			"checked": "2026-12-19"
-		},
-		"Surge": {
-			"verdict": "absent",
-			"evidence": "no Surge file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -11714,7 +11337,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.78",
 			"evidence": "https://www.clarity.ms/tag/uet/4009585?conversions=1: \"https://www.clarity.ms/tag/uet/4009585?conversions=1\"",
 			"checked": "2026-12-19"
 		},
@@ -11795,19 +11417,14 @@
 			"evidence": "https://c.amazon-adsystem.com/aat/amzn.js: \"https://c.amazon-adsystem.com/aat/amzn.js\"",
 			"checked": "2026-12-19"
 		},
-		"Akamai Bot Manager": {
+		"Highlight.js": {
 			"verdict": "present",
-			"evidence": "https://xero.com/: \"akamai-grn: 0.c9263e17.1797706603.602227c8\"",
+			"evidence": "https://cdn.schemaapp.com/javascript/highlight.js: \"/highlight.js\"",
 			"checked": "2026-12-19"
 		},
 		"Schema App": {
 			"verdict": "present",
-			"evidence": "https://cdn.schemaapp.com/javascript/highlight.js: \"schemaapp\"",
-			"checked": "2026-12-19"
-		},
-		"Adalyser": {
-			"verdict": "present",
-			"evidence": "https://c0.adalyser.com/adalyser.js?cid=xero: \"adalyser\"",
+			"evidence": "https://cdn.schemaapp.com/javascript/highlight.js: \"cdn.schemaapp.com/\"",
 			"checked": "2026-12-19"
 		},
 		"Amazon Webstore": {
@@ -11817,7 +11434,7 @@
 		},
 		"ConvertFlow": {
 			"verdict": "present",
-			"evidence": "https://js.convertflow.co/production/websites/70173.js: \"convertflow\"",
+			"evidence": "https://js.convertflow.co/production/websites/70173.js: \"js.convertflow.co\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -11899,7 +11516,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.78",
 			"evidence": "https://www.clarity.ms/tag/uet/187238946?conversions=1&insights=1: \"https://www.clarity.ms/tag/uet/187238946?conversions=1&insights=1\"",
 			"checked": "2026-12-19"
 		},
@@ -12020,23 +11636,18 @@
 			"checked": "2026-12-19"
 		},
 		"Dreamdata": {
-			"verdict": "absent",
-			"evidence": "no Dreamdata file, global or markup",
+			"verdict": "present",
+			"evidence": "https://cdn.bizible.com/xdc.js?_biz_u=1c5e87babbb845ef832673d5261612be&_biz_h=-1719904874&cdn_o=a&jsVer=4.26.1…: \".bizible.com/\"",
 			"checked": "2026-12-19"
 		},
 		"Highlight.js": {
 			"verdict": "present",
-			"evidence": "https://cdn.jsdelivr.net/npm/highlightjs-line-numbers.js@2.8.0/dist/highlightjs-line-numbers.min.js: \"highlightjs\"",
+			"evidence": "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/stackoverflow-dark.min.css: \"/highlight.js\"",
 			"checked": "2026-12-19"
 		},
 		"ipdata": {
 			"verdict": "present",
-			"evidence": "https://api.ipdata.co/?api-key=57bc9ba622983e036af9747c86264822c015184a80b7cb15d28af784: \"ipdata\"",
-			"checked": "2026-12-19"
-		},
-		"Lottie": {
-			"verdict": "present",
-			"evidence": "https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js: \"lottie\"",
+			"evidence": "https://api.ipdata.co/?api-key=57bc9ba622983e036af9747c86264822c015184a80b7cb15d28af784: \"api.ipdata.co\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -12071,7 +11682,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/9m3f4eksj1?ref=gtm2: \"https://www.clarity.ms/tag/9m3f4eksj1?ref=gtm2\"",
 			"checked": "2026-12-19"
 		},
@@ -12125,11 +11735,6 @@
 		"Campaign Manager 360": {
 			"verdict": "absent",
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
-			"checked": "2026-12-19"
-		},
-		"LiveAgent": {
-			"verdict": "present",
-			"evidence": "https://www.liveagent.com/: \"liveagent\"",
 			"checked": "2026-12-19"
 		},
 		"WhatsApp Business Chat": {
@@ -12293,9 +11898,9 @@
 			"evidence": "https://cdn.jsdelivr.net/npm/algoliasearch@4/dist/algoliasearch.umd.js?ver=1.0.0: \"algoliasearch\"",
 			"checked": "2026-12-19"
 		},
-		"Signals": {
+		"Lever": {
 			"verdict": "present",
-			"evidence": "https://cdn.cr-proxy.com/v1/site/0fea487e-8f28-48b6-b02f-725828741867/signals.js: \"signals\"",
+			"evidence": "https://cloudinary.com/: \"content-security-policy: default-src 'self' *.crazyegg.com; script-src 'self' 'unsafe-inline' 'unsafe-eva…\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -12350,7 +11955,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/vlxmuiq4pm: \"https://www.clarity.ms/tag/vlxmuiq4pm\"",
 			"checked": "2026-12-19"
 		},
@@ -12460,7 +12064,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.78",
 			"evidence": "https://www.clarity.ms/tag/uet/5223785?conversions=1: \"https://www.clarity.ms/tag/uet/5223785?conversions=1\"",
 			"checked": "2026-12-19"
 		},
@@ -12530,14 +12133,9 @@
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
 			"checked": "2026-12-19"
 		},
-		"Salesforce": {
+		"Salesforce Data 360": {
 			"verdict": "present",
-			"evidence": "https://cdn.c360a.salesforce.com/beacon/c360a/d8649d72-8cd3-4a51-9b4a-913a37fbbd04/scripts/c360a.min.js: \"salesforce\"",
-			"checked": "2026-12-19"
-		},
-		"Algolia": {
-			"verdict": "absent",
-			"evidence": "no Algolia file, global or markup",
+			"evidence": "https://cdn.c360a.salesforce.com/beacon/c360a/d8649d72-8cd3-4a51-9b4a-913a37fbbd04/scripts/c360a.min.js: \"cdn.c360a.salesforce.com/beacon/c360a/d8649d72-8cd3-4a51-9b4…\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -12627,16 +12225,6 @@
 			"evidence": "only window._hsq, the queue the site's code sets up before the tag loads; no js.hs-scripts.com or js.hs-analytics.net request in either run",
 			"checked": "2026-12-19"
 		},
-		"LeanData": {
-			"verdict": "present",
-			"evidence": "https://cdn1.leandata.com/js-snippet/ld-book-popup.js: \"leandata\"",
-			"checked": "2026-12-19"
-		},
-		"scrollreveal": {
-			"verdict": "present",
-			"evidence": "global window.ScrollReveal",
-			"checked": "2026-12-19"
-		},
 		"Varnish": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: Fastly's headers are on the response (x-served-by: cache-…), so the product is Fastly (DEFINITIONS.md, One name for products that overlap)",
@@ -12668,7 +12256,6 @@
 		},
 		"DOMPurify": {
 			"verdict": "present",
-			"version": "3.4.12",
 			"evidence": "global window.DOMPurify.removed",
 			"checked": "2026-12-19"
 		},
@@ -12720,7 +12307,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.78",
 			"evidence": "https://www.clarity.ms/tag/uet/5522717?insights=1: \"https://www.clarity.ms/tag/uet/5522717?insights=1\"",
 			"checked": "2026-12-19"
 		},
@@ -12751,7 +12337,6 @@
 		},
 		"Algolia Insights": {
 			"verdict": "present",
-			"version": "2.17.3",
 			"evidence": "global window.AlgoliaAnalyticsObject = \"aa\"",
 			"checked": "2026-12-19"
 		},
@@ -12858,12 +12443,7 @@
 		},
 		"ipify": {
 			"verdict": "present",
-			"evidence": "https://api.ipify.org/?format=json: \"ipify\"",
-			"checked": "2026-12-19"
-		},
-		"PyScript": {
-			"verdict": "absent",
-			"evidence": "no PyScript file, global or markup",
+			"evidence": "https://api.ipify.org/?format=json: \".ipify.org\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -12891,7 +12471,6 @@
 		},
 		"DOMPurify": {
 			"verdict": "present",
-			"version": "3.4.3",
 			"evidence": "global window.DOMPurify.removed",
 			"checked": "2026-12-19"
 		},
@@ -12964,7 +12543,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.78",
 			"evidence": "https://www.clarity.ms/tag/v9nm7e2sdf: \"https://www.clarity.ms/tag/v9nm7e2sdf\"",
 			"checked": "2026-12-19"
 		},
@@ -13054,29 +12632,14 @@
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
 			"checked": "2026-12-19"
 		},
-		"Segment": {
-			"verdict": "absent",
-			"evidence": "no Segment file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"ipify": {
 			"verdict": "present",
-			"evidence": "https://api.ipify.org/?format=jsonp&callback=getIP: \"ipify\"",
+			"evidence": "https://api.ipify.org/?format=jsonp&callback=getIP: \".ipify.org\"",
 			"checked": "2026-12-19"
 		},
 		"Outbrain": {
 			"verdict": "present",
-			"evidence": "https://wave.outbrain.com/mtWavesBundler/handler/0087e4ca843dd763f2aa5fb8a64952ccb2: \"outbrain\"",
-			"checked": "2026-12-19"
-		},
-		"PyScript": {
-			"verdict": "absent",
-			"evidence": "no PyScript file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Shopify": {
-			"verdict": "absent",
-			"evidence": "no Shopify file, global or markup",
+			"evidence": "https://wave.outbrain.com/mtWavesBundler/handler/0087e4ca843dd763f2aa5fb8a64952ccb2: \".outbrain.com/\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -13088,7 +12651,6 @@
 		},
 		"React": {
 			"verdict": "present",
-			"version": "19.2.3",
 			"evidence": "https://www.arcxp.com/pf/dist/engine/react.js?d=180&mxId=00000000: \"oString(36).slice(2),Ue=\"__reactFiber$\"+$e,Be=\"__reactProps$\"+$e,He=\"__reactCont\"",
 			"checked": "2026-12-19"
 		},
@@ -13105,7 +12667,6 @@
 		},
 		"hls.js": {
 			"verdict": "present",
-			"version": "0.14.17",
 			"evidence": "global window.Hls.Events.MEDIA_ATTACHED = \"hlsMediaAttached\"",
 			"checked": "2026-12-19"
 		},
@@ -13173,11 +12734,6 @@
 		"Amazon Web Services": {
 			"verdict": "present",
 			"evidence": "https://arcpublishing.com/: \"server: AmazonS3\"",
-			"checked": "2026-12-19"
-		},
-		"HubSpot Analytics": {
-			"verdict": "absent",
-			"evidence": "no HubSpot Analytics file, global or markup",
 			"checked": "2026-12-19"
 		},
 		"Nginx": {
@@ -13368,11 +12924,6 @@
 			"verdict": "present",
 			"evidence": "https://www.sportschau.de/: \"x-varnish: 2232883 2367202\"",
 			"checked": "2026-12-19"
-		},
-		"Firebase": {
-			"verdict": "absent",
-			"evidence": "no Firebase file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://jagran.com/": {
@@ -13481,17 +13032,11 @@
 			"verdict": "absent",
 			"evidence": "no recaptcha/api.js or enterprise.js and no grecaptcha global; at most www.google.com/recaptcha/api2/aframe, a frame Google's ad scripts load",
 			"checked": "2026-12-19"
-		},
-		"Snowplow": {
-			"verdict": "absent",
-			"evidence": "no Snowplow file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://newatlas.com/": {
 		"web-vitals": {
 			"verdict": "present",
-			"version": "5.0.1",
 			"evidence": "global window.webVitals.onLCP",
 			"checked": "2026-12-19"
 		},
@@ -13596,11 +13141,6 @@
 			"evidence": "https://c.amazon-adsystem.com/aax2/apstag.js: \"https://c.amazon-adsystem.com/aax2/apstag.js\"",
 			"checked": "2026-12-19"
 		},
-		"Brightcove": {
-			"verdict": "absent",
-			"evidence": "no Brightcove file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"Campaign Manager 360": {
 			"verdict": "absent",
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
@@ -13613,7 +13153,7 @@
 		},
 		"Loggly": {
 			"verdict": "present",
-			"evidence": "https://cloudfront.loggly.com/js/loggly.tracker-latest.min.js: \"loggly\"",
+			"evidence": "https://cloudfront.loggly.com/js/loggly.tracker-latest.min.js: \".loggly.com/\"",
 			"checked": "2026-12-19"
 		},
 		"PubMatic": {
@@ -13683,7 +13223,6 @@
 		},
 		"Adobe Analytics": {
 			"verdict": "present",
-			"version": "2.17.0",
 			"evidence": "global window.s_c_il",
 			"checked": "2026-12-19"
 		},
@@ -13770,7 +13309,6 @@
 		},
 		"Ketch": {
 			"verdict": "present",
-			"version": "2.12",
 			"evidence": "https://global.ketchcdn.com/web/v3/config/cbs_news/cbsnews/boot.js: \"https://global.ketchcdn.com/web/v3/config/cbs_news/cbsnews/boot.js\"",
 			"checked": "2026-12-19"
 		},
@@ -13809,34 +13347,14 @@
 			"evidence": "no googletagmanager.com/gtm.js request and no GTM- container",
 			"checked": "2026-12-19"
 		},
-		"GrowthBook": {
-			"verdict": "present",
-			"evidence": "global window.growthbook",
-			"checked": "2026-12-19"
-		},
 		"Index Exchange": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): https://htlb.casalemedia.com/openrtb/pbjs?s=506193 and https://htlb.casalemedia.com/openrtb/pbjs?s=506193",
 			"checked": "2026-12-19"
 		},
-		"Infolinks": {
-			"verdict": "present",
-			"evidence": "https://resources.infolinks.com/js/infolinks_main.js: \"infolinks\"",
-			"checked": "2026-12-19"
-		},
 		"Intercom": {
 			"verdict": "present",
 			"evidence": "global window.Intercom",
-			"checked": "2026-12-19"
-		},
-		"jQuery Migrate": {
-			"verdict": "absent",
-			"evidence": "no jQuery Migrate file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"LazySizes": {
-			"verdict": "present",
-			"evidence": "global window.lazySizesConfig",
 			"checked": "2026-12-19"
 		},
 		"reCAPTCHA": {
@@ -13847,16 +13365,6 @@
 		"Magnite": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): https://fastlane.rubiconproject.com/a/api/fastlane.json?account_id=109… and https://fastlane.rubiconproject.com/a/api/fastlane.json?account_id=109…",
-			"checked": "2026-12-19"
-		},
-		"ServiceNow": {
-			"verdict": "absent",
-			"evidence": "no ServiceNow file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Snowplow": {
-			"verdict": "absent",
-			"evidence": "no Snowplow file, global or markup",
 			"checked": "2026-12-19"
 		},
 		"Taboola": {
@@ -14240,11 +13748,6 @@
 			"verdict": "absent",
 			"evidence": "no recaptcha/api.js or enterprise.js and no grecaptcha global; at most www.google.com/recaptcha/api2/aframe, a frame Google's ad scripts load",
 			"checked": "2026-12-19"
-		},
-		"Snowplow": {
-			"verdict": "absent",
-			"evidence": "no Snowplow file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://military.com/": {
@@ -14277,7 +13780,6 @@
 		},
 		"hls.js": {
 			"verdict": "present",
-			"version": "1.7.5",
 			"evidence": "global window.Hls.Events.MEDIA_ATTACHED = \"hlsMediaAttached\"",
 			"checked": "2026-12-19"
 		},
@@ -14367,11 +13869,6 @@
 			"verdict": "present",
 			"evidence": "global window.pbjs",
 			"checked": "2026-12-19"
-		},
-		"Snowplow": {
-			"verdict": "absent",
-			"evidence": "no Snowplow file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://mariefrance.fr/": {
@@ -14388,7 +13885,6 @@
 		},
 		"WP Rocket": {
 			"verdict": "present",
-			"version": "3.24.3",
 			"evidence": "https://sf.mariefrance.fr/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js: \"ttps://sf.mariefrance.fr/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.j\"",
 			"checked": "2026-12-19"
 		},
@@ -14405,7 +13901,6 @@
 		},
 		"web-vitals": {
 			"verdict": "present",
-			"version": "4",
 			"evidence": "global window.webVitals.onLCP",
 			"checked": "2026-12-19"
 		},
@@ -14469,11 +13964,6 @@
 			"evidence": "markup <script type=\"application/ld+json\" class=\"yoast-schema-graph\">",
 			"checked": "2026-12-19"
 		},
-		"Actirise": {
-			"verdict": "present",
-			"evidence": "https://pbsj.bricks-co.com/health?src=actirise: \"actirise\"",
-			"checked": "2026-12-19"
-		},
 		"Google Tag Manager": {
 			"verdict": "absent",
 			"evidence": "no googletagmanager.com/gtm.js request and no GTM- container",
@@ -14520,7 +14010,6 @@
 		},
 		"hls.js": {
 			"verdict": "present",
-			"version": "1.5.14",
 			"evidence": "global window.Hls.Events.MEDIA_ATTACHED = \"hlsMediaAttached\"",
 			"checked": "2026-12-19"
 		},
@@ -14546,7 +14035,6 @@
 		},
 		"New Relic": {
 			"verdict": "present",
-			"version": "1.281.0",
 			"evidence": "global window.NREUM",
 			"checked": "2026-12-19"
 		},
@@ -14794,7 +14282,6 @@
 		},
 		"Ketch": {
 			"verdict": "present",
-			"version": "2.12",
 			"evidence": "https://global.ketchcdn.com/web/v3/config/time/time_com/boot.js: \"https://global.ketchcdn.com/web/v3/config/time/time_com/boot.js\"",
 			"checked": "2026-12-19"
 		},
@@ -14811,11 +14298,6 @@
 		"Amazon Ads": {
 			"verdict": "present",
 			"evidence": "https://c.amazon-adsystem.com/aax2/apstag.js: \"https://c.amazon-adsystem.com/aax2/apstag.js\"",
-			"checked": "2026-12-19"
-		},
-		"Contentstack": {
-			"verdict": "absent",
-			"evidence": "no Contentstack file, global or markup",
 			"checked": "2026-12-19"
 		},
 		"Index Exchange": {
@@ -14851,11 +14333,6 @@
 		"Campaign Manager 360": {
 			"verdict": "absent",
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
-			"checked": "2026-12-19"
-		},
-		"Snowplow": {
-			"verdict": "absent",
-			"evidence": "no Snowplow file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -14926,7 +14403,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/grftcw6116?ref=gtm: \"https://www.clarity.ms/tag/grftcw6116?ref=gtm\"",
 			"checked": "2026-12-19"
 		},
@@ -15052,11 +14528,6 @@
 			"verdict": "absent",
 			"evidence": "no recaptcha/api.js or enterprise.js and no grecaptcha global; at most www.google.com/recaptcha/api2/aframe, a frame Google's ad scripts load",
 			"checked": "2026-12-19"
-		},
-		"Snowplow": {
-			"verdict": "absent",
-			"evidence": "no Snowplow file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://irishtimes.com/": {
@@ -15067,7 +14538,6 @@
 		},
 		"React": {
 			"verdict": "present",
-			"version": "19.2.3",
 			"evidence": "https://www.irishtimes.com/pf/dist/engine/react.js?d=228&mxId=00000000: \"oString(36).slice(2),He=\"__reactFiber$\"+Be,Ue=\"__reactProps$\"+Be,We=\"__reactCont\"",
 			"checked": "2026-12-19"
 		},
@@ -15079,7 +14549,6 @@
 		},
 		"hls.js": {
 			"verdict": "present",
-			"version": "0.14.17",
 			"evidence": "global window.Hls.Events.MEDIA_ATTACHED = \"hlsMediaAttached\"",
 			"checked": "2026-12-19"
 		},
@@ -15229,11 +14698,6 @@
 			"verdict": "absent",
 			"evidence": "only other companies' hosts show server: nginx, such as www.e-pages.dk, analytics.tiktok.com, services.insurads.com; the site's own hosts do not",
 			"checked": "2026-12-19"
-		},
-		"Xtremepush": {
-			"verdict": "present",
-			"evidence": "https://api.xtremepush.com/push/api/deviceCreate: \"xtremepush\"",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://macworld.com/": {
@@ -15292,7 +14756,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.78",
 			"evidence": "https://www.clarity.ms/tag/vjyoa9kvee?ref=gtm: \"https://www.clarity.ms/tag/vjyoa9kvee?ref=gtm\"",
 			"checked": "2026-12-19"
 		},
@@ -15314,7 +14777,6 @@
 		},
 		"New Relic": {
 			"verdict": "present",
-			"version": "1.325.1",
 			"evidence": "global window.NREUM",
 			"checked": "2026-12-19"
 		},
@@ -15395,12 +14857,7 @@
 		},
 		"Hello Bar": {
 			"verdict": "present",
-			"evidence": "https://my.hellobar.com/modules-v2.js: \"hellobar\"",
-			"checked": "2026-12-19"
-		},
-		"JW Player": {
-			"verdict": "present",
-			"evidence": "https://www.macworld.com/wp-content/themes/idg-b2b-base-theme/dist/styles/jwplayer.css?ver=1797519007: \"jwplayer\"",
+			"evidence": "https://my.hellobar.com/modules-v2.js: \".hellobar.com\"",
 			"checked": "2026-12-19"
 		},
 		"Linkedin Insight Tag": {
@@ -15572,11 +15029,6 @@
 		"Google Tag Manager": {
 			"verdict": "absent",
 			"evidence": "only window.google_tag_manager, which the Google tag (gtag.js) also defines; no gtm.js request and no GTM- container",
-			"checked": "2026-12-19"
-		},
-		"Blogger": {
-			"verdict": "present",
-			"evidence": "https://www.blogger.com/dyncss/4802841478634147276/authorization.css?zx=3ac07503-bf55-4b2a-bad2-041aba08e0cc: \"blogger\"",
 			"checked": "2026-12-19"
 		},
 		"Cloudflare Rocket Loader": {
@@ -15915,19 +15367,19 @@
 			"evidence": "comes with Amazon CloudFront, present on this page (DEFINITIONS.md: a technology another cannot run without)",
 			"checked": "2026-12-19"
 		},
+		"Cxense": {
+			"verdict": "present",
+			"evidence": "markup <meta name=\"cXenseParse:pageclass\" content=\"frontpage\">",
+			"checked": "2026-12-19"
+		},
 		"Kaltura": {
 			"verdict": "absent",
 			"evidence": "no kaltura file, global or markup",
 			"checked": "2026-12-19"
 		},
-		"Onsen UI": {
-			"verdict": "absent",
-			"evidence": "no Onsen UI file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"Storyblok": {
-			"verdict": "absent",
-			"evidence": "no Storyblok file, global or markup",
+			"verdict": "present",
+			"evidence": "https://morgenpost.de/: \"content-security-policy: frame-ancestors 'self' *.funke.cue.cloud app.storyblok.com\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -16364,11 +15816,6 @@
 			"evidence": "https://c.amazon-adsystem.com/aax2/apstag.js: \"https://c.amazon-adsystem.com/aax2/apstag.js\"",
 			"checked": "2026-12-19"
 		},
-		"AccuWeather": {
-			"verdict": "present",
-			"evidence": "https://api.accuweather.com/locations/v1/search?apikey=4af6a4346745435c93a0033ea15e04f6&q=28.633,77.22: \"accuweather\"",
-			"checked": "2026-12-19"
-		},
 		"Amazon Web Services": {
 			"verdict": "present",
 			"evidence": "https://cdn.abplive.com/: \"server: AmazonS3\"",
@@ -16391,12 +15838,17 @@
 		},
 		"Izooto": {
 			"verdict": "present",
-			"evidence": "https://cdn.izooto.com/scripts/28af163c27b40f22689b9bc4d569d916aaaffcdb.js: \"izooto\"",
+			"evidence": "https://cdn.izooto.com/scripts/28af163c27b40f22689b9bc4d569d916aaaffcdb.js: \"cdn.izooto.com\"",
 			"checked": "2026-12-19"
 		},
 		"jQuery": {
 			"verdict": "present",
 			"evidence": "https://code.jquery.com/jquery-3.6.0.min.js: \"jquery-3.6.0.min.js\"",
+			"checked": "2026-12-19"
+		},
+		"jQuery CDN": {
+			"verdict": "present",
+			"evidence": "https://code.jquery.com/jquery-3.6.0.min.js: \"code.jquery.com/\"",
 			"checked": "2026-12-19"
 		},
 		"Prebid.js": {
@@ -16417,11 +15869,6 @@
 		"Magnite": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): https://prebid-server.rubiconproject.com/openrtb2/auction and https://fastlane.rubiconproject.com/a/api/fastlane.json?account_id=164…",
-			"checked": "2026-12-19"
-		},
-		"Snowplow": {
-			"verdict": "absent",
-			"evidence": "no Snowplow file, global or markup",
 			"checked": "2026-12-19"
 		},
 		"Sovrn": {
@@ -16560,17 +16007,12 @@
 		},
 		"Varify": {
 			"verdict": "present",
-			"evidence": "https://app.varify.io/varify.js: \"varify\"",
-			"checked": "2026-12-19"
-		},
-		"Vite": {
-			"verdict": "absent",
-			"evidence": "no Vite file, global or markup",
+			"evidence": "https://app.varify.io/varify.js: \"app.varify.io/\"",
 			"checked": "2026-12-19"
 		},
 		"Adex": {
 			"verdict": "present",
-			"evidence": "https://dmp.theadex.com/d/2014/8035/trace.js?gdpr_consent=CQvedoAQvedoAAjABCENC-FsAP_gAAAAACiQKVhR5C7MTWFCeTRV…: \"adex\"",
+			"evidence": "https://dmp.theadex.com/d/2014/8035/trace.js?gdpr_consent=CQvedoAQvedoAAjABCENC-FsAP_gAAAAACiQKVhR5C7MTWFCeTRV…: \"dmp.theadex.com/\"",
 			"checked": "2026-12-19"
 		},
 		"Google Tag Manager": {
@@ -16615,19 +16057,9 @@
 			"evidence": "global window.webpackChunkudwebatomic",
 			"checked": "2026-12-19"
 		},
-		"Emarsys": {
-			"verdict": "present",
-			"evidence": "global window.emarsys",
-			"checked": "2026-12-19"
-		},
 		"Google Tag Manager": {
 			"verdict": "absent",
 			"evidence": "no googletagmanager.com/gtm.js request and no GTM- container",
-			"checked": "2026-12-19"
-		},
-		"PayPal": {
-			"verdict": "absent",
-			"evidence": "no PayPal file, global or markup",
 			"checked": "2026-12-19"
 		},
 		"Sentry": {
@@ -16885,7 +16317,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/wuiimd8we1?ref=gtm: \"https://www.clarity.ms/tag/wuiimd8we1?ref=gtm\"",
 			"checked": "2026-12-19"
 		},
@@ -16985,6 +16416,11 @@
 			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): https://htlb.casalemedia.com/openrtb/pbjs?s=824415 and https://htlb.casalemedia.com/openrtb/pbjs?s=824415",
 			"checked": "2026-12-19"
 		},
+		"jQuery CDN": {
+			"verdict": "present",
+			"evidence": "https://code.jquery.com/jquery-3.7.1.min.js: \"code.jquery.com/\"",
+			"checked": "2026-12-19"
+		},
 		"OpenX": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): https://rtb.openx.net/openrtbb/prebidjs and https://rtb.openx.net/openrtbb/prebidjs",
@@ -17036,7 +16472,6 @@
 		},
 		"Adobe Analytics": {
 			"verdict": "present",
-			"version": "2.5.0",
 			"evidence": "global window.s_c_il",
 			"checked": "2026-12-19"
 		},
@@ -17111,11 +16546,6 @@
 			"evidence": "Out of scope: inferred only, nothing on the page names it (DEFINITIONS.md, What counts as present)",
 			"checked": "2026-12-19"
 		},
-		"ServiceNow": {
-			"verdict": "absent",
-			"evidence": "no ServiceNow file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"Yahoo Ads": {
 			"verdict": "absent",
 			"evidence": "no yahoo.com request",
@@ -17183,7 +16613,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.78",
 			"evidence": "https://www.clarity.ms/tag/d90wacayue?ref=gtm: \"https://www.clarity.ms/tag/d90wacayue?ref=gtm\"",
 			"checked": "2026-12-19"
 		},
@@ -17303,19 +16732,9 @@
 			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): https://fastlane.rubiconproject.com/a/api/fastlane.json?account_id=185… and https://fastlane.rubiconproject.com/a/api/fastlane.json?account_id=149…",
 			"checked": "2026-12-19"
 		},
-		"Snowplow": {
-			"verdict": "absent",
-			"evidence": "no Snowplow file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"Sovrn": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): https://ap.lijit.com/rtb/bid?src=prebid_prebid_10.29.0 and https://ap.lijit.com/rtb/bid?src=prebid_prebid_10.29.0",
-			"checked": "2026-12-19"
-		},
-		"Substack": {
-			"verdict": "present",
-			"evidence": "https://pensadoroficial.substack.com/embed: \"substack\"",
 			"checked": "2026-12-19"
 		},
 		"Tapad": {
@@ -17362,11 +16781,6 @@
 			"verdict": "absent",
 			"evidence": "no amazon-adsystem.com request",
 			"checked": "2026-12-19"
-		},
-		"jQuery": {
-			"verdict": "absent",
-			"evidence": "no jQuery file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://itmexpo.ru/": {
@@ -17409,13 +16823,13 @@
 			"checked": "2026-12-19"
 		},
 		"1C-Bitrix": {
-			"verdict": "absent",
-			"evidence": "no 1C-Bitrix file, global or markup",
+			"verdict": "present",
+			"evidence": "https://bitrix.info/ba.js: \"bitrix.info/\"",
 			"checked": "2026-12-19"
 		},
-		"jQuery Migrate": {
-			"verdict": "absent",
-			"evidence": "no jQuery Migrate file, global or markup",
+		"VK Pixel": {
+			"verdict": "present",
+			"evidence": "https://vk.com/js/api/openapi.js?169: \"vk.com/js/api/openapi.js\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -17444,7 +16858,6 @@
 		},
 		"DOMPurify": {
 			"verdict": "present",
-			"version": "2.5.8",
 			"evidence": "global window.DOMPurify.removed",
 			"checked": "2026-12-19"
 		},
@@ -17492,11 +16905,6 @@
 			"verdict": "present",
 			"version": "5.3.0",
 			"evidence": "markup <style data-styled=\"active\" data-styled-version=\"5.3.0\">",
-			"checked": "2026-12-19"
-		},
-		"web-vitals": {
-			"verdict": "absent",
-			"evidence": "no web-vitals file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -17675,9 +17083,9 @@
 			"evidence": "https://static.ads-twitter.com/uwt.js: \"https://static.ads-twitter.com/uwt.js\"",
 			"checked": "2026-12-19"
 		},
-		"Redux": {
+		"RequireJS": {
 			"verdict": "present",
-			"evidence": "https://deo.shopeemobile.com/shopee/modules-federation/live/0/redux/3.7.2.js: \"redux\"",
+			"evidence": "https://deo.shopeemobile.com/shopee/shopee-trackingsdk-live-sg/require-trackingsdk.js: \"require-trackingsdk.js\"",
 			"checked": "2026-12-19"
 		},
 		"Sentry": {
@@ -17907,11 +17315,6 @@
 			"verdict": "absent",
 			"evidence": "no Bootstrap stylesheet or script",
 			"checked": "2026-12-19"
-		},
-		"Store Vantage": {
-			"verdict": "absent",
-			"evidence": "no Store Vantage file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://ukrainealarm.com/": {
@@ -17977,11 +17380,6 @@
 			"verdict": "absent",
 			"evidence": "no Bootstrap stylesheet or script",
 			"checked": "2026-12-19"
-		},
-		"Store Vantage": {
-			"verdict": "absent",
-			"evidence": "no Store Vantage file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://uadns.com/": {
@@ -18045,11 +17443,6 @@
 		"Campaign Manager 360": {
 			"verdict": "absent",
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
-			"checked": "2026-12-19"
-		},
-		"Wix eCommerce": {
-			"verdict": "absent",
-			"evidence": "no Wix eCommerce file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -18120,16 +17513,6 @@
 		"Campaign Manager 360": {
 			"verdict": "absent",
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
-			"checked": "2026-12-19"
-		},
-		"Store Vantage": {
-			"verdict": "absent",
-			"evidence": "no Store Vantage file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Wix eCommerce": {
-			"verdict": "absent",
-			"evidence": "no Wix eCommerce file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -18206,16 +17589,6 @@
 		"Kwanzoo": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): https://ads.kwanzoo.com/embed-code/11846 and https://ads-api.kwanzoo.com/api/v1/config/11846?visitorId=4e1f138f-11c…",
-			"checked": "2026-12-19"
-		},
-		"Store Vantage": {
-			"verdict": "absent",
-			"evidence": "no Store Vantage file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Wix eCommerce": {
-			"verdict": "absent",
-			"evidence": "no Wix eCommerce file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -18310,21 +17683,6 @@
 		"Bootstrap": {
 			"verdict": "absent",
 			"evidence": "no Bootstrap stylesheet or script",
-			"checked": "2026-12-19"
-		},
-		"Store Vantage": {
-			"verdict": "absent",
-			"evidence": "no Store Vantage file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Surge": {
-			"verdict": "absent",
-			"evidence": "no Surge file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Wix eCommerce": {
-			"verdict": "absent",
-			"evidence": "no Wix eCommerce file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -18479,7 +17837,7 @@
 		},
 		"Packery": {
 			"verdict": "present",
-			"evidence": "https://keystone.work/wp-content/themes/ozark/assets/js/packery-mode.pkgd.min.js?ver=1.0.0: \"packery\"",
+			"evidence": "https://keystone.work/wp-content/themes/ozark/assets/js/packery-mode.pkgd.min.js?ver=1.0.0: \"/js/packery-mode.pkgd.min.js\"",
 			"checked": "2026-12-19"
 		},
 		"Site Kit": {
@@ -18546,7 +17904,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/x4dslbo5ni?ref=gtm: \"https://www.clarity.ms/tag/x4dslbo5ni?ref=gtm\"",
 			"checked": "2026-12-19"
 		},
@@ -18609,26 +17966,6 @@
 		"jQuery": {
 			"verdict": "present",
 			"evidence": "global window.jQuery",
-			"checked": "2026-12-19"
-		},
-		"Onsen UI": {
-			"verdict": "absent",
-			"evidence": "no Onsen UI file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Store Vantage": {
-			"verdict": "absent",
-			"evidence": "no Store Vantage file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Surge": {
-			"verdict": "absent",
-			"evidence": "no Surge file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Wix eCommerce": {
-			"verdict": "absent",
-			"evidence": "no Wix eCommerce file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -18719,21 +18056,6 @@
 			"evidence": "no Bootstrap stylesheet or script",
 			"checked": "2026-12-19"
 		},
-		"Onsen UI": {
-			"verdict": "absent",
-			"evidence": "no Onsen UI file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Store Vantage": {
-			"verdict": "absent",
-			"evidence": "no Store Vantage file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Wix eCommerce": {
-			"verdict": "absent",
-			"evidence": "no Wix eCommerce file, global or markup",
-			"checked": "2026-12-19"
-		},
 		"AngularJS": {
 			"verdict": "present",
 			"evidence": "global window.angular",
@@ -18765,7 +18087,6 @@
 		},
 		"YUI": {
 			"verdict": "present",
-			"version": "3.17.2",
 			"evidence": "global window.YUI.applyConfig",
 			"checked": "2026-12-19"
 		},
@@ -18863,6 +18184,11 @@
 			"verdict": "absent",
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
 			"checked": "2026-12-19"
+		},
+		"Squarespace Commerce": {
+			"verdict": "present",
+			"evidence": "https://assets.squarespace.com/universal/scripts-compressed/commerce-39f7e641e431230b-min.en-US.js: \"assets.squarespace.com/universal/scripts-compressed/commerce…\"",
+			"checked": "2026-12-19"
 		}
 	},
 	"https://programmaticx.ai/": {
@@ -18913,11 +18239,6 @@
 			"verdict": "absent",
 			"evidence": "no Bootstrap stylesheet or script",
 			"checked": "2026-12-19"
-		},
-		"Store Vantage": {
-			"verdict": "absent",
-			"evidence": "no Store Vantage file, global or markup",
-			"checked": "2026-12-19"
 		}
 	},
 	"https://linkplay.com/": {
@@ -18951,7 +18272,6 @@
 		},
 		"YUI": {
 			"verdict": "present",
-			"version": "3.17.2",
 			"evidence": "global window.YUI.applyConfig",
 			"checked": "2026-12-19"
 		},
@@ -18978,6 +18298,16 @@
 		"Google Tag Manager": {
 			"verdict": "absent",
 			"evidence": "only window.google_tag_manager, which the Google tag (gtag.js) also defines; no gtm.js request and no GTM- container",
+			"checked": "2026-12-19"
+		},
+		"Freshworks CRM": {
+			"verdict": "present",
+			"evidence": "https://cdn.freshmarketer.com/481454/1447075.js: \"cdn.freshmarketer.com\"",
+			"checked": "2026-12-19"
+		},
+		"Squarespace Commerce": {
+			"verdict": "present",
+			"evidence": "https://linkplay.com/: \"server: Squarespace\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -19012,7 +18342,6 @@
 		},
 		"YUI": {
 			"verdict": "present",
-			"version": "3.17.2",
 			"evidence": "global window.YUI.applyConfig",
 			"checked": "2026-12-19"
 		},
@@ -19059,6 +18388,11 @@
 		"Cloudflare": {
 			"verdict": "absent",
 			"evidence": "only other companies' hosts show server: cloudflare or cf-ray, such as cdnjs.cloudflare.com; the site's own hosts do not",
+			"checked": "2026-12-19"
+		},
+		"Squarespace Commerce": {
+			"verdict": "present",
+			"evidence": "https://assets.squarespace.com/universal/scripts-compressed/commerce-39f7e641e431230b-min.en-US.js: \"assets.squarespace.com/universal/scripts-compressed/commerce…\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -19124,21 +18458,6 @@
 		"Bootstrap": {
 			"verdict": "absent",
 			"evidence": "no Bootstrap stylesheet or script",
-			"checked": "2026-12-19"
-		},
-		"Onsen UI": {
-			"verdict": "absent",
-			"evidence": "no Onsen UI file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Store Vantage": {
-			"verdict": "absent",
-			"evidence": "no Store Vantage file, global or markup",
-			"checked": "2026-12-19"
-		},
-		"Wix eCommerce": {
-			"verdict": "absent",
-			"evidence": "no Wix eCommerce file, global or markup",
 			"checked": "2026-12-19"
 		}
 	},
@@ -19286,7 +18605,7 @@
 		},
 		"6sense": {
 			"verdict": "present",
-			"evidence": "https://epsilon.6sense.com/v3/company/details: \"6sense\"",
+			"evidence": "https://j.6sc.co/6si.min.js: \".6sc.co/\"",
 			"checked": "2026-12-19"
 		},
 		"Campaign Manager 360": {
@@ -19360,6 +18679,11 @@
 		"Campaign Manager 360": {
 			"verdict": "absent",
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
+			"checked": "2026-12-19"
+		},
+		"Naver Analytics": {
+			"verdict": "present",
+			"evidence": "markup <meta name=\"naver-site-verification\" content=\"af37296f90fa6f0d808fd54dc4dbbb60902c77ee\">",
 			"checked": "2026-12-19"
 		}
 	},
@@ -19462,7 +18786,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.78",
 			"evidence": "https://www.clarity.ms/tag/o0kyngon2n: \"https://www.clarity.ms/tag/o0kyngon2n\"",
 			"checked": "2026-12-19"
 		},
@@ -19578,16 +18901,6 @@
 			"evidence": "only window.google_tag_manager, which the Google tag (gtag.js) also defines; no gtm.js request and no GTM- container",
 			"checked": "2026-12-19"
 		},
-		"Ahoy": {
-			"verdict": "present",
-			"evidence": "global window.ahoyTracking",
-			"checked": "2026-12-19"
-		},
-		"InstantClick": {
-			"verdict": "present",
-			"evidence": "global window.instantClick",
-			"checked": "2026-12-19"
-		},
 		"Ruby": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: inferred only, nothing on the page names it (DEFINITIONS.md, What counts as present)",
@@ -19607,7 +18920,6 @@
 		},
 		"DOMPurify": {
 			"verdict": "present",
-			"version": "3.4.11",
 			"evidence": "global window.DOMPurify.removed",
 			"checked": "2026-12-19"
 		},
@@ -19714,7 +19026,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/nuyeeyoi6y?ref=gtm: \"https://www.clarity.ms/tag/nuyeeyoi6y?ref=gtm\"",
 			"checked": "2026-12-19"
 		},
@@ -19822,7 +19133,7 @@
 		},
 		"IPinfo": {
 			"verdict": "present",
-			"evidence": "https://website-cdn.assets.ipinfo.io/_next/static/css/6a16804768d9c645.css: \"ipinfo\"",
+			"evidence": "https://website-cdn.assets.ipinfo.io/_next/static/css/6a16804768d9c645.css: \"ipinfo.io/\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -19864,7 +19175,6 @@
 		},
 		"Microsoft Clarity": {
 			"verdict": "present",
-			"version": "0.8.82-beta",
 			"evidence": "https://www.clarity.ms/tag/y8vbjca43q: \"https://www.clarity.ms/tag/y8vbjca43q\"",
 			"checked": "2026-12-19"
 		},
@@ -19911,11 +19221,6 @@
 		"Google Tag Manager": {
 			"verdict": "absent",
 			"evidence": "only window.google_tag_manager, which the Google tag (gtag.js) also defines; no gtm.js request and no GTM- container",
-			"checked": "2026-12-19"
-		},
-		"GitBook": {
-			"verdict": "present",
-			"evidence": "https://static-2v.gitbook.com/~gitbook/static/embed/index.js?v=cc14767: \"gitbook\"",
 			"checked": "2026-12-19"
 		},
 		"Campaign Manager 360": {
@@ -20116,11 +19421,6 @@
 		"Font Awesome": {
 			"verdict": "present",
 			"evidence": "global window.FontAwesomeConfig",
-			"checked": "2026-12-19"
-		},
-		"Pygments": {
-			"verdict": "present",
-			"evidence": "https://www.sphinx-doc.org/en/master/_static/pygments.css?v=b86133f3: \"pygments\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -20445,14 +19745,14 @@
 			"evidence": "https://media.alchemy.com/: \"x-amz-cf-id: ULfPMW5IDTBglRWxR21NVkuJLCjKg9H6UYGFm61p8yxg_UXJlFxmNg==\"",
 			"checked": "2026-12-19"
 		},
-		"Auryc": {
-			"verdict": "present",
-			"evidence": "https://cdn.heapanalytics.com/js/replay/libs/latest/auryc.lib.js: \"auryc\"",
-			"checked": "2026-12-19"
-		},
 		"Campaign Manager 360": {
 			"verdict": "absent",
 			"evidence": "no Floodlight tag (a DC- ID, ad.doubleclick.net/activity or fls.doubleclick.net request); ad.doubleclick.net/ccm/s/collect, if present, is the conversion ping the Google tag sends for Google Ads",
+			"checked": "2026-12-19"
+		},
+		"JavaScript Infovis Toolkit": {
+			"verdict": "present",
+			"evidence": "https://www.alchemy.com/_next/static/immutable/chunks/1nfn7qeapfjit.js: \"jit.js\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -20511,11 +19811,6 @@
 		"Cloudflare Rocket Loader": {
 			"verdict": "present",
 			"evidence": "https://bitcoin.org/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js: \"rocket-loader\"",
-			"checked": "2026-12-19"
-		},
-		"Lottie": {
-			"verdict": "present",
-			"evidence": "https://bitcoin.org/js/lottie-player.js?1795304454: \"lottie\"",
 			"checked": "2026-12-19"
 		}
 	},
@@ -20613,7 +19908,6 @@
 		},
 		"WP Rocket": {
 			"verdict": "present",
-			"version": "3.24.3",
 			"evidence": "https://www.mailgun.com/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js: \"https://www.mailgun.com/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.j\"",
 			"checked": "2026-12-19"
 		},
@@ -20631,11 +19925,6 @@
 		"Cloudflare": {
 			"verdict": "present",
 			"evidence": "https://www.mailgun.com/: \"cf-ray: a6c8f549d85fee24-ORD\"",
-			"checked": "2026-12-19"
-		},
-		"Cloudflare Bot Management": {
-			"verdict": "absent",
-			"evidence": "no Cloudflare Bot Management file, global or markup",
 			"checked": "2026-12-19"
 		},
 		"Google Ads": {
@@ -20745,11 +20034,6 @@
 		"Yandex Advertising Network": {
 			"verdict": "present",
 			"evidence": "https://yandex.ru/ads/system/context.js: \"https://yandex.ru/ads/system/context.js\"",
-			"checked": "2026-12-19"
-		},
-		"ADFOX": {
-			"verdict": "present",
-			"evidence": "https://cdn10.vedomosti.ru/1.7.236/assets/Adfox-90630769.js: \"Adfox\"",
 			"checked": "2026-12-19"
 		}
 	}
