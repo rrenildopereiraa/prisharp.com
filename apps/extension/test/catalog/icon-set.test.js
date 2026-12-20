@@ -196,6 +196,11 @@ test("look-alikes of these icon sets are not them", () => {
 		found({ css: '@font-face{font-family:"Ionicons";src:url(a.woff)}' }),
 		[],
 	);
+	// a link to Iconify's icon browser is not its API or scripts
+	assert.deepEqual(
+		found({ resources: ["https://icon-sets.iconify.design/solar/"] }),
+		[],
+	);
 	// a data-slot on an <svg> that is not hidden from screen readers
 	assert.deepEqual(found({ dom: { "svg[data-slot='icon']|": true } }), []);
 });
