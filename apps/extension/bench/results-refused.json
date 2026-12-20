@@ -1,6 +1,6 @@
 {
 	"wappalyzer": "6.12.12",
-	"date": "2026-12-19",
+	"date": "2026-12-20",
 	"mode": "refused",
 	"sites": {
 		"https://vercel.com/": {
@@ -58,9 +58,6 @@
 					"name": "Open Graph"
 				},
 				{
-					"name": "Payload CMS"
-				},
-				{
 					"name": "Priority Hints"
 				},
 				{
@@ -83,12 +80,6 @@
 				},
 				{
 					"name": "Tailwind CSS"
-				},
-				{
-					"name": "Vercel"
-				},
-				{
-					"name": "Vercel Analytics"
 				}
 			]
 		},
@@ -207,25 +198,7 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Algolia"
-				},
-				{
-					"name": "Cloudflare"
-				},
-				{
 					"name": "Framer Motion"
-				},
-				{
-					"name": "Google Cloud"
-				},
-				{
-					"name": "Google Cloud CDN"
-				},
-				{
-					"name": "HTTP/3"
-				},
-				{
-					"name": "Linkedin Insight Tag"
 				},
 				{
 					"name": "MobX"
@@ -250,9 +223,6 @@
 					"name": "React"
 				},
 				{
-					"name": "Sanity"
-				},
-				{
 					"name": "Sentry"
 				},
 				{
@@ -263,8 +233,8 @@
 		},
 		"https://github.com/": {
 			"consent": {
-				"banner": true,
-				"clicked": "Reject"
+				"banner": false,
+				"clicked": null
 			},
 			"prisharp": [
 				{
@@ -432,10 +402,7 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Algolia"
-				},
-				{
-					"name": "Cloudflare"
+					"name": "Base UI"
 				},
 				{
 					"name": "core-js",
@@ -454,12 +421,6 @@
 				},
 				{
 					"name": "Google Tag Manager"
-				},
-				{
-					"name": "hCaptcha"
-				},
-				{
-					"name": "Linkedin Ads"
 				},
 				{
 					"name": "Linkedin Insight Tag"
@@ -507,9 +468,6 @@
 				},
 				{
 					"name": "Twitter Ads"
-				},
-				{
-					"name": "Vercel"
 				}
 			]
 		},
@@ -991,9 +949,6 @@
 				},
 				{
 					"name": "Twitter Ads"
-				},
-				{
-					"name": "Vercel"
 				}
 			]
 		},
@@ -1058,6 +1013,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Amazon S3"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "core-js",
 					"version": "3.49.0"
 				},
@@ -1066,6 +1027,9 @@
 				},
 				{
 					"name": "Framer Motion"
+				},
+				{
+					"name": "hCaptcha"
 				},
 				{
 					"name": "Next.js",
@@ -1098,6 +1062,9 @@
 				},
 				{
 					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
 				}
 			]
 		},
@@ -1662,6 +1629,9 @@
 					"version": "3.14.2"
 				},
 				{
+					"name": "Motion"
+				},
+				{
 					"name": "core-js",
 					"version": "2.6.12"
 				},
@@ -1676,6 +1646,9 @@
 				},
 				{
 					"name": "Tailwind"
+				},
+				{
+					"name": "Google Fonts"
 				},
 				{
 					"name": "Vite"
@@ -1723,9 +1696,6 @@
 					"name": "Attentive"
 				},
 				{
-					"name": "Cloudflare"
-				},
-				{
 					"name": "core-js",
 					"version": "2.6.12"
 				},
@@ -1736,13 +1706,13 @@
 					"name": "Google Analytics"
 				},
 				{
+					"name": "Google Font API"
+				},
+				{
 					"name": "Google Tag Manager"
 				},
 				{
 					"name": "GSAP"
-				},
-				{
-					"name": "HTTP/3"
 				},
 				{
 					"name": "Open Graph"
@@ -1752,6 +1722,9 @@
 				},
 				{
 					"name": "Priority Hints"
+				},
+				{
+					"name": "React"
 				},
 				{
 					"name": "Shop Pay"
@@ -2341,7 +2314,8 @@
 					"name": "Boomerang"
 				},
 				{
-					"name": "Bootstrap"
+					"name": "Bootstrap",
+					"version": "30c7d6"
 				},
 				{
 					"name": "Cart Functionality"
@@ -2408,6 +2382,9 @@
 				},
 				{
 					"name": "Reddit Ads"
+				},
+				{
+					"name": "TanStack"
 				},
 				{
 					"name": "theTradeDesk"
@@ -2536,7 +2513,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.36.1"
+					"version": "2.5.7"
 				},
 				{
 					"name": "PhotoSwipe"
@@ -2684,7 +2661,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.36.1"
+					"version": "2.5.7"
 				},
 				{
 					"name": "Criteo"
@@ -2985,9 +2962,6 @@
 					"version": "2.0.5"
 				},
 				{
-					"name": "Shopify"
-				},
-				{
 					"name": "SpeedCurve",
 					"version": "4.5.3"
 				},
@@ -3157,9 +3131,6 @@
 					"name": "Google Ads"
 				},
 				{
-					"name": "Google AdSense"
-				},
-				{
 					"name": "Admiral"
 				},
 				{
@@ -3220,9 +3191,6 @@
 				},
 				{
 					"name": "Funding Choices"
-				},
-				{
-					"name": "Google AdSense"
 				},
 				{
 					"name": "Google Analytics",
@@ -3551,9 +3519,6 @@
 					"name": "Open Graph"
 				},
 				{
-					"name": "OpenX"
-				},
-				{
 					"name": "parcel"
 				},
 				{
@@ -3574,9 +3539,6 @@
 				},
 				{
 					"name": "PubMatic"
-				},
-				{
-					"name": "reCAPTCHA"
 				},
 				{
 					"name": "Reddit Ads"
@@ -4335,6 +4297,9 @@
 					"name": "Google Tag Manager"
 				},
 				{
+					"name": "HTTP/3"
+				},
+				{
 					"name": "HubSpot"
 				},
 				{
@@ -4584,20 +4549,131 @@
 		},
 		"https://guedelon.fr/": {
 			"consent": {
-				"banner": false,
-				"clicked": null
+				"banner": true,
+				"clicked": "Refuser"
 			},
 			"prisharp": [
 				{
-					"name": "Nginx"
-				}
-			],
-			"wappalyzer": [
+					"name": "PHP",
+					"version": "8.4.29"
+				},
+				{
+					"name": "WordPress"
+				},
+				{
+					"name": "WPML",
+					"version": "5.4.2"
+				},
+				{
+					"name": "Slider Revolution"
+				},
+				{
+					"name": "React",
+					"version": "18.3.1"
+				},
+				{
+					"name": "GSAP",
+					"version": "3.12.7"
+				},
+				{
+					"name": "core-js",
+					"version": "3.18.3"
+				},
+				{
+					"name": "Day.js"
+				},
+				{
+					"name": "styled-components",
+					"version": "5.3.1"
+				},
+				{
+					"name": "Emotion"
+				},
+				{
+					"name": "Google Fonts"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Plesk"
+				},
 				{
 					"name": "Nginx"
 				},
 				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "YouTube"
+				},
+				{
+					"name": "Axeptio"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Axeptio"
+				},
+				{
+					"name": "core-js",
+					"version": "3.18.3"
+				},
+				{
+					"name": "Emotion"
+				},
+				{
+					"name": "Google Font API"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "GSAP"
+				},
+				{
+					"name": "Imgix"
+				},
+				{
+					"name": "MySQL"
+				},
+				{
+					"name": "Nginx"
+				},
+				{
+					"name": "PHP",
+					"version": "8.4.29"
+				},
+				{
 					"name": "Plesk"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "React",
+					"version": "18.3.1"
+				},
+				{
+					"name": "Slider Revolution",
+					"version": "7.2.8"
+				},
+				{
+					"name": "styled-components",
+					"version": "5.3.1"
+				},
+				{
+					"name": "WordPress"
+				},
+				{
+					"name": "WPML",
+					"version": "5.4.2"
+				},
+				{
+					"name": "YouTube"
 				}
 			]
 		},
@@ -4683,6 +4759,9 @@
 					"name": "Amazon Advertising"
 				},
 				{
+					"name": "Amazon CloudFront"
+				},
+				{
 					"name": "Amazon Web Services"
 				},
 				{
@@ -4690,9 +4769,6 @@
 				},
 				{
 					"name": "Cloudflare"
-				},
-				{
-					"name": "Connexity"
 				},
 				{
 					"name": "Didomi"
@@ -4704,15 +4780,15 @@
 					"name": "Google Tag Manager"
 				},
 				{
+					"name": "HTTP/3"
+				},
+				{
 					"name": "jQuery",
 					"version": "3.7.1"
 				},
 				{
 					"name": "jQuery Migrate",
 					"version": "3.4.1"
-				},
-				{
-					"name": "Kochava"
 				},
 				{
 					"name": "Lightbox"
@@ -4726,6 +4802,9 @@
 				},
 				{
 					"name": "MySQL"
+				},
+				{
+					"name": "Nginx"
 				},
 				{
 					"name": "Open Graph"
@@ -4932,6 +5011,10 @@
 			},
 			"prisharp": [
 				{
+					"name": "PHP",
+					"version": "8.3.38"
+				},
+				{
 					"name": "WordPress"
 				},
 				{
@@ -4964,6 +5047,9 @@
 				},
 				{
 					"name": "Cloudflare"
+				},
+				{
+					"name": "Plesk"
 				},
 				{
 					"name": "Google Analytics"
@@ -5044,6 +5130,10 @@
 				"clicked": null
 			},
 			"prisharp": [
+				{
+					"name": "PHP",
+					"version": "8.4.27"
+				},
 				{
 					"name": "WordPress",
 					"version": "5.7"
@@ -5190,28 +5280,135 @@
 			},
 			"prisharp": [
 				{
-					"name": "WordPress"
+					"name": "WordPress",
+					"version": "7.2"
+				},
+				{
+					"name": "Elementor",
+					"version": "4.4.3"
+				},
+				{
+					"name": "Contact Form 7",
+					"version": "6.2.6"
+				},
+				{
+					"name": "Slider Revolution"
+				},
+				{
+					"name": "Backbone.js",
+					"version": "1.6.1"
 				},
 				{
 					"name": "jQuery",
 					"version": "3.7.1"
 				},
 				{
-					"name": "Bunny Fonts"
+					"name": "jQuery Migrate",
+					"version": "3.6.0"
+				},
+				{
+					"name": "GSAP",
+					"version": "3.9.1"
+				},
+				{
+					"name": "core-js",
+					"version": "3.46.0"
+				},
+				{
+					"name": "Popper"
+				},
+				{
+					"name": "Underscore.js",
+					"version": "1.13.8"
+				},
+				{
+					"name": "Anime.js",
+					"version": "3.2.1"
+				},
+				{
+					"name": "Micromodal.js"
+				},
+				{
+					"name": "jQuery UI",
+					"version": "1.14.2"
+				},
+				{
+					"name": "Owl Carousel",
+					"version": "2.3.4"
+				},
+				{
+					"name": "Bootstrap",
+					"version": "4.2.1"
+				},
+				{
+					"name": "Animate.css",
+					"version": "3.7.0"
+				},
+				{
+					"name": "Font Awesome",
+					"version": "5.15.1"
+				},
+				{
+					"name": "Google Fonts"
 				},
 				{
 					"name": "LiteSpeed"
+				},
+				{
+					"name": "Cloudflare Turnstile"
+				},
+				{
+					"name": "Tawk.to"
 				}
 			],
 			"wappalyzer": [
 				{
-					"name": "Bunny"
+					"name": "Amazon Web Services"
 				},
 				{
-					"name": "Bunny Fonts"
+					"name": "amCharts"
+				},
+				{
+					"name": "anime.js",
+					"version": "3.2.1"
+				},
+				{
+					"name": "Backbone.js",
+					"version": "1.6.1"
+				},
+				{
+					"name": "Bootstrap",
+					"version": "4.2.1"
+				},
+				{
+					"name": "Cart Functionality"
+				},
+				{
+					"name": "Chaty"
+				},
+				{
+					"name": "Cloudflare Turnstile"
+				},
+				{
+					"name": "Contact Form 7",
+					"version": "6.2.6"
+				},
+				{
+					"name": "core-js",
+					"version": "3.46.0"
+				},
+				{
+					"name": "Elementor",
+					"version": "4.4.3"
 				},
 				{
 					"name": "Font Awesome"
+				},
+				{
+					"name": "Google Font API"
+				},
+				{
+					"name": "GSAP"
 				},
 				{
 					"name": "HTTP/3"
@@ -5221,19 +5418,48 @@
 					"version": "3.7.1"
 				},
 				{
+					"name": "jQuery Migrate",
+					"version": "3.6.0"
+				},
+				{
+					"name": "jQuery UI",
+					"version": "1.14.2"
+				},
+				{
 					"name": "MySQL"
 				},
 				{
-					"name": "Open Graph"
+					"name": "OWL Carousel"
 				},
 				{
 					"name": "PHP"
 				},
 				{
-					"name": "WebFactory Maintenance"
+					"name": "Popper"
 				},
 				{
-					"name": "WordPress"
+					"name": "Premio Chaty"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Slider Revolution",
+					"version": "6.7.29"
+				},
+				{
+					"name": "Tawk.to"
+				},
+				{
+					"name": "Underscore.js",
+					"version": "1.13.8"
+				},
+				{
+					"name": "WhatsApp Business Chat"
+				},
+				{
+					"name": "WordPress",
+					"version": "7.2"
 				}
 			]
 		},
@@ -5583,6 +5809,9 @@
 					"name": "Cloudflare"
 				},
 				{
+					"name": "WP Engine"
+				},
+				{
 					"name": "Google Hosted Libraries"
 				},
 				{
@@ -5828,6 +6057,9 @@
 					"name": "Cloudflare"
 				},
 				{
+					"name": "WP Engine"
+				},
+				{
 					"name": "jsDelivr"
 				},
 				{
@@ -5969,6 +6201,9 @@
 					"version": "3.46.0"
 				},
 				{
+					"name": "Twemoji"
+				},
+				{
 					"name": "DOMPurify",
 					"version": "3.5.1"
 				},
@@ -5991,11 +6226,14 @@
 					"name": "Cloudflare"
 				},
 				{
+					"name": "WP Engine"
+				},
+				{
 					"name": "Google Analytics"
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.82-beta"
+					"version": "0.8.78"
 				},
 				{
 					"name": "HubSpot Analytics"
@@ -6085,7 +6323,8 @@
 					"name": "Linkedin Insight Tag"
 				},
 				{
-					"name": "Microsoft Clarity"
+					"name": "Microsoft Clarity",
+					"version": "0.8.78"
 				},
 				{
 					"name": "MySQL"
@@ -6105,6 +6344,9 @@
 				},
 				{
 					"name": "Swiper"
+				},
+				{
+					"name": "Twitter Emoji (Twemoji)"
 				},
 				{
 					"name": "WordPress"
@@ -6476,6 +6718,10 @@
 			},
 			"prisharp": [
 				{
+					"name": "PHP",
+					"version": "8.5"
+				},
+				{
 					"name": "WordPress"
 				},
 				{
@@ -6815,9 +7061,6 @@
 					"name": "RSS"
 				},
 				{
-					"name": "Rubicon Project"
-				},
-				{
 					"name": "Smart Ad Server"
 				},
 				{
@@ -6884,6 +7127,9 @@
 				},
 				{
 					"name": "Cloudflare"
+				},
+				{
+					"name": "WP Engine"
 				},
 				{
 					"name": "Google Analytics"
@@ -6971,6 +7217,9 @@
 				},
 				{
 					"name": "RSS"
+				},
+				{
+					"name": "Shopify"
 				},
 				{
 					"name": "Slider Revolution",
@@ -7170,6 +7419,10 @@
 				"clicked": null
 			},
 			"prisharp": [
+				{
+					"name": "PHP",
+					"version": "8.3.38"
+				},
 				{
 					"name": "WordPress"
 				},
@@ -7620,7 +7873,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.50.0"
+					"version": "3.43.0"
 				},
 				{
 					"name": "Tailwind",
@@ -7718,7 +7971,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.50.0"
+					"version": "3.43.0"
 				},
 				{
 					"name": "Criteo"
@@ -8069,7 +8322,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.82-beta"
+					"version": "0.8.78"
 				},
 				{
 					"name": "Google Tag Manager"
@@ -8111,7 +8364,8 @@
 					"name": "HTTP/3"
 				},
 				{
-					"name": "Microsoft Clarity"
+					"name": "Microsoft Clarity",
+					"version": "0.8.78"
 				},
 				{
 					"name": "Open Graph"
@@ -8193,7 +8447,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"version": "0.8.82-beta"
 				},
 				{
 					"name": "Google Tag Manager"
@@ -8218,6 +8472,9 @@
 			"wappalyzer": [
 				{
 					"name": "Amazon Web Services"
+				},
+				{
+					"name": "BSS Commerce"
 				},
 				{
 					"name": "Cart Functionality"
@@ -8275,8 +8532,7 @@
 					"name": "Microsoft Advertising"
 				},
 				{
-					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"name": "Microsoft Clarity"
 				},
 				{
 					"name": "Open Graph"
@@ -8350,7 +8606,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.82-beta"
+					"version": "0.8.78"
 				},
 				{
 					"name": "VWO"
@@ -8434,7 +8690,8 @@
 					"name": "Mastercard"
 				},
 				{
-					"name": "Microsoft Clarity"
+					"name": "Microsoft Clarity",
+					"version": "0.8.78"
 				},
 				{
 					"name": "Open Graph"
@@ -8809,7 +9066,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"version": "0.8.82-beta"
 				},
 				{
 					"name": "VWO"
@@ -8926,8 +9183,7 @@
 					"version": "3.5.0"
 				},
 				{
-					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"name": "Microsoft Clarity"
 				},
 				{
 					"name": "Onsen UI"
@@ -9184,7 +9440,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.10.1"
+					"version": "3.37.0"
 				},
 				{
 					"name": "Day.js"
@@ -9225,7 +9481,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"version": "0.8.82-beta"
 				},
 				{
 					"name": "Sentry"
@@ -9259,8 +9515,11 @@
 					"name": "Channel.io"
 				},
 				{
+					"name": "Cloudflare"
+				},
+				{
 					"name": "core-js",
-					"version": "3.10.1"
+					"version": "3.37.0"
 				},
 				{
 					"name": "Facebook Pixel",
@@ -9280,6 +9539,9 @@
 					"name": "Google Tag Manager"
 				},
 				{
+					"name": "HTTP/3"
+				},
+				{
 					"name": "jQuery",
 					"version": "3.1.0"
 				},
@@ -9287,8 +9549,7 @@
 					"name": "Masonry"
 				},
 				{
-					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"name": "Microsoft Clarity"
 				},
 				{
 					"name": "Open Graph"
@@ -9418,6 +9679,9 @@
 				{
 					"name": "core-js",
 					"version": "3.37.0"
+				},
+				{
+					"name": "Google Analytics"
 				},
 				{
 					"name": "Google Tag Manager"
@@ -9608,6 +9872,9 @@
 					"name": "AccessiBe"
 				},
 				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Apple Pay"
 				},
 				{
@@ -9635,9 +9902,6 @@
 				},
 				{
 					"name": "Font Awesome"
-				},
-				{
-					"name": "Forter"
 				},
 				{
 					"name": "Foursixty"
@@ -9853,9 +10117,6 @@
 					"name": "Campaign Manager 360"
 				},
 				{
-					"name": "Rokt"
-				},
-				{
 					"name": "RTB House"
 				},
 				{
@@ -9925,9 +10186,6 @@
 				},
 				{
 					"name": "GSAP"
-				},
-				{
-					"name": "Hotjar"
 				},
 				{
 					"name": "ID5"
@@ -10128,9 +10386,6 @@
 					"name": "Font Awesome"
 				},
 				{
-					"name": "GLS"
-				},
-				{
 					"name": "Google Tag Manager"
 				},
 				{
@@ -10169,9 +10424,6 @@
 					"name": "Priority Hints"
 				},
 				{
-					"name": "Tipsa"
-				},
-				{
 					"name": "WooCommerce"
 				},
 				{
@@ -10185,6 +10437,10 @@
 				"clicked": "Reject All"
 			},
 			"prisharp": [
+				{
+					"name": "PHP",
+					"version": "8.3.38"
+				},
 				{
 					"name": "WordPress"
 				},
@@ -10307,6 +10563,10 @@
 				"clicked": null
 			},
 			"prisharp": [
+				{
+					"name": "PHP",
+					"version": "8.2.37"
+				},
 				{
 					"name": "WordPress",
 					"version": "7.2"
@@ -11340,6 +11600,10 @@
 			},
 			"prisharp": [
 				{
+					"name": "PHP",
+					"version": "8.3.38"
+				},
+				{
 					"name": "WordPress"
 				},
 				{
@@ -11386,6 +11650,9 @@
 					"name": "Cloudflare"
 				},
 				{
+					"name": "Plesk"
+				},
+				{
 					"name": "LiteSpeed"
 				},
 				{
@@ -11393,7 +11660,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"version": "0.8.82-beta"
 				},
 				{
 					"name": "Hotjar"
@@ -11453,9 +11720,6 @@
 				{
 					"name": "anime.js",
 					"version": "2.2.0"
-				},
-				{
-					"name": "Blocksy"
 				},
 				{
 					"name": "Cloudflare"
@@ -11667,12 +11931,6 @@
 					"name": "Adobe Experience Platform Identity Service"
 				},
 				{
-					"name": "Akamai"
-				},
-				{
-					"name": "Akamai Connected Cloud"
-				},
-				{
 					"name": "Amplitude"
 				},
 				{
@@ -11688,12 +11946,6 @@
 					"name": "Dreamdata"
 				},
 				{
-					"name": "Envoy"
-				},
-				{
-					"name": "F5 Distributed Cloud Services"
-				},
-				{
 					"name": "Google Analytics",
 					"version": "GA4"
 				},
@@ -11702,9 +11954,6 @@
 				},
 				{
 					"name": "ID5"
-				},
-				{
-					"name": "Linkedin Ads"
 				},
 				{
 					"name": "Linkedin Insight Tag"
@@ -11733,9 +11982,6 @@
 					"name": "React"
 				},
 				{
-					"name": "Sanity"
-				},
-				{
 					"name": "SpeedCurve"
 				},
 				{
@@ -11749,9 +11995,6 @@
 				},
 				{
 					"name": "TrustArc"
-				},
-				{
-					"name": "Vercel"
 				}
 			]
 		},
@@ -11984,9 +12227,6 @@
 				"clicked": null
 			},
 			"prisharp": [
-				{
-					"name": "Contentful"
-				},
 				{
 					"name": "React"
 				},
@@ -12527,6 +12767,12 @@
 					"name": "Akamai Bot Manager"
 				},
 				{
+					"name": "Amazon S3"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Google Tag Manager"
 				},
 				{
@@ -12694,17 +12940,11 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "Bootstrap",
 					"version": "4.6.2"
 				},
 				{
 					"name": "cdnjs"
-				},
-				{
-					"name": "ClickCease"
 				},
 				{
 					"name": "Cloudflare"
@@ -12853,7 +13093,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.82-beta"
+					"version": "0.8.78"
 				},
 				{
 					"name": "Snowplow",
@@ -12918,7 +13158,8 @@
 					"name": "LiveAgent"
 				},
 				{
-					"name": "Microsoft Clarity"
+					"name": "Microsoft Clarity",
+					"version": "0.8.78"
 				},
 				{
 					"name": "Open Graph"
@@ -13370,9 +13611,6 @@
 				{
 					"name": "Microsoft Clarity",
 					"version": "0.8.78"
-				},
-				{
-					"name": "Netlify"
 				},
 				{
 					"name": "Next.js",
@@ -13842,6 +14080,9 @@
 					"name": "Turbopack"
 				},
 				{
+					"name": "Cloudflare"
+				},
+				{
 					"name": "Google Analytics"
 				},
 				{
@@ -13873,9 +14114,6 @@
 				},
 				{
 					"name": "Datadog"
-				},
-				{
-					"name": "DoubleClick Floodlight"
 				},
 				{
 					"name": "Google Analytics",
@@ -13913,9 +14151,6 @@
 					"name": "Tailwind CSS"
 				},
 				{
-					"name": "theTradeDesk"
-				},
-				{
 					"name": "Turbopack"
 				}
 			]
@@ -13935,7 +14170,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "2.6.12"
+					"version": "3.36.1"
 				},
 				{
 					"name": "Zod"
@@ -14000,7 +14235,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "2.6.12"
+					"version": "3.36.1"
 				},
 				{
 					"name": "Google Analytics",
@@ -14519,6 +14754,9 @@
 				},
 				{
 					"name": "Varnish"
+				},
+				{
+					"name": "Nielsen"
 				}
 			],
 			"wappalyzer": [
@@ -14556,168 +14794,15 @@
 			},
 			"prisharp": [
 				{
-					"name": "WordPress",
-					"version": "7.2"
-				},
-				{
-					"name": "Elementor",
-					"version": "4.4.3"
-				},
-				{
-					"name": "Yoast SEO"
-				},
-				{
-					"name": "jQuery",
-					"version": "3.7.1"
-				},
-				{
-					"name": "jQuery Migrate",
-					"version": "3.6.0"
-				},
-				{
-					"name": "core-js",
-					"version": "3.46.0"
-				},
-				{
-					"name": "Flatpickr"
-				},
-				{
-					"name": "Dropzone",
-					"version": "5.9.3"
-				},
-				{
-					"name": "IMask"
-				},
-				{
-					"name": "jQuery UI",
-					"version": "1.14.2"
-				},
-				{
-					"name": "Swiper",
-					"version": "8.4.5"
-				},
-				{
-					"name": "Facebook SDK for JavaScript"
-				},
-				{
-					"name": "Font Awesome",
-					"version": "5.15.3"
-				},
-				{
 					"name": "Cloudflare"
-				},
-				{
-					"name": "Google Analytics"
-				},
-				{
-					"name": "Matomo"
-				},
-				{
-					"name": "Google Tag Manager"
-				},
-				{
-					"name": "Google Publisher Tag"
-				},
-				{
-					"name": "Mediavine"
-				},
-				{
-					"name": "YouTube"
 				}
 			],
 			"wappalyzer": [
 				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "Cloudflare"
 				},
 				{
-					"name": "core-js",
-					"version": "3.46.0"
-				},
-				{
-					"name": "Dropzone",
-					"version": "5.9.3"
-				},
-				{
-					"name": "Elementor",
-					"version": "4.4.3"
-				},
-				{
-					"name": "ElementsKit"
-				},
-				{
-					"name": "Facebook Login"
-				},
-				{
-					"name": "Font Awesome"
-				},
-				{
-					"name": "Formidable Form"
-				},
-				{
-					"name": "Google Analytics",
-					"version": "GA4"
-				},
-				{
-					"name": "Google Tag Manager"
-				},
-				{
-					"name": "Hello Elementor",
-					"version": "3.5.2"
-				},
-				{
 					"name": "HTTP/3"
-				},
-				{
-					"name": "jQuery",
-					"version": "3.7.1"
-				},
-				{
-					"name": "jQuery Migrate",
-					"version": "3.6.0"
-				},
-				{
-					"name": "jQuery UI",
-					"version": "1.14.2"
-				},
-				{
-					"name": "Matomo Analytics"
-				},
-				{
-					"name": "Mediavine"
-				},
-				{
-					"name": "MySQL"
-				},
-				{
-					"name": "Open Graph"
-				},
-				{
-					"name": "PHP"
-				},
-				{
-					"name": "Priority Hints"
-				},
-				{
-					"name": "RSS"
-				},
-				{
-					"name": "Swiper"
-				},
-				{
-					"name": "The Events Calendar"
-				},
-				{
-					"name": "WordPress",
-					"version": "7.2"
-				},
-				{
-					"name": "Yoast SEO"
-				},
-				{
-					"name": "YouTube"
 				}
 			]
 		},
@@ -14816,9 +14901,6 @@
 					"name": "ID5"
 				},
 				{
-					"name": "jsDelivr"
-				},
-				{
 					"name": "Marfeel"
 				},
 				{
@@ -14836,9 +14918,6 @@
 				},
 				{
 					"name": "reCAPTCHA"
-				},
-				{
-					"name": "Snowplow Analytics"
 				},
 				{
 					"name": "YouTube"
@@ -15218,9 +15297,6 @@
 					"name": "PWA"
 				},
 				{
-					"name": "Qualtrics"
-				},
-				{
 					"name": "reCAPTCHA"
 				},
 				{
@@ -15380,6 +15456,9 @@
 					"name": "Amplitude"
 				},
 				{
+					"name": "Black Book"
+				},
+				{
 					"name": "Bootstrap"
 				},
 				{
@@ -15429,9 +15508,6 @@
 				},
 				{
 					"name": "Integral Ad Science"
-				},
-				{
-					"name": "Kaltura"
 				},
 				{
 					"name": "Next.js",
@@ -15605,9 +15681,6 @@
 					"name": "Criteo"
 				},
 				{
-					"name": "DoubleClick Campaign Manager (DCM)"
-				},
-				{
 					"name": "DoubleClick Floodlight"
 				},
 				{
@@ -15655,6 +15728,9 @@
 				},
 				{
 					"name": "PubMatic"
+				},
+				{
+					"name": "React"
 				},
 				{
 					"name": "reCAPTCHA"
@@ -16247,13 +16323,13 @@
 					"name": "Criteo"
 				},
 				{
+					"name": "CUE"
+				},
+				{
 					"name": "Cxense"
 				},
 				{
 					"name": "Datadog"
-				},
-				{
-					"name": "Fastly"
 				},
 				{
 					"name": "Goober"
@@ -16319,6 +16395,9 @@
 					"name": "PWA"
 				},
 				{
+					"name": "Radix UI"
+				},
+				{
 					"name": "React"
 				},
 				{
@@ -16337,8 +16416,7 @@
 					"name": "TripleLift"
 				},
 				{
-					"name": "Varnish",
-					"version": "1.1"
+					"name": "Turbopack"
 				}
 			]
 		},
@@ -16447,21 +16525,12 @@
 					"name": "OpenX"
 				},
 				{
-					"name": "Funding Choices"
-				},
-				{
 					"name": "Cookiebot"
 				}
 			],
 			"wappalyzer": [
 				{
 					"name": "Amazon Advertising"
-				},
-				{
-					"name": "Amazon CloudFront"
-				},
-				{
-					"name": "Amazon Web Services"
 				},
 				{
 					"name": "AMP"
@@ -16491,9 +16560,6 @@
 					"name": "Firebase"
 				},
 				{
-					"name": "Funding Choices"
-				},
-				{
 					"name": "Google AdSense"
 				},
 				{
@@ -16505,9 +16571,6 @@
 				},
 				{
 					"name": "Google Tag Manager"
-				},
-				{
-					"name": "HTTP/3"
 				},
 				{
 					"name": "jsDelivr"
@@ -16522,10 +16585,6 @@
 				{
 					"name": "Next.js",
 					"version": "15.5.28"
-				},
-				{
-					"name": "Nginx",
-					"version": "1.30.7"
 				},
 				{
 					"name": "Open Graph"
@@ -16751,7 +16810,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"version": "0.8.82-beta"
 				},
 				{
 					"name": "Parse.ly",
@@ -16762,10 +16821,6 @@
 				},
 				{
 					"name": "Convert"
-				},
-				{
-					"name": "New Relic",
-					"version": "1.325.1"
 				},
 				{
 					"name": "Google Tag Manager"
@@ -16795,6 +16850,9 @@
 					"name": "Nativo"
 				},
 				{
+					"name": "Audigent"
+				},
+				{
 					"name": "KickFire"
 				},
 				{
@@ -16804,6 +16862,9 @@
 			"wappalyzer": [
 				{
 					"name": "Adobe Fonts"
+				},
+				{
+					"name": "AppNexus"
 				},
 				{
 					"name": "Convert"
@@ -16852,8 +16913,7 @@
 					"name": "Linkedin Insight Tag"
 				},
 				{
-					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"name": "Microsoft Clarity"
 				},
 				{
 					"name": "MySQL"
@@ -16862,13 +16922,13 @@
 					"name": "Nativo"
 				},
 				{
-					"name": "New Relic"
-				},
-				{
 					"name": "Nginx"
 				},
 				{
 					"name": "Open Graph"
+				},
+				{
+					"name": "OpenX"
 				},
 				{
 					"name": "Parse.ly"
@@ -16892,10 +16952,16 @@
 					"name": "RSS"
 				},
 				{
+					"name": "Rubicon Project"
+				},
+				{
 					"name": "StackAdapt"
 				},
 				{
 					"name": "Taboola"
+				},
+				{
+					"name": "Tapad"
 				},
 				{
 					"name": "Twitter Ads"
@@ -17850,10 +17916,6 @@
 					"name": "DoubleClick Floodlight"
 				},
 				{
-					"name": "Firebase",
-					"version": "12.9.0"
-				},
-				{
 					"name": "Funding Choices"
 				},
 				{
@@ -18271,6 +18333,15 @@
 					"name": "Google AdSense"
 				},
 				{
+					"name": "Lotame"
+				},
+				{
+					"name": "ID5"
+				},
+				{
+					"name": "Yahoo ConnectID"
+				},
+				{
 					"name": "RTB House"
 				},
 				{
@@ -18323,6 +18394,9 @@
 					"name": "Google Tag Manager"
 				},
 				{
+					"name": "ID5"
+				},
+				{
 					"name": "jsDelivr"
 				},
 				{
@@ -18350,6 +18424,9 @@
 				{
 					"name": "Sentry",
 					"version": "6.13.2"
+				},
+				{
+					"name": "Snowplow Analytics"
 				},
 				{
 					"name": "Swiper"
@@ -18396,7 +18473,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"version": "0.8.82-beta"
 				},
 				{
 					"name": "Ahrefs Web Analytics"
@@ -18466,8 +18543,7 @@
 					"name": "jsDelivr"
 				},
 				{
-					"name": "Microsoft Clarity",
-					"version": "0.8.78"
+					"name": "Microsoft Clarity"
 				},
 				{
 					"name": "Open Graph"
@@ -18530,7 +18606,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.82-beta"
+					"version": "0.8.78"
 				},
 				{
 					"name": "Cxense"
@@ -18643,7 +18719,8 @@
 					"name": "jsDelivr"
 				},
 				{
-					"name": "Microsoft Clarity"
+					"name": "Microsoft Clarity",
+					"version": "0.8.78"
 				},
 				{
 					"name": "Nginx"
@@ -18766,12 +18843,6 @@
 				},
 				{
 					"name": "FreakOut"
-				},
-				{
-					"name": "Google Ads"
-				},
-				{
-					"name": "Google Ads Conversion Tracking"
 				},
 				{
 					"name": "Google Tag Manager"
@@ -19240,6 +19311,9 @@
 					"version": "12.1.6"
 				},
 				{
+					"name": "Nginx"
+				},
+				{
 					"name": "Open Graph"
 				},
 				{
@@ -19255,12 +19329,92 @@
 					"name": "Sentry"
 				},
 				{
+					"name": "styled-components",
+					"version": "5.3.0"
+				},
+				{
+					"name": "Swiper"
+				},
+				{
+					"name": "web-vitals"
+				},
+				{
 					"name": "Yandex.Metrika"
 				}
 			]
 		},
 		"https://vedomosti.ru/": {
-			"error": "page.goto: Timeout 30000ms exceeded."
+			"consent": {
+				"banner": false,
+				"clicked": null
+			},
+			"prisharp": [
+				{
+					"name": "Express"
+				},
+				{
+					"name": "Vue"
+				},
+				{
+					"name": "Preact"
+				},
+				{
+					"name": "Day.js"
+				},
+				{
+					"name": "Zod"
+				},
+				{
+					"name": "IMask"
+				},
+				{
+					"name": "Vite"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Yandex Metrica"
+				},
+				{
+					"name": "LiveInternet"
+				},
+				{
+					"name": "Top.Mail.Ru"
+				},
+				{
+					"name": "Varioqub"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Yandex Advertising Network"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "ADFOX"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Vue.js"
+				},
+				{
+					"name": "Yandex.Metrika"
+				}
+			]
 		},
 		"https://adtec.ru/": {
 			"consent": {
@@ -19797,6 +19951,9 @@
 					"version": "4.18.1"
 				},
 				{
+					"name": "Zod"
+				},
+				{
 					"name": "Vite"
 				},
 				{
@@ -19933,6 +20090,9 @@
 				},
 				{
 					"name": "Wix"
+				},
+				{
+					"name": "Wix eCommerce"
 				}
 			]
 		},
@@ -20386,6 +20546,12 @@
 					"version": "2.3.6"
 				},
 				{
+					"name": "Zod"
+				},
+				{
+					"name": "Vite"
+				},
+				{
 					"name": "Cloudflare"
 				},
 				{
@@ -20501,6 +20667,9 @@
 					"version": "2.3.6"
 				},
 				{
+					"name": "Zod"
+				},
+				{
 					"name": "js-xss"
 				},
 				{
@@ -20514,7 +20683,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.82-beta"
+					"version": "0.8.78"
 				},
 				{
 					"name": "Sentry"
@@ -20582,7 +20751,8 @@
 					"version": "4.18.1"
 				},
 				{
-					"name": "Microsoft Clarity"
+					"name": "Microsoft Clarity",
+					"version": "0.8.78"
 				},
 				{
 					"name": "Onsen UI"
@@ -20695,12 +20865,6 @@
 				{
 					"name": "Lodash",
 					"version": "4.18.1"
-				},
-				{
-					"name": "Zod"
-				},
-				{
-					"name": "Vite"
 				},
 				{
 					"name": "Cloudflare"
@@ -21216,9 +21380,6 @@
 				{
 					"name": "Lodash",
 					"version": "4.18.1"
-				},
-				{
-					"name": "Zod"
 				},
 				{
 					"name": "Vite"
@@ -21956,9 +22117,6 @@
 					"name": "Algolia"
 				},
 				{
-					"name": "Fastly"
-				},
-				{
 					"name": "Java"
 				},
 				{
@@ -21972,10 +22130,6 @@
 				},
 				{
 					"name": "Unpkg"
-				},
-				{
-					"name": "Varnish",
-					"version": "1.1"
 				}
 			]
 		},
@@ -22158,7 +22312,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.82-beta"
+					"version": "0.8.78"
 				},
 				{
 					"name": "HubSpot Analytics"
@@ -22193,9 +22347,6 @@
 					"name": "Amplitude"
 				},
 				{
-					"name": "Cloudflare"
-				},
-				{
 					"name": "Framer Motion"
 				},
 				{
@@ -22221,9 +22372,6 @@
 					"name": "Google Tag Manager"
 				},
 				{
-					"name": "HTTP/3"
-				},
-				{
 					"name": "HubSpot"
 				},
 				{
@@ -22236,7 +22384,8 @@
 					"name": "Linkedin Insight Tag"
 				},
 				{
-					"name": "Microsoft Clarity"
+					"name": "Microsoft Clarity",
+					"version": "0.8.78"
 				},
 				{
 					"name": "Open Graph"
@@ -23193,6 +23342,9 @@
 				},
 				{
 					"name": "Cloudflare"
+				},
+				{
+					"name": "WP Engine"
 				}
 			],
 			"wappalyzer": [

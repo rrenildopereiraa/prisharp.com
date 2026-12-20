@@ -7,7 +7,7 @@ The rules every verdict in [`verdicts.json`](verdicts.json) follows. `pnpm bench
 A technology is **present** on a site when the page loaded for the run shows it directly:
 
 - a file it loaded, from the technology's own host or with its own name in the path, such as `https://www.googletagmanager.com/gtag/js?id=G-…`
-- a response header the technology sets, such as `x-served-by: cache-lhr…` from Fastly
+- a response header the technology sets, such as `x-served-by: cache-lhr…` from Fastly, or one the server sends to name what it runs, such as `x-powered-by: PHP/8.3.38`
 - a global it defines in the page, such as `window.next.version`
 - markup it writes, such as `<meta name="generator" content="WordPress 6.9">` or a `data-styled` attribute
 
@@ -25,7 +25,7 @@ A technology is **absent** when it was looked for in the saved page and nothing 
 
 Out of scope, and scored for neither tool:
 
-- **Inferred only:** a technology with nothing on the page, named because something else usually runs on it: PHP or MySQL behind WordPress, Python behind Django.
+- **Inferred only:** a technology with nothing on the page, named because something else usually runs on it: PHP or MySQL behind WordPress, Python behind Django. PHP counts on a site whose server names it, as in `x-powered-by: PHP/8.3.38`; elsewhere it stays out of scope.
 - **Not a technology:** a feature or a standard rather than a product: Open Graph, PWA, HTTP/3, Priority Hints, RSS, "Cart Functionality".
 - **Only in an ad auction:** a bidder seen only through bid requests and ID syncs the site's ad server made, not one the site installed itself.
 - **A publisher's own name:** the company that owns the site, such as Vox Media.

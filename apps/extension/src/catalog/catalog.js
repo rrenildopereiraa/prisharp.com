@@ -35,6 +35,10 @@
 // in the catalog names it in `brand`, one of the brands below, so the popup
 // can group Google Analytics with Google Tag Manager.
 //
+// A technology read from what the server says about itself, such as PHP
+// in `x-powered-by`, carries a `note` the popup shows beside it, since a
+// header can be out of date.
+//
 // A technology that is an npm package names it in `npm`, for "Copy the
 // list" to copy. Services, hosts and CDNs have none.
 //
@@ -51,6 +55,7 @@ export const categories = [
 	"App framework",
 	"Site generator",
 	"Server framework",
+	"Language",
 	"Website builder",
 	"CMS",
 	"E-commerce",
@@ -640,6 +645,18 @@ export const technologies = [
 			{ dom: "[data-phx-main], [data-phx-session]" },
 			{ js: "liveSocket", weight: 50 },
 		],
+	},
+	// Language
+	{
+		// What the server reports in `x-powered-by`, which can be out of date or
+		// left behind by a proxy. PHP behind a WordPress site that doesn't say so
+		// is not shown. VK's KPHP compiler sends `KPHP/…`, which is not PHP.
+		id: "php",
+		name: "PHP",
+		website: "https://www.php.net",
+		category: "Language",
+		note: "What the server reports",
+		signals: [{ header: ["x-powered-by", /(?:^|[\s,])PHP\/(\d+(?:\.\d+)*)/] }],
 	},
 	// Website builder
 	{
@@ -4350,6 +4367,23 @@ export const technologies = [
 		signals: [{ header: ["x-kinsta-cache", /./] }],
 	},
 	{
+		// WP Engine names itself in `x-powered-by`, on its WordPress hosting and on
+		// its Headless Platform.
+		id: "wp-engine",
+		name: "WP Engine",
+		website: "https://wpengine.com",
+		category: "Hosting platform",
+		signals: [{ header: ["x-powered-by", /^WP Engine\b/] }],
+	},
+	{
+		// Styx is Pantheon's edge, which names the host that answered.
+		id: "pantheon",
+		name: "Pantheon",
+		website: "https://pantheon.io",
+		category: "Hosting platform",
+		signals: [{ header: ["x-pantheon-styx-hostname", /./] }],
+	},
+	{
 		id: "railway",
 		name: "Railway",
 		website: "https://railway.com",
@@ -4440,6 +4474,19 @@ export const technologies = [
 		brand: "wordpress",
 		implies: ["wordpress"],
 		signals: [{ header: ["x-powered-by", /WordPress VIP/] }],
+	},
+	{
+		// Plesk, the hosting control panel, adds PleskLin or PleskWin to
+		// `x-powered-by`, or sends it in a header of its own. Alone it says nothing
+		// about PHP.
+		id: "plesk",
+		name: "Plesk",
+		website: "https://www.plesk.com",
+		category: "Hosting platform",
+		signals: [
+			{ header: ["x-powered-by", /(?:^|[\s,])Plesk(?:Lin|Win)\b/] },
+			{ header: ["x-powered-by-plesk", /Plesk/] },
+		],
 	},
 	// CDN
 	{
