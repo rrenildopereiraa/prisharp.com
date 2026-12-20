@@ -32,6 +32,10 @@
 // in the catalog names it in `brand`, one of the brands below, so the popup
 // can group Google Analytics with Google Tag Manager.
 //
+// A technology read from what the server says about itself, such as PHP
+// in `x-powered-by`, carries a `note` the popup shows beside it, since a
+// header can be out of date.
+//
 // A technology that is an npm package names it in `npm`, for "Copy the
 // list" to copy. Services, hosts and CDNs have none.
 //
@@ -48,6 +52,7 @@ export const categories = [
 	"App framework",
 	"Site generator",
 	"Server framework",
+	"Language",
 	"Website builder",
 	"CMS",
 	"E-commerce",

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A Language category. PHP shows when the server names it in its `x-powered-by` header, with the version it gives, marked "What the server reports", since a header can be out of date. PHP is not shown behind a WordPress site that doesn't say so.
+- New technologies:
+  - Language: PHP
+  - Hosting platform: WP Engine, Pantheon, Plesk
+
 ### Changed
 
 - The popup has a new design with square corners and the blue accent. The list shows two technologies to a row with larger logos and names, in category order. The Settings page lists its options in plain sections, and each option is one button that steps to its next value when clicked, with the values before and after it showing above and below on hover. The technology and site checks pages use the same tags and buttons.

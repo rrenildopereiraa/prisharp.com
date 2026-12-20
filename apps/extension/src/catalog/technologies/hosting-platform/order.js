@@ -10,6 +10,8 @@ export default [
 	"deno-deploy",
 	"platformsh",
 	"kinsta",
+	"wp-engine",
+	"pantheon",
 	"railway",
 	"aws",
 	"amazon-s3",
@@ -18,4 +20,5 @@ export default [
 	"readthedocs",
 	"google-cloud",
 	"wordpress-vip",
+	"plesk",
 ];

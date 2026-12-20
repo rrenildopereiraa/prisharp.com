@@ -48,3 +48,25 @@ test("hosts, from the headers they send", () => {
 		assert.ok(found.includes(name), `${name} in ${found.join(", ")}`);
 	}
 });
+
+test("WP Engine, Pantheon and Plesk, from the headers they send", () => {
+	const found = (headers) => names(detect(page({ headers }), technologies));
+	// as amnesty.org, wpengine.com, aclu.org, bdsps.org and plesk.com send them
+	assert.deepEqual(found({ "x-powered-by": "WP Engine" }), ["WP Engine"]);
+	assert.deepEqual(found({ "x-powered-by": "WP Engine Headless Platform" }), [
+		"WP Engine",
+	]);
+	assert.deepEqual(
+		found({ "x-pantheon-styx-hostname": "styx-us-a-766cdc7884-ftl7d" }),
+		["Pantheon"],
+	);
+	assert.deepEqual(found({ "x-powered-by-plesk": "PleskWin" }), ["Plesk"]);
+	assert.deepEqual(found({ "x-powered-by": "PHP/8.3.38\nPleskLin" }), [
+		"PHP 8.3.38",
+		"Plesk",
+	]);
+	// the words alone, elsewhere, are none of them
+	assert.deepEqual(found({ "x-powered-by": "Not WP Engine" }), []);
+	assert.deepEqual(found({ "x-powered-by": "MyPleskLinux" }), []);
+	assert.deepEqual(found({ "x-styx-req-id": "eaae4131" }), []);
+});

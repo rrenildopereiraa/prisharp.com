@@ -12,6 +12,10 @@ const simple = await import("simple-icons");
 // Icon name, then its Simple Icons mark, drawn in the brand's own color. The
 // marks share one 24px grid, so they sit alike in the popup's boxes.
 const marks = {
+	php: "siPhp",
+	plesk: "siPlesk",
+	"wp-engine": "siWpengine",
+	pantheon: "siPantheon",
 	"spotify-pixel": "siSpotify",
 	"baidu-tongji": "siBaidu",
 	"quora-pixel": "siQuora",

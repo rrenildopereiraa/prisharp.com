@@ -383,6 +383,7 @@ function open(tech, all, row) {
 	const tags = [
 		tech.version && tag(`v${tech.version}`, ACCENT_CHIP),
 		tag(tech.category, GREY_CHIP),
+		tech.note && tag(tech.note, GREY_CHIP),
 		tech.brand &&
 			tag(brands.find((brand) => brand.id === tech.brand).name, GREY_CHIP),
 		...implied.map((name) => tag(`+ ${name}`, GREY_CHIP)),

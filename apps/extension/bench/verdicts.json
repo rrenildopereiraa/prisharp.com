@@ -22,7 +22,7 @@
 		},
 		"PHP": {
 			"verdict": "out of scope",
-			"evidence": "Out of scope: inferred only, nothing on the page names it (DEFINITIONS.md, What counts as present)",
+			"evidence": "Out of scope: inferred only, unless the server names it in x-powered-by on that site (DEFINITIONS.md, What counts as present)",
 			"checked": "2026-12-19"
 		},
 		"PWA": {
@@ -5856,6 +5856,12 @@
 			"verdict": "present",
 			"evidence": "global window.Masonry",
 			"checked": "2026-12-19"
+		},
+		"PHP": {
+			"verdict": "present",
+			"version": "8.4.27",
+			"evidence": "https://udoym.edu.do/: \"x-powered-by: PHP/8.4.27\"",
+			"checked": "2026-12-20"
 		}
 	},
 	"https://hostingrip.com/": {
@@ -6924,6 +6930,12 @@
 			"verdict": "present",
 			"evidence": "https://www.halledelamachine.fr/wp-includes/js/jquery/jquery-migrate.min.js: \"jquery-migrate\"",
 			"checked": "2026-12-19"
+		},
+		"PHP": {
+			"verdict": "present",
+			"version": "8.5",
+			"evidence": "https://halledelamachine.fr/: \"x-powered-by: PHP/8.5\"",
+			"checked": "2026-12-20"
 		}
 	},
 	"https://pratico-pratiques.com/": {
@@ -7397,6 +7409,12 @@
 			"verdict": "present",
 			"evidence": "https://feliciadarling.com/: \"server: Apache\"",
 			"checked": "2026-12-19"
+		},
+		"PHP": {
+			"verdict": "present",
+			"version": "8.3.38",
+			"evidence": "https://feliciadarling.com/: \"x-powered-by: PHP/8.3.38\"",
+			"checked": "2026-12-20"
 		}
 	},
 	"https://lecrazyhorseparis.com/": {
@@ -9784,6 +9802,12 @@
 			"verdict": "absent",
 			"evidence": "no StackPath header or x-hw on the site's page or files",
 			"checked": "2026-12-19"
+		},
+		"PHP": {
+			"verdict": "present",
+			"version": "8.3.38",
+			"evidence": "https://ridgewaysprayers.co.uk/: \"x-powered-by: PHP/8.3.38\"",
+			"checked": "2026-12-20"
 		}
 	},
 	"https://niotekint.com/": {
@@ -9849,6 +9873,12 @@
 			"verdict": "present",
 			"evidence": "https://niotekint.com/wp-content/plugins/blocksy-companion-pro/framework/premium/extensions/woocommerce-extra/…: \"/wp-content/plugins/blocksy-companion-pro/\"",
 			"checked": "2026-12-19"
+		},
+		"PHP": {
+			"verdict": "present",
+			"version": "8.2.37",
+			"evidence": "https://niotekint.com/: \"x-powered-by: PHP/8.2.37\"",
+			"checked": "2026-12-20"
 		}
 	},
 	"https://personalelectrictransport.co.uk/": {
@@ -10555,6 +10585,12 @@
 			"verdict": "present",
 			"evidence": "https://plesk.com/: \"x-powered-by: PHP/8.3.38, PleskLin\"",
 			"checked": "2026-12-19"
+		},
+		"PHP": {
+			"verdict": "present",
+			"version": "8.3.38",
+			"evidence": "https://plesk.com/: \"x-powered-by: PHP/8.3.38, PleskLin\"",
+			"checked": "2026-12-20"
 		}
 	},
 	"https://f5.com/": {
@@ -17901,6 +17937,12 @@
 			"verdict": "present",
 			"evidence": "https://keystone.work/wp-content/plugins/google-site-kit/dist/assets/js/sign-in-with-google-5a9e012872c712a23a…: \"google-site-kit\"",
 			"checked": "2026-12-19"
+		},
+		"PHP": {
+			"verdict": "present",
+			"version": "7.4.33",
+			"evidence": "https://keystone.work/: \"x-powered-by: PHP/7.4.33\"",
+			"checked": "2026-12-20"
 		}
 	},
 	"https://tradedoubler.com/": {
