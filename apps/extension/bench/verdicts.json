@@ -3945,6 +3945,11 @@
 			"category": "Hosting platform",
 			"audit": true,
 			"checked": "2026-12-19"
+		},
+		"Google Analytics": {
+			"verdict": "present",
+			"evidence": "files https://www.googletagmanager.com/gtag/js?id=G-BJ9SD0K9XX and https://analytics.google.com/g/collect?v=2&tid=G-BJ9SD0K9XX, once cookies were accepted",
+			"checked": "2026-12-19"
 		}
 	},
 	"https://tourdesuisse.ch/": {
@@ -7435,6 +7440,11 @@
 			"verdict": "present",
 			"evidence": "markup <meta name=\"generator\" content=\"Site Kit by Google 1.194.0\"><link rel=\"icon\" href=\"https:/",
 			"checked": "2026-12-19"
+		},
+		"Vue": {
+			"verdict": "present",
+			"evidence": "global window.__VUE__ and markup data-v-app on the page body, both there two seconds after the page loaded",
+			"checked": "2026-12-19"
 		}
 	},
 	"https://saya.pk/": {
@@ -8075,6 +8085,12 @@
 		"Fastly": {
 			"verdict": "absent",
 			"evidence": "only other companies' hosts show x-served-by: cache-… or x-fastly-request-id, such as cdn.jsdelivr.net, shogun-abc-production.global.ssl.fastly.net, www.visumo.jp; the site's own hosts do not",
+			"checked": "2026-12-19"
+		},
+		"styled-components": {
+			"verdict": "present",
+			"version": "5.3.9",
+			"evidence": "markup <style data-styled=\"active\" data-styled-version=\"5.3.9\">, written two seconds after the page loaded",
 			"checked": "2026-12-19"
 		}
 	},
@@ -8894,6 +8910,12 @@
 			"verdict": "absent",
 			"evidence": "no analytics.tiktok.com request",
 			"checked": "2026-12-19"
+		},
+		"styled-components": {
+			"verdict": "present",
+			"version": "5.3.9",
+			"evidence": "markup <style data-styled=\"active\" data-styled-version=\"5.3.9\">, written two seconds after the page loaded",
+			"checked": "2026-12-19"
 		}
 	},
 	"https://vee-collective.com/": {
@@ -9515,6 +9537,26 @@
 		"Taboola": {
 			"verdict": "absent",
 			"evidence": "no Taboola script from cdn.taboola.com; window._taboola alone is the empty queue the site's code sets up",
+			"checked": "2026-12-19"
+		},
+		"Affirm": {
+			"verdict": "present",
+			"evidence": "file https://cdn1.affirm.com/js/v2/affirm.js",
+			"checked": "2026-12-19"
+		},
+		"AppLovin": {
+			"verdict": "present",
+			"evidence": "files https://s.axon.ai/pixel.js and https://res4.applovin.com/p/104/hs/hs.iife.js",
+			"checked": "2026-12-19"
+		},
+		"Nextdoor Ads": {
+			"verdict": "present",
+			"evidence": "file https://ads.nextdoor.com/public/pixel/ndp.js",
+			"checked": "2026-12-19"
+		},
+		"Reddit Pixel": {
+			"verdict": "present",
+			"evidence": "file https://www.redditstatic.com/ads/pixel.js and global window.rdt",
 			"checked": "2026-12-19"
 		}
 	},
@@ -14888,6 +14930,21 @@
 		"Tapad": {
 			"verdict": "out of scope",
 			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): https://pixel.tapad.com/idsync/ex/receive?partner_id=3185&partner_devi…",
+			"checked": "2026-12-19"
+		},
+		"Preact": {
+			"verdict": "present",
+			"evidence": "a __k property, which Preact keeps on each element it renders into, on a hidden <div> added after the page loaded; no Preact file is named, so it runs inside another script",
+			"checked": "2026-12-19"
+		},
+		"unpkg": {
+			"verdict": "present",
+			"evidence": "file https://unpkg.com/web-vitals/dist/web-vitals.iife.js",
+			"checked": "2026-12-19"
+		},
+		"web-vitals": {
+			"verdict": "present",
+			"evidence": "global window.webVitals.onLCP, from https://unpkg.com/web-vitals/dist/web-vitals.iife.js",
 			"checked": "2026-12-19"
 		}
 	},

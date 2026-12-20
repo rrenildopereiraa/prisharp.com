@@ -361,3 +361,38 @@ export function detect(page, technologies, categories = []) {
 			(a, b) => order(a) - order(b) || position.get(a.id) - position.get(b.id),
 		);
 }
+
+// One list from several looks at the same page, such as one at load and one
+// a few seconds later: each technology once, with the evidence of every
+// look and the first version any of them read. Each look is scored on its
+// own first, so one look's `unless` can't act on another's signals.
+export function merge(looks, technologies, categories = []) {
+	const byId = new Map(technologies.map((tech) => [tech.id, tech]));
+	const position = new Map(technologies.map((tech, index) => [tech.id, index]));
+	const found = new Map();
+	for (const look of looks) {
+		for (const { id, version, evidence = [] } of look) {
+			const tech = byId.get(id);
+			if (!tech) continue;
+			const known = found.get(id);
+			if (!known) {
+				found.set(id, { ...tech, version, evidence: [...evidence] });
+				continue;
+			}
+			known.version ??= version;
+			for (const item of evidence) {
+				const same = known.evidence.some(
+					(one) => one.kind === item.kind && one.text === item.text,
+				);
+				if (!same) known.evidence.push(item);
+			}
+		}
+	}
+	const order = (tech) => {
+		const index = categories.indexOf(tech.category);
+		return index === -1 ? categories.length : index;
+	};
+	return [...found.values()].sort(
+		(a, b) => order(a) - order(b) || position.get(a.id) - position.get(b.id),
+	);
+}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { detect, probes } from "../../src/engine/detect.js";
+import { detect, merge, probes } from "../../src/engine/detect.js";
 import { categories, technologies } from "../../src/catalog/catalog.js";
 import { names, page, scripts } from "../helpers.js";
 
@@ -172,4 +172,38 @@ test("a version ends at the first space", () => {
 		),
 	);
 	assert.ok(found.includes("jQuery 3.6.3"), found.join(", "));
+});
+
+test("merge keeps each technology once, with every look's evidence", () => {
+	const list = (overrides) => detect(page(overrides), technologies, categories);
+	const early = list({ js: { "next.version": "15.1.0" } });
+	const late = list({
+		js: { "next.version": "15.1.0" },
+		jsPrefix: ["webpackChunk"],
+	});
+	const merged = merge([early, late], technologies, categories);
+	assert.deepEqual(
+		merged.map((tech) => tech.name),
+		[...new Set([...early, ...late].map((tech) => tech.name))].sort(
+			(a, b) =>
+				late.findIndex((t) => t.name === a) -
+				late.findIndex((t) => t.name === b),
+		),
+	);
+	const next = merged.find((tech) => tech.name === "Next.js");
+	assert.equal(next.version, "15.1.0");
+	assert.equal(
+		next.evidence.filter((item) => item.text === "window.next.version").length,
+		1,
+	);
+	// what only the stored ids and evidence say, as the background keeps it
+	const stored = early.map(({ id, version, evidence }) => ({
+		id,
+		version,
+		evidence,
+	}));
+	assert.deepEqual(
+		merge([stored], technologies, categories).map((tech) => tech.name),
+		early.map((tech) => tech.name),
+	);
 });

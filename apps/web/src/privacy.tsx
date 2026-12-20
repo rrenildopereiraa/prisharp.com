@@ -98,8 +98,9 @@ function Privacy() {
 						<Section title="What leaves your browser">
 							<Text>
 								Nothing. The logos in the popup ship inside the extension, so it
-								asks no other server for them. The list is gone when the popup
-								closes, and each tab's count when the browser closes.
+								asks no other server for them. What it found on a tab is kept in
+								the browser's memory until that tab loads another page or the
+								browser closes.
 							</Text>
 						</Section>
 

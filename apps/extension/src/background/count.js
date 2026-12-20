@@ -9,7 +9,7 @@
 // nothing on them to read.
 
 import { collect } from "../page/collect.js";
-import { detect, probes } from "../engine/detect.js";
+import { detect, merge, probes } from "../engine/detect.js";
 import { categories, technologies } from "../catalog/catalog.js";
 import {
 	POPUP,
@@ -20,18 +20,25 @@ import {
 	repaint,
 	show,
 } from "./badge.js";
+import { drop, recall, remember } from "./looks.js";
+
+/** How long after a page loads it is read a second time. */
+export const LATER = 5000;
+
+/** The second read waiting for each tab, by tab id. */
+const timers = new Map();
+
+/** Calls off a tab's second read, as when it loads another page or closes. */
+const stop = (tabId) => {
+	clearTimeout(timers.get(tabId));
+	timers.delete(tabId);
+};
 
 /** Whether a tab holds a page Prisharp can try to read. */
 const readable = (url) => /^https?:/.test(url ?? "");
 
-/** Reads a tab the way the popup does and puts the count on its icon. */
-async function count(tab) {
-	if (!tab?.id) return;
-	if (!readable(tab.url)) {
-		await idle(tab.id).catch(() => {});
-		return;
-	}
-	let page;
+/** Reads a tab's page, or `null` when the browser keeps Prisharp out. */
+async function look(tab) {
 	try {
 		const [result] = await chrome.scripting.executeScript({
 			target: { tabId: tab.id },
@@ -39,10 +46,20 @@ async function count(tab) {
 			func: collect,
 			args: [probes(technologies)],
 		});
-		page = result.result;
+		return result.result;
 	} catch {
-		page = null;
+		return null;
 	}
+}
+
+/** Reads a tab the way the popup does and puts the count on its icon. */
+async function count(tab, again = true) {
+	if (!tab?.id) return;
+	if (!readable(tab.url)) {
+		await idle(tab.id).catch(() => {});
+		return;
+	}
+	const page = await look(tab);
 	// the tab may have moved on while the page was read
 	const now = await chrome.tabs.get(tab.id).catch(() => null);
 	if (now?.url !== tab.url) return;
@@ -50,9 +67,23 @@ async function count(tab) {
 		await blocked(tab.id).catch(() => {});
 		return;
 	}
-	await show(tab.id, detect(page, technologies, categories).length).catch(
-		() => {},
+	const found = merge(
+		[await recall(tab.id, tab.url), detect(page, technologies, categories)],
+		technologies,
+		categories,
 	);
+	await remember(tab.id, tab.url, found);
+	await show(tab.id, found.length).catch(() => {});
+	// much of a page arrives after it loads: read it once more
+	if (again) {
+		stop(tab.id);
+		const timer = setTimeout(() => {
+			timers.delete(tab.id);
+			void count(tab, false).catch(() => {});
+		}, LATER);
+		timer.unref?.();
+		timers.set(tab.id, timer);
+	}
 }
 
 const countAll = async () => {
@@ -63,11 +94,17 @@ chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
 	if (change.status === "loading") {
 		// while it loads, the popup reads the page itself
 		void loading(tabId, readable(tab.url) ? POPUP : "").catch(() => {});
+		stop(tabId);
+		void drop(tabId);
 	}
 	if (change.status === "complete") void count(tab);
 });
 
-chrome.tabs.onRemoved?.addListener((tabId) => void forget(tabId));
+chrome.tabs.onRemoved?.addListener((tabId) => {
+	stop(tabId);
+	void forget(tabId);
+	void drop(tabId);
+});
 
 // Firefox runs this as a page, which sees its theme turn light or dark; in
 // Chrome, background.js hears it from the offscreen page.
