@@ -10,4 +10,8 @@ export default [
 	"bootstrap-icons",
 	"remix-icon",
 	"material-icons",
+	"heroicons",
+	"ionicons",
+	"iconify",
+	"material-symbols",
 ];

@@ -175,3 +175,23 @@ test("SAP Customer Data Cloud from the crawl of the top 10,000 sites, from what 
 		},
 	]);
 });
+
+test("Better Auth from its client's code and the session it fetches, not either alone", () => {
+	const found = (overrides) =>
+		names(detect(page(overrides), technologies)).includes("Better Auth");
+	const resources = ["https://france.tv/api/auth/get-session"];
+	const script = scripts(
+		'B=Symbol.for("better-auth:broadcast-channel"),We=()=>Math.floor(Date.now()/1e3)',
+	);
+	assert.ok(found({ resources, script }));
+	assert.ok(
+		found({
+			resources,
+			script: scripts(
+				'Object.freeze({get BETTER_AUTH_SECRET(){return a("BETTER_AUTH_SECRET")},get BETTER_AUTH_TELEMETRY(){return a("BETTER_AUTH_TELEMETRY")}})',
+			),
+		}),
+	);
+	assert.ok(!found({ resources }));
+	assert.ok(!found({ script }));
+});

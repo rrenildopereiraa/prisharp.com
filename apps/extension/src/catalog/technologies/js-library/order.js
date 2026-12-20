@@ -84,4 +84,6 @@ export default [
 	"pako",
 	"marked",
 	"hotkeys-js",
+	"shiki",
+	"trpc",
 ];

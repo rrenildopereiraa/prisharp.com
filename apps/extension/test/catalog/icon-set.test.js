@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { names, page, scripts } from "../helpers.js";
+import { finds, names, page, scripts } from "../helpers.js";
 
 test("icon libraries, from the markup and scripts their packages ship", () => {
 	const found = (overrides) => names(detect(page(overrides), technologies));
@@ -111,14 +111,6 @@ test("Bootstrap Icons, Remix Icon and Material Icons, from their fonts", () => {
 			},
 			"Material Icons",
 		],
-		[
-			{
-				resources: [
-					"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200",
-				],
-			},
-			"Material Icons",
-		],
 	];
 	for (const [overrides, name] of /** @type {[object, string][]} */ (cases))
 		assert.ok(
@@ -136,4 +128,74 @@ test("Bootstrap Icons, Remix Icon and Material Icons, from their fonts", () => {
 	});
 	for (const name of ["Bootstrap Icons", "Remix Icon", "Material Icons"])
 		assert.ok(!plain.some((one) => one.startsWith(name)), name);
+});
+
+test("Heroicons, Iconify, Ionicons and Material Symbols, from the markup and files they leave", () => {
+	finds([
+		{
+			name: "Material Symbols",
+			page: {
+				dom: {
+					".material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp|": true,
+				},
+			},
+		},
+		{
+			name: "Material Icons",
+			page: {
+				resources: ["https://fonts.googleapis.com/icon?family=Material+Icons"],
+			},
+		},
+		{
+			name: "Heroicons",
+			page: { dom: { "svg[data-slot='icon'][aria-hidden='true']|": true } },
+		},
+		{
+			name: "Iconify",
+			page: {
+				resources: ["https://api.iconify.design/mdi.json?icons=home"],
+			},
+		},
+		{ name: "Iconify", page: { dom: { "iconify-icon, svg.iconify|": true } } },
+		{ name: "Ionicons", page: { dom: { "ion-icon|": true } } },
+		{
+			name: "Ionicons",
+			page: {
+				resources: [
+					"https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js",
+				],
+			},
+		},
+		{
+			name: "Ionicons",
+			page: {
+				resources: ["https://cpanel.net/fonts/ionicons.woff2"],
+				css: '@font-face{font-family:"Ionicons";src:url("../fonts/ionicons.eot?v=2.0.1")}',
+			},
+		},
+	]);
+});
+
+test("look-alikes of these icon sets are not them", () => {
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	// Material Symbols from Google Fonts is Google Fonts, not Material Icons
+	assert.deepEqual(
+		found({
+			resources: [
+				"https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded",
+			],
+		}),
+		["Google Fonts"],
+	);
+	// a theme's rules that use the Ionicons font, and its @font-face alone
+	assert.deepEqual(
+		found({ css: ".search:before{font-family:Ionicons;speak:none}" }),
+		[],
+	);
+	assert.deepEqual(
+		found({ css: '@font-face{font-family:"Ionicons";src:url(a.woff)}' }),
+		[],
+	);
+	// a data-slot on an <svg> that is not hidden from screen readers
+	assert.deepEqual(found({ dom: { "svg[data-slot='icon']|": true } }), []);
 });

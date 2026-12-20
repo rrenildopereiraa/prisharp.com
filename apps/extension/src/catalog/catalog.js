@@ -2642,6 +2642,39 @@ export const technologies = [
 		category: "JS library",
 		signals: [{ js: "hotkeys.getPressedKeyCodes" }],
 	},
+	{
+		id: "shiki",
+		name: "Shiki",
+		website: "https://shiki.style",
+		npm: "shiki",
+		category: "JS library",
+		signals: [
+			// the code blocks it writes, with the class it names them by
+			{ dom: "pre.shiki" },
+			// the colors of each theme, set on every token when it renders
+			// light and dark themes at once
+			{ dom: "span[style*='--shiki-']" },
+		],
+	},
+	{
+		id: "trpc",
+		name: "tRPC",
+		website: "https://trpc.io",
+		npm: "@trpc/client",
+		category: "JS library",
+		signals: [
+			// the batched calls its client makes: /trpc/<procedure>?batch=1&input=
+			{ resource: /\/trpc\/[\w.,]+\?batch=1&input=/ },
+			// the name its client gives its errors: words in a script, so half
+			// the evidence
+			{
+				script:
+					/\.name\s*=\s*["'`]TRPCClientError["'`]|["'`]TRPCClientError["'`]\s*===|===\s*["'`]TRPCClientError["'`]/,
+				label: "TRPCClientError in its code",
+				weight: 50,
+			},
+		],
+	},
 	// UI widget
 	{
 		id: "jquery-ui",
@@ -4109,12 +4142,73 @@ export const technologies = [
 		name: "Material Icons",
 		website: "https://fonts.google.com/icons",
 		category: "Icon set",
-		// Google's icon fonts, Material Icons and the Material Symbols that
-		// followed them, each asked of Google Fonts by its family name
+		// Google's first icon font, asked of Google Fonts by its family name;
+		// the Material Symbols that followed it are their own entry
 		signals: [
 			{
 				resource:
-					/\/\/fonts\.googleapis\.com\/(?:icon|css2?)\?family=Material\+(?:Icons|Symbols)/,
+					/\/\/fonts\.googleapis\.com\/(?:icon|css2?)\?family=Material\+Icons/,
+			},
+		],
+	},
+	{
+		id: "heroicons",
+		name: "Heroicons",
+		website: "https://heroicons.com",
+		npm: "@heroicons/react",
+		category: "Icon set",
+		brand: "tailwind",
+		// @heroicons/react and @heroicons/vue write data-slot="icon" on every
+		// <svg>, and the SVGs copied from heroicons.com carry it too
+		signals: [{ dom: "svg[data-slot='icon'][aria-hidden='true']" }],
+	},
+	{
+		id: "ionicons",
+		name: "Ionicons",
+		website: "https://ionic.io/ionicons",
+		npm: "ionicons",
+		category: "Icon set",
+		signals: [
+			// the web component of Ionicons 4 and later
+			{ dom: "ion-icon" },
+			// its files, from a CDN or the site itself
+			{
+				resource:
+					/\/ionicons(?:@\d[\w.-]*)?\/dist\/|\/ionicons(?:\.min)?\.(?:css|js|ttf|woff2?|eot)(?:[?#]|$)/,
+			},
+			// the icon font of Ionicons 2, declared in its stylesheet: words a
+			// site's own stylesheet can hold, so half the evidence
+			{
+				css: /@font-face\s*\{\s*font-family:\s*["']?Ionicons["']?\s*;/,
+				weight: 50,
+			},
+		],
+	},
+	{
+		id: "iconify",
+		name: "Iconify",
+		website: "https://iconify.design",
+		npm: "iconify-icon",
+		category: "Icon set",
+		signals: [
+			// the API it fetches icon data from, and its scripts
+			{ resource: /\/\/(?:api|code)\.iconify\.design\// },
+			// its web component, and the <svg> its older script writes
+			{ dom: "iconify-icon, svg.iconify" },
+		],
+	},
+	{
+		id: "material-symbols",
+		name: "Material Symbols",
+		website: "https://fonts.google.com/icons",
+		icon: "material-icons",
+		category: "Icon set",
+		// the class each of its three styles is drawn with. Its font comes
+		// from Google Fonts, which Google Fonts itself already claims, or from
+		// the site.
+		signals: [
+			{
+				dom: ".material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp",
 			},
 		],
 	},
@@ -5033,6 +5127,27 @@ export const technologies = [
 			// once Gigya, whose name it still uses
 			{ resource: /\/\/cdns(?:\.\w+)?\.gigya\.com\/js\/gigya\.js/ },
 			{ js: "gigya.isGigya" },
+		],
+	},
+	{
+		id: "better-auth",
+		name: "Better Auth",
+		website: "https://www.better-auth.com",
+		npm: "better-auth",
+		category: "Authentication",
+		signals: [
+			// the names its client gives what it shares between tabs, and the
+			// settings it reads, both kept through minification: words in a
+			// script, so half the evidence
+			{
+				script:
+					/["'`]better-auth[:.](?:broadcast-channel|message|focus-manager|online-manager)["'`]|get BETTER_AUTH_TELEMETRY\(\)/,
+				label: "better-auth in its code",
+				weight: 50,
+			},
+			// the session its client fetches, at its default base path, a path
+			// any site could use: half the evidence too
+			{ resource: /\/api\/auth\/get-session(?:[/?]|$)/, weight: 50 },
 		],
 	},
 	// Payments
@@ -9230,6 +9345,25 @@ export const technologies = [
 		website: "https://caast.tv",
 		category: "Video player",
 		signals: [{ resource: /\/\/cdn\.caast\.tv\// }],
+	},
+	{
+		id: "media-chrome",
+		name: "Media Chrome",
+		website: "https://www.media-chrome.org",
+		npm: "media-chrome",
+		category: "Video player",
+		signals: [
+			// the settings it keeps in localStorage, by the names it gives them:
+			// words in a script, so half the evidence
+			{
+				script: /["'`]media-chrome-pref-(?:muted|volume|subtitles-lang)["'`]/,
+				label: "its stored settings in its code",
+				weight: 50,
+			},
+			// its element, and the package on a public CDN
+			{ dom: "media-controller" },
+			{ resource: /\/media-chrome@\d/ },
+		],
 	},
 	// Maps
 	{

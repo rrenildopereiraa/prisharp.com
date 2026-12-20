@@ -318,3 +318,19 @@ test("Brightcove from its unminified player and its Experiences, and Firework fr
 		},
 	]);
 });
+
+test("Media Chrome from its element, and its stored settings as half the evidence", () => {
+	const found = (overrides) =>
+		names(detect(page(overrides), technologies)).includes("Media Chrome");
+	assert.ok(found({ dom: { "media-controller|": true } }));
+	assert.ok(
+		found({ resources: ["https://cdn.jsdelivr.net/npm/media-chrome@4/+esm"] }),
+	);
+	assert.ok(
+		!found({
+			script: scripts(
+				'let t=null!==B.localStorage.getItem("media-chrome-pref-muted")',
+			),
+		}),
+	);
+});
