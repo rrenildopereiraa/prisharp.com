@@ -12,6 +12,8 @@ const simple = await import("simple-icons");
 // Icon name, then its Simple Icons mark, drawn in the brand's own color. The
 // marks share one 24px grid, so they sit alike in the popup's boxes.
 const marks = {
+	iconify: "siIconify",
+	ionicons: "siIonic",
 	php: "siPhp",
 	plesk: "siPlesk",
 	"wp-engine": "siWpengine",
@@ -281,6 +283,9 @@ const marks = {
 // Icon name, then the svgl component, for marks Simple Icons lacks: one for
 // both themes, or a light and a dark one.
 const icons = {
+	shiki: "Shiki",
+	trpc: "TRPC",
+	"better-auth": ["BetterAuthLight", "BetterAuthDark"],
 	rspack: "Rspack",
 	adobe: "Adobe",
 	adobefonts: "AdobeFonts",
@@ -597,6 +602,9 @@ const icons = {
 //   Ivory Search show WordPress's; Altmetric, GLightbox, Tiny Slider and
 //   Bitmovin serve no icon this crawl could read, and Masonry only a 16px one,
 //   so each is its initial, in the panel's ink.
+// - Phase 17, newer developer tools: Heroicons and Media Chrome are their
+//   own site icons, the largest each serves, cut to 128px. Material Symbols
+//   shows Material Icons' mark, from Simple Icons, as both are Google's.
 const local = {
 	"js-cookie": true,
 	"vanilla-lazyload": true,
@@ -1196,6 +1204,8 @@ const local = {
 	quintype: false,
 	"datalife-engine": false,
 	"true-anthem": false,
+	heroicons: false,
+	"media-chrome": false,
 };
 
 const render = (name) => {

@@ -15,4 +15,5 @@ export default [
 	"workos",
 	"ageverif",
 	"gigya",
+	"better-auth",
 ];

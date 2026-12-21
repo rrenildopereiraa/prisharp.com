@@ -23,4 +23,5 @@ export default [
 	"bunny-stream",
 	"supernext",
 	"caast",
+	"media-chrome",
 ];

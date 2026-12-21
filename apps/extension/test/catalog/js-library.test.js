@@ -450,3 +450,41 @@ test("13 technologies from the crawl of the top 10,000 sites, from what one of t
 		},
 	]);
 });
+
+test("Shiki and tRPC, from what they leave in the page and its requests", () => {
+	finds([
+		{ name: "Shiki", page: { dom: { "pre.shiki|": true } } },
+		{ name: "Shiki", page: { dom: { "span[style*='--shiki-']|": true } } },
+		{
+			name: "tRPC",
+			page: {
+				resources: [
+					"https://crushon.ai/api/trpc/banner.getBannerList?batch=1&input=%7B%220%22%3A%7B%7D%7D",
+				],
+			},
+		},
+	]);
+});
+
+test("look-alikes of Shiki and tRPC are not them", () => {
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	// a site's own styles for Shiki's output, with no block on the page
+	assert.deepEqual(
+		found({ css: "pre.shiki{background:var(--shiki-dark-bg)}" }),
+		[],
+	);
+	// a /trpc/ path without a batch
+	assert.deepEqual(
+		found({ resources: ["https://acme.com/docs/trpc/getting-started"] }),
+		[],
+	);
+	// its client's error name alone, which widgets that bundle it carry too
+	assert.deepEqual(
+		found({
+			script: scripts(
+				'this.data=r?.result?.error.data,this.name="TRPCClientError"',
+			),
+		}),
+		[],
+	);
+});

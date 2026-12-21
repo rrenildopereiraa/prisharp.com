@@ -13,11 +13,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New technologies:
   - Language: PHP
   - Hosting platform: WP Engine, Pantheon, Plesk
+  - Icon set: Heroicons, Iconify, Ionicons, Material Symbols
+  - JS library: Shiki, tRPC
+  - Authentication: Better Auth
+  - Video player: Media Chrome
 
 ### Changed
 
 - The popup has a new design with square corners and the blue accent. The list shows two technologies to a row with larger logos and names, in category order. The Settings page lists its options in plain sections, and each option is one button that steps to its next value when clicked, with the values before and after it showing above and below on hover. The technology and site checks pages use the same tags and buttons.
 - The count on the toolbar icon is always on, in a blue circle in the upper right of the Prisharp mark, up to 99+. A page no extension may read, such as the Chrome Web Store, shows a red cross and opens no popup. A blank tab or one of the browser's own pages shows the mark alone and opens nothing. Prisharp now asks for access to every site when it is installed, and for `storage`, to keep each tab's count until the browser closes.
+- Material Symbols shows as its own icon set, from the classes its icons are drawn with. Material Icons shows only for the Material Icons font, no longer for Material Symbols.
 - Copy as Markdown writes one line per technology, its category then its name, without brand groups.
 - The head-to-head with Wappalyzer scores each tool's precision, recall and version accuracy, overall and per category, against verdicts that each quote the file, header or global they rest on. A technology both tools find no longer counts as right without a check, and findings not checked yet are listed by name. The rules are in `bench/DEFINITIONS.md`.
 - The head-to-head runs on 192 sites: the 40 picked by hand and 152 drawn from the crawls in 7 groups (small WordPress sites, stores, B2B software, news, five languages, website builders, developer sites), half of them set aside as a holdout. Each site is opened twice, once refusing its cookie banner and once accepting it, and the scores are given per group, on the test set and on the holdout. 15 sites were audited by hand, and what the audit saw counts as missed by a tool that didn't find it. How the sites were picked is in `bench/SITES.md`.

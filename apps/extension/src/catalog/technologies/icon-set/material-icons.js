@@ -3,12 +3,12 @@ export default {
 	name: "Material Icons",
 	website: "https://fonts.google.com/icons",
 	category: "Icon set",
-	// Google's icon fonts, Material Icons and the Material Symbols that
-	// followed them, each asked of Google Fonts by its family name
+	// Google's first icon font, asked of Google Fonts by its family name;
+	// the Material Symbols that followed it are their own entry
 	signals: [
 		{
 			resource:
-				/\/\/fonts\.googleapis\.com\/(?:icon|css2?)\?family=Material\+(?:Icons|Symbols)/,
+				/\/\/fonts\.googleapis\.com\/(?:icon|css2?)\?family=Material\+Icons/,
 		},
 	],
 };
