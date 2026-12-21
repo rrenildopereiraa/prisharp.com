@@ -7,7 +7,7 @@ import {
 	key,
 	matches,
 	score,
-} from "../../scripts/bench.mjs";
+} from "../scripts/bench.mjs";
 
 const results = {
 	sites: {

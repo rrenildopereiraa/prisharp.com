@@ -72,10 +72,11 @@ The dev version is the extension as it is on `main`, ahead of the store and not 
 
 A [Vite+](https://viteplus.dev) monorepo:
 
-| App                                | What it is                                        |
-| ---------------------------------- | ------------------------------------------------- |
-| [`apps/extension`](apps/extension) | The extension                                     |
-| [`apps/web`](apps/web)             | [prisharp.com](https://prisharp.com) and its docs |
+| App                                | What it is                                                      |
+| ---------------------------------- | --------------------------------------------------------------- |
+| [`apps/extension`](apps/extension) | The extension                                                   |
+| [`apps/web`](apps/web)             | [prisharp.com](https://prisharp.com) and its docs               |
+| [`apps/workbench`](apps/workbench) | The crawl of popular sites and the head-to-head with Wappalyzer |
 
 ```bash
 pnpm install

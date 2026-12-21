@@ -32,9 +32,9 @@ import {
 } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { collect } from "../src/page/collect.js";
-import { detect, merge, probes } from "../src/engine/detect.js";
-import { categories, technologies } from "../src/catalog/catalog.js";
+import { collect } from "extension/collect";
+import { detect, merge, probes } from "extension/detect";
+import { categories, technologies } from "extension/technologies";
 import { MODES, consent } from "./bench.mjs";
 
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));

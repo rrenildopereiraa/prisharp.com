@@ -1,0 +1,23 @@
+{
+	"name": "workbench",
+	"version": "0.1.0",
+	"private": true,
+	"description": "The crawl of popular sites and the head-to-head with Wappalyzer, run against the extension's catalog.",
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"test": "vp test run",
+		"bench": "node scripts/bench.mjs",
+		"bench:pick": "node scripts/pick.mjs",
+		"look": "node scripts/look.mjs",
+		"crawl": "node scripts/crawl.mjs",
+		"crawl:keep": "node scripts/keep.mjs",
+		"crawl:restore": "node scripts/keep.mjs --restore"
+	},
+	"devDependencies": {
+		"extension": "workspace:*",
+		"fflate": "^0.8.3",
+		"playwright": "1.63.0",
+		"vite-plus": "catalog:"
+	}
+}

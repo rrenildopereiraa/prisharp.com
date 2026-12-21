@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { draw, rebuild, search, unlocked } from "../../scripts/crawl.mjs";
-import { detect, probes } from "../../src/engine/detect.js";
-import { technologies } from "../../src/catalog/catalog.js";
-import { names } from "../helpers.js";
+import { draw, rebuild, search, unlocked } from "../scripts/crawl.mjs";
+import { detect, probes } from "extension/detect";
+import { technologies } from "extension/technologies";
+
+const names = (found) =>
+	found.map((tech) => [tech.name, tech.version].filter(Boolean).join(" "));
 
 // a saved site, as the crawl writes one
 const record = {

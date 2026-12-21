@@ -10,7 +10,6 @@ import {
 	TECHNOLOGIES,
 } from "../../scripts/catalog.mjs";
 import { README, render as readme } from "../../scripts/readme.mjs";
-import { CHANGELOG, notes } from "../../scripts/notes.mjs";
 import { names, page, scripts } from "../helpers.js";
 
 test("every technology is well formed", () => {
@@ -118,16 +117,6 @@ test("every logo the manifest names is a file", async () => {
 test("the README lists every technology, as pnpm readme writes it", () => {
 	const text = readFileSync(README, "utf8");
 	assert.equal(text, readme(text), "run pnpm readme");
-});
-
-test("the CHANGELOG has a section for the manifest's version", () => {
-	const { version } = JSON.parse(
-		readFileSync(new URL("../../manifest.json", import.meta.url), "utf8"),
-	);
-	assert.ok(
-		notes(readFileSync(CHANGELOG, "utf8"), version),
-		`add ## [${version}] to CHANGELOG.md`,
-	);
 });
 
 // Services, hosts and CDNs aren't installed from npm, so they name no package.

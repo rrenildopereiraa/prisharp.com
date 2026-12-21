@@ -6,7 +6,7 @@ import {
 	registrable,
 	unclaimed,
 	verdict,
-} from "../../scripts/candidates.mjs";
+} from "../scripts/candidates.mjs";
 
 // a small catalog, as the technologies' files write it
 const catalog = [

@@ -8,6 +8,7 @@
 	"exports": {
 		"./technologies": "./src/catalog/catalog.js",
 		"./detect": "./src/engine/detect.js",
+		"./collect": "./src/page/collect.js",
 		"./icons": "./src/catalog/icons.js",
 		"./symbols": "./src/popup/symbols.js",
 		"./firefox": "./scripts/firefox.mjs",
@@ -21,18 +22,11 @@
 		"catalog": "node scripts/catalog.mjs",
 		"test": "vp test run",
 		"zip": "stylecent build && node scripts/zip.mjs",
-		"readme": "node scripts/readme.mjs",
-		"bench": "node scripts/bench.mjs",
-		"bench:pick": "node scripts/pick.mjs",
-		"look": "node scripts/look.mjs",
-		"crawl": "node scripts/crawl.mjs",
-		"crawl:keep": "node scripts/keep.mjs",
-		"crawl:restore": "node scripts/keep.mjs --restore"
+		"readme": "node scripts/readme.mjs"
 	},
 	"devDependencies": {
 		"@ridemountainpig/svgl-react": "^1.0.18",
 		"fflate": "^0.8.3",
-		"playwright": "1.63.0",
 		"react": "^19.2.0",
 		"react-dom": "^19.2.0",
 		"simple-icons": "^16.35.0",

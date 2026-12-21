@@ -133,9 +133,6 @@ importers:
       fflate:
         specifier: ^0.8.3
         version: 0.8.3
-      playwright:
-        specifier: 1.63.0
-        version: 1.63.0
       react:
         specifier: ^19.2.0
         version: 19.3.1
@@ -209,6 +206,21 @@ importers:
       stylecentcss:
         specifier: ^1.0.0
         version: 1.0.0
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.4.0(@types/node@24.19.2)(@vitest/ui@5.0.5)(playwright@1.63.0)(typescript@7.0.2)
+
+  apps/workbench:
+    devDependencies:
+      extension:
+        specifier: workspace:*
+        version: link:../extension
+      fflate:
+        specifier: ^0.8.3
+        version: 0.8.3
+      playwright:
+        specifier: 1.63.0
+        version: 1.63.0
       vite-plus:
         specifier: 'catalog:'
         version: 1.4.0(@types/node@24.19.2)(@vitest/ui@5.0.5)(playwright@1.63.0)(typescript@7.0.2)
