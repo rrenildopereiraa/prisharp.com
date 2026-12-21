@@ -17,7 +17,7 @@
 - Write commits, PRs and issues in plain language a non-developer can follow.
 - State facts only in commits, PRs and issues: what changed, what was measured, what's next. No opinions or feelings, such as "better", "easier to read" or "much more accurate", and no comparisons that judge, such as "better than Wappalyzer". Give the numbers and let them speak.
 - Keep `CHANGELOG.md` readable: a sentence or two per change people would notice, and new technologies as one short list per group.
-- A Vite+ monorepo: `apps/extension` is the extension, `apps/web` is prisharp.com. Run `pnpm ready` (`vp check`, tests, builds) before a PR.
+- A Vite+ monorepo: `apps/extension` is the extension, `apps/web` is prisharp.com, `apps/workbench` is the crawl and the benchmark against Wappalyzer, which read the extension's catalog. Run `pnpm ready` (`vp check`, tests, builds) before a PR.
 - In `apps/extension/src`, files are grouped by where they run: `page/` inside the site, `engine/` with no browser APIs, `popup/`, `background/`, and `catalog/` for the technologies. Only `page/`, `popup/` and `background/` may use browser APIs.
 - One technology per file, as `src/catalog/technologies/<category>/<id>.js`, listed in that folder's `order.js`. Its tests go in `test/catalog/<category>.test.js`. The extension loads `src/catalog/catalog.js`, which `pnpm catalog` writes from those files: run it after any change to them, then `pnpm icons` and `pnpm readme` as the extension's README says.
 - `apps/web/src/components/ui` holds the site's components. Change a component through its props where it has one. Its `opening:` and `closing:` states are declared in `apps/web/stylecent.config.mjs` under `theme.states`.

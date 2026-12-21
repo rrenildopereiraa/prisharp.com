@@ -34,7 +34,7 @@ A finding with no verdict yet, or with a verdict that has no evidence, is **unve
 
 ## One name for products that overlap
 
-- **Fastly and Varnish:** Fastly runs its own fork of Varnish, and its responses carry Varnish's `via` and `x-varnish` headers. On a response with Fastly's headers (`x-served-by: cache-…` or `x-fastly-request-id`), the product is Fastly; a Varnish finding there is out of scope. Varnish counts on its own only without Fastly's headers. This is the same rule as Prisharp's [Varnish entry](../src/catalog/technologies/web-server/varnish.js).
+- **Fastly and Varnish:** Fastly runs its own fork of Varnish, and its responses carry Varnish's `via` and `x-varnish` headers. On a response with Fastly's headers (`x-served-by: cache-…` or `x-fastly-request-id`), the product is Fastly; a Varnish finding there is out of scope. Varnish counts on its own only without Fastly's headers. This is the same rule as Prisharp's [Varnish entry](../../extension/src/catalog/technologies/web-server/varnish.js).
 - **Amazon Web Services and its services:** Amazon CloudFront, Amazon S3 and Elastic Load Balancing are each named on their own when their headers show them. Amazon Web Services is present whenever one of them is.
 - **Google Cloud and its services:** Cloud Storage, Cloud Load Balancing, Cloud CDN and Cloud Trace are all named Google Cloud.
 - **Different spellings of one product**, such as "Tailwind CSS" and "Tailwind", or "Twitter Ads" and "X Pixel", are joined in [`aliases.json`](aliases.json) before anything is judged.

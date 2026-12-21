@@ -28,7 +28,7 @@ export function notes(changelog, version) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-	const manifest = new URL("../manifest.json", import.meta.url);
+	const manifest = new URL("../../extension/manifest.json", import.meta.url);
 	const { version } = JSON.parse(readFileSync(manifest, "utf8"));
 	const body = notes(readFileSync(CHANGELOG, "utf8"), version);
 	if (!body) {

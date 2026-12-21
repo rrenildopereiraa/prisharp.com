@@ -56,9 +56,9 @@ import {
 	workerData,
 } from "node:worker_threads";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { collect } from "../src/page/collect.js";
-import { detect, probes } from "../src/engine/detect.js";
-import { categories, technologies } from "../src/catalog/catalog.js";
+import { collect } from "extension/collect";
+import { detect, probes } from "extension/detect";
+import { categories, technologies } from "extension/technologies";
 import { claims, rank, unclaimed, verdict } from "./candidates.mjs";
 
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));
