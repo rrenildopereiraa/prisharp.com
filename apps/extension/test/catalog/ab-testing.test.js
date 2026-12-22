@@ -208,3 +208,33 @@ test("3 technologies from the crawl of the top 10,000 sites, from what one of th
 		},
 	]);
 });
+
+test("Statsig from its client, but not the one inside Affirm's widget", () => {
+	const statsig = (overrides) =>
+		names(detect(page(overrides), technologies)).includes("Statsig");
+	const key = "__STATSIG__.firstInstance._sdkKey";
+	assert.ok(
+		statsig({
+			js: {
+				__STATSIG__: true,
+				[key]: "client-P1rPx0qCePYh8uvPAHpIxoJ3PTiKIbrto2nhpxbj4hC",
+			},
+		}),
+	);
+	// razer.com, before the widget has started its client
+	assert.ok(
+		!statsig({
+			js: { __STATSIG__: true },
+			resources: ["https://cdn1.affirm.com/js/v2/affirm.js"],
+		}),
+	);
+	// eufy.com, where the widget's file is not among the page's resources
+	assert.ok(
+		!statsig({
+			js: {
+				__STATSIG__: true,
+				[key]: "client-BLeunOm46BdfZXjMSze5uyovKdEpzUhn7N21W2D4jiC",
+			},
+		}),
+	);
+});
