@@ -68,3 +68,23 @@ test("Petite-Vue from the global its browser build registers", () => {
 	);
 	assert.ok(!found.includes("Petite-Vue"));
 });
+
+test("Stencil, from what its runtime keeps on a component's element", () => {
+	finds([
+		{ name: "Stencil", page: { domKey: ["__stencil__getHostRef"] } },
+		{ name: "Stencil", page: { domKey: ["s-hn"] } },
+	]);
+});
+
+test("BigCommerce's Stencil themes are not the Stencil compiler", () => {
+	const found = names(
+		detect(
+			page({
+				attrPrefix: ["data-stencil-"],
+				html: '<link data-stencil-stylesheet href="/theme.css">',
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Stencil"), found.join(", "));
+});

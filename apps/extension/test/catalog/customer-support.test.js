@@ -130,3 +130,32 @@ test("2 technologies from the crawl of the top 10,000 sites, from what one of th
 		},
 	]);
 });
+
+test("Kapa.ai and Chatbase, from the widgets they load", () => {
+	finds([
+		{
+			name: "Kapa.ai",
+			page: { resources: ["https://widget.kapa.ai/kapa-widget.bundle.js"] },
+		},
+		{ name: "Kapa.ai", page: { js: { "Kapa.setSourceGroupIDs": true } } },
+		{
+			name: "Chatbase",
+			page: { resources: ["https://www.chatbase.co/embed.min.js"] },
+		},
+	]);
+});
+
+test("a policy that allows Kapa.ai, or Chatbase's own pages, is neither", () => {
+	const found = names(
+		detect(
+			page({
+				headers: {
+					"content-security-policy": "script-src https://widget.kapa.ai",
+				},
+				resources: ["https://www.chatbase.co/pricing"],
+			}),
+			technologies,
+		),
+	);
+	assert.deepEqual(found, []);
+});

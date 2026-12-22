@@ -26,4 +26,5 @@ export default [
 	"aem-operational-telemetry",
 	"catchpoint",
 	"request-metrics",
+	"better-stack",
 ];

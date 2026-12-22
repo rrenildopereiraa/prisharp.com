@@ -22,4 +22,6 @@ export default [
 	"genesys",
 	"ada",
 	"freshchat",
+	"kapa",
+	"chatbase",
 ];

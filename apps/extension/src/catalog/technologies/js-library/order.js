@@ -1,9 +1,11 @@
 // The order the popup lists JS library in, when a site uses more than one.
 export default [
 	"tanstack-router",
+	"tanstack-query",
 	"jquery",
 	"jquery-migrate",
 	"threejs",
+	"react-three-fiber",
 	"gsap",
 	"motion",
 	"mobx",
@@ -86,4 +88,13 @@ export default [
 	"hotkeys-js",
 	"shiki",
 	"trpc",
+	"partytown",
+	"jotai",
+	"yjs",
+	"xregexp",
+	"polymer",
+	"echarts",
+	"recharts",
+	"visx",
+	"floating-ui",
 ];

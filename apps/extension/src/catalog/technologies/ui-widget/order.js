@@ -50,4 +50,6 @@ export default [
 	"mmenu",
 	"datatables",
 	"lightgallery",
+	"sonner",
+	"vaul",
 ];

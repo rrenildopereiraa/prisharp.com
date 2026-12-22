@@ -485,3 +485,30 @@ test("Ad pixels and apps of the same companies, and the Masonry name Isotope set
 	])
 		assert.ok(!found.includes(name), found.join(", "));
 });
+
+test("Sonner and Vaul, from the toasts and drawers they draw", () => {
+	finds([
+		{ name: "Sonner", page: { dom: { "[data-sonner-toaster]|": true } } },
+		{
+			name: "Vaul",
+			page: {
+				dom: {
+					"[data-vaul-drawer], [data-vaul-overlay], [data-vaul-drawer-wrapper]|": true,
+				},
+			},
+		},
+	]);
+});
+
+test("styles written for a toast or a drawer are neither Sonner nor Vaul", () => {
+	const found = names(
+		detect(
+			page({
+				css: ".group-data-\\[vaul-drawer-direction\\=bottom\\]\\/drawer-content\\:block{display:block}[data-sonner-toaster]{z-index:9}",
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Sonner"), found.join(", "));
+	assert.ok(!found.includes("Vaul"), found.join(", "));
+});

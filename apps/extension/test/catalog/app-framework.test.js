@@ -147,3 +147,26 @@ test("Capacitor from the crawl of the top 10,000 sites, from what one of them le
 		{ name: "Capacitor", page: { js: { "Capacitor.isNativePlatform": true } } },
 	]);
 });
+
+test("Vike, from the page data it writes under either of its names", () => {
+	finds([
+		{
+			name: "Vike",
+			page: {
+				dom: {
+					"script#vike_pageContext, script#vite-plugin-ssr_pageContext|": true,
+				},
+			},
+		},
+	]);
+});
+
+test("a mention of Vike in a page's text is not Vike", () => {
+	const found = names(
+		detect(
+			page({ html: '<a href="https://vike.dev">vike_pageContext</a>' }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Vike"), found.join(", "));
+});

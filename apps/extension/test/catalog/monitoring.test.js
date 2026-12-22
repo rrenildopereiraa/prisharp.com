@@ -307,3 +307,30 @@ test("new signals for monitoring already in the catalog, from the crawl of the t
 		},
 	]);
 });
+
+test("Better Stack, from its script, or its settings when a site serves the script itself", () => {
+	finds([
+		{
+			name: "Better Stack",
+			page: {
+				resources: ["https://betterstack.net/b.js?t=xxvgKyWpiE8RyAbkqRqNFugH"],
+			},
+		},
+		{ name: "Better Stack", page: { js: { "betterstack._config": true } } },
+	]);
+});
+
+test("another company's script that logs to Better Stack is not it", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://cdn.servg1.net/ob.js"],
+				script: {
+					'fetch("https://s1488013.eu-nbg-2.betterstackdata.com")': true,
+				},
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Better Stack"), found.join(", "));
+});

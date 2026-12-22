@@ -13,6 +13,9 @@ const simple = await import("simple-icons");
 // marks share one 24px grid, so they sit alike in the popup's boxes.
 const marks = {
 	iconify: "siIconify",
+	stencil: "siStencil",
+	polymer: "siPolymerproject",
+	echarts: "siApacheecharts",
 	ionicons: "siIonic",
 	php: "siPhp",
 	plesk: "siPlesk",
@@ -605,6 +608,14 @@ const icons = {
 // - Phase 17, newer developer tools: Heroicons and Media Chrome are their
 //   own site icons, the largest each serves, cut to 128px. Material Symbols
 //   shows Material Icons' mark, from Simple Icons, as both are Google's.
+// - Phase 19, each its own site's icon: Vike, Partytown, Jotai (the ghost its
+//   site writes as an emoji), Yjs and Kapa.ai as drawings; Sonner, Vaul,
+//   Tiptap, Floating UI, Better Stack, Chatbase and ProseMirror as PNGs, the last of them
+//   published only at 16px and set on a light circle in the dark
+//   theme. Lexical: the mark of the logo in its repository,
+//   without the wordmark, in the panel's ink. TanStack Query shows TanStack's.
+//   Recharts, visx, XRegExp and React Three Fiber have no icon of their own,
+//   so each is its initial, in the panel's ink.
 const local = {
 	"js-cookie": true,
 	"vanilla-lazyload": true,
@@ -1206,6 +1217,23 @@ const local = {
 	"true-anthem": false,
 	heroicons: false,
 	"media-chrome": false,
+	vike: false,
+	partytown: false,
+	jotai: false,
+	yjs: true,
+	sonner: false,
+	vaul: false,
+	tiptap: false,
+	prosemirror: true,
+	lexical: true,
+	kapa: true,
+	chatbase: false,
+	"better-stack": false,
+	"floating-ui": false,
+	recharts: true,
+	"react-three-fiber": true,
+	visx: true,
+	xregexp: true,
 };
 
 const render = (name) => {

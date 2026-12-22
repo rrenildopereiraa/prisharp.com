@@ -71,3 +71,26 @@ test("StackBlitz from a project in a frame, or its SDK in a site's code", () => 
 	);
 	assert.ok(!found.includes("StackBlitz"));
 });
+
+test("ProseMirror, Tiptap and Lexical, from the editors they draw", () => {
+	finds([
+		{ name: "ProseMirror", page: { domKey: ["pmViewDesc"] } },
+		{ name: "Tiptap", page: { dom: { ".tiptap.ProseMirror|": true } } },
+		// Tiptap is built on ProseMirror
+		{ name: "ProseMirror", page: { dom: { ".tiptap.ProseMirror|": true } } },
+		{ name: "Lexical", page: { dom: { "[data-lexical-editor]|": true } } },
+		{ name: "Lexical", page: { domKey: ["__lexicalEditor"] } },
+	]);
+});
+
+test("styles written for an editor, with none on the page, are not one", () => {
+	const found = names(
+		detect(
+			page({
+				css: ".ProseMirror{outline:0}.tiptap p{margin:0}[data-lexical-editor]:empty::before{content:''}",
+			}),
+			technologies,
+		),
+	);
+	assert.deepEqual(found, []);
+});
