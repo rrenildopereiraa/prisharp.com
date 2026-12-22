@@ -7,7 +7,7 @@ const domKey = ({ dom, attr, prop }) => `${dom}|${attr ?? prop ?? ""}`;
 const scriptKey = (regex) => `${regex.source}/${regex.flags}`;
 
 // What the collector should look for: the parts of each signal that can only
-// be read inside the page.
+// be read inside the page, those that rule a technology out included.
 export function probes(technologies) {
 	const found = {
 		js: new Set(),
@@ -20,8 +20,8 @@ export function probes(technologies) {
 	const dom = new Map();
 	const script = new Map();
 	const file = new Map();
-	for (const { signals } of technologies) {
-		for (const signal of signals) {
+	for (const { signals, unless = [] } of technologies) {
+		for (const signal of [...signals, ...unless]) {
 			if (signal.js) found.js.add(signal.js);
 			if (signal.jsPrefix) found.jsPrefix.add(signal.jsPrefix);
 			if (signal.domKey) {

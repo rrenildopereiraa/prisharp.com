@@ -207,3 +207,10 @@ test("merge keeps each technology once, with every look's evidence", () => {
 		early.map((tech) => tech.name),
 	);
 });
+
+test("probes ask the page for what rules a technology out, too", () => {
+	const asked = probes([
+		{ signals: [{ js: "Drupal" }], unless: [{ js: "Backdrop.behaviors" }] },
+	]);
+	assert.deepEqual(asked.js, ["Drupal", "Backdrop.behaviors"]);
+});
