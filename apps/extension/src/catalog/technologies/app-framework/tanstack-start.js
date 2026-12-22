@@ -7,5 +7,9 @@ export default {
 	brand: "tanstack",
 	icon: "tanstack",
 	implies: ["tanstack-router"],
-	signals: [{ js: "__TSR_ROUTER__" }, { js: "$_TSR" }],
+	signals: [
+		// the options its client sets on every page; `__TSR_ROUTER__` and
+		// `$_TSR` are TanStack Router's own, with or without Start
+		{ js: "__TSS_START_OPTIONS__" },
+	],
 };

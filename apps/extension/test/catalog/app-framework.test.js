@@ -170,3 +170,22 @@ test("a mention of Vike in a page's text is not Vike", () => {
 	);
 	assert.ok(!found.includes("Vike"), found.join(", "));
 });
+
+test("TanStack Start, from its own global, brings TanStack Router", () => {
+	const found = names(
+		detect(
+			page({ js: { __TSS_START_OPTIONS__: true, __TSR_ROUTER__: true } }),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("TanStack Start"));
+	assert.ok(found.includes("TanStack Router"));
+});
+
+test("TanStack Router alone, rendered on a server or not, is not TanStack Start", () => {
+	for (const js of [{ __TSR_ROUTER__: true }, { $_TSR: true }]) {
+		const found = names(detect(page({ js }), technologies));
+		assert.ok(found.includes("TanStack Router"));
+		assert.ok(!found.includes("TanStack Start"));
+	}
+});

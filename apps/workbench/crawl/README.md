@@ -210,7 +210,6 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Segment                       | Analytics          | 5     |
 | Siteimprove Analytics         | Analytics          | 5     |
 | TanStack Router               | JS library         | 5     |
-| TanStack Start                | App framework      | 5     |
 | Tiny Slider                   | UI widget          | 5     |
 | UserWay                       | Accessibility      | 5     |
 | AB Tasty                      | A/B testing        | 4     |
@@ -302,6 +301,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Smash Balloon                 | WordPress plugin   | 3     |
 | Snowplow                      | Analytics          | 3     |
 | Stripe                        | Payments           | 3     |
+| TanStack Start                | App framework      | 3     |
 | Termly                        | Cookie consent     | 3     |
 | TYPO3                         | CMS                | 3     |
 | Umami                         | Analytics          | 3     |
@@ -991,7 +991,6 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | SmartNews Ads                     | Ads & tags         | 14    |
 | Sparteo                           | Ads & tags         | 14    |
 | TanStack Router                   | JS library         | 14    |
-| TanStack Start                    | App framework      | 14    |
 | Unified ID 2.0                    | Ads & tags         | 14    |
 | whos.amung.us                     | Analytics          | 14    |
 | YUI                               | JS library         | 14    |
@@ -1027,6 +1026,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Smartocto                         | Analytics          | 12    |
 | Statcounter                       | Analytics          | 12    |
 | Tabler Icons                      | Icon set           | 12    |
+| TanStack Start                    | App framework      | 12    |
 | Tencent EdgeOne                   | CDN                | 12    |
 | VLibras                           | Accessibility      | 12    |
 | Angie                             | Web server         | 11    |

@@ -6,5 +6,9 @@ export default {
 	category: "JS library",
 	brand: "tanstack",
 	icon: "tanstack",
-	signals: [{ js: "__TSR_ROUTER__" }],
+	signals: [
+		{ js: "__TSR_ROUTER__" },
+		// what its server rendering hands the page, removed once it is read
+		{ js: "$_TSR" },
+	],
 };
