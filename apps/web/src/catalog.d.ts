@@ -33,6 +33,8 @@ declare module "virtual:catalog" {
 	export const hostPermissions: string[];
 	/** Each category with how many technologies it holds, in the popup's order. */
 	export const categoryCounts: [string, number][];
+	/** How many technologies are in no release yet, only in the dev build. */
+	export const recentCount: number;
 	/** The names the heading types, best known first, with their evidence. */
 	export const typed: CatalogEntry[];
 	/** The marquee's technologies, best known first. */
@@ -58,4 +60,6 @@ declare module "virtual:catalog/docs" {
 	export const categories: string[];
 	/** Loads one category's logo files, by file name, in the order of `categories`. */
 	export const logoLoaders: (() => Promise<Record<string, string>>)[];
+	/** Loads the logo files of the technologies in no release yet. */
+	export const recentLogos: () => Promise<Record<string, string>>;
 }

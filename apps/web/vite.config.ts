@@ -183,6 +183,22 @@ function entries(all = false) {
 	return list;
 }
 
+/** The release each technology first shipped in; none if it's only in the dev build. */
+function shippedIn() {
+	const firsts: Since = JSON.parse(readFileSync(SINCE, "utf8"));
+	return new Map(
+		Object.entries(firsts).flatMap(([version, ids]) =>
+			ids.map((id) => [id, version] as const),
+		),
+	);
+}
+
+/** The technologies in no release yet, for the docs' "Recently added". */
+function unreleased() {
+	const added = shippedIn();
+	return technologies.filter((tech) => !added.has(tech.id));
+}
+
 const hasLogo = (icon: string) => icon in logoFiles;
 
 /** Imports for these logos, each with its dark variant, and the map to them. */
@@ -232,6 +248,7 @@ function landing() {
 		`export const firefoxPermissions = ${JSON.stringify(firefox(MANIFEST).permissions)};`,
 		`export const hostPermissions = ${JSON.stringify(MANIFEST.host_permissions ?? [])};`,
 		`export const categoryCounts = ${JSON.stringify(categories.map((name) => [name, list.filter((tech) => tech.category === name).length]))};`,
+		`export const recentCount = ${unreleased().length};`,
 		`export const typed = ${JSON.stringify(named)};`,
 		`export const marks = ${JSON.stringify(marks)};`,
 		`export const logos = ${logos};`,
@@ -247,30 +264,29 @@ function landing() {
  * the stores carry the changelog's latest release.
  */
 function docs() {
-	const firsts: Since = JSON.parse(readFileSync(SINCE, "utf8"));
-	const added = new Map(
-		Object.entries(firsts).flatMap(([version, ids]) =>
-			ids.map((id) => [id, version] as const),
-		),
-	);
+	const added = shippedIn();
 	const store = releases(readFileSync(CHANGELOG, "utf8")).at(-1);
-	const loaders = categories.map(
-		(_, index) =>
-			`() => import(${JSON.stringify(`${LOGOS}${index}`)}).then((m) => m.logos)`,
-	);
+	const loader = (name: string | number) =>
+		`() => import(${JSON.stringify(`${LOGOS}${name}`)}).then((m) => m.logos)`;
+	const loaders = categories.map((_, index) => loader(index));
 	return [
 		`export const catalog = ${JSON.stringify(entries(true).map((tech) => ({ ...tech, since: added.get(tech.id) })))};`,
 		`export const store = ${JSON.stringify(store)};`,
 		`export const categories = ${JSON.stringify(categories)};`,
 		`export const logoLoaders = [${loaders.join(", ")}];`,
+		`export const recentLogos = ${loader(RECENT)};`,
 	].join("\n");
 }
 
-/** One category's logo files, by file name. */
-function categoryLogos(index: number) {
-	const icons = technologies
-		.filter((tech) => tech.category === categories[index])
-		.map((tech) => tech.icon ?? tech.id);
+/** The logo files of one category, or of the recently added, by file name. */
+function listLogos(name: string) {
+	const list =
+		name === RECENT
+			? unreleased()
+			: technologies.filter(
+					(tech) => tech.category === categories[Number(name)],
+				);
+	const icons = list.map((tech) => tech.icon ?? tech.id);
 	const { imports, logos } = logoModule(icons);
 	return [...imports, `export const logos = ${logos};`].join("\n");
 }
@@ -278,6 +294,7 @@ function categoryLogos(index: number) {
 const ALL = `${CATALOG}/all`;
 const DOCS = `${CATALOG}/docs`;
 const LOGOS = `${DOCS}/logos/`;
+const RECENT = "recent";
 const MODULES = [CATALOG, ALL, DOCS];
 
 const catalog = (): Plugin => ({
@@ -291,7 +308,7 @@ const catalog = (): Plugin => ({
 		}
 		if (id === `\0${DOCS}`) return docs();
 		if (id.startsWith(`\0${LOGOS}`)) {
-			return categoryLogos(Number(id.slice(LOGOS.length + 1)));
+			return listLogos(id.slice(LOGOS.length + 1));
 		}
 	},
 });

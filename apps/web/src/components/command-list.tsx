@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Command } from "cmdk";
 import { catalog } from "virtual:catalog/all";
-import { categoryCounts } from "virtual:catalog";
-import { slug } from "@/docs/category";
+import { LISTS, slug } from "@/docs/category";
 import { categoryIcon, PAGE_ICONS } from "@/docs/icons";
 import { PAGES } from "@/docs/layout";
 import { matches, predict } from "@/docs/search";
@@ -53,7 +52,7 @@ export function CommandList({ onDone }: { onDone: () => void }) {
 
 	const pages = PAGES.filter((page) => matches(page.title, query));
 	const categories = query
-		? categoryCounts.filter(([name]) => matches(name, query))
+		? LISTS.filter(([name]) => matches(name, query))
 		: [];
 	const technologies = predict(BY_FAME, query).slice(0, MOST);
 

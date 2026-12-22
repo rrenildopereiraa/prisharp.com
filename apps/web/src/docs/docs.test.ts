@@ -1,7 +1,8 @@
 import { technologies } from "extension/technologies";
-import { permissions } from "virtual:catalog";
-import { catalog, categories } from "virtual:catalog/docs";
+import { permissions, recentCount } from "virtual:catalog";
+import { catalog, categories, recentLogos } from "virtual:catalog/docs";
 import { expect, it } from "vite-plus/test";
+import { CATEGORIES, LISTS, RECENT } from "./category";
 import { CATEGORY_ICONS } from "./icons";
 import { matches, predict } from "./search";
 import { USES } from "./uses";
@@ -60,5 +61,18 @@ it("predicts the rest of a name, the full name first", () => {
 it("draws an icon for every category in the side menu", () => {
 	for (const name of categories) {
 		expect(CATEGORY_ICONS[name], name).toBeTruthy();
+	}
+});
+
+it("lists what is in no release yet first, and only while there is any", async () => {
+	const recent = catalog.filter((tech) => !tech.since);
+	expect(recentCount).toBe(recent.length);
+	expect(LISTS).toEqual(
+		recent.length > 0 ? [[RECENT, recent.length], ...CATEGORIES] : CATEGORIES,
+	);
+	// each has its logo in the list's own file
+	const logos = await recentLogos();
+	for (const tech of recent) {
+		expect(Object.keys(logos), tech.name).toContain(tech.icon ?? tech.id);
 	}
 });

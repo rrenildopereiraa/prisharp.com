@@ -1,6 +1,12 @@
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Skeleton } from "skullet/react";
-import { catalog, categories, logoLoaders, store } from "virtual:catalog/docs";
+import {
+	catalog,
+	categories,
+	logoLoaders,
+	recentLogos,
+	store,
+} from "virtual:catalog/docs";
 import { LogosContext } from "@/components/logo";
 import { rank } from "@/famous";
 import { Proof } from "@/components/panel";
@@ -9,7 +15,7 @@ import Drawer from "@/components/ui/drawer";
 import type { Found } from "@/demo";
 import { REPO } from "@/links";
 import { DarkContext } from "@/theme";
-import { show, useCategory } from "./category";
+import { RECENT, show, useCategory } from "./category";
 import { CategoryIndex } from "./index-list";
 import { LINK, Text } from "./layout";
 import { Predict } from "./predict";
@@ -75,7 +81,11 @@ function useLogos() {
 	const load = useCallback((category: string) => {
 		if (asked.current.has(category)) return;
 		asked.current.add(category);
-		void logoLoaders[categories.indexOf(category)]().then((files) => {
+		const files =
+			category === RECENT
+				? recentLogos
+				: logoLoaders[categories.indexOf(category)];
+		void files().then((files) => {
 			setLogos((current) => ({ ...current, ...files }));
 			setReady((current) => new Set(current).add(category));
 		});
@@ -126,20 +136,17 @@ const asked = () => {
 	return catalog.find((tech) => tech.id === id);
 };
 
-const COUNTS = new Map(
-	categories.map((category) => [
-		category,
-		catalog.filter((tech) => tech.category === category).length,
-	]),
-);
+/** A list's technologies, A to Z: a category's, or those in no release yet. */
+const listOf = (list: string) =>
+	catalog
+		.filter((tech) => (list === RECENT ? !tech.since : tech.category === list))
+		.sort(byName);
 
 export function Technologies() {
 	const { logos, ready, load } = useLogos();
 	const category = useCategory();
 	const [picked, setPicked] = useState<Tech>(
-		() =>
-			asked() ??
-			catalog.filter((tech) => tech.category === category).sort(byName)[0],
+		() => asked() ?? listOf(category)[0],
 	);
 	// the phone's index, in a drawer of its own
 	const [index, setIndex] = useState(false);
@@ -151,9 +158,10 @@ export function Technologies() {
 	);
 
 	// the list shows one category; the search finds a technology in any
-	const shown = catalog
-		.filter((tech) => tech.category === category)
-		.sort(byName);
+	const shown = listOf(category);
+	// a new technology's logo comes with its category's or the recently added's
+	const drawn = (tech: Tech) =>
+		ready.has(tech.category) || (!tech.since && ready.has(RECENT));
 
 	// only the logos of what is on screen
 	useEffect(() => load(category), [category, load]);
@@ -201,10 +209,7 @@ export function Technologies() {
 			? shown.slice(0, screenRows())
 			: shown;
 	const card = (
-		<Skeleton
-			loading={!ready.has(picked.category)}
-			label={`Loading ${picked.name}`}
-		>
+		<Skeleton loading={!drawn(picked)} label={`Loading ${picked.name}`}>
 			<Proof tech={found(picked)} />
 		</Skeleton>
 	);
@@ -233,9 +238,7 @@ export function Technologies() {
 						list={BY_FAME}
 						label="Search"
 						placeholder={`${catalog.length} technologies`}
-						logo={(tech) => (
-							<Logo tech={tech} ready={ready.has(tech.category)} />
-						)}
+						logo={(tech) => <Logo tech={tech} ready={drawn(tech)} />}
 						onPredict={predicted}
 						onPick={open}
 					/>
@@ -243,9 +246,9 @@ export function Technologies() {
 					<div className="d:f ai:c jc:sb g:3">
 						{/* the page's heading names the category */}
 						<p className="m:0 fs:md c:hint">
-							{COUNTS.get(category) === 1
+							{shown.length === 1
 								? "1 technology"
-								: `${COUNTS.get(category)} technologies`}
+								: `${shown.length} technologies`}
 						</p>
 						{/* on wider screens the index is in the side menu */}
 						<Drawer
@@ -287,11 +290,16 @@ export function Technologies() {
 											className={`w:100% h:auto min-h:10 py:2 g:3 jc:sb ta:l ws:n fw:400 h:bg:raised ${here ? "c:accent" : ""}`}
 										>
 											<span className="d:f ai:c g:3 min-w:0">
-												<Logo tech={tech} ready={ready.has(tech.category)} />
+												<Logo tech={tech} ready={drawn(tech)} />
 												<span className="fs:sm ow:bw">{tech.name}</span>
 											</span>
 											<span className="d:f ai:c g:4 fs:0 c:hint">
-												<Since tech={tech} />
+												{/* all of these are dev only, so each says its category */}
+												{category === RECENT ? (
+													<span className="ta:r">{tech.category}</span>
+												) : (
+													<Since tech={tech} />
+												)}
 												{/* beside the evidence card, which counts them, they crowd the row */}
 												<span className="d:none w:18 ta:r @sm:d:ib @lg:d:none">
 													{traces(tech)}

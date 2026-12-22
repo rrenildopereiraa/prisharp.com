@@ -19,7 +19,7 @@ import { TooltipProvider } from "@/components/tooltip";
 import { DarkContext, useDark } from "@/theme";
 import { Browsers } from "./browsers";
 import { How } from "./how";
-import { useCategory } from "./category";
+import { RECENT, useCategory } from "./category";
 import { PAGE_ICONS } from "./icons";
 import { CategoryIndex } from "./index-list";
 import { DocLink, follow, GoContext, PAGES, type Page } from "./layout";
@@ -122,6 +122,10 @@ function Docs() {
 	// the technologies page is headed by the category it shows
 	const category = useCategory();
 	const heading = current === TECHNOLOGIES ? category : title;
+	const lead =
+		heading === RECENT
+			? "In the dev build, and in the stores with the next release. Pick one to see the evidence it looks for."
+			: VIEWS[current].lead;
 
 	const go = useCallback((page: Page) => {
 		if (page !== pageOf(location.pathname)) history.pushState(null, "", page);
@@ -166,7 +170,7 @@ function Docs() {
 									<h1 className="m:0 ff:sans fw:400 fs:4xl @md:fs:5xl lh:1">
 										{heading}
 									</h1>
-									<p className="m:0 fs:md c:hint lh:5">{VIEWS[current].lead}</p>
+									<p className="m:0 fs:md c:hint lh:5">{lead}</p>
 								</header>
 								{/* while the list loads, a skeleton of it in its place */}
 								<SkeletonSuspense

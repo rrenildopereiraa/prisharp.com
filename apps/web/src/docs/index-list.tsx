@@ -1,10 +1,10 @@
 import Button from "@/components/ui/button";
-import { CATEGORIES, slug } from "./category";
+import { LISTS, RECENT, slug } from "./category";
 import { categoryIcon } from "./icons";
 
 /**
- * Every category A to Z with its count in grey, as a book's index lists
- * them. The one on screen is raised in the accent.
+ * The recently added, then every category A to Z, each with its count in
+ * grey, as a book's index lists them. The one on screen is raised in the accent.
  */
 export function CategoryIndex({
 	current,
@@ -16,11 +16,15 @@ export function CategoryIndex({
 }) {
 	return (
 		<ul className="m:0 p:0 sst:none d:f fd:c">
-			{CATEGORIES.map(([name, count]) => {
+			{LISTS.map(([name, count]) => {
 				const here = name === current;
 				const Icon = categoryIcon(name);
 				return (
-					<li key={name}>
+					<li
+						key={name}
+						// a line sets it apart from the categories
+						className={name === RECENT ? "pb:2 mb:2 bbw:1 bbc:line" : undefined}
+					>
 						<Button
 							render={<a href={`#${slug(name)}`} />}
 							nativeButton={false}

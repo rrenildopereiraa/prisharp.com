@@ -1,7 +1,7 @@
-import { categoryCounts } from "virtual:catalog";
 import { Proof } from "@/components/panel";
 import Button from "@/components/ui/button";
 import type { Found } from "@/demo";
+import { LISTS } from "./category";
 import { Text } from "./layout";
 import { Predict } from "./predict";
 import { screenRows } from "./skeleton";
@@ -41,8 +41,7 @@ const SAMPLE: Found = {
  * the category it opens on, up to as many as fit on the screen.
  */
 export function TechnologiesShape({ category }: { category: string }) {
-	const count =
-		categoryCounts.find(([name]) => name === category)?.[1] ?? NAMES.length;
+	const count = LISTS.find(([name]) => name === category)?.[1] ?? NAMES.length;
 	return (
 		<div className="d:f fd:c g:6 @lg:fd:rr @lg:ai:fs">
 			<div className="d:none jc:c p:4 bw:1 bc:line bg:well @lg:d:f @lg:fs:0">

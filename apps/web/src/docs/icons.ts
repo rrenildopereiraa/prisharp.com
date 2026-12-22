@@ -13,6 +13,7 @@ import {
 	IconCalendarEvent,
 	IconCategory,
 	IconChartBar,
+	IconClockPlus,
 	IconCloud,
 	IconBraces,
 	IconCode,
@@ -50,6 +51,7 @@ import {
 	IconWorldWww,
 	type Icon,
 } from "@tabler/icons-react";
+import { RECENT } from "./category";
 import type { Page } from "./layout";
 
 /** Each docs page's icon in the side menu. */
@@ -108,6 +110,6 @@ export const CATEGORY_ICONS: Record<string, Icon> = {
 	"WordPress plugin": IconBrandWordpress,
 };
 
-/** A category's icon, or a plain one for a category added since. */
+/** A category's icon, the recently added's, or a plain one for a category added since. */
 export const categoryIcon = (name: string): Icon =>
-	CATEGORY_ICONS[name] ?? IconCategory;
+	name === RECENT ? IconClockPlus : (CATEGORY_ICONS[name] ?? IconCategory);
