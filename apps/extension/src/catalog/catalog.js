@@ -1893,8 +1893,7 @@ export const technologies = [
 		signals: [
 			// the start of its own errors: words in a script, so half the evidence
 			{
-				script:
-					/R3F: (?:Cannot set|Hooks can only be used within the Canvas)/,
+				script: /R3F: (?:Cannot set|Hooks can only be used within the Canvas)/,
 				label: "R3F's errors in its code",
 				weight: 50,
 			},
