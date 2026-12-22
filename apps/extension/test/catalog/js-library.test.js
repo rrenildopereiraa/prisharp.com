@@ -488,3 +488,120 @@ test("look-alikes of Shiki and tRPC are not them", () => {
 		[],
 	);
 });
+
+test("Partytown, from the scripts it moves, its settings and its files", () => {
+	finds([
+		{
+			name: "Partytown",
+			page: { dom: { "script[type^='text/partytown']|": true } },
+		},
+		{ name: "Partytown", page: { js: { "partytown.forward": true } } },
+		{
+			name: "Partytown",
+			page: {
+				resources: [
+					"https://www.redgifs.com/~partytown/partytown-sandbox-sw.html?1797179462843",
+				],
+			},
+		},
+	]);
+});
+
+test("Next.js's own script loader, which can hand work to Partytown, is not it", () => {
+	const found = names(
+		detect(
+			page({
+				script: scripts(
+					'"worker"===l&&g.setAttribute("type","text/partytown")',
+				),
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Partytown"), found.join(", "));
+});
+
+test("TanStack Query, Jotai, Yjs, XRegExp and Polymer, from their globals", () => {
+	finds([
+		{
+			name: "TanStack Query",
+			page: { js: { "__TANSTACK_QUERY_CLIENT__.getQueryData": true } },
+		},
+		{
+			name: "TanStack Query",
+			page: { js: { "__REACT_QUERY_STATE__.queries": true } },
+		},
+		{ name: "Jotai", page: { js: { __JOTAI_DEFAULT_STORE__: true } } },
+		{ name: "Yjs", page: { js: { "__ $YJS$ __": true } } },
+		{
+			name: "XRegExp",
+			version: "3.2.0",
+			page: { js: { "XRegExp.version": "3.2.0" } },
+		},
+		{
+			name: "Polymer",
+			version: "3.5.0",
+			page: { js: { "Polymer.version": "3.5.0" } },
+		},
+	]);
+});
+
+test("code that only names those libraries is none of them", () => {
+	const found = names(
+		detect(
+			page({
+				js: { "SyntaxHighlighter.regexLib": true },
+				script: scripts(
+					'throw Error("No QueryClient set, use QueryClientProvider to set one");"polymer-element.js";"https://github.com/pmndrs/jotai";"xregexp"',
+				),
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["TanStack Query", "Jotai", "Yjs", "XRegExp", "Polymer"])
+		assert.ok(!found.includes(name), name);
+});
+
+test("Apache ECharts, Recharts and visx, from the charts they draw", () => {
+	finds([
+		{
+			name: "Apache ECharts",
+			version: "5.5.0",
+			page: { js: { "echarts.version": "5.5.0" } },
+		},
+		{
+			name: "Apache ECharts",
+			page: { dom: { "[_echarts_instance_]|": true } },
+		},
+		{
+			name: "Recharts",
+			page: { dom: { ".recharts-wrapper .recharts-surface|": true } },
+		},
+		{ name: "visx", page: { dom: { "g.visx-group|": true } } },
+	]);
+});
+
+test("styles written for charts, with no chart drawn, are not a chart library", () => {
+	const found = names(
+		detect(
+			page({
+				classes: ["[&_.recharts-wrapper]:cursor-pointer!", "echarts"],
+				css: ".recharts-wrapper .recharts-tooltip-wrapper{z-index:1}.visx-group{fill:red}",
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["Apache ECharts", "Recharts", "visx"])
+		assert.ok(!found.includes(name), name);
+});
+
+test("Floating UI, from its attributes, and not from styles that name them", () => {
+	finds([{ name: "Floating UI", page: { attrPrefix: ["data-floating-ui-"] } }]);
+	const found = names(
+		detect(
+			page({ css: ":root [data-floating-ui-portal]{z-index:9}" }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Floating UI"), found.join(", "));
+});

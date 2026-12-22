@@ -23,4 +23,5 @@ export default [
 	"wasp",
 	"enhance",
 	"capacitor",
+	"vike",
 ];

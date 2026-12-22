@@ -409,6 +409,20 @@ export const technologies = [
 		category: "App framework",
 		signals: [{ js: "Capacitor.isNativePlatform" }],
 	},
+	{
+		id: "vike",
+		name: "Vike",
+		website: "https://vike.dev",
+		npm: "vike",
+		category: "App framework",
+		signals: [
+			// the page's data, under its name and the one it had before,
+			// vite-plugin-ssr
+			{
+				dom: "script#vike_pageContext, script#vite-plugin-ssr_pageContext",
+			},
+		],
+	},
 	// Site generator
 	{
 		id: "starlight",
@@ -1801,6 +1815,19 @@ export const technologies = [
 		// the global its browser build registers, by the function that starts it
 		signals: [{ js: "PetiteVue.createApp" }],
 	},
+	{
+		id: "stencil",
+		name: "Stencil",
+		website: "https://stenciljs.com",
+		npm: "@stencil/core",
+		category: "UI framework",
+		signals: [
+			// what its runtime keeps on each component's element: the way back to
+			// its state, and the name of the component that drew it
+			{ domKey: "__stencil__getHostRef", exact: true },
+			{ domKey: "s-hn", exact: true },
+		],
+	},
 	// JS library
 	{
 		id: "tanstack-router",
@@ -1811,6 +1838,22 @@ export const technologies = [
 		brand: "tanstack",
 		icon: "tanstack",
 		signals: [{ js: "__TSR_ROUTER__" }],
+	},
+	{
+		id: "tanstack-query",
+		name: "TanStack Query",
+		website: "https://tanstack.com/query",
+		npm: "@tanstack/react-query",
+		category: "JS library",
+		brand: "tanstack",
+		icon: "tanstack",
+		signals: [
+			// the names its documentation gives the client its developer tools
+			// read, and the state a server hands over
+			{ js: "__TANSTACK_QUERY_CLIENT__.getQueryData" },
+			{ js: "__REACT_QUERY_CLIENT__.queryCache" },
+			{ js: "__REACT_QUERY_STATE__.queries" },
+		],
 	},
 	{
 		id: "jquery",
@@ -2675,6 +2718,100 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "partytown",
+		name: "Partytown",
+		website: "https://partytown.qwik.dev",
+		npm: "@qwik.dev/partytown",
+		category: "JS library",
+		signals: [
+			// the scripts it moves to a worker, before and after it runs them
+			{ dom: "script[type^='text/partytown']" },
+			// its settings: the calls it passes on to the worker
+			{ js: "partytown.forward" },
+			{ resource: /\/~partytown\/(?:debug\/)?(?:partytown|proxy)/ },
+		],
+	},
+	{
+		id: "jotai",
+		name: "Jotai",
+		website: "https://jotai.org",
+		npm: "jotai",
+		category: "JS library",
+		signals: [
+			// the store it shares between copies of itself
+			{ js: "__JOTAI_DEFAULT_STORE__" },
+		],
+	},
+	{
+		id: "yjs",
+		name: "Yjs",
+		website: "https://yjs.dev",
+		npm: "yjs",
+		category: "JS library",
+		signals: [
+			// the mark it leaves to warn when it is loaded twice
+			{ js: "__ $YJS$ __" },
+		],
+	},
+	{
+		id: "xregexp",
+		name: "XRegExp",
+		website: "https://xregexp.com",
+		npm: "xregexp",
+		category: "JS library",
+		signals: [{ js: "XRegExp.version", version: true }],
+	},
+	{
+		id: "polymer",
+		name: "Polymer",
+		website: "https://polymer-library.polymer-project.org",
+		npm: "@polymer/polymer",
+		category: "JS library",
+		signals: [{ js: "Polymer.version", version: true }],
+	},
+	{
+		id: "echarts",
+		name: "Apache ECharts",
+		website: "https://echarts.apache.org",
+		npm: "echarts",
+		category: "JS library",
+		signals: [
+			{ js: "echarts.version", version: true },
+			// the number it gives each chart it draws
+			{ dom: "[_echarts_instance_]" },
+		],
+	},
+	{
+		id: "recharts",
+		name: "Recharts",
+		website: "https://recharts.org",
+		npm: "recharts",
+		category: "JS library",
+		signals: [
+			// the box and the drawing of each chart
+			{ dom: ".recharts-wrapper .recharts-surface" },
+		],
+	},
+	{
+		id: "visx",
+		name: "visx",
+		website: "https://airbnb.io/visx",
+		npm: "@visx/visx",
+		category: "JS library",
+		signals: [
+			// the group each part of a chart is drawn in
+			{ dom: "g.visx-group" },
+		],
+	},
+	{
+		id: "floating-ui",
+		name: "Floating UI",
+		website: "https://floating-ui.com",
+		npm: "@floating-ui/react",
+		category: "JS library",
+		signals: [{ attrPrefix: "data-floating-ui-" }],
+	},
 	// UI widget
 	{
 		id: "jquery-ui",
@@ -3262,6 +3399,30 @@ export const technologies = [
 			{ js: "lightGallery" },
 		],
 	},
+	{
+		id: "sonner",
+		name: "Sonner",
+		website: "https://sonner.emilkowal.ski",
+		npm: "sonner",
+		category: "UI widget",
+		signals: [
+			// the list its toasts go in
+			{ dom: "[data-sonner-toaster]" },
+		],
+	},
+	{
+		id: "vaul",
+		name: "Vaul",
+		website: "https://vaul.emilkowal.ski",
+		npm: "vaul",
+		category: "UI widget",
+		signals: [
+			// a drawer it has drawn, and the page it scales behind one
+			{
+				dom: "[data-vaul-drawer], [data-vaul-overlay], [data-vaul-drawer-wrapper]",
+			},
+		],
+	},
 	// Code editor
 	{
 		id: "monaco",
@@ -3332,6 +3493,43 @@ export const technologies = [
 					/["'`]angular-cli["'`],\s*["'`]create-react-app["'`],\s*["'`]html["'`],\s*["'`]javascript["'`],\s*["'`]node["'`],\s*["'`]polymer["'`]/,
 				label: "its SDK's project templates",
 			},
+		],
+	},
+	{
+		id: "tiptap",
+		name: "Tiptap",
+		website: "https://tiptap.dev",
+		npm: "@tiptap/core",
+		category: "Code editor",
+		implies: ["prosemirror"],
+		signals: [
+			{ dom: ".tiptap.ProseMirror" },
+			// the styles it adds once an editor starts
+			{ dom: "style[data-tiptap-style]" },
+		],
+	},
+	{
+		id: "prosemirror",
+		name: "ProseMirror",
+		website: "https://prosemirror.net",
+		npm: "prosemirror-view",
+		category: "Code editor",
+		signals: [
+			// what it keeps on each part of the document it draws
+			{ domKey: "pmViewDesc", exact: true },
+			// the styles Tiptap adds for it, before an editor is drawn
+			{ dom: "style[data-tiptap-style]" },
+		],
+	},
+	{
+		id: "lexical",
+		name: "Lexical",
+		website: "https://lexical.dev",
+		npm: "lexical",
+		category: "Code editor",
+		signals: [
+			{ dom: "[data-lexical-editor]" },
+			{ domKey: "__lexicalEditor", exact: true },
 		],
 	},
 	// Component library
@@ -7107,6 +7305,17 @@ export const technologies = [
 			{ js: "RM.__agent" },
 		],
 	},
+	{
+		id: "better-stack",
+		name: "Better Stack",
+		website: "https://betterstack.com",
+		category: "Monitoring",
+		signals: [
+			{ resource: /\/\/betterstack\.net\/b\.js/ },
+			// its settings, on a site that serves its script from its own address
+			{ js: "betterstack._config" },
+		],
+	},
 	// Ads & tags
 	{
 		id: "google-tag-manager",
@@ -10109,6 +10318,23 @@ export const technologies = [
 			{ resource: /\/\/[\w-]+\.freshchat\.com\/js\/widget\.js/ },
 			{ js: "fcWidget.isInitialized" },
 		],
+	},
+	{
+		id: "kapa",
+		name: "Kapa.ai",
+		website: "https://www.kapa.ai",
+		category: "Customer support",
+		signals: [
+			{ resource: /\/\/widget\.kapa\.ai\/kapa-[\w-]+\.bundle\.js/ },
+			{ js: "Kapa.setSourceGroupIDs" },
+		],
+	},
+	{
+		id: "chatbase",
+		name: "Chatbase",
+		website: "https://www.chatbase.co",
+		category: "Customer support",
+		signals: [{ resource: /\/\/(?:www\.)?chatbase\.co\/embed\.min\.js/ }],
 	},
 	// Comments
 	{
