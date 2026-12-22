@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - A Language category. PHP shows when the server names it in its `x-powered-by` header, with the version it gives, marked "What the server reports", since a header can be out of date. PHP is not shown behind a WordPress site that doesn't say so.
+- A "Recently added" list on the site's Technologies page, first in the menu. It holds the technologies in the dev build that no release has yet, each with its category.
 - New technologies:
   - Language: PHP
   - Hosting platform: WP Engine, Pantheon, Plesk
