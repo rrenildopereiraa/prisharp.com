@@ -5,6 +5,7 @@ export default [
 	"jquery",
 	"jquery-migrate",
 	"threejs",
+	"react-three-fiber",
 	"gsap",
 	"motion",
 	"mobx",

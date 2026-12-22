@@ -614,8 +614,8 @@ const icons = {
 //   published only at 16px and set on a light circle in the dark
 //   theme. Lexical: the mark of the logo in its repository,
 //   without the wordmark, in the panel's ink. TanStack Query shows TanStack's.
-//   Recharts, visx and XRegExp serve no icon of their own, so each is its
-//   initial, in the panel's ink.
+//   Recharts, visx, XRegExp and React Three Fiber have no icon of their own,
+//   so each is its initial, in the panel's ink.
 const local = {
 	"js-cookie": true,
 	"vanilla-lazyload": true,
@@ -1231,6 +1231,7 @@ const local = {
 	"better-stack": false,
 	"floating-ui": false,
 	recharts: true,
+	"react-three-fiber": true,
 	visx: true,
 	xregexp: true,
 };

@@ -615,6 +615,7 @@ export const icons = {
 	"better-stack": false,
 	"floating-ui": false,
 	"recharts": true,
+	"react-three-fiber": true,
 	"visx": true,
 	"xregexp": true,
 	"iconify": false,

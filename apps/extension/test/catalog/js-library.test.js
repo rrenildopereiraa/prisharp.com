@@ -605,3 +605,24 @@ test("Floating UI, from its attributes, and not from styles that name them", () 
 	);
 	assert.ok(!found.includes("Floating UI"), found.join(", "));
 });
+
+test("React Three Fiber, from its errors beside a Three.js canvas", () => {
+	const canvas = { "canvas[data-engine^='three.js']|": true };
+	const code = scripts(
+		'throw Error(`R3F: Cannot set "${n}". Ensure it is an object before setting "${u}".`)',
+	);
+	finds([
+		{ name: "React Three Fiber", page: { dom: canvas, script: code } },
+		{ name: "Three.js", page: { dom: canvas, script: code } },
+	]);
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	// TresJS, for Vue: the same canvas, and code that names `__r3f`
+	assert.ok(
+		!found({
+			dom: canvas,
+			script: scripts("if(t.__r3f)return t.__r3f.root"),
+		}).includes("React Three Fiber"),
+	);
+	// its code in a bundle, with nothing drawn on the page
+	assert.ok(!found({ script: code }).includes("React Three Fiber"));
+});

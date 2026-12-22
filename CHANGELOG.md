@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Icon set: Heroicons, Iconify, Ionicons, Material Symbols
   - App framework: Vike
   - UI framework: Stencil
-  - JS library: Shiki, tRPC, TanStack Query, Jotai, Yjs, XRegExp, Polymer, Partytown, Floating UI, Apache ECharts, Recharts, visx
+  - JS library: Shiki, tRPC, TanStack Query, Jotai, Yjs, React Three Fiber, XRegExp, Polymer, Partytown, Floating UI, Apache ECharts, Recharts, visx
   - UI widget: Sonner, Vaul
   - Code editor: Tiptap, ProseMirror, Lexical
   - Customer support: Kapa.ai, Chatbase
