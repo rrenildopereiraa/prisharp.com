@@ -16,7 +16,8 @@
 //                                 --list sites only the top sites; both otherwise
 //   pnpm crawl --report           run the catalog on every saved site, offline, and
 //                                 write how many sites show each technology, to
-//                                 crawl/README.md and crawl/counts.json
+//                                 crawl/README.md and crawl/counts.json, and
+//                                 which ones, to crawl/shown.json
 //   pnpm crawl --report <id>      the sites that show one technology, with evidence
 //   pnpm crawl --unknown          list what the saved sites load that no technology
 //                                 claims, on 2 or more sites, most sites first:
@@ -66,6 +67,7 @@ import { collect } from "extension/collect";
 import { detect, probes } from "extension/detect";
 import { categories, technologies } from "extension/technologies";
 import { claims, rank, unclaimed, verdict } from "./candidates.mjs";
+import { once, shown, siteOf, unnamed } from "./shown.mjs";
 
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));
 const json = (path) => JSON.parse(readFileSync(at(path), "utf8"));
@@ -76,6 +78,7 @@ const SAMPLE = "../crawl/sample.json";
 const LISTS = { sites: SITES, sample: SAMPLE };
 const REPORT = "../crawl/README.md";
 const COUNTS = "../crawl/counts.json";
+const SHOWN = "../crawl/shown.json";
 const USER_AGENT =
 	"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
@@ -626,6 +629,8 @@ async function reportShare(hosts, id) {
 		const tech = found.find((one) => one.id === id);
 		read.push({
 			host,
+			site: siteOf(record),
+			unnamed: unnamed(record),
 			date: record.date.slice(0, 10),
 			ids: found.map((one) => one.id),
 			hit: tech && {
@@ -647,7 +652,7 @@ async function report(id) {
 	const read = (await shared({ task: "report", id }, undefined, hosts)).flat();
 	// the technologies each saved site shows, then counted per list
 	const shows = new Map(read.map((site) => [site.host, new Set(site.ids)]));
-	const dates = new Map(read.map((site) => [site.host, site.date]));
+	const sites = new Map(read.map((site) => [site.host, site]));
 	if (id) {
 		const hits = new Map(read.map((site) => [site.host, site.hit]));
 		const matched = hosts.filter((host) => hits.get(host));
@@ -660,19 +665,23 @@ async function report(id) {
 		console.log(`${matched.length} of ${shows.size} sites.`);
 		return;
 	}
-	const table = (sites) => {
-		const opened = sites.filter((host) => shows.has(host));
+	const table = (list) => {
+		// each site once, though several addresses can lead to it
+		const opened = once(list, sites);
+		const has = opened.map((site) => new Set(site.ids));
 		const rows = technologies
 			.map((tech) => ({
 				tech,
-				count: opened.filter((host) => shows.get(host).has(tech.id)).length,
+				count: has.filter((ids) => ids.has(tech.id)).length,
 			}))
 			.sort(
 				(a, b) => b.count - a.count || a.tech.name.localeCompare(b.tech.name),
 			);
 		return {
+			sites: opened,
 			opened: opened.length,
-			days: opened.map((host) => dates.get(host)).sort(),
+			answered: list.filter((host) => sites.has(host)).length,
+			days: opened.map((site) => site.date).sort(),
 			counts: Object.fromEntries(
 				rows
 					.filter((row) => row.count > 0)
@@ -699,7 +708,7 @@ async function report(id) {
 		"",
 		`How many of the sites in [\`sites.json\`](sites.json), the top ${listed(SITES).length} of Tranco list [${list}](${url}), show each technology, and below, how many of a sample of smaller sites from the same list. Written by \`pnpm crawl --report\` from the pages \`pnpm crawl\` saved; see [\`scripts/crawl.mjs\`](../scripts/crawl.mjs).`,
 		"",
-		`${topTable.opened} of ${top.length} sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; \`pnpm crawl --report <id>\` lists the sites that show one technology.`,
+		`${topTable.answered} of ${top.length} addresses opened, and led to ${topTable.opened} different sites. Each site is counted once. Many of the top addresses are servers with no page of their own, such as CDNs and APIs. Only counts are written here; [\`shown.json\`](shown.json) has the sites that show each technology, without the names of adult and gambling sites, and \`pnpm crawl --report <id>\` lists those of one, with the evidence.`,
 		"",
 	];
 	// the same counts for a program to read, as prisharp.com does
@@ -722,7 +731,7 @@ async function report(id) {
 			"",
 			"## Smaller sites",
 			"",
-			`${sample.sites.length} sites in [\`sample.json\`](sample.json), drawn at random from ranks ${sample.ranks[0].toLocaleString("en")} to ${sample.ranks[1].toLocaleString("en")} of the same list by \`pnpm crawl --draw\`, with seed ${sample.seed}. ${sampleTable.opened} of ${drawn.length} saved sites opened.`,
+			`${sample.sites.length} sites in [\`sample.json\`](sample.json), drawn at random from ranks ${sample.ranks[0].toLocaleString("en")} to ${sample.ranks[1].toLocaleString("en")} of the same list by \`pnpm crawl --draw\`, with seed ${sample.seed}. ${sampleTable.answered} of ${drawn.length} saved addresses opened, and led to ${sampleTable.opened} different sites.`,
 			...(sample.cost
 				? [
 						"",
@@ -746,7 +755,10 @@ async function report(id) {
 	);
 	writeFileSync(at(REPORT), lines.join("\n"));
 	writeFileSync(at(COUNTS), `${JSON.stringify(data, null, "\t")}\n`);
-	console.log(`Wrote ${REPORT.slice(3)} and ${COUNTS.slice(3)}.`);
+	writeFileSync(at(SHOWN), `${JSON.stringify(shown(topTable.sites))}\n`);
+	console.log(
+		`Wrote ${[REPORT, COUNTS, SHOWN].map((path) => path.slice(3)).join(", ")}.`,
+	);
 }
 
 // One share of the saved sites, searched for each regex: what a worker does.

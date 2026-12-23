@@ -1,0 +1,238 @@
+/* What the technology pages draw that classes can't: grids of marks, tiles that
+   move, and what plays once as a tile comes into view. */
+:root {
+	--c0: light-dark(#2b44ff, #6f83ff);
+	--c1: light-dark(#d13fb0, #c94fc0);
+	--c2: light-dark(#04785a, #2aa77c);
+	--c3: light-dark(#e3a008, #c99412);
+	--c4: light-dark(#c2410c, #d9482f);
+	--c5: light-dark(#7a8092, #8b91a3);
+}
+[data-title] {
+	letter-spacing: -0.03em;
+}
+/* the light the buttons have, on anything filled in */
+[data-lit] {
+	background: linear-gradient(
+		light-dark(#5468ff, #a3b0ff),
+		light-dark(#2338e8, #7284f5)
+	);
+	box-shadow:
+		inset 0 0 0 1px light-dark(#1c30c9, #6a7df5),
+		inset 0 0 0 2px rgb(255 255 255/0.26);
+}
+[data-light] {
+	background: light-dark(#d7dcff, #28315c);
+	box-shadow:
+		inset 0 0 0 1px light-dark(#8d9bff, #56639f),
+		inset 0 0 0 2px rgb(255 255 255/0.35);
+}
+[data-empty] {
+	background: light-dark(#fff, #161921);
+	box-shadow: inset 0 0 0 1px light-dark(#dfe2e9, #2a303c);
+}
+[data-dots] {
+	background-image:
+		radial-gradient(transparent, transparent),
+		conic-gradient(at 2px 2px, transparent 75%, light-dark(#e4e6ec, #232833) 0);
+	background-size:
+		auto,
+		12px 12px;
+}
+[data-endings] {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+	gap: 24px 20px;
+}
+[data-waffle] {
+	display: grid;
+	grid-template-columns: repeat(10, 1fr);
+	gap: 2px;
+}
+[data-waffle] > i {
+	aspect-ratio: 1;
+}
+[data-ticks] {
+	display: grid;
+	grid-template-columns: repeat(50, 1fr);
+	gap: 3px;
+	height: 26px;
+}
+[data-ticks] > i {
+	background: light-dark(#e6e8ee, #262b36);
+}
+[data-ticks] > i[data-on] {
+	background: linear-gradient(
+		light-dark(#5468ff, #a3b0ff),
+		light-dark(#2338e8, #7284f5)
+	);
+}
+[data-legend] > * {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+[data-legend] {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@container (min-width:400px) {
+	[data-legend] {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+@container (min-width:792px) {
+	[data-legend] {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+}
+[data-series] {
+	transition: opacity 180ms;
+}
+[data-row] {
+	transition: background 150ms;
+}
+[data-row]:hover {
+	background: light-dark(#f7f8fb, #1b1f29);
+}
+
+/* the board: halves share a row, and one left alone takes all of it */
+[data-board] {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+}
+[data-tile] {
+	flex: 1 1 100%;
+	min-width: 0;
+	display: flex;
+	touch-action: manipulation;
+}
+@media (min-width: 64rem) {
+	[data-tile="half"] {
+		flex-basis: calc(50% - 10px);
+	}
+}
+[data-tray] {
+	flex: 1;
+	min-width: 0;
+	transition:
+		rotate 220ms cubic-bezier(0.25, 1, 0.5, 1),
+		scale 220ms cubic-bezier(0.25, 1, 0.5, 1),
+		box-shadow 220ms,
+		border-color 220ms;
+}
+[data-grab] {
+	cursor: grab;
+	touch-action: none;
+}
+[data-grab]:hover [data-grip] {
+	color: light-dark(#2b44ff, #8394ff);
+}
+[data-lifted] [data-tray] {
+	rotate: 1.2deg;
+	scale: 0.985;
+	border-color: light-dark(#2b44ff, #8394ff);
+	box-shadow: 0 28px 50px -18px light-dark(#10121866, #000);
+}
+[data-lifted] [data-grab] {
+	cursor: grabbing;
+}
+[data-tile][data-dnd-placeholder] {
+	visibility: visible !important;
+}
+[data-tile][data-dnd-placeholder] [data-tray] {
+	border: 1px dashed light-dark(#aab4fb, #46508a);
+	background: light-dark(#e9ecf6, #11141c);
+	box-shadow: none;
+	rotate: none;
+	scale: none;
+}
+[data-dnd-placeholder] [data-tray] > * {
+	visibility: hidden;
+}
+
+/* played once, when it comes into view, and always to the end */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+	[data-wipe] {
+		clip-path: inset(-20px 100% -20px 0);
+		transition: clip-path 1100ms cubic-bezier(0.25, 1, 0.5, 1);
+	}
+	[data-in] [data-wipe] {
+		clip-path: inset(-20px -20px -20px 0);
+	}
+	[data-pop] {
+		opacity: 0;
+		scale: 0.3;
+		transition:
+			opacity 260ms,
+			scale 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+		transition-delay: calc(var(--i)*9ms);
+	}
+	[data-in] [data-pop] {
+		opacity: 1;
+		scale: 1;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-lifted] [data-tray] {
+		rotate: none;
+		scale: none;
+	}
+	[data-tray] {
+		transition: none;
+	}
+}
+@media (pointer: coarse) {
+	[data-grab] {
+		touch-action: pan-y;
+	}
+}
+
+/* what opens the sites behind it */
+[data-sites] {
+	appearance: none;
+	margin: 0;
+	border: 0;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+[data-sites]:not([data-lit], [data-light], [data-empty]) {
+	background: none;
+	color: inherit;
+}
+[data-endings] > [data-sites] {
+	padding: 0;
+}
+[data-endings] > [data-sites] {
+	margin: -10px;
+	padding: 10px;
+}
+[data-endings] > [data-sites]:hover {
+	background: light-dark(#f3f4f9, #1d212c);
+}
+[data-more] {
+	color: light-dark(#2b44ff, #8394ff);
+	text-decoration: underline;
+	text-decoration-color: light-dark(#aab4fb, #46508a);
+	text-underline-offset: 3px;
+}
+[data-who] {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+}
+[role="dialog"]:has([data-sitelist]) {
+	width: min(100vw, 560px);
+}
+/* these two icons are black on a white square, which the row takes the place of */
+[data-company="openai.com"],
+[data-company="bbc.com"] {
+	mix-blend-mode: multiply;
+}
+@media (prefers-color-scheme: dark) {
+	[data-company="openai.com"],
+	[data-company="bbc.com"] {
+		filter: invert(1);
+		mix-blend-mode: screen;
+	}
+}

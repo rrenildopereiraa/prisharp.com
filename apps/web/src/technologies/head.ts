@@ -12,8 +12,7 @@ export const pageOf = (path: string) => {
 	return pages.find((tech) => tech.path === address);
 };
 
-/** 1952 as "1,952". */
-export const number = (value: number) => value.toLocaleString("en");
+export { number } from "./words";
 
 /** A share of a list's sites, to a tenth: "24.7%". */
 export const share = (count: number, of: number) =>
@@ -21,3 +20,12 @@ export const share = (count: number, of: number) =>
 
 export const titleOf = (tech: TechPage) =>
 	`${tech.name}: how many sites use it, and how to tell · Prisharp`;
+
+/** The day the sites were visited, as "13 December 2026". */
+export const day = (date: string) =>
+	new Intl.DateTimeFormat("en-GB", {
+		day: "numeric",
+		month: "long",
+		year: "numeric",
+		timeZone: "UTC",
+	}).format(new Date(date));

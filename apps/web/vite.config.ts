@@ -12,6 +12,8 @@ import { icons as simpleMarks } from "./src/marks";
 import { marquee, typed } from "./src/slices";
 import { slug } from "./src/slug";
 import { ABOUT } from "./src/technologies/about";
+import { COMPANIES } from "./src/technologies/companies";
+import { named, numbers, read, rows } from "./src/technologies/numbers";
 import { examples } from "./src/technologies/pattern";
 import { CHANGELOG, releases, SINCE, type Since } from "./scripts/since";
 
@@ -288,6 +290,9 @@ function docs() {
 const COUNTS = fileURLToPath(
 	new URL("../workbench/crawl/counts.json", import.meta.url),
 );
+const SHOWN = fileURLToPath(
+	new URL("../workbench/crawl/shown.json", import.meta.url),
+);
 const RANKING = fileURLToPath(
 	new URL("../workbench/crawl/sites.json", import.meta.url),
 );
@@ -328,6 +333,28 @@ function traces(id: string) {
 	);
 }
 
+/**
+ * The numbers each page draws, out of what every site of the crawl showed.
+ * Worked out once: each page's module and its list of sites read them.
+ */
+let measured: ReturnType<typeof measure> | undefined;
+function measure() {
+	const sites = read(JSON.parse(readFileSync(SHOWN, "utf8")));
+	const pages = new Map(
+		Object.keys(ABOUT).map((id) => [
+			id,
+			numbers(id, sites, technologies, Object.keys(COMPANIES)),
+		]),
+	);
+	return { sites, pages };
+}
+const numbersOf = (id: string) => {
+	measured ??= measure();
+	const page = measured.pages.get(id);
+	if (!page) throw new Error(`${id} has no page`);
+	return { page, sites: measured.sites };
+};
+
 /** The technologies with a page of their own, with their counts, most used first. */
 function techPages() {
 	const { sites, sample } = JSON.parse(readFileSync(COUNTS, "utf8"));
@@ -348,10 +375,23 @@ function techPages() {
 			};
 		})
 		.sort((a, b) => b.top - a.top);
+	// every technology the pages' numbers name, for its name and logo
+	const known = new Map(technologies.map((tech) => [tech.id, tech]));
+	const tools = Object.fromEntries(
+		[...new Set(list.flatMap(({ id }) => [id, ...named(numbersOf(id).page)]))]
+			.map((id) => known.get(id))
+			.filter((tech) => tech !== undefined)
+			.map((tech) => [
+				tech.id,
+				{ name: tech.name, icon: tech.icon ?? tech.id },
+			]),
+	);
 	const { imports, logos } = logoModule(
-		list.map((tech) => tech.icon ?? tech.id),
+		Object.values(tools).map((tool) => tool.icon),
 		"url&no-inline",
 	);
+	const loaders = (module: string) =>
+		`{ ${list.map(({ id }) => `${JSON.stringify(id)}: () => import(${JSON.stringify(`${module}${id}`)})`).join(", ")} }`;
 	// the page says when and how many, and the counts are on each technology
 	const visits = (list: object) => ({ ...list, counts: undefined });
 	return [
@@ -359,6 +399,19 @@ function techPages() {
 		`export const pages = ${JSON.stringify(list)};`,
 		`export const crawl = ${JSON.stringify({ url, sites: visits(sites), sample: visits(sample) })};`,
 		`export const logos = ${logos};`,
+		`export const tools = ${JSON.stringify(tools)};`,
+		`export const numbers = ${loaders(NUMBERS)};`,
+		`export const siteLists = ${loaders(SITES)};`,
+	].join("\n");
+}
+
+/** One page's sites, loaded when it opens a list of them. */
+function siteList(id: string) {
+	const { page, sites } = numbersOf(id);
+	const list = rows(page, sites);
+	return [
+		`export const ids = ${JSON.stringify(list.ids)};`,
+		`export const sites = ${JSON.stringify(list.sites)};`,
 	].join("\n");
 }
 
@@ -378,9 +431,12 @@ function listLogos(name: string) {
 const ALL = `${CATALOG}/all`;
 const DOCS = `${CATALOG}/docs`;
 const TECH_PAGES = `${CATALOG}/pages`;
+const NUMBERS = `${TECH_PAGES}/numbers/`;
+const SITES = `${TECH_PAGES}/sites/`;
 const LOGOS = `${DOCS}/logos/`;
 const RECENT = "recent";
 const MODULES = [CATALOG, ALL, DOCS, TECH_PAGES];
+const FOLDERS = [LOGOS, NUMBERS, SITES];
 
 const catalog = (): Plugin => ({
 	name: "prisharp-catalog",
@@ -395,14 +451,23 @@ const catalog = (): Plugin => ({
 		});
 	},
 	resolveId: (id) =>
-		MODULES.includes(id) || id.startsWith(LOGOS) ? `\0${id}` : undefined,
+		MODULES.includes(id) || FOLDERS.some((folder) => id.startsWith(folder))
+			? `\0${id}`
+			: undefined,
 	load(id) {
 		if (id === `\0${CATALOG}`) return landing();
 		if (id === `\0${ALL}`) {
-			return `export const catalog = ${JSON.stringify(entries())};`;
+			return `export const catalog = ${JSON.stringify(entries().map((tech) => ({ ...tech, page: hasPage(tech.id) ? addressOf(tech.name) : undefined })))};`;
 		}
 		if (id === `\0${DOCS}`) return docs();
 		if (id === `\0${TECH_PAGES}`) return techPages();
+		if (id.startsWith(`\0${NUMBERS}`)) {
+			const { page } = numbersOf(id.slice(NUMBERS.length + 1));
+			return `export const page = ${JSON.stringify(page)};`;
+		}
+		if (id.startsWith(`\0${SITES}`)) {
+			return siteList(id.slice(SITES.length + 1));
+		}
 		if (id.startsWith(`\0${LOGOS}`)) {
 			return listLogos(id.slice(LOGOS.length + 1));
 		}

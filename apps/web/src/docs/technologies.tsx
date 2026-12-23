@@ -326,6 +326,11 @@ export function Technologies() {
 						<a href={REQUEST} className={LINK}>
 							Request a technology
 						</a>
+						. The{" "}
+						<a href="/technologies/" className={LINK}>
+							most used ones
+						</a>{" "}
+						have a page of their own, with the sites that use them.
 					</Text>
 				</div>
 			</div>

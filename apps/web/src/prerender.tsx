@@ -4,14 +4,14 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { count } from "virtual:catalog";
 import { catalog } from "virtual:catalog/docs";
-import { crawl, pages } from "virtual:catalog/pages";
+import { crawl, numbers, pages } from "virtual:catalog/pages";
 import { CATEGORIES } from "./docs/category";
 import { page as docs } from "./docs/main";
 import { page as home } from "./main";
 import { page as media } from "./media";
 import { page as privacy } from "./privacy";
 import { INDEX, number, pageOf, share, titleOf } from "./technologies/head";
-import { page as technologies } from "./technologies/main";
+import { draw } from "./technologies/main";
 
 const PAGES: Record<string, ReactNode> = {
 	"/": home,
@@ -21,8 +21,15 @@ const PAGES: Record<string, ReactNode> = {
 	"/docs/permissions/": docs,
 	"/privacy/": privacy,
 	"/media/": media,
-	[INDEX]: technologies,
-	...Object.fromEntries(pages.map((tech) => [tech.path, technologies])),
+	[INDEX]: draw(),
+	...Object.fromEntries(
+		await Promise.all(
+			pages.map(async (tech) => {
+				const { page } = await numbers[tech.id]();
+				return [tech.path, draw(page)] as const;
+			}),
+		),
+	),
 };
 
 /** Every public page's path. */

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { IconSearch } from "@tabler/icons-react";
+import { count } from "virtual:catalog";
 import { useHotkey } from "@tanstack/react-hotkeys";
 import Button from "@/components/ui/button";
 import Dialog from "@/components/ui/dialog";
@@ -30,7 +31,7 @@ export function Command() {
 	return (
 		<>
 			<Button
-				variant="ghost"
+				variant="secondary"
 				size="sm"
 				shape="none"
 				aria-label="Search"
@@ -38,12 +39,15 @@ export function Command() {
 				onPointerEnter={load}
 				onFocus={load}
 				onClick={() => setOpen(true)}
-				icon={<IconSearch aria-hidden="true" className="w:4 h:4" />}
-				className="us:none c:hint h:c:label"
+				className="fs:0 g:3 h:8 w:8 px:0 us:none c:hint h:c:label @md:jc:fs @md:h:11 @md:w:72 @md:px:4 @lg:w:120"
 			>
+				<IconSearch aria-hidden="true" className="fs:0 w:4 h:4" />
+				<span aria-hidden="true" className="d:none @md:d:b fg:1 ta:l fs:sm">
+					Search {count} technologies
+				</span>
 				<kbd
 					aria-hidden="true"
-					className="d:none ff:mono fs:xs @sm:d:i @pc:d:none"
+					className="d:none ff:mono fs:xs @lg:d:i @pc:d:none"
 				>
 					{MAC ? "⌘K" : "Ctrl K"}
 				</kbd>
