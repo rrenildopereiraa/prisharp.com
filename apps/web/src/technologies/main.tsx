@@ -27,17 +27,10 @@ const VISITED = day(crawl.sites.to);
 const QUIET =
 	"as:fs d:if ai:c g:1 fs:sm c:hint td:none h:c:accent fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
-/** Links to other technologies' pages, with the sites each shows on. */
-function Links({
-	list,
-	category = false,
-}: {
-	list: TechPage[];
-	/** Says each one's category, where they differ. */
-	category?: boolean;
-}) {
+/** Links to technologies' pages, with the share of sites each shows on. */
+function Links({ list, className }: { list: TechPage[]; className: string }) {
 	return (
-		<ul className="m:0 p:0 sst:none btw:1 btc:line">
+		<ul className={`m:0 p:0 sst:none btc:line ${className}`}>
 			{list.map((tech) => (
 				<li key={tech.id} className="bbw:1 bbc:line">
 					<a
@@ -46,9 +39,7 @@ function Links({
 					>
 						<Mark id={tech.id} className="w:5 h:5" />
 						<span className="fg:1 min-w:0 ow:bw">{tech.name}</span>
-						{category && (
-							<span className="d:none c:hint @sm:d:i">{tech.category}</span>
-						)}
+						<span className="d:none c:hint @sm:d:i">{tech.category}</span>
 						<span className="w:16 ta:r c:hint">
 							{share(tech.top, crawl.sites.opened)}
 						</span>
@@ -56,6 +47,17 @@ function Links({
 				</li>
 			))}
 		</ul>
+	);
+}
+
+/** Every page, most used first: down one column, then on in a second. */
+function Ranking() {
+	const half = Math.ceil(pages.length / 2);
+	return (
+		<div className="d:g @lg:gtc:2 @lg:cg:12">
+			<Links list={pages.slice(0, half)} className="btw:1" />
+			<Links list={pages.slice(half)} className="@lg:btw:1" />
+		</div>
 	);
 }
 
@@ -84,14 +86,16 @@ function Index() {
 				<h1 className="m:0 ff:sans fw:400 fs:4xl @md:fs:5xl lh:1">
 					The most used technologies on the web
 				</h1>
-				<p className="m:0 fs:md c:hint lh:5">
+				<p className="m:0 max-w:160 fs:md c:hint lh:5">
 					The {pages.length} that show on the most of{" "}
 					{number(crawl.sites.opened)} top sites, with the share of them that
 					use each.
 				</p>
 			</header>
-			<Links list={pages} category />
-			<Source />
+			<Ranking />
+			<div className="max-w:160">
+				<Source />
+			</div>
 			<a href="/docs/technologies/" className={QUIET}>
 				All {count} technologies Prisharp detects
 				<IconArrowRight aria-hidden="true" className="w:4 h:4" />
@@ -126,7 +130,7 @@ function Technologies({ page }: { page?: Numbers }) {
 				) : (
 					<Page>
 						<Band grow>
-							<article className="d:f fd:c g:12 max-w:160 py:10 px:4 @md:py:14 @md:px:8">
+							<article className="d:f fd:c g:12 py:10 px:4 @md:py:14 @md:px:8">
 								<Index />
 							</article>
 						</Band>
