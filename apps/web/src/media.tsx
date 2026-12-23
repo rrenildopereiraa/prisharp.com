@@ -113,7 +113,7 @@ function Section({
 
 function MediaPage() {
 	return (
-		<div className="d:f fd:c is:i min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label">
+		<div className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label">
 			<Band>
 				<Header />
 			</Band>

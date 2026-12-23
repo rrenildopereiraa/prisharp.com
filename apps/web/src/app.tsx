@@ -68,7 +68,7 @@ export function App() {
 		<DarkContext.Provider value={dark}>
 			<div
 				data-page
-				className="d:f fd:c is:i min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label"
+				className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label"
 			>
 				<Band>
 					<Header />
