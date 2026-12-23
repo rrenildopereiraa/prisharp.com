@@ -111,6 +111,53 @@ test("what the catalog claims, the site's own hosts and its vendors' are left ou
 	assert.doesNotMatch(found, /shop\.co\.uk/);
 });
 
+test("plugins and Shopify apps are listed though their platform claims every file under its folder", () => {
+	const platforms = [
+		{
+			id: "wordpress",
+			signals: [{ resource: /\/wp-(content|includes)\// }],
+		},
+		{ id: "shopify", signals: [{ resource: /cdn\.shopify\.com/ }] },
+		{
+			id: "woocommerce",
+			signals: [{ resource: /\/wp-content\/plugins\/woocommerce\// }],
+		},
+		{
+			id: "judgeme",
+			signals: [{ resource: /cdn\.shopify\.com\/extensions\/[^/]+\/judgeme-/ }],
+		},
+	];
+	const app = (name) =>
+		`https://cdn.shopify.com/extensions/01a288eb-e5e9-7299-8173-ba81f3673d83/${name}/assets/loader.js`;
+	const site = {
+		host: "shop.com",
+		url: "https://shop.com/",
+		resources: [
+			"https://shop.com/wp-content/plugins/woocommerce/a.js",
+			"https://shop.com/wp-content/plugins/wordfence/b.js",
+			app("judgeme-907"),
+			app("size-chart-12"),
+			app(`form-builder-382-${"d55ab078".repeat(8)}`),
+			"https://cdn.shopify.com/s/files/1/a.js",
+		],
+		html: '<link href="/wp-content/plugins/tablepress/x.css">',
+	};
+	const found = unclaimed(site, claims(platforms));
+	assert.deepEqual(pairs(found).sort(), [
+		"shopify-app: form-builder",
+		"shopify-app: size-chart",
+		"wordpress-plugin: tablepress",
+		"wordpress-plugin: wordfence",
+	]);
+	// always seen with its platform, and still a candidate of its own
+	const sites = Array.from({ length: 20 }, (_, index) => ({
+		host: `site${index}.com`,
+		found: index < 4 ? found : [],
+		ids: index < 4 ? ["wordpress", "shopify"] : [],
+	}));
+	assert.ok(rank(sites).every((row) => row.with === undefined));
+});
+
 test("a shared domain is named by its host, and consent and helper globals are left out", () => {
 	const site = {
 		host: "news.com",

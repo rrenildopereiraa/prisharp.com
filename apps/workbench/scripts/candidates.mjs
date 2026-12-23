@@ -71,6 +71,26 @@ const SHARED = new Set([
 
 const PLUGIN = /\/wp-content\/plugins\/([\w-]+)\//g;
 
+// A Shopify app's own files, under its name and build number, with the build's
+// hash on some:
+// cdn.shopify.com/extensions/<id>/judgeme-extensions-452/assets/loader.js
+const SHOPIFY_APP =
+	/\/\/cdn\.shopify\.com\/extensions\/[\w-]+\/(?:[\d.]+\/)?([a-z][\w-]*?)(?:-\d+)?(?:-[\da-f]{40,})?\/assets\//gi;
+
+// The kinds that name an add-on themselves. One always shows with the platform
+// it's made for, so what else is on its sites says nothing about whose it is.
+const ADDONS = new Set(["wordpress-plugin", "shopify-app"]);
+
+/**
+ * Whether a regex names this add-on. WordPress's own signal matches every
+ * plugin's files, and Shopify's every app's: one that also matches the same
+ * address with a made-up name in its place names none.
+ */
+const namesAddon = (regexes, address, slug) => {
+	const madeUp = address.replace(slug, "zqxjkv");
+	return regexes.some((regex) => regex.test(address) && !regex.test(madeUp));
+};
+
 // a generator or server value without its version: "Ghost 5.8" is "Ghost"
 const unversioned = (value) =>
 	String(value)
@@ -270,25 +290,28 @@ export function unclaimed(record, index) {
 		const host = hostOf(url);
 		if (!host) continue;
 		const domain = registrable(host);
+		for (const [address, slug] of url.matchAll(PLUGIN))
+			if (!namesAddon(index.resource, `https://${own}${address}`, slug))
+				add("wordpress-plugin", slug.toLowerCase(), url);
+		for (const [address, slug] of url.matchAll(SHOPIFY_APP))
+			if (!namesAddon(index.resource, `https:${address}`, slug))
+				add("shopify-app", slug.toLowerCase(), url);
 		if (any(index.resource, url)) continue;
 		const pkg = PACKAGE.map((regex) => regex.exec(url)?.[1]).find(Boolean);
 		if (pkg) {
 			add("package", pkg.toLowerCase(), url);
 			continue;
 		}
-		for (const [, slug] of url.matchAll(PLUGIN)) {
-			const path = `/wp-content/plugins/${slug}/`;
-			if (!any(index.resource, `https://${own}${path}`))
-				add("wordpress-plugin", slug.toLowerCase(), url);
-		}
 		if (domain === own || index.domains.has(domain)) continue;
 		add("host", SHARED.has(domain) ? host : domain, url);
 	}
 
 	// plugins a page names only in its HTML, such as in a stylesheet link
-	for (const [, slug] of (record.html ?? "").matchAll(PLUGIN)) {
-		const path = `/wp-content/plugins/${slug}/`;
-		if (!any(index.resource, `https://${own}${path}`) && !any(index.html, path))
+	for (const [path, slug] of (record.html ?? "").matchAll(PLUGIN)) {
+		if (
+			!namesAddon(index.resource, `https://${own}${path}`, slug) &&
+			!namesAddon(index.html, path, slug)
+		)
 			add("wordpress-plugin", slug.toLowerCase(), path);
 	}
 
@@ -395,7 +418,9 @@ export function rank(
 		)
 		.map(({ together, ...entry }) => ({
 			...entry,
-			with: withOne({ sites: entry.sites, together }),
+			with: ADDONS.has(entry.kind)
+				? undefined
+				: withOne({ sites: entry.sites, together }),
 		}))
 		.sort(
 			(a, b) =>
