@@ -11,7 +11,7 @@ import { slug } from "@/docs/category";
 import { CARD, Code, Heading, LINK, Text } from "@/docs/layout";
 import { mount } from "@/mount";
 import { DarkContext, useDark } from "@/theme";
-import { INDEX, number, pageOf, pathOf, share } from "./head";
+import { INDEX, number, pageOf, share } from "./head";
 import "../styles.css";
 
 const MONTH = new Intl.DateTimeFormat("en", {
@@ -82,7 +82,7 @@ function Links({
 			{list.map((tech) => (
 				<li key={tech.id} className="bbw:1 bbc:line">
 					<a
-						href={pathOf(tech.id)}
+						href={tech.path}
 						className="d:f ai:c g:3 py:3 px:2 fs:sm c:label td:none h:bg:raised h:c:accent fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus"
 					>
 						<Picture tech={tech} size="w:5 h:5" />
@@ -165,10 +165,10 @@ function Technology({ tech }: { tech: TechPage }) {
 			<Section title={`How to tell if a site uses ${tech.name}`}>
 				<Text>
 					{tech.evidence.length === 1
-						? "Prisharp looks for this in the page:"
+						? "Prisharp looks for this when a page loads:"
 						: tech.evidence.some((line) => line.weak)
-							? "Prisharp looks for these in the page. One is enough, unless it says it needs a second:"
-							: "Prisharp looks for these in the page, and one is enough:"}
+							? "Prisharp looks for these when a page loads. One is enough, unless it says it needs a second:"
+							: "Prisharp looks for these when a page loads, and one is enough:"}
 				</Text>
 				<ul className="m:0 p:0 sst:none btw:1 btc:line">
 					{tech.evidence.map(({ kind, text, weak }) => (

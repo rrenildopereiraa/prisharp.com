@@ -10,14 +10,7 @@ import { page as docs } from "./docs/main";
 import { page as home } from "./main";
 import { page as media } from "./media";
 import { page as privacy } from "./privacy";
-import {
-	INDEX,
-	number,
-	pageOf,
-	pathOf,
-	share,
-	titleOf,
-} from "./technologies/head";
+import { INDEX, number, pageOf, share, titleOf } from "./technologies/head";
 import { page as technologies } from "./technologies/main";
 
 const PAGES: Record<string, ReactNode> = {
@@ -29,7 +22,7 @@ const PAGES: Record<string, ReactNode> = {
 	"/privacy/": privacy,
 	"/media/": media,
 	[INDEX]: technologies,
-	...Object.fromEntries(pages.map((tech) => [pathOf(tech.id), technologies])),
+	...Object.fromEntries(pages.map((tech) => [tech.path, technologies])),
 };
 
 /** Every public page's path. */
@@ -86,7 +79,7 @@ export const llms = () =>
 		"",
 		...pages.map(
 			(tech) =>
-				`- [${tech.name}](https://prisharp.com${pathOf(tech.id)}): ${number(tech.top)} sites, ${share(tech.top, crawl.sites.opened)}`,
+				`- [${tech.name}](https://prisharp.com${tech.path}): ${number(tech.top)} sites, ${share(tech.top, crawl.sites.opened)}`,
 		),
 		"",
 		"## Technologies",

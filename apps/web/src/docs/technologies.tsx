@@ -215,7 +215,7 @@ export function Technologies() {
 			</Skeleton>
 			{picked.page && (
 				<p className="m:0 fs:sm">
-					<a href={`/technologies/${picked.id}/`} className={LINK}>
+					<a href={picked.page} className={LINK}>
 						How many sites use {picked.name}
 					</a>
 				</p>

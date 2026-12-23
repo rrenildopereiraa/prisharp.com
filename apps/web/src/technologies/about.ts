@@ -18,7 +18,7 @@ export const ABOUT: Record<string, string> = {
 	webpack:
 		"A build tool that bundles a site's JavaScript, styles and other files into the ones the browser loads.",
 	react:
-		"A JavaScript library from Meta for building user interfaces out of components. Next.js and other frameworks are built on it.",
+		"A JavaScript library for building user interfaces out of components. It was created at Facebook, now Meta, and has belonged to the React Foundation since 2026. Next.js and other frameworks are built on it.",
 	"google-fonts":
 		"Google's free library of open source fonts, which a site can load from Google's servers with one stylesheet.",
 	nginx:
@@ -61,7 +61,7 @@ export const ABOUT: Record<string, string> = {
 	turnstile:
 		"Cloudflare's check for bots, an alternative to a CAPTCHA. Most visitors pass it without solving a puzzle.",
 	preact:
-		"A small alternative to React with the same way of writing components. Widgets that load on other companies' sites are often built with it.",
+		"A small alternative to React with the same way of writing components.",
 	dayjs:
 		"A small JavaScript library for reading, changing and showing dates and times, with an interface like Moment.js.",
 	vue: "A JavaScript framework for building user interfaces out of components, created by Evan You. Nuxt is built on it.",

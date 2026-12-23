@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { catalog } from "virtual:catalog/docs";
-import { CATEGORIES, slug } from "./category";
+import { CATEGORIES } from "./category";
 import { Heading, LINK, Text } from "./layout";
 
 /**
@@ -11,7 +11,7 @@ export function Names() {
 	return (
 		<div className="d:f fd:c g:6">
 			{CATEGORIES.map(([category]) => (
-				<section key={category} id={slug(category)} className="d:f fd:c g:2">
+				<section key={category} className="d:f fd:c g:2">
 					<Heading>{category}</Heading>
 					<Text>
 						{catalog
@@ -23,7 +23,7 @@ export function Names() {
 								<Fragment key={tech.id}>
 									{index > 0 && ", "}
 									{tech.page ? (
-										<a href={`/technologies/${tech.id}/`} className={LINK}>
+										<a href={tech.page} className={LINK}>
 											{tech.name}
 										</a>
 									) : (

@@ -51,6 +51,8 @@ declare module "virtual:catalog/all" {
 /** The technologies with a page of their own, most used first. */
 declare module "virtual:catalog/pages" {
 	export type TechPage = CatalogEntry & {
+		/** Its address: /technologies/next-js/. */
+		path: string;
 		/** What it is, in a sentence or two. */
 		about: string;
 		/** How many of the top sites that opened show it, and of the smaller. */
@@ -79,8 +81,8 @@ declare module "virtual:catalog/docs" {
 	export const catalog: (CatalogEntry & {
 		/** The release it first shipped in; none while it's only in the dev build. */
 		since?: string;
-		/** Whether it has a page of its own, under /technologies/. */
-		page: boolean;
+		/** The address of its own page, if it has one: /technologies/next-js/. */
+		page?: string;
 	})[];
 	/** The release in the stores: the latest in the changelog. */
 	export const store: string;

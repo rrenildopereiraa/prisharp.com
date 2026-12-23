@@ -10,7 +10,9 @@ import { icons as logoFiles } from "extension/icons";
 import { CHROME_ONLY, firefox, SHIPPED, shipped } from "extension/firefox";
 import { icons as simpleMarks } from "./src/marks";
 import { marquee, typed } from "./src/slices";
+import { slug } from "./src/slug";
 import { ABOUT } from "./src/technologies/about";
+import { examples } from "./src/technologies/pattern";
 import { CHANGELOG, releases, SINCE, type Since } from "./scripts/since";
 
 const extension = fileURLToPath(new URL("../extension", import.meta.url));
@@ -274,7 +276,7 @@ function docs() {
 		`() => import(${JSON.stringify(`${LOGOS}${name}`)}).then((m) => m.logos)`;
 	const loaders = categories.map((_, index) => loader(index));
 	return [
-		`export const catalog = ${JSON.stringify(entries(true).map((tech) => ({ ...tech, since: added.get(tech.id), page: hasPage(tech.id) })))};`,
+		`export const catalog = ${JSON.stringify(entries(true).map((tech) => ({ ...tech, since: added.get(tech.id), page: hasPage(tech.id) ? addressOf(tech.name) : undefined })))};`,
 		`export const store = ${JSON.stringify(store)};`,
 		`export const categories = ${JSON.stringify(categories)};`,
 		`export const logoLoaders = [${loaders.join(", ")}];`,
@@ -293,6 +295,39 @@ const RANKING = fileURLToPath(
 /** Whether it has a page of its own. One is called `constructor`, so not `in`. */
 const hasPage = (id: string) => Object.hasOwn(ABOUT, id);
 
+/** The address of a technology's own page. It stays once published. */
+const addressOf = (name: string) => `/technologies/${slug(name)}/`;
+
+/**
+ * What tells a technology is there, as its page says it: each fingerprint as
+ * the text it matches, and a header or a meta tag with the value it's known by.
+ */
+function traces(id: string) {
+	const signals: Signal[] = technologies.find((tech) => tech.id === id)
+		?.signals as Signal[];
+	return signals.flatMap((signal) =>
+		evidence(signal).flatMap((line) => {
+			const weak = (signal.weight ?? 100) < 100 ? { weak: true } : {};
+			const matched =
+				signal.script ?? signal.resource ?? signal.css ?? signal.html;
+			const value = (signal.header ?? signal.meta)?.[1];
+			const known = value && examples(value)[0];
+			const texts = signal.label
+				? [line.text]
+				: matched
+					? examples(matched)
+					: [
+							!known
+								? line.text
+								: signal.meta
+									? line.text.replace(">", ` content="${known}">`)
+									: `${line.text}: ${known}`,
+						];
+			return texts.map((text) => ({ ...line, text, ...weak }));
+		}),
+	);
+}
+
 /** The technologies with a page of their own, with their counts, most used first. */
 function techPages() {
 	const { sites, sample } = JSON.parse(readFileSync(COUNTS, "utf8"));
@@ -304,6 +339,8 @@ function techPages() {
 			const top: number = sites.counts[tech.id] ?? 0;
 			return {
 				...tech,
+				path: addressOf(tech.name),
+				evidence: traces(tech.id),
 				about: ABOUT[tech.id],
 				top,
 				small: sample.counts[tech.id] ?? 0,

@@ -1,12 +1,8 @@
 import { useEffect, useState } from "react";
 import { categoryCounts, recentCount } from "virtual:catalog";
+import { slug } from "@/slug";
 
-/** A category's name as it reads in an address: `#ai-builder`. */
-export const slug = (name: string) =>
-	name
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
-		.replace(/^-|-$/g, "");
+export { slug };
 
 /** Every category with its count, A to Z, as the index lists them. */
 export const CATEGORIES = [...categoryCounts].sort(([a], [b]) =>

@@ -3,12 +3,9 @@ import { pages, type TechPage } from "virtual:catalog/pages";
 /** The page listing every technology that has one of its own. */
 export const INDEX = "/technologies/";
 
-/** A technology's own page. */
-export const pathOf = (id: string) => `${INDEX}${id}/`;
-
 /** The technology an address names, none on the list of them all. */
 export const pageOf = (path: string) =>
-	pages.find((tech) => path.replace(/index\.html$/, "") === pathOf(tech.id));
+	pages.find((tech) => path.replace(/index\.html$/, "") === tech.path);
 
 /** 1952 as "1,952". */
 export const number = (value: number) => value.toLocaleString("en");
