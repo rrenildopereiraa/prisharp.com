@@ -17,8 +17,10 @@ export const SKELETON: NonNullable<SkulletConfig["theme"]> = {
 };
 
 /**
- * How many of the list's rows fit on the screen, at their 40px least. The
- * skeletons draw only these: skullet measures and animates every piece it
- * draws, and a category of 166 held the page still for over half a second.
+ * How many rows of the list fit on the screen, at their 40px least, under the
+ * 400px over it. The skeletons draw only these: skullet measures and animates
+ * every piece it draws, and a category of 166 held the page still for over half
+ * a second.
  */
-export const screenRows = () => Math.ceil(window.innerHeight / 40);
+export const screenRows = () =>
+	Math.max(8, Math.ceil((window.innerHeight - 400) / 40));
