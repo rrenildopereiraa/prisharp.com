@@ -74,10 +74,10 @@ const SHOW =
 // by ::after. Under the pointer the track takes some of the accent; held
 // down, the knob widens and lets the track show through.
 const SWITCH = [
-	"p:r d:b fs:0 w:11 h:6 bw:0 p:0 bg:well bi-lg:none bs-o:groove c:p tp:a tdu:200 @prm:tp:none",
+	"p:r d:b fs:0 w:12 h:5 bw:0 p:0 bg:well bi-lg:none bs-o:groove c:p tp:a tdu:200 @prm:tp:none",
 	"h:bg:accent/20 on:bg:accent on:bi-lg:b on:bs-o:lit",
-	"a::p:a a::t:1 a::l:1 a::w:4 a::h:4 a::bg:white a::bs-o:knob a::tp:a a::tdu:300 a::ttf:spring @prm:a::tp:none",
-	"on:a::l:6 a:a::w:5 a:a::bg:white/70 on:a:a::l:5",
+	"a::p:a a::t:1 a::l:1 a::w:6 a::h:3 a::bg:white a::bs-o:knob a::tp:a a::tdu:300 a::ttf:spring @prm:a::tp:none",
+	"on:a::l:5 a:a::w:7 a:a::bg:white/70 on:a:a::l:4",
 	"fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus",
 ].join(" ");
 
