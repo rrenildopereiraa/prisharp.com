@@ -1,4 +1,4 @@
-export const REPO = "https://github.com/rrenildopereiraa/prisharp";
+export const REPO = "https://github.com/rrenildopereiraa/prisharp.com";
 
 export const GITHUB = "https://github.com/rrenildopereiraa";
 

@@ -16,11 +16,12 @@ const MOST = 12;
 const TECHNOLOGIES = "/docs/technologies/";
 
 /**
- * Goes to a docs address: in place inside the docs, which follow the address
- * on popstate, and as a new page from anywhere else.
+ * Goes to an address: in place from one page of the docs to another, which
+ * follow the address on popstate, and as a new page otherwise.
  */
 function visit(url: string) {
-	if (!location.pathname.startsWith("/docs/")) {
+	const inside = (path: string) => path.startsWith("/docs/");
+	if (!inside(location.pathname) || !inside(url)) {
 		location.href = url;
 		return;
 	}
@@ -118,7 +119,10 @@ export function CommandList({ onDone }: { onDone: () => void }) {
 								key={tech.id}
 								value={`technology ${tech.id}`}
 								onSelect={() =>
-									go(`${TECHNOLOGIES}?t=${tech.id}#${slug(tech.category)}`)
+									go(
+										tech.page ??
+											`${TECHNOLOGIES}?t=${tech.id}#${slug(tech.category)}`,
+									)
 								}
 								className={ITEM}
 							>

@@ -5,16 +5,16 @@ import { BROWSER, UNSUPPORTED } from "@/browser";
 
 export function Header() {
 	return (
-		<header className="d:f ai:c jc:sb g:4 h:14 px:4 @md:h:18 @md:px:8">
+		<header className="d:f ai:c g:3 h:14 px:4 @md:h:18 @md:g:6 @md:px:8">
 			<a
 				href="/"
-				className="d:f ai:c g:3 c:label td:none fv:os:s fv:ow:2 fv:oo:4 fv:oc:focus"
+				className="d:f fg:1 @md:fb:0 ai:c g:3 c:label td:none fv:os:s fv:ow:2 fv:oo:4 fv:oc:focus"
 			>
 				<Mark className="h:6 w:5" />
 				<span className="ff:sans fw:400 ls:2 fs:xl @md:fs:xxl">Prisharp</span>
 			</a>
-			<nav className="d:f ai:c g:3">
-				<Command />
+			<Command />
+			<nav className="d:f @md:fg:1 @md:fb:0 jc:fe">
 				{!UNSUPPORTED && (
 					// the hero's button, which opens where to get it from; on a page
 					// without one, the browsers page says the same

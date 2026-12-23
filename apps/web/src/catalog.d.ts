@@ -45,7 +45,10 @@ declare module "virtual:catalog" {
 
 /** Every technology. Not for the landing page, which would grow with it. */
 declare module "virtual:catalog/all" {
-	export const catalog: CatalogEntry[];
+	export const catalog: (CatalogEntry & {
+		/** The address of its own page, if it has one: /technologies/next-js/. */
+		page?: string;
+	})[];
 }
 
 /** The technologies with a page of their own, most used first. */
@@ -72,8 +75,23 @@ declare module "virtual:catalog/pages" {
 	export const pages: TechPage[];
 	/** The visits the counts come from: the top sites and the smaller ones. */
 	export const crawl: { url: string; sites: List; sample: List };
-	/** The URL of each page's logo, by file name. */
+	/** The URL of each logo the pages draw, by file name. */
 	export const logos: Record<string, string>;
+	/** The name and the logo of every technology the pages' numbers name. */
+	export const tools: Record<string, { name: string; icon: string }>;
+	/** Loads the numbers a page draws, by the technology's id. */
+	export const numbers: Record<
+		string,
+		() => Promise<{ page: import("./technologies/numbers").Numbers }>
+	>;
+	/** Loads the sites behind them, in the order of the crawl's list. */
+	export const siteLists: Record<
+		string,
+		() => Promise<{
+			ids: string[];
+			sites: import("./technologies/numbers").SiteRow[];
+		}>
+	>;
 }
 
 /** The docs' list: every technology with all of its evidence. */

@@ -1,0 +1,38 @@
+name: Report something wrong
+description: A site that shows a technology it doesn't use, one that's missing, or a number that looks off.
+title: "Wrong: "
+labels: ["bug"]
+body:
+  - type: input
+    id: technology
+    attributes:
+      label: Technology
+      placeholder: React
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - A site is listed, but doesn't use it
+        - A site uses it, but isn't listed
+        - A number or a text on the page
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Site
+      description: The address of the site, if it's about one.
+      placeholder: https://example.com
+    validations:
+      required: false
+  - type: textarea
+    id: more
+    attributes:
+      label: What did you expect?
+      description: How you know, if you do. For example, you work on the site.
+    validations:
+      required: false
