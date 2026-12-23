@@ -9,6 +9,7 @@ import { outline } from "../page/outline.js";
 import { packages } from "./packages.js";
 import { set, setting } from "./settings.js";
 import { symbol } from "./symbols.js";
+import { themeLines } from "../engine/themes.js";
 import { brands, categories, technologies } from "../catalog/catalog.js";
 
 const $ = (id) => document.getElementById(id);
@@ -61,6 +62,9 @@ const OFFER =
 const CHIP = "d:if ai:c h:6 px:2 fs:xs fw:500 ws:nw";
 const ACCENT_CHIP = `${CHIP} bg:accent/10 c:accent`;
 const GREY_CHIP = `${CHIP} bg:label/5 c:hint`;
+// a theme's folder can be any length, so its tag wraps
+const WRAP_CHIP =
+	"d:if ai:c min-h:6 max-w:100% px:2 fs:xs fw:500 ow:bw bg:accent/10 c:accent";
 
 // "Show on page": a small tinted button on a match's line.
 const SHOW =
@@ -362,6 +366,7 @@ function view(tech, { back, badge, tags, heading }, row, from = home) {
 			copyEvidence,
 			[
 				label(tech),
+				...themeLines(tech),
 				...tech.evidence.map(
 					({ kind, text, value, where }) =>
 						`${kind}: ${text}${value === undefined ? "" : ` (${value})`}${
@@ -382,6 +387,7 @@ function open(tech, all, row) {
 	const implied = brings(tech, all);
 	const tags = [
 		tech.version && tag(`v${tech.version}`, ACCENT_CHIP),
+		...themeLines(tech).map((line) => tag(line, WRAP_CHIP)),
 		tag(tech.category, GREY_CHIP),
 		tech.note && tag(tech.note, GREY_CHIP),
 		tech.brand &&

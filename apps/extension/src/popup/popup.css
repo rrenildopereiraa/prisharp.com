@@ -348,6 +348,10 @@ hr {
   margin: 0;
 }
 
+.max-w\:100\% {
+  max-width: 100%;
+}
+
 .max-w\:40 {
   max-width: 10rem;
 }
@@ -362,6 +366,10 @@ hr {
 
 .min-h\:12 {
   min-height: 3rem;
+}
+
+.min-h\:6 {
+  min-height: 1.5rem;
 }
 
 .min-h\:7 {

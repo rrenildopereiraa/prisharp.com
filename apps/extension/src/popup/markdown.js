@@ -5,13 +5,20 @@
 //   - App framework: [Next.js](https://nextjs.org) 16.4.6
 //
 // One line per technology in the order the popup lists them, each linked to
-// its site, with its version when Prisharp read one.
+// its site, with its version when Prisharp read one, and a WordPress site's
+// or Shopify store's theme after it.
+
+import { themeLines } from "../engine/themes.js";
 
 // Brackets in a name would end the link text early.
 const text = (value) => value.replace(/[[\]\\]/g, "\\$&");
 
 const link = (tech) =>
-	[`[${text(tech.name)}](${tech.website})`, tech.version]
+	[
+		`[${text(tech.name)}](${tech.website})`,
+		tech.version,
+		tech.theme && `(${themeLines(tech).map(text).join(", ")})`,
+	]
 		.filter(Boolean)
 		.join(" ");
 
