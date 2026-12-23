@@ -639,6 +639,11 @@
 			"verdict": "present",
 			"evidence": "https://analytics.google.com/g/collect?a=adblocker_check: \"https://analytics.google.com/g/collect?a=adblocker_check\"",
 			"checked": "2026-12-19"
+		},
+		"Shiki": {
+			"verdict": "present",
+			"evidence": "markup <pre class=\"shiki supabase-dark\" style=\"background-color:#00000000;color:#ffffff\" tabindex=\"0\">",
+			"checked": "2026-12-23"
 		}
 	},
 	"https://posthog.com/": {
@@ -1185,6 +1190,11 @@
 			"verdict": "absent",
 			"evidence": "only a sponsor link, <a href=\"https://base-ui.com/?utm_source=tailwindcss\" …>; no data-base-ui attribute or Base UI code",
 			"checked": "2026-12-19"
+		},
+		"Shiki": {
+			"verdict": "present",
+			"evidence": "markup <pre class=\"shiki tailwindcss-theme\" style=\"background-color:transparent;color:var(--color-slate-50)\" tabindex=\"0\">",
+			"checked": "2026-12-23"
 		}
 	},
 	"https://vite.dev/": {
@@ -5444,10 +5454,11 @@
 		},
 		"Apollo Client": {
 			"verdict": "present",
-			"evidence": "Audit: global __APOLLO_CLIENT__",
+			"evidence": "Audit: global __APOLLO_CLIENT__; window.__APOLLO_CLIENT__.version = \"3.13.8\"",
 			"category": "JS library",
 			"audit": true,
-			"checked": "2026-12-19"
+			"checked": "2026-12-19",
+			"version": "3.13.8"
 		},
 		"Contentful": {
 			"verdict": "present",
@@ -12719,6 +12730,12 @@
 			"verdict": "present",
 			"evidence": "https://wave.outbrain.com/mtWavesBundler/handler/0087e4ca843dd763f2aa5fb8a64952ccb2: \".outbrain.com/\"",
 			"checked": "2026-12-19"
+		},
+		"Apollo Client": {
+			"verdict": "present",
+			"evidence": "window.__APOLLO_CLIENT__.version = \"3.14.1\"",
+			"checked": "2026-12-23",
+			"version": "3.14.1"
 		}
 	},
 	"https://arcpublishing.com/": {
@@ -12974,6 +12991,12 @@
 			"verdict": "out of scope",
 			"evidence": "Out of scope: Fastly's headers are on the response (x-served-by: cache-…), so the product is Fastly (DEFINITIONS.md, One name for products that overlap)",
 			"checked": "2026-12-19"
+		},
+		"WPBakery": {
+			"verdict": "present",
+			"evidence": "https://www.browserstack.com/: \"wpb-js-composer js-comp-ver-9.2 vc_responsive\"",
+			"checked": "2026-12-23",
+			"version": "9.2"
 		}
 	},
 	"https://sportschau.de/": {
@@ -14606,6 +14629,12 @@
 			"verdict": "absent",
 			"evidence": "no recaptcha/api.js or enterprise.js and no grecaptcha global; at most www.google.com/recaptcha/api2/aframe, a frame Google's ad scripts load",
 			"checked": "2026-12-19"
+		},
+		"Apollo Client": {
+			"verdict": "present",
+			"evidence": "window.__APOLLO_CLIENT__.version = \"3.11.10\"",
+			"checked": "2026-12-23",
+			"version": "3.11.10"
 		}
 	},
 	"https://irishtimes.com/": {
