@@ -97,7 +97,7 @@ pnpm test       # vp test run
 
 A new category goes in `src/catalog/categories.js`, with a folder of its own: "Ads & tags" is `ads-and-tags`.
 
-A technology without a logo in `assets/icons/tech` shows its first letter. The popup never asks another server for an icon. `pnpm icons:compare` lays each logo beside the icon its project's website shows today, on the light and the dark panel, so one that changed can be seen before a release.
+A technology without a logo in `assets/icons/tech` shows its first letter. The popup never asks another server for an icon. After a logo is added or changed, `pnpm colors`, run from [`apps/workbench`](../workbench), reads its colors for the charts on prisharp.com. `pnpm icons:compare` lays each logo beside the icon its project's website shows today, on the light and the dark panel, so one that changed can be seen before a release.
 
 Before it's added, a new technology passes `pnpm crawl --check <id>`, run from [`apps/workbench`](../workbench), which also finds what to add next and measures the extension against Wappalyzer.
 

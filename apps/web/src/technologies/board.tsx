@@ -20,7 +20,7 @@ import { crawl, tools, type TechPage } from "virtual:catalog/pages";
 import { Logo, LogosContext } from "@/components/logo";
 import Button from "@/components/ui/button";
 import { COMPANIES } from "./companies";
-import type { Numbers, Point } from "./numbers";
+import type { Drawn, Point } from "./numbers";
 import { FOCUS, useOpen } from "./sites";
 import * as words from "./words";
 import { number, one, percent, sitesOf, type Heading } from "./words";
@@ -31,7 +31,7 @@ const order = (i: number) => ({ "--i": i }) as CSSProperties;
 const nameOf = (id: string) => tools[id].name;
 
 /** The technology the board is about, and its numbers. */
-const Current = createContext<{ tech: TechPage; page: Numbers } | null>(null);
+const Current = createContext<{ tech: TechPage; page: Drawn } | null>(null);
 const useBoard = () => {
 	const board = useContext(Current);
 	if (!board) throw new Error("A tile is outside its board");
@@ -212,7 +212,7 @@ function Ranking() {
 	ends.forEach((e, k) => {
 		e.y = Math.min(e.y, k ? ends[k - 1].y - 17 : H - B - 2);
 	});
-	const color = (i: number) => `var(--c${tone(i)})`;
+	const color = (i: number) => page.colors[list[i].id];
 	const dim = (i: number) => (lit !== null && lit !== i ? 0.14 : 1);
 	return (
 		<>
@@ -736,7 +736,7 @@ function First() {
 }
 
 /** The list of every site that shows it. */
-export const everySite = (tech: TechPage, page: Numbers) => ({
+export const everySite = (tech: TechPage, page: Drawn) => ({
 	title: `${tech.name}: ${sitesOf(page.count)}`,
 	of: (site: { has: (id: string) => boolean }) => site.has(tech.id),
 });
@@ -751,7 +751,7 @@ type Kind =
 	| "companies";
 
 /** A page's tiles, in the order it starts with. */
-export const tilesOf = (page: Numbers): Kind[] => [
+export const tilesOf = (page: Drawn): Kind[] => [
 	"ranking",
 	"first",
 	"endings",
@@ -777,7 +777,7 @@ function saved(tiles: Kind[]): Kind[] {
 	}
 }
 
-export function Board({ tech, page }: { tech: TechPage; page: Numbers }) {
+export function Board({ tech, page }: { tech: TechPage; page: Drawn }) {
 	const start = tilesOf(page);
 	const [tiles, setTiles] = useState(() => saved(start));
 	const [round, setRound] = useState(0);

@@ -1,13 +1,5 @@
 /* What the technology pages draw that classes can't: grids of marks, tiles that
    move, and what plays once as a tile comes into view. */
-:root {
-	--c0: light-dark(#2b44ff, #6f83ff);
-	--c1: light-dark(#d13fb0, #c94fc0);
-	--c2: light-dark(#04785a, #2aa77c);
-	--c3: light-dark(#e3a008, #c99412);
-	--c4: light-dark(#c2410c, #d9482f);
-	--c5: light-dark(#7a8092, #8b91a3);
-}
 [data-title] {
 	letter-spacing: -0.03em;
 }

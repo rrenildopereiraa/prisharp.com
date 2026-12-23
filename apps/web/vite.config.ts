@@ -12,6 +12,7 @@ import { icons as simpleMarks } from "./src/marks";
 import { marquee, typed } from "./src/slices";
 import { slug } from "./src/slug";
 import { ABOUT } from "./src/technologies/about";
+import { lines } from "./src/technologies/colors";
 import { COMPANIES } from "./src/technologies/companies";
 import { named, numbers, read, rows } from "./src/technologies/numbers";
 import { examples } from "./src/technologies/pattern";
@@ -337,6 +338,28 @@ function traces(id: string) {
  * The numbers each page draws, out of what every site of the crawl showed.
  * Worked out once: each page's module and its list of sites read them.
  */
+const COLORS = fileURLToPath(
+	new URL("./src/technologies/colors.json", import.meta.url),
+);
+/** A technology with no logo to take a color from. */
+const NO_LOGO = ["#7a8092"];
+
+/** The colors of a page's lines, by technology, its own chosen first. */
+function lineColors(id: string, peers: string[]) {
+	const logos: Record<string, string[]> = JSON.parse(
+		readFileSync(COLORS, "utf8"),
+	);
+	const icons = new Map(technologies.map((tech) => [tech.id, tech.icon]));
+	const order = [id, ...peers.filter((peer) => peer !== id)];
+	const colors = lines(
+		order.map((peer) => {
+			const icon = icons.get(peer) ?? peer;
+			return { light: logos[icon] ?? NO_LOGO, dark: logos[`${icon}-dark`] };
+		}),
+	);
+	return Object.fromEntries(order.map((peer, at) => [peer, colors[at]]));
+}
+
 let measured: ReturnType<typeof measure> | undefined;
 function measure() {
 	const sites = read(JSON.parse(readFileSync(SHOWN, "utf8")));
@@ -463,7 +486,11 @@ const catalog = (): Plugin => ({
 		if (id === `\0${TECH_PAGES}`) return techPages();
 		if (id.startsWith(`\0${NUMBERS}`)) {
 			const { page } = numbersOf(id.slice(NUMBERS.length + 1));
-			return `export const page = ${JSON.stringify(page)};`;
+			const colors = lineColors(
+				id.slice(NUMBERS.length + 1),
+				page.peers.map((peer) => peer.id),
+			);
+			return `export const page = ${JSON.stringify({ ...page, colors })};`;
 		}
 		if (id.startsWith(`\0${SITES}`)) {
 			return siteList(id.slice(SITES.length + 1));

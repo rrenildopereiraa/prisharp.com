@@ -14,7 +14,7 @@ import { Code, LINK } from "@/docs/layout";
 import { DarkContext } from "@/theme";
 import { Board, everySite, Mark } from "./board";
 import { day, INDEX } from "./head";
-import type { Numbers } from "./numbers";
+import type { Drawn } from "./numbers";
 import { reportOf } from "./report";
 import {
 	FOCUS,
@@ -151,7 +151,7 @@ function Others({ tech }: { tech: TechPage }) {
 }
 
 /** A technology's page: what it is, its numbers, and how to tell it's there. */
-export function Technology({ tech, page }: { tech: TechPage; page: Numbers }) {
+export function Technology({ tech, page }: { tech: TechPage; page: Drawn }) {
 	const dark = useContext(DarkContext);
 	const [list, setList] = useState<List | null>(null);
 	const [shown, setShown] = useState(false);
