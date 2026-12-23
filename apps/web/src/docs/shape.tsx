@@ -43,8 +43,8 @@ const SAMPLE: Found = {
 export function TechnologiesShape({ category }: { category: string }) {
 	const count = LISTS.find(([name]) => name === category)?.[1] ?? NAMES.length;
 	return (
-		<div className="d:f fd:c g:6 @lg:fd:rr @lg:ai:fs">
-			<div className="d:none jc:c p:4 bw:1 bc:line bg:well @lg:d:f @lg:fs:0">
+		<div className="d:f fd:c g:6 @lg:g:4 @lg:fd:rr @lg:ai:fs">
+			<div className="d:none jc:c p:2 bw:1 bc:line bg:well @lg:d:f @lg:fs:0">
 				<Proof tech={SAMPLE} />
 			</div>
 			<div className="d:f fd:c g:5 fg:1 min-w:0">
@@ -68,31 +68,26 @@ export function TechnologiesShape({ category }: { category: string }) {
 						Categories
 					</Button>
 				</div>
-				<ul className="m:0 p:0 sst:none d:f fd:c">
-					{Array.from({ length: Math.min(count, screenRows()) }, (_, index) => (
-						<li key={index}>
-							<Button
-								variant="ghost"
-								size="sm"
-								shape="none"
-								tabIndex={-1}
-								className="w:100% h:auto min-h:10 py:2 g:3 jc:sb ta:l ws:n fw:400"
-							>
-								<span className="d:f ai:c g:3 min-w:0">
+				<ul className="m:0 p:0 sst:none d:f fd:c @sm:d:g @sm:gtc:2">
+					{Array.from(
+						{ length: Math.min(count, 2 * screenRows()) },
+						(_, index) => (
+							<li key={index}>
+								<Button
+									variant="ghost"
+									size="sm"
+									shape="none"
+									tabIndex={-1}
+									className="w:100% h:auto min-h:10 py:2 g:3 jc:fs ta:l ws:n fw:400 @sm:px:2 @sm:g:2"
+								>
 									<span className="w:5 h:5 fs:0 bg:well" />
 									<span className="fs:sm ow:bw">
 										{NAMES[index % NAMES.length]}
 									</span>
-								</span>
-								<span className="d:f ai:c g:4 fs:0 c:hint">
-									<span className="w:28" />
-									<span className="d:none w:18 ta:r @sm:d:ib @lg:d:none">
-										3 traces
-									</span>
-								</span>
-							</Button>
-						</li>
-					))}
+								</Button>
+							</li>
+						),
+					)}
 				</ul>
 				<Text>Missing one? Request a technology</Text>
 			</div>

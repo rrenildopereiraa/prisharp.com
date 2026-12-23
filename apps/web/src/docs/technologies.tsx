@@ -100,33 +100,51 @@ const byName = (a: Tech, b: Tech) =>
 /** Every technology, best known first, as the search predicts them. */
 const BY_FAME = [...catalog].sort((a, b) => rank(a.id) - rank(b.id));
 
-/** How many traces Prisharp looks for, as the row's grey note says it. */
-const traces = (tech: Tech) =>
-	tech.evidence.length === 1 ? "1 trace" : `${tech.evidence.length} traces`;
-
 // the Add to Chrome dialog's dots: blue for what the latest release added,
 // red for what only the dev build has. The rest say nothing: everyone has it.
 const NEW_DOT = "bg:blue";
 const DEV_DOT = "bg:red";
 
-/** Whether it just arrived, or hasn't reached the stores yet. */
+/** The mark of one that just arrived, or hasn't reached the stores yet. */
+const since = (tech: Tech): [color: string, text: string] | undefined => {
+	if (!tech.since) return [DEV_DOT, "Dev only"];
+	if (tech.since === store) return [NEW_DOT, "Newly added"];
+};
+
+const Square = ({ color }: { color: string }) => (
+	<span aria-hidden="true" className={`d:ib w:2 h:2 fs:0 ${color}`} />
+);
+
+/** Its mark, in words where the list has one column and the room for them. */
 function Since({ tech }: { tech: Tech }) {
-	const [color, text] = !tech.since
-		? [DEV_DOT, "Dev only"]
-		: tech.since === store
-			? [NEW_DOT, "Newly added"]
-			: [];
-	// an empty one keeps the traces lined up in a column
+	const mark = since(tech);
+	if (!mark) return null;
+	const [color, text] = mark;
 	return (
-		<span className="d:if ai:c g:2 w:28">
-			{color && (
-				<span
-					aria-hidden="true"
-					className={`d:ib w:2 h:2 br:9999 fs:0 ${color}`}
-				/>
-			)}
-			{text}
+		<span title={text} className="d:if ai:c g:2 fs:0 c:hint">
+			<Square color={color} />
+			<span className="@sm:d:none">{text}</span>
 		</span>
+	);
+}
+
+/** What the marks in a list say, over its two columns. */
+function Key({ list }: { list: Tech[] }) {
+	const marks = new Map(
+		list.flatMap((tech) => {
+			const mark = since(tech);
+			return mark ? [mark] : [];
+		}),
+	);
+	return (
+		<p className="d:none g:4 m:0 fs:xs c:hint @sm:d:f">
+			{[...marks].map(([color, text]) => (
+				<span key={color} className="d:if ai:c g:2">
+					<Square color={color} />
+					{text}
+				</span>
+			))}
+		</p>
 	);
 }
 
@@ -204,10 +222,11 @@ export function Technologies() {
 	const waited = useRef(new Set<string>());
 	if (!listed) waited.current.add(category);
 	const [revealed, setRevealed] = useState<string | null>(null);
-	const rows =
-		waited.current.has(category) && revealed !== category
-			? shown.slice(0, screenRows())
-			: shown;
+	// wider screens have two columns, A to Z down the first and on in the second
+	const half = Math.ceil(shown.length / 2);
+	const partial = waited.current.has(category) && revealed !== category;
+	const tall = partial ? Math.min(half, screenRows()) : half;
+	const rows = [...shown.slice(0, tall), ...shown.slice(half, half + tall)];
 	const card = (
 		<div className="d:f fd:c g:3 max-w:100%">
 			<Skeleton loading={!drawn(picked)} label={`Loading ${picked.name}`}>
@@ -225,8 +244,8 @@ export function Technologies() {
 
 	return (
 		<LogosContext.Provider value={logos}>
-			<div className="d:f fd:c g:6 @lg:fd:rr @lg:ai:fs">
-				<div className="d:none jc:c p:4 bw:1 bc:line bg:well @lg:d:f @lg:p:st @lg:t:6 @lg:fs:0">
+			<div className="d:f fd:c g:6 @lg:g:4 @lg:fd:rr @lg:ai:fs">
+				<div className="d:none jc:c p:2 bw:1 bc:line bg:well @lg:d:f @lg:p:st @lg:t:6 @lg:fs:0">
 					{card}
 				</div>
 				<Drawer
@@ -259,6 +278,7 @@ export function Technologies() {
 								? "1 technology"
 								: `${shown.length} technologies`}
 						</p>
+						{category !== RECENT && <Key list={shown} />}
 						{/* on wider screens the index is in the side menu */}
 						<Drawer
 							container={page}
@@ -285,7 +305,10 @@ export function Technologies() {
 						label={`Loading ${category}`}
 						onReveal={() => setRevealed(category)}
 					>
-						<ul className="m:0 p:0 sst:none d:f fd:c">
+						<ul
+							className="m:0 p:0 sst:none d:f fd:c @sm:d:g @sm:gtc:2 @sm:gaf:c"
+							style={{ gridTemplateRows: `repeat(${tall}, auto)` }}
+						>
 							{rows.map((tech) => {
 								const here = tech.id === picked.id;
 								return (
@@ -296,24 +319,21 @@ export function Technologies() {
 											shape="none"
 											aria-pressed={here}
 											onClick={() => pick(tech)}
-											className={`w:100% h:auto min-h:10 py:2 g:3 jc:sb ta:l ws:n fw:400 h:bg:raised ${here ? "c:accent" : ""}`}
+											className={`w:100% h:auto min-h:10 py:2 g:2 jc:sb ta:l ws:n fw:400 h:bg:raised @sm:px:2 ${here ? "c:accent" : ""}`}
 										>
-											<span className="d:f ai:c g:3 min-w:0">
+											<span className="d:f ai:c g:3 min-w:0 @sm:g:2">
 												<Logo tech={tech} ready={drawn(tech)} />
-												<span className="fs:sm ow:bw">{tech.name}</span>
-											</span>
-											<span className="d:f ai:c g:4 fs:0 c:hint">
-												{/* all of these are dev only, so each says its category */}
-												{category === RECENT ? (
-													<span className="ta:r">{tech.category}</span>
-												) : (
-													<Since tech={tech} />
-												)}
-												{/* beside the evidence card, which counts them, they crowd the row */}
-												<span className="d:none w:18 ta:r @sm:d:ib @lg:d:none">
-													{traces(tech)}
+												<span className="fs:sm min-w:0 ow:bw">
+													{tech.name}
+													{/* all of these are dev only, so each says its category */}
+													{category === RECENT && (
+														<span className="d:b fs:xs c:hint">
+															{tech.category}
+														</span>
+													)}
 												</span>
 											</span>
+											{category !== RECENT && <Since tech={tech} />}
 										</Button>
 									</li>
 								);
