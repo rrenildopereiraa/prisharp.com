@@ -168,9 +168,9 @@
 			"checked": "2026-12-19"
 		},
 		"TanStack Start": {
-			"verdict": "present",
-			"evidence": "global window.__TSR_ROUTER__",
-			"checked": "2026-12-19"
+			"verdict": "absent",
+			"evidence": "no __TSS_START_OPTIONS__ global, which Start sets on every page, 1, 6 and 14 seconds after opening; __TSR_ROUTER__ and $_TSR are TanStack Router's own",
+			"checked": "2026-12-22"
 		}
 	},
 	"https://linear.app/": {

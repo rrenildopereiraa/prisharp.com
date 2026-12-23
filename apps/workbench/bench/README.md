@@ -13,10 +13,10 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 
 | Run                          | Precision | Recall | Right | Wrong | Missed | Versions right     | Versions unchecked | Unverified |
 | ---------------------------- | --------- | ------ | ----- | ----- | ------ | ------------------ | ------------------ | ---------- |
-| Prisharp, cookies refused    | 98.3%     | 92.4%  | 1765  | 31    | 146    | 97.8% (315 of 322) | 65                 | 41         |
-| Wappalyzer, cookies refused  | 89.7%     | 74.3%  | 1420  | 163   | 491    | 95.0% (230 of 242) | 109                | 154        |
-| Prisharp, cookies accepted   | 98.1%     | 93.2%  | 1841  | 36    | 134    | 97.6% (322 of 330) | 69                 | 43         |
-| Wappalyzer, cookies accepted | 89.9%     | 74.6%  | 1473  | 165   | 502    | 95.2% (236 of 248) | 110                | 155        |
+| Prisharp, cookies refused    | 98.2%     | 92.4%  | 1764  | 32    | 146    | 97.8% (315 of 322) | 65                 | 41         |
+| Wappalyzer, cookies refused  | 89.7%     | 74.3%  | 1420  | 163   | 490    | 95.0% (230 of 242) | 109                | 154        |
+| Prisharp, cookies accepted   | 98.0%     | 93.2%  | 1840  | 37    | 134    | 97.6% (322 of 330) | 69                 | 43         |
+| Wappalyzer, cookies accepted | 89.9%     | 74.6%  | 1473  | 165   | 501    | 95.2% (236 of 248) | 110                | 155        |
 
 ### Holdout: 76 sites
 
@@ -41,7 +41,7 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 
 | Group                                                      | Set     | Sites | Prisharp precision | Prisharp recall | Wappalyzer precision | Wappalyzer recall | Unverified |
 | ---------------------------------------------------------- | ------- | ----- | ------------------ | --------------- | -------------------- | ----------------- | ---------- |
-| Well-known sites, picked by hand                           | test    | 40    | 99.4%              | 98.4%           | 90.4%                | 75.1%             | 25         |
+| Well-known sites, picked by hand                           | test    | 40    | 99.2%              | 98.4%           | 90.4%                | 75.2%             | 25         |
 | Small WordPress sites                                      | test    | 11    | 99.4%              | 94.5%           | 92.5%                | 81.8%             | 55         |
 | Small WordPress sites                                      | holdout | 11    | 98.3%              | 92.6%           | 92.2%                | 87.8%             | 18         |
 | Shopify and WooCommerce stores                             | test    | 11    | 95.2%              | 87.1%           | 86.6%                | 75.4%             | 38         |
@@ -61,7 +61,7 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 
 | Group                                                      | Set     | Sites | Prisharp precision | Prisharp recall | Wappalyzer precision | Wappalyzer recall | Unverified |
 | ---------------------------------------------------------- | ------- | ----- | ------------------ | --------------- | -------------------- | ----------------- | ---------- |
-| Well-known sites, picked by hand                           | test    | 40    | 99.2%              | 98.4%           | 90.4%                | 75.4%             | 23         |
+| Well-known sites, picked by hand                           | test    | 40    | 99.1%              | 98.4%           | 90.4%                | 75.5%             | 23         |
 | Small WordPress sites                                      | test    | 11    | 98.8%              | 95.4%           | 92.6%                | 78.9%             | 54         |
 | Small WordPress sites                                      | holdout | 11    | 98.3%              | 92.0%           | 92.1%                | 87.7%             | 19         |
 | Shopify and WooCommerce stores                             | test    | 11    | 94.8%              | 87.1%           | 86.9%                | 74.7%             | 39         |
@@ -85,7 +85,7 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 | Accessibility      | 100.0%             | 100.0%          | 100.0%               | 100.0%            |
 | Ads & tags         | 93.7%              | 97.0%           | 79.2%                | 67.5%             |
 | Analytics          | 96.1%              | 97.0%           | 93.4%                | 80.5%             |
-| App framework      | 100.0%             | 100.0%          | 100.0%               | 69.0%             |
+| App framework      | 98.6%              | 100.0%          | 100.0%               | 70.0%             |
 | Authentication     | 100.0%             | 100.0%          | 93.3%                | 93.3%             |
 | Backend            | 100.0%             | 83.3%           | 100.0%               | 66.7%             |
 | Bot protection     | 100.0%             | 96.9%           | 68.3%                | 87.5%             |
@@ -134,6 +134,7 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - HubSpot Analytics (livechatenterprise.com, foursquare.com)
 - LinkedIn Insight Tag (eufylife.com, infura.io)
 - Microsoft Advertising (sangoma.net, wyze.com, vapestore.co.uk, eufylife.com, plesk.com, livescience.com, foreignaffairs.com, biprecherche.com, tradedoubler.com)
+- TanStack Start (stripe.com)
 - TikTok Pixel (eufylife.com, infura.io)
 - X Pixel (eufylife.com, infura.io)
 
@@ -576,7 +577,6 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - SuperNext (chip.de)
 - Tagalys (vapestore.co.uk)
 - Tailwind (sistemas24h.com, ipinfo.io)
-- TanStack Start (stripe.com)
 - Tealium (cbsnews.com, morgenpost.de, chip.de)
 - Termly (podscribe.com)
 - The Events Calendar (inmaricopa.com)
@@ -626,6 +626,7 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - HubSpot Analytics (livechatenterprise.com, foursquare.com, netbird.io)
 - LinkedIn Insight Tag (eufylife.com, infura.io)
 - Microsoft Advertising (sangoma.net, wyze.com, vapestore.co.uk, eufylife.com, plesk.com, livescience.com, foreignaffairs.com, biprecherche.com, tradedoubler.com)
+- TanStack Start (stripe.com)
 - TikTok Pixel (eufylife.com, infura.io)
 - X Pixel (eufylife.com, infura.io)
 
@@ -1058,7 +1059,6 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - SuperNext (chip.de)
 - Tagalys (vapestore.co.uk)
 - Tailwind (sistemas24h.com, ipinfo.io)
-- TanStack Start (stripe.com)
 - Tealium (cbsnews.com, morgenpost.de, chip.de)
 - Termly (podscribe.com)
 - TikTok Pixel (irishtimes.com)
@@ -1328,7 +1328,7 @@ Well-known sites, picked by hand, test set.
 
 | Technology          | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
-| TanStack Start      | ✓                 |                     | ✓                  |                      | present      |
+| TanStack Start      | ✓                 |                     | ✓                  |                      | absent       |
 | React               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | TanStack Router     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Three.js            | 178               | 178                 | 178                | 178                  | present      |
