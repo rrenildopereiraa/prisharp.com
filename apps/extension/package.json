@@ -19,17 +19,18 @@
 		"watch": "stylecent watch",
 		"validate": "stylecent lint",
 		"icons": "node scripts/icons.mjs",
+		"icons:compare": "node scripts/compare-icons.mjs",
 		"catalog": "node scripts/catalog.mjs",
 		"test": "vp test run",
 		"zip": "stylecent build && node scripts/zip.mjs",
 		"readme": "node scripts/readme.mjs"
 	},
 	"devDependencies": {
-		"@ridemountainpig/svgl-react": "^1.0.18",
+		"@ridemountainpig/svgl-react": "^1.0.20",
 		"fflate": "^0.8.3",
 		"react": "^19.2.0",
 		"react-dom": "^19.2.0",
-		"simple-icons": "^16.35.0",
+		"simple-icons": "^16.41.0",
 		"stylecentcss": "^1.0.0",
 		"vite-plus": "catalog:"
 	}

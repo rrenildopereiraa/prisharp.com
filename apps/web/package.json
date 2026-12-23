@@ -22,7 +22,7 @@
 		"extension": "workspace:*",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
-		"simple-icons": "^16.35.0",
+		"simple-icons": "^16.41.0",
 		"skullet": "^0.0.3"
 	},
 	"devDependencies": {
