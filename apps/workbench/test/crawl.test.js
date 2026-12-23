@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { draw, rebuild, search, unlocked } from "../scripts/crawl.mjs";
+import { readFileSync } from "node:fs";
+import { draw, inList, rebuild, search, unlocked } from "../scripts/crawl.mjs";
 import { detect, probes } from "extension/detect";
 import { technologies } from "extension/technologies";
 
@@ -105,4 +106,17 @@ test("the sample is the same draw every time, inside its ranks", () => {
 	assert.equal(new Set(once).size, 50);
 	assert.ok(once.every((host) => Number(host.match(/\d+/)[0]) >= 101));
 	assert.notDeepEqual(draw(rows, { ...options, seed: 15 }), once);
+});
+
+test("a list keeps only its own sites, and no list keeps them all", () => {
+	const first = (name) =>
+		JSON.parse(
+			readFileSync(new URL(`../crawl/${name}.json`, import.meta.url), "utf8"),
+		).sites[0];
+	const [top, small] = [first("sites"), first("sample")];
+	const hosts = [top, small, "elsewhere.example"];
+	assert.deepEqual(inList(hosts, "sample"), [small]);
+	assert.deepEqual(inList(hosts, "sites"), [top]);
+	assert.deepEqual(inList(hosts), hosts);
+	assert.throws(() => inList(hosts, "smaller"), /No list named "smaller"/);
 });

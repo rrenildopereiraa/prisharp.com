@@ -12,6 +12,8 @@
 //                                 with the text around each match; give several
 //                                 --search to look for each in one pass
 //         --in <fields>           only in some fields, such as resources,scripts
+//         --list sample           only the sites in crawl/sample.json, or with
+//                                 --list sites only the top sites; both otherwise
 //   pnpm crawl --report           run the catalog on every saved site, offline, and
 //                                 write how many sites show each technology
 //   pnpm crawl --report <id>      the sites that show one technology, with evidence
@@ -20,11 +22,14 @@
 //                                 third-party hosts, CDN packages, WordPress
 //                                 plugins, generators, headers and globals
 //         --min <n>               only what shows on n or more sites
-//         --again                 rank again from what the last run read,
-//                                 without reading every site
+//         --list sample           only the sites in crawl/sample.json, or with
+//                                 --list sites only the top sites; both otherwise
+//         --again                 rank again from what the last run of the same
+//                                 list read, without reading every site
 //   pnpm crawl --check <id>       the checks a new technology passes before it's
-//                                 added: 2 sites other than its own, found from a
-//                                 name it gives itself, and no file another
+//                                 added: 2 sites other than its own, from either
+//                                 list or one from each, found from a name it
+//                                 gives itself, and no file another
 //                                 technology already claims. Give several ids,
 //                                 as a,b, to check a batch in one pass
 //
@@ -103,10 +108,24 @@ export const holdout = () =>
 			.map((site) => new URL(site.url).hostname.replace(/^www\./, "")),
 	);
 
+/**
+ * The hosts of one list in crawl/, `sites` or `sample`, or every host given
+ * when no list is named.
+ */
+export const inList = (hosts, list) => {
+	if (list === undefined) return hosts;
+	if (!Object.hasOwn(LISTS, list))
+		throw new Error(
+			`No list named "${list}": use ${Object.keys(LISTS).join(" or ")}.`,
+		);
+	const wanted = new Set(listed(LISTS[list]));
+	return hosts.filter((host) => wanted.has(host));
+};
+
 /** The saved sites a new signal may come from: all but the holdout. */
-const readable = () => {
+const readable = (list) => {
 	const hidden = holdout();
-	return saved().filter((host) => !hidden.has(host));
+	return inList(saved(), list).filter((host) => !hidden.has(host));
 };
 
 /** Every saved site's host, those that opened and those that didn't. */
@@ -716,8 +735,8 @@ function share(hosts, sources, only) {
 
 // Each regex in one pass over the saved sites, as reading them is the slow
 // part, shared out across the machine's cores.
-async function find(sources, only) {
-	const shares = await shared({ sources, only });
+async function find(sources, only, list) {
+	const shares = await shared({ sources, only }, list);
 	const found = shares
 		.flatMap((one) => one.found)
 		.sort((a, b) => a.host.localeCompare(b.host) || a.index - b.index);
@@ -750,8 +769,8 @@ function unknownShare(hosts) {
 }
 
 // Reading every saved site is the slow part: shared out across the cores.
-async function shared(data) {
-	const hosts = readable();
+async function shared(data, list) {
+	const hosts = readable(list);
 	const workers = Math.max(1, availableParallelism());
 	return Promise.all(
 		Array.from(
@@ -771,18 +790,21 @@ async function shared(data) {
 	);
 }
 
-export const UNKNOWN = at("../node_modules/.cache/crawl-unknown.md");
-const UNKNOWN_SITES = at("../node_modules/.cache/crawl-unknown.json");
+// a list's own files, so --again never ranks one list from another's sites
+const unknownPath = (list, type) =>
+	at(`../node_modules/.cache/crawl-unknown${list ? `-${list}` : ""}.${type}`);
 
-async function unknown(min, again) {
+async function unknown(min, again, list) {
+	const path = unknownPath(list, "md");
+	const sitesPath = unknownPath(list, "json");
 	// what each site shows, kept so the ranking can be tried again without
 	// reading every site: `--unknown --again`
 	const perSite =
-		again && existsSync(UNKNOWN_SITES)
-			? JSON.parse(readFileSync(UNKNOWN_SITES, "utf8"))
-			: (await shared({ task: "unknown" })).flat();
+		again && existsSync(sitesPath)
+			? JSON.parse(readFileSync(sitesPath, "utf8"))
+			: (await shared({ task: "unknown" }, list)).flat();
 	mkdirSync(at("../node_modules/.cache/"), { recursive: true });
-	writeFileSync(UNKNOWN_SITES, JSON.stringify(perSite));
+	writeFileSync(sitesPath, JSON.stringify(perSite));
 	const rows = rank(perSite, { min });
 	const named = new Map(technologies.map((tech) => [tech.id, tech.name]));
 	const cell = (text) =>
@@ -802,7 +824,7 @@ async function unknown(min, again) {
 	const lines = [
 		"# What no technology claims",
 		"",
-		`Written by \`pnpm crawl --unknown\` from ${perSite.length} saved sites: what ${min} or more of them load or show that no technology in the catalog matches.`,
+		`Written by \`pnpm crawl --unknown${list ? ` --list ${list}` : ""}\` from ${perSite.length} saved sites: what ${min} or more of them load or show that no technology in the catalog matches.`,
 		"",
 		`## Candidates for new technologies: ${fresh.length}`,
 		"",
@@ -816,13 +838,13 @@ async function unknown(min, again) {
 		"",
 	];
 	mkdirSync(at("../node_modules/.cache/"), { recursive: true });
-	writeFileSync(UNKNOWN, lines.join("\n"));
+	writeFileSync(path, lines.join("\n"));
 	for (const { kind, name, sites } of fresh.slice(0, 40))
 		console.log(
 			`${String(sites.length).padStart(5)}  ${kind.padEnd(16)} ${name}`,
 		);
 	console.log(
-		`${fresh.length} candidates on ${min} or more of ${perSite.length} sites, and ${known.length} more seen with a technology already found, written to ${UNKNOWN}.`,
+		`${fresh.length} candidates on ${min} or more of ${perSite.length} sites, and ${known.length} more seen with a technology already found, written to ${path}.`,
 	);
 }
 
@@ -966,9 +988,13 @@ if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
 		const sources = args.flatMap((arg, index) =>
 			arg === "--search" ? [args[index + 1]] : [],
 		);
-		await find(sources, option("--in")?.split(","));
+		await find(sources, option("--in")?.split(","), option("--list"));
 	} else if (args.includes("--unknown")) {
-		await unknown(Number(option("--min")) || 2, args.includes("--again"));
+		await unknown(
+			Number(option("--min")) || 2,
+			args.includes("--again"),
+			option("--list"),
+		);
 	} else if (args.includes("--check")) {
 		// several at once, as reading the saved sites is the slow part:
 		// --check a,b or --check a --check b

@@ -69,7 +69,31 @@ const SHARED = new Set([
 	"workers.dev",
 ]);
 
-const PLUGIN = /\/wp-content\/plugins\/([\w-]+)\//g;
+// A WordPress plugin's file, up to the end of its address in a page's HTML.
+const PLUGIN = /\/wp-content\/plugins\/([\w-]+)\/[^\s"'<>()\\]*/g;
+
+// A Shopify app's own files, under its name and build number, with the build's
+// hash on some:
+// cdn.shopify.com/extensions/<id>/judgeme-extensions-452/assets/loader.js
+const SHOPIFY_APP =
+	/\/\/cdn\.shopify\.com\/extensions\/[\w-]+\/(?:[\d.]+\/)?([a-z][\w-]*?)(?:-\d+)?(?:-[\da-f]{40,})?\/assets\/[^\s"'<>()\\]*/gi;
+
+// The kinds that name an add-on themselves. One always shows with the platform
+// it's made for, so what else is on its sites says nothing about whose it is.
+const ADDONS = new Set(["wordpress-plugin", "shopify-app"]);
+
+/**
+ * Whether a regex names this add-on. WordPress's own signal matches every
+ * plugin's files, and Shopify's every app's: one that also matches the same
+ * address with a made-up name in its place names none.
+ */
+const namesAddon = (regexes, address, slug) => {
+	const madeUp = address.replace(
+		new RegExp(`(/plugins/|/extensions/.*?/)${slug}(?=[-/])`),
+		"$1zqxjkv",
+	);
+	return regexes.some((regex) => regex.test(address) && !regex.test(madeUp));
+};
 
 // a generator or server value without its version: "Ghost 5.8" is "Ghost"
 const unversioned = (value) =>
@@ -266,31 +290,46 @@ export function unclaimed(record, index) {
 		if (!out.has(key)) out.set(key, { kind, name, example });
 	};
 
+	// a signal can name one of an add-on's files and not the rest: one is enough
+	const addons = new Map();
+	const addon = (kind, slug, example, places) => {
+		const name = slug.toLowerCase();
+		const key = `${kind}\u0000${name}`;
+		const entry = addons.get(key) ?? { kind, name, example, claimed: false };
+		entry.claimed ||= places.some(([regexes, address]) =>
+			namesAddon(regexes, address, slug),
+		);
+		addons.set(key, entry);
+	};
+
 	for (const url of record.resources ?? []) {
 		const host = hostOf(url);
 		if (!host) continue;
 		const domain = registrable(host);
+		for (const [address, slug] of url.matchAll(PLUGIN))
+			addon("wordpress-plugin", slug, url, [
+				[index.resource, `https://${own}${address}`],
+			]);
+		for (const [address, slug] of url.matchAll(SHOPIFY_APP))
+			addon("shopify-app", slug, url, [[index.resource, `https:${address}`]]);
 		if (any(index.resource, url)) continue;
 		const pkg = PACKAGE.map((regex) => regex.exec(url)?.[1]).find(Boolean);
 		if (pkg) {
 			add("package", pkg.toLowerCase(), url);
 			continue;
 		}
-		for (const [, slug] of url.matchAll(PLUGIN)) {
-			const path = `/wp-content/plugins/${slug}/`;
-			if (!any(index.resource, `https://${own}${path}`))
-				add("wordpress-plugin", slug.toLowerCase(), url);
-		}
 		if (domain === own || index.domains.has(domain)) continue;
 		add("host", SHARED.has(domain) ? host : domain, url);
 	}
 
 	// plugins a page names only in its HTML, such as in a stylesheet link
-	for (const [, slug] of (record.html ?? "").matchAll(PLUGIN)) {
-		const path = `/wp-content/plugins/${slug}/`;
-		if (!any(index.resource, `https://${own}${path}`) && !any(index.html, path))
-			add("wordpress-plugin", slug.toLowerCase(), path);
-	}
+	for (const [path, slug] of (record.html ?? "").matchAll(PLUGIN))
+		addon("wordpress-plugin", slug, path, [
+			[index.resource, `https://${own}${path}`],
+			[index.html, path],
+		]);
+	for (const { kind, name, example, claimed } of addons.values())
+		if (!claimed) add(kind, name, example);
 
 	const generators = record.metas?.generator ?? [record.meta?.generator];
 	for (const value of generators) {
@@ -395,7 +434,9 @@ export function rank(
 		)
 		.map(({ together, ...entry }) => ({
 			...entry,
-			with: withOne({ sites: entry.sites, together }),
+			with: ADDONS.has(entry.kind)
+				? undefined
+				: withOne({ sites: entry.sites, together }),
 		}))
 		.sort(
 			(a, b) =>

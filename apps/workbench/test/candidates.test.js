@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
+import { technologies } from "extension/technologies";
 import {
 	claims,
 	rank,
@@ -109,6 +110,71 @@ test("what the catalog claims, the site's own hosts and its vendors' are left ou
 	// a global a signal reads, and the ones a bundler or the browser leaves
 	assert.doesNotMatch(found, /Kameleoon|require|global: 0|onload/);
 	assert.doesNotMatch(found, /shop\.co\.uk/);
+});
+
+test("plugins and Shopify apps are listed though their platform claims every file under its folder", () => {
+	const platforms = [
+		{
+			id: "wordpress",
+			signals: [{ resource: /\/wp-(content|includes)\// }],
+		},
+		{ id: "shopify", signals: [{ resource: /cdn\.shopify\.com/ }] },
+		{
+			id: "woocommerce",
+			signals: [{ resource: /\/wp-content\/plugins\/woocommerce\// }],
+		},
+		{
+			id: "judgeme",
+			signals: [{ resource: /cdn\.shopify\.com\/extensions\/[^/]+\/judgeme-/ }],
+		},
+	];
+	const app = (name) =>
+		`https://cdn.shopify.com/extensions/01a288eb-e5e9-7299-8173-ba81f3673d83/${name}/assets/loader.js`;
+	const site = {
+		host: "shop.com",
+		url: "https://shop.com/",
+		resources: [
+			"https://shop.com/wp-content/plugins/woocommerce/a.js",
+			"https://shop.com/wp-content/plugins/wordfence/b.js",
+			app("judgeme-907"),
+			app("size-chart-12"),
+			app(`form-builder-382-${"d55ab078".repeat(8)}`),
+			"https://cdn.shopify.com/s/files/1/a.js",
+		],
+		html: '<link href="/wp-content/plugins/tablepress/x.css">',
+	};
+	const found = unclaimed(site, claims(platforms));
+	assert.deepEqual(pairs(found).sort(), [
+		"shopify-app: form-builder",
+		"shopify-app: size-chart",
+		"wordpress-plugin: tablepress",
+		"wordpress-plugin: wordfence",
+	]);
+	// always seen with its platform, and still a candidate of its own
+	const sites = Array.from({ length: 20 }, (_, index) => ({
+		host: `site${index}.com`,
+		found: index < 4 ? found : [],
+		ids: index < 4 ? ["wordpress", "shopify"] : [],
+	}));
+	assert.ok(rank(sites).every((row) => row.with === undefined));
+});
+
+test("a plugin the catalog finds from one of its files is left out, whichever others load", () => {
+	const wpbakery = technologies.find((tech) => tech.id === "wpbakery");
+	const wordpress = technologies.find((tech) => tech.id === "wordpress");
+	const folder = "https://js_composer.com/wp-content/plugins/js_composer";
+	const site = (resources, html = "") =>
+		pairs(
+			unclaimed(
+				{ host: "a.com", url: "https://a.com/", resources, html },
+				claims([wordpress, wpbakery]),
+			),
+		).filter((name) => name.startsWith("wordpress-plugin"));
+	const own = `${folder}/assets/css/js_composer.min.css?ver=8.1`;
+	const shared = `${folder}/assets/lib/flexslider/flexslider.min.js`;
+	assert.deepEqual(site([shared, own]), []);
+	assert.deepEqual(site([shared], `<link href="${own}">`), []);
+	assert.deepEqual(site([shared]), ["wordpress-plugin: js_composer"]);
 });
 
 test("a shared domain is named by its host, and consent and helper globals are left out", () => {
