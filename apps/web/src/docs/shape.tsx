@@ -28,7 +28,7 @@ export function TechnologiesShape({ category }: { category: string }) {
 	const count = LISTS.find(([name]) => name === category)?.[1] ?? NAMES.length;
 	const columns = useColumns();
 	return (
-		<div className="d:f fd:c g:6">
+		<div className="d:f fd:c g:5">
 			<Predict
 				list={[]}
 				label="Search"
@@ -49,7 +49,7 @@ export function TechnologiesShape({ category }: { category: string }) {
 					Categories
 				</Button>
 			</div>
-			<ul className="m:0 p:0 sst:none d:f fd:c @sm:d:g @sm:gtc:2 @sm:cg:4 @lg:gtc:3">
+			<ul className="m:0 p:0 sst:none d:f fd:c @sm:d:g @sm:gtc:2 @lg:gtc:3">
 				{Array.from(
 					{ length: Math.min(count, columns * screenRows()) },
 					(_, index) => (
@@ -59,9 +59,9 @@ export function TechnologiesShape({ category }: { category: string }) {
 								size="sm"
 								shape="none"
 								tabIndex={-1}
-								className="w:100% h:auto min-h:14 py:2 g:3 jc:fs ta:l ws:n fw:400 @sm:px:2"
+								className="w:100% h:auto min-h:10 py:2 g:3 jc:fs ta:l ws:n fw:400 @sm:px:2 @sm:g:2"
 							>
-								<span className="w:6 h:6 fs:0 bg:well" />
+								<span className="w:5 h:5 fs:0 bg:well" />
 								<span className="fs:sm ow:bw">
 									{NAMES[index % NAMES.length]}
 								</span>
