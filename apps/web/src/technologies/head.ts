@@ -3,9 +3,14 @@ import { pages, type TechPage } from "virtual:catalog/pages";
 /** The page listing every technology that has one of its own. */
 export const INDEX = "/technologies/";
 
-/** The technology an address names, none on the list of them all. */
-export const pageOf = (path: string) =>
-	pages.find((tech) => path.replace(/index\.html$/, "") === tech.path);
+/**
+ * The technology an address names, none on the list of them all. The host
+ * answers with and without the last slash, so both are read.
+ */
+export const pageOf = (path: string) => {
+	const address = path.replace(/(?:\/index\.html|\/)?$/, "/");
+	return pages.find((tech) => tech.path === address);
+};
 
 /** 1952 as "1,952". */
 export const number = (value: number) => value.toLocaleString("en");

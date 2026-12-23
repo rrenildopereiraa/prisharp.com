@@ -35,7 +35,9 @@ it("has the logo of each one that has a logo", () => {
 it("finds a page by its address, and marks it in the docs' list", () => {
 	expect(pageOf("/technologies/react/")?.name).toBe("React");
 	expect(pageOf("/technologies/react/index.html")?.name).toBe("React");
+	expect(pageOf("/technologies/react")?.name).toBe("React");
 	expect(pageOf("/technologies/")).toBeUndefined();
+	expect(pageOf("/technologies")).toBeUndefined();
 	expect(pageOf("/technologies/nothing/")).toBeUndefined();
 	expect(pageOf("/technologies/next-js/")?.id).toBe("nextjs");
 	expect(new Set(pages.map((tech) => tech.path)).size).toBe(pages.length);
