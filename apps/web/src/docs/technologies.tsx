@@ -9,13 +9,14 @@ import {
 } from "virtual:catalog/docs";
 import { LogosContext } from "@/components/logo";
 import { rank } from "@/famous";
-import { Proof } from "@/components/panel";
 import Button from "@/components/ui/button";
 import Drawer from "@/components/ui/drawer";
 import type { Found } from "@/demo";
 import { REPO } from "@/links";
 import { DarkContext } from "@/theme";
 import { RECENT, show, useCategory } from "./category";
+import { useColumns } from "./columns";
+import { EvidenceDrawer } from "./evidence";
 import { CategoryIndex } from "./index-list";
 import { LINK, Text } from "./layout";
 import { Predict } from "./predict";
@@ -37,12 +38,22 @@ const found = (tech: Tech): Found => ({
 });
 
 /** A technology's logo, in its dark variant on a dark page, else its letter. */
-function Logo({ tech, ready }: { tech: Tech; ready: boolean }) {
+function Logo({
+	tech,
+	ready,
+	big = false,
+}: {
+	tech: Tech;
+	ready: boolean;
+	/** As the drawer draws it, over the evidence. */
+	big?: boolean;
+}) {
 	const dark = useContext(DarkContext);
 	const logos = useContext(LogosContext);
 	const icon = tech.icon ?? tech.id;
 	const file = dark && `${icon}-dark` in logos ? `${icon}-dark` : icon;
-	const box = "w:5 h:5 fs:0";
+	const size = big ? 48 : 24;
+	const box = big ? "w:12 h:12 fs:0" : "w:6 h:6 fs:0";
 	// a blank square until the category's logos arrive, so no letter flashes
 	// first; the list draws it as a skeleton
 	if (!ready) return <span aria-hidden="true" className={`${box} bg:well`} />;
@@ -60,8 +71,8 @@ function Logo({ tech, ready }: { tech: Tech; ready: boolean }) {
 		<img
 			src={logos[file]}
 			alt=""
-			width={20}
-			height={20}
+			width={size}
+			height={size}
 			loading="lazy"
 			draggable={false}
 			data-logo
@@ -128,7 +139,7 @@ function Since({ tech }: { tech: Tech }) {
 	);
 }
 
-/** What the marks in a list say, over its two columns. */
+/** What the marks in a list say, over its columns. */
 function Key({ list }: { list: Tech[] }) {
 	const marks = new Map(
 		list.flatMap((tech) => {
@@ -184,11 +195,12 @@ export function Technologies() {
 	// only the logos of what is on screen
 	useEffect(() => load(category), [category, load]);
 
-	// on a narrow screen the evidence opens in a sheet over the list
-	const [sheet, setSheet] = useState(false);
+	// the evidence opens in a drawer over the list, and at once if the address
+	// names a technology
+	const [sheet, setSheet] = useState(() => asked() !== undefined);
 	const pick = (tech: Tech) => {
 		setPicked(tech);
-		if (!matchMedia("(min-width: 64rem)").matches) setSheet(true);
+		setSheet(true);
 	};
 
 	// the ⌘K search names a technology in the address, `?t=cmdk`; it opens
@@ -201,10 +213,19 @@ export function Technologies() {
 			named.current = id;
 			const tech = asked();
 			if (tech) pick(tech);
+			else setSheet(false);
 		};
 		addEventListener("popstate", follow);
 		return () => removeEventListener("popstate", follow);
 	});
+
+	// closed, the address no longer names it, so searching for it again opens it
+	const close = () => {
+		setSheet(false);
+		if (named.current === null) return;
+		named.current = null;
+		history.replaceState(history.state, "", location.pathname + location.hash);
+	};
 
 	// a prediction moves to its technology's category and opens its evidence
 	const open = (tech: Tech) => {
@@ -222,46 +243,30 @@ export function Technologies() {
 	const waited = useRef(new Set<string>());
 	if (!listed) waited.current.add(category);
 	const [revealed, setRevealed] = useState<string | null>(null);
-	// wider screens have two columns, A to Z down the first and on in the second
-	const half = Math.ceil(shown.length / 2);
+	// wider screens have more columns, A to Z down the first and on in the next
+	const columns = useColumns();
+	const full = Math.ceil(shown.length / columns);
 	const partial = waited.current.has(category) && revealed !== category;
-	const tall = partial ? Math.min(half, screenRows()) : half;
-	const rows = [...shown.slice(0, tall), ...shown.slice(half, half + tall)];
-	const card = (
-		<div className="d:f fd:c g:3 max-w:100%">
-			<Skeleton loading={!drawn(picked)} label={`Loading ${picked.name}`}>
-				<Proof tech={found(picked)} />
-			</Skeleton>
-			{picked.page && (
-				<p className="m:0 fs:sm">
-					<a href={picked.page} className={LINK}>
-						How many sites use {picked.name}
-					</a>
-				</p>
-			)}
-		</div>
-	);
-
+	const tall = partial ? Math.min(full, screenRows()) : full;
+	const rows = Array.from({ length: columns }, (_, column) =>
+		shown.slice(column * full, column * full + tall),
+	).flat();
 	return (
 		<LogosContext.Provider value={logos}>
-			<div className="d:f fd:c g:6 @lg:g:4 @lg:fd:rr @lg:ai:fs">
-				<div className="d:none jc:c p:2 bw:1 bc:line bg:well @lg:d:f @lg:p:st @lg:t:6 @lg:fs:0">
-					{card}
-				</div>
-				<Drawer
-					container={page}
-					open={sheet}
-					onOpenChange={setSheet}
-					side="bottom"
-					handle
-					shape="none"
-					title={picked.name}
-					closeLabel="Close"
-				>
-					<div className="d:f jc:c">{card}</div>
-				</Drawer>
+			<>
+				{page && (
+					<EvidenceDrawer
+						tech={found(picked)}
+						page={picked.page}
+						logo={<Logo tech={picked} ready={drawn(picked)} big />}
+						phone={columns === 1}
+						container={page}
+						open={sheet}
+						onOpenChange={(next) => (next ? setSheet(true) : close())}
+					/>
+				)}
 
-				<div className="d:f fd:c g:5 fg:1 min-w:0">
+				<div className="d:f fd:c g:6">
 					<Predict
 						list={BY_FAME}
 						label="Search"
@@ -306,22 +311,23 @@ export function Technologies() {
 						onReveal={() => setRevealed(category)}
 					>
 						<ul
-							className="m:0 p:0 sst:none d:f fd:c @sm:d:g @sm:gtc:2 @sm:gaf:c"
+							className="m:0 p:0 sst:none d:f fd:c @sm:d:g @sm:gtc:2 @sm:gaf:c @sm:cg:4 @lg:gtc:3"
 							style={{ gridTemplateRows: `repeat(${tall}, auto)` }}
 						>
 							{rows.map((tech) => {
-								const here = tech.id === picked.id;
+								const here = sheet && tech.id === picked.id;
 								return (
 									<li key={tech.id}>
 										<Button
 											variant={here ? "secondary" : "ghost"}
 											size="sm"
 											shape="none"
-											aria-pressed={here}
+											aria-haspopup="dialog"
+											aria-expanded={here}
 											onClick={() => pick(tech)}
-											className={`w:100% h:auto min-h:10 py:2 g:2 jc:sb ta:l ws:n fw:400 h:bg:raised @sm:px:2 ${here ? "c:accent" : ""}`}
+											className={`w:100% h:auto min-h:14 py:2 g:2 jc:sb ta:l ws:n fw:400 h:bg:raised @sm:px:2 ${here ? "c:accent" : ""}`}
 										>
-											<span className="d:f ai:c g:3 min-w:0 @sm:g:2">
+											<span className="d:f ai:c g:3 min-w:0">
 												<Logo tech={tech} ready={drawn(tech)} />
 												<span className="fs:sm min-w:0 ow:bw">
 													{tech.name}
@@ -353,7 +359,7 @@ export function Technologies() {
 						have a page of their own, with the sites that use them.
 					</Text>
 				</div>
-			</div>
+			</>
 		</LogosContext.Provider>
 	);
 }

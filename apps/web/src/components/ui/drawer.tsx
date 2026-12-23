@@ -176,6 +176,8 @@ export interface DrawerProps {
    * component's own class for the same utility.
    */
   className?: string;
+  /** Extra classes on the panel itself, such as a wider `w:` for a side drawer. */
+  popupClassName?: string;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of
    * Stylecent utilities restyles it on every focusable part of the component,
@@ -207,6 +209,7 @@ export default function DrawerBase({
   shape: shapeProp,
   animated = true,
   className,
+  popupClassName,
   focus = true,
   container,
   open: controlledOpen,
@@ -313,7 +316,7 @@ export default function DrawerBase({
         {/* a drawer that leaves the page usable lets clicks through everywhere but itself */}
         <Drawer.Viewport className={merge(VIEWPORTS[side], modal === true ? "" : "pe:none")}>
           <Drawer.Popup
-            className={popupClasses}
+            className={merge(popupClasses, popupClassName)}
             // the snap offset and the nested lift ride on translate, so they add to the swipe's transform
             style={vertical ? { translate: `0 ${LIFT[side]}` } : undefined}
           >
