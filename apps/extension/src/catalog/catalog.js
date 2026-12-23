@@ -903,7 +903,7 @@ export const technologies = [
 		name: "MediaWiki",
 		website: "https://www.mediawiki.org",
 		category: "CMS",
-		icon: "wikipedia",
+		icon: "mediawiki",
 		signals: [
 			{ meta: ["generator", /^MediaWiki ([\d.]+)/] },
 			{ js: "mw.config" },
