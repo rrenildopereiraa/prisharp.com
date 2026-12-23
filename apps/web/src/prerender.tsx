@@ -82,7 +82,7 @@ export const llms = () =>
 		"",
 		"## How many sites use a technology",
 		"",
-		`Counted on the ${number(crawl.sites.opened)} of the top ${number(crawl.sites.sites)} sites that opened, visited from ${crawl.sites.from} to ${crawl.sites.to}.`,
+		`Counted on the ${number(crawl.sites.opened)} of the top ${number(crawl.sites.sites)} sites that opened, visited ${crawl.sites.from === crawl.sites.to ? `on ${crawl.sites.to}` : `from ${crawl.sites.from} to ${crawl.sites.to}`}. Only the home page was read.`,
 		"",
 		...pages.map(
 			(tech) =>

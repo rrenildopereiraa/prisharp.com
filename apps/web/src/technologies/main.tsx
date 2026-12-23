@@ -69,7 +69,14 @@ function Share({
 }
 
 /** Links to other technologies' pages, with the sites each shows on. */
-function Links({ list }: { list: TechPage[] }) {
+function Links({
+	list,
+	category = false,
+}: {
+	list: TechPage[];
+	/** Says each one's category, where they differ. */
+	category?: boolean;
+}) {
 	return (
 		<ul className="m:0 p:0 sst:none btw:1 btc:line">
 			{list.map((tech) => (
@@ -80,7 +87,9 @@ function Links({ list }: { list: TechPage[] }) {
 					>
 						<Picture tech={tech} size="w:5 h:5" />
 						<span className="fg:1 min-w:0 ow:bw">{tech.name}</span>
-						<span className="d:none c:hint @sm:d:i">{tech.category}</span>
+						{category && (
+							<span className="d:none c:hint @sm:d:i">{tech.category}</span>
+						)}
 						<span className="w:16 ta:r c:hint">
 							{share(tech.top, crawl.sites.opened)}
 						</span>
@@ -102,9 +111,8 @@ function Source() {
 			</a>
 			, a public ranking, in {VISITED}, and of {number(crawl.sample.sites)}{" "}
 			smaller sites drawn at random from lower in it. The shares are of the
-			sites that opened. A count is the least number of sites that use
-			something: other pages, and sites that block automated visits, are not
-			in it.
+			sites that opened. Only the home page was read, so a technology used on a
+			site's other pages is not counted.
 		</Text>
 	);
 }
@@ -140,11 +148,7 @@ function Technology({ tech }: { tech: TechPage }) {
 
 			<Section title={`How many sites use ${tech.name}?`}>
 				<ul className="m:0 p:0 sst:none d:f fd:c g:3 @sm:fd:r">
-					<Share
-						shown={tech.top}
-						of={crawl.sites.opened}
-						label="top sites"
-					/>
+					<Share shown={tech.top} of={crawl.sites.opened} label="top sites" />
 					<Share
 						shown={tech.small}
 						of={crawl.sample.opened}
@@ -162,7 +166,9 @@ function Technology({ tech }: { tech: TechPage }) {
 				<Text>
 					{tech.evidence.length === 1
 						? "Prisharp looks for this in the page:"
-						: "Prisharp looks for any of these in the page:"}
+						: tech.evidence.some((line) => line.weak)
+							? "Prisharp looks for these in the page. One is enough, unless it says it needs a second:"
+							: "Prisharp looks for these in the page, and one is enough:"}
 				</Text>
 				<ul className="m:0 p:0 sst:none btw:1 btc:line">
 					{tech.evidence.map(({ kind, text, weak }) => (
@@ -223,7 +229,7 @@ function Index() {
 					use each.
 				</p>
 			</header>
-			<Links list={pages} />
+			<Links list={pages} category />
 			<Source />
 			<a href="/docs/technologies/" className={QUIET}>
 				All {count} technologies Prisharp detects

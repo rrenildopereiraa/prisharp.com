@@ -274,7 +274,7 @@ function docs() {
 		`() => import(${JSON.stringify(`${LOGOS}${name}`)}).then((m) => m.logos)`;
 	const loaders = categories.map((_, index) => loader(index));
 	return [
-		`export const catalog = ${JSON.stringify(entries(true).map((tech) => ({ ...tech, since: added.get(tech.id), page: tech.id in ABOUT })))};`,
+		`export const catalog = ${JSON.stringify(entries(true).map((tech) => ({ ...tech, since: added.get(tech.id), page: hasPage(tech.id) })))};`,
 		`export const store = ${JSON.stringify(store)};`,
 		`export const categories = ${JSON.stringify(categories)};`,
 		`export const logoLoaders = [${loaders.join(", ")}];`,
@@ -290,13 +290,16 @@ const RANKING = fileURLToPath(
 	new URL("../workbench/crawl/sites.json", import.meta.url),
 );
 
+/** Whether it has a page of its own. One is called `constructor`, so not `in`. */
+const hasPage = (id: string) => Object.hasOwn(ABOUT, id);
+
 /** The technologies with a page of their own, with their counts, most used first. */
 function techPages() {
 	const { sites, sample } = JSON.parse(readFileSync(COUNTS, "utf8"));
 	const { url } = JSON.parse(readFileSync(RANKING, "utf8"));
 	const all: number[] = Object.values(sites.counts);
 	const list = entries(true)
-		.filter((tech) => tech.id in ABOUT)
+		.filter((tech) => hasPage(tech.id))
 		.map((tech) => {
 			const top: number = sites.counts[tech.id] ?? 0;
 			return {
@@ -312,7 +315,8 @@ function techPages() {
 		list.map((tech) => tech.icon ?? tech.id),
 		"url&no-inline",
 	);
-	const visits = ({ counts: _, ...list }: { counts: unknown }) => list;
+	// the page says when and how many, and the counts are on each technology
+	const visits = (list: object) => ({ ...list, counts: undefined });
 	return [
 		...imports,
 		`export const pages = ${JSON.stringify(list)};`,

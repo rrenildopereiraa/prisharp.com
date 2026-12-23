@@ -1,105 +1,102 @@
 /**
- * The technologies with a page of their own under /technologies/, by id, and
- * what each is. A page's address stays once published, so an id is added here
- * and not taken out when its count changes.
+ * What each technology with a page of its own is, in a sentence or two. This
+ * list decides which have one: the 50 on the most top sites in the crawl of
+ * December 2026. An address stays once it's published, so a technology that
+ * drops out of the 50 keeps its page.
  */
 export const ABOUT: Record<string, string> = {
 	"google-tag-manager":
-		"Google Tag Manager is a tool that loads other scripts on a site, such as analytics and ads, from one container. A team changes what it loads in Google's dashboard, without changing the site's code.",
+		"Google's tag manager. A site adds one script, and analytics, ads and other tags are then set up from a dashboard, without changing the site's code.",
 	"google-analytics":
-		"Google Analytics is Google's service for measuring a site's visits: how many people come, from where, and what they do there. Its current version is Google Analytics 4.",
+		"Google's web analytics service. It records visits, where they come from and what people do on a site.",
 	cloudflare:
-		"Cloudflare is a network that sits between a site and its visitors. It serves copies of files from places near the visitor, filters attacks, and also runs code and hosts sites.",
+		"A network that sits between a site and its visitors. It caches files close to the visitor, filters attacks and answers for the site's domain, and can also host sites and code.",
 	jquery:
-		"jQuery is a JavaScript library from 2006 for finding and changing elements on a page, handling events and requesting data. Many WordPress themes and plugins load it.",
+		"A JavaScript library from 2006 for finding and changing elements on a page, handling events, animating and loading data, with one interface for every browser.",
 	"core-js":
-		"core-js is a JavaScript library of polyfills: it adds newer features of the language to browsers that don't have them. Build tools such as Babel often include it.",
+		"A library of polyfills: it adds newer JavaScript features to browsers that lack them. Build tools such as Babel often include it for the developer.",
 	webpack:
-		"Webpack is a build tool that packs a site's JavaScript, styles and other files into bundles for the browser. Next.js and many other frameworks have been built on it.",
+		"A build tool that bundles a site's JavaScript, styles and other files into the ones the browser loads.",
 	react:
-		"React is a JavaScript library for building interfaces out of components. It was first released in 2013 by Facebook, now Meta, and frameworks such as Next.js are built on it.",
+		"A JavaScript library from Meta for building user interfaces out of components. Next.js and other frameworks are built on it.",
 	"google-fonts":
-		"Google Fonts is a free library of open source fonts. A site can load them from Google's servers with one line of code.",
+		"Google's free library of open source fonts, which a site can load from Google's servers with one stylesheet.",
 	nginx:
-		"Nginx is an open source web server. It sends a site's files to visitors, and also works as a reverse proxy and load balancer in front of other servers.",
+		"An open source web server, also used as a reverse proxy and load balancer in front of other servers.",
 	"facebook-pixel":
-		"Facebook Pixel, now named Meta Pixel, is a script that tells Meta what visitors do on a site, so ads on Facebook and Instagram can be measured and aimed.",
+		"Meta's tracking script for Facebook and Instagram ads, now named the Meta Pixel. It reports what people do on a site after seeing an ad, and builds audiences for new ones.",
 	tailwind:
-		"Tailwind CSS is a CSS framework of small utility classes, such as flex and pt-4, that are combined in a page's HTML instead of written as separate styles.",
+		"A CSS framework of small utility classes, such as flex and pt-4, written in the HTML. Its build keeps only the classes a site uses.",
 	"google-ads":
-		"Google Ads is Google's advertising service. On a site, its tag records what people do after they click an ad, such as a purchase or a sign-up.",
-	aws: "Amazon Web Services is Amazon's cloud. It rents out servers, storage, databases and other services that sites and apps run on.",
+		"Google's advertising platform. Its tag on a site measures which visits and purchases came from an ad, and lets the advertiser reach those visitors again.",
+	aws: "Amazon's cloud platform, with servers, storage, databases and other services that sites and apps run on.",
 	"cloudflare-web-analytics":
-		"Cloudflare Web Analytics measures a site's visits and loading times without cookies. Sites that use Cloudflare can turn it on without adding a script themselves.",
+		"Cloudflare's web analytics. It counts visits and measures how fast pages load, without cookies.",
 	cloudfront:
-		"Amazon CloudFront is the content delivery network of Amazon Web Services. It serves a site's files from servers near each visitor.",
+		"Amazon's content delivery network. It keeps copies of a site's files in locations around the world and serves each visitor from a near one.",
 	"font-awesome":
-		"Font Awesome is a set of icons that sites load as a font or as SVG images. It has a free set and a paid one.",
-	"microsoft-advertising":
-		"Microsoft Advertising is the service behind the ads on Bing and other Microsoft products. On a site, its UET tag records what people do after they click an ad.",
+		"An icon set, delivered as a font or as SVG, with icons for interfaces and the logos of many brands.",
+	"microsoft-ads":
+		"Microsoft's advertising platform, for ads on Bing and its partners. Its tag on a site measures what people do after clicking an ad.",
 	onetrust:
-		"OneTrust is a privacy platform. On a site, it shows the cookie banner and records which cookies each visitor accepts.",
+		"A privacy platform. On a site it shows the cookie banner, keeps each visitor's choice and holds back scripts until they agree.",
 	nextjs:
-		"Next.js is a framework for building sites and apps with React, made by Vercel. It can draw pages on the server or ahead of time, as well as in the browser.",
+		"A React framework from Vercel. It renders pages on the server or ahead of time, and handles routing, images and data loading.",
 	jsdelivr:
-		"jsDelivr is a free content delivery network for open source files. Sites load libraries published on npm and GitHub from it.",
+		"A free content delivery network for open source files. It serves packages from npm and files from GitHub.",
 	swiper:
-		"Swiper is a JavaScript library for sliders and carousels that respond to touch.",
+		"A JavaScript slider for touch screens, used for carousels, galleries and slideshows.",
 	wordpress:
-		"WordPress is an open source content management system, first released in 2003. It is used for blogs, company sites and shops, and is extended with themes and plugins.",
+		"An open source content management system written in PHP. Themes decide how a site looks, and plugins add features to it.",
 	"google-publisher-tag":
-		"Google Publisher Tag is the script publishers use to show ads managed in Google Ad Manager on their pages.",
+		"The script publishers use to show ads from Google Ad Manager. It defines the ad slots on a page and asks for the ads to fill them.",
 	bootstrap:
-		"Bootstrap is an open source CSS framework with a grid and ready-made components, such as buttons and menus. It was first released by Twitter in 2011.",
+		"An open source CSS framework, first made at Twitter, with a grid, ready-made components and JavaScript for menus, dialogs and carousels.",
 	sentry:
-		"Sentry is a service that records errors and slow pages. On a site, its script reports what goes wrong in the visitor's browser to the site's developers.",
-	"linkedin-insight-tag":
-		"LinkedIn Insight Tag is a script that measures what visitors from LinkedIn's ads do on a site, and lets the site show ads to its visitors on LinkedIn.",
+		"An error monitoring service. Its script reports the errors and slow pages visitors run into, with what led up to them.",
+	"linkedin-insight":
+		"LinkedIn's tracking script for its ads. It measures what people do on a site after an ad, and reports the jobs, companies and industries of its visitors in groups.",
 	"microsoft-clarity":
-		"Microsoft Clarity is a free analytics service that records visits and draws heatmaps, to show where people click and scroll.",
+		"Microsoft's free analytics tool. It records sessions and draws heatmaps of where people click and scroll.",
 	turnstile:
-		"Cloudflare Turnstile checks that a visitor is a person and not a bot, usually without a puzzle to solve. Sites use it in place of a CAPTCHA.",
+		"Cloudflare's check for bots, an alternative to a CAPTCHA. Most visitors pass it without solving a puzzle.",
 	preact:
-		"Preact is a small JavaScript library with the same way of working as React. It is used where file size matters, and inside many widgets that load on other sites.",
+		"A small alternative to React with the same way of writing components. Widgets that load on other companies' sites are often built with it.",
 	dayjs:
-		"Day.js is a small JavaScript library for reading, changing and showing dates and times. It works much like Moment.js, an older library.",
-	vue: "Vue is an open source JavaScript framework for building interfaces out of components, created by Evan You and first released in 2014. Nuxt is built on it.",
+		"A small JavaScript library for reading, changing and showing dates and times, with an interface like Moment.js.",
+	vue: "A JavaScript framework for building user interfaces out of components, created by Evan You. Nuxt is built on it.",
 	akamai:
-		"Akamai is a content delivery network and security company. It serves sites' files from servers around the world and filters attacks and bots.",
+		"A content delivery network and security company. It serves a site's files from servers close to the visitor and filters attacks.",
 	"nextjs-app-router":
-		"The App Router is the newer of the two ways to build pages in Next.js. It arrived in version 13 and is based on React's server components.",
+		"The newer of the two routers in Next.js, in the app folder. It uses React Server Components, which render on the server and send the browser less JavaScript.",
 	cdnjs:
-		"cdnjs is a free content delivery network for open source JavaScript and CSS libraries, run with Cloudflare.",
+		"A free content delivery network for open source JavaScript and CSS libraries, run with Cloudflare.",
 	"jquery-ui":
-		"jQuery UI is a set of interface pieces built on jQuery, such as date pickers, dialogs and dragging.",
-	vite: "Vite is a build tool and development server for web projects, created by Evan You. It is the default choice of frameworks such as Vue, SvelteKit and Astro.",
+		"A set of interface widgets, effects and interactions built on jQuery, such as date pickers, tabs and dragging.",
+	vite: "A build tool and development server created by Evan You, the author of Vue. It works with Vue, React, Svelte and others.",
 	"funding-choices":
-		"Funding Choices is Google's tool for publishers to ask visitors for consent to cookies and ads, and to ask people to turn off an ad blocker. It is now part of Google's Privacy & messaging.",
+		"Google's messages for publishers, now part of Privacy & messaging in AdSense and Ad Manager. It asks for consent to cookies, and asks people with an ad blocker to allow ads.",
 	apache:
-		"Apache HTTP Server is an open source web server, first released in 1995 and maintained by the Apache Software Foundation.",
+		"An open source web server from the Apache Software Foundation, first released in 1995.",
 	yoast:
-		"Yoast SEO is a WordPress plugin that helps a site show up in search engines. It writes the titles, descriptions and structured data search engines read.",
-	lit: "Lit is a small JavaScript library from Google for building web components, which work in any page or framework.",
+		"A WordPress plugin for search engine optimization. It writes a page's title, description and structured data, and builds the sitemap.",
+	lit: "A small library, started at Google, for building web components, which are custom HTML elements that work in any framework.",
 	"jquery-migrate":
-		"jQuery Migrate is a script that keeps older jQuery code working with newer versions of jQuery. WordPress includes it.",
+		"A script that restores features removed from newer versions of jQuery, so older code keeps working. WordPress includes it.",
 	"campaign-manager-360":
-		"Campaign Manager 360 is Google's tool for advertisers and agencies to serve and measure ads across many sites. It was earlier named DoubleClick.",
+		"Google's ad server for advertisers and agencies, part of Google Marketing Platform. It delivers ads and measures them across sites.",
 	"reddit-pixel":
-		"Reddit Pixel is a script that tells Reddit what visitors do on a site, so ads on Reddit can be measured and aimed.",
+		"Reddit's tracking script for its ads. It reports what people do on a site after seeing an ad on Reddit.",
 	criteo:
-		"Criteo is an advertising company known for retargeting: showing people ads for products they looked at on another site.",
+		"An advertising company known for retargeting: showing people ads for products they looked at on another site.",
 	radix:
-		"Radix UI is an open source set of React components without styles, such as dialogs and menus, with keyboard and screen reader support built in. shadcn/ui is built on it.",
-	rxjs: "RxJS is a JavaScript library for working with streams of events and data over time. Angular uses it.",
-	slick:
-		"Slick is a carousel plugin for jQuery, used for image sliders and rotating banners.",
+		"A library of accessible React components without styles, such as dialogs, menus and tooltips. shadcn/ui is built on it.",
+	rxjs: "A JavaScript library for working with events and other values that arrive over time, as streams called observables. Angular depends on it.",
+	slick: "A carousel plugin for jQuery, by Ken Wheeler.",
 	prebid:
-		"Prebid.js is an open source script for header bidding: it asks several ad exchanges for bids on a page's ad space at once, before the ad is chosen.",
+		"An open source script for header bidding: it asks several ad exchanges for a price at once, before the page asks its ad server for an ad.",
 	recaptcha:
-		"reCAPTCHA is Google's service for telling people from bots on forms and sign-ins, with a checkbox, a picture puzzle or a score in the background.",
+		"Google's check that a visitor is a person and not a bot, either with a challenge or with a score in the background.",
 	"amazon-ads":
-		"Amazon Ads is Amazon's advertising business. On publishers' sites, its script lets Amazon bid for the ad space.",
-	"google-adsense":
-		"Google AdSense is a service that places Google's ads on a site and pays its owner a share of what they earn.",
-	php: "PHP is a programming language that runs on the server, first released in 1995. WordPress, Drupal and Laravel are written in it.",
+		"Amazon's advertising services. On a site, its scripts bring bids from Amazon for the ad space, or measure what people do after an ad.",
 };
