@@ -48,11 +48,41 @@ declare module "virtual:catalog/all" {
 	export const catalog: CatalogEntry[];
 }
 
+/** The technologies with a page of their own, most used first. */
+declare module "virtual:catalog/pages" {
+	export type TechPage = CatalogEntry & {
+		/** Its address: /technologies/next-js/. */
+		path: string;
+		/** What it is, in a sentence or two. */
+		about: string;
+		/** How many of the top sites that opened show it, and of the smaller. */
+		top: number;
+		small: number;
+		/** Its place among every technology, by the top sites it shows on. */
+		rank: number;
+	};
+	type List = {
+		/** How many sites were visited, and how many opened. */
+		sites: number;
+		opened: number;
+		/** The first and last day of the visits, as 2026-12-13. */
+		from: string;
+		to: string;
+	};
+	export const pages: TechPage[];
+	/** The visits the counts come from: the top sites and the smaller ones. */
+	export const crawl: { url: string; sites: List; sample: List };
+	/** The URL of each page's logo, by file name. */
+	export const logos: Record<string, string>;
+}
+
 /** The docs' list: every technology with all of its evidence. */
 declare module "virtual:catalog/docs" {
 	export const catalog: (CatalogEntry & {
 		/** The release it first shipped in; none while it's only in the dev build. */
 		since?: string;
+		/** The address of its own page, if it has one: /technologies/next-js/. */
+		page?: string;
 	})[];
 	/** The release in the stores: the latest in the changelog. */
 	export const store: string;

@@ -23,7 +23,7 @@ The saved crawl is kept between sessions in a private repository, `prisharp-craw
 
 - `pnpm crawl --search 'js\.driftt\.com'` lists the saved sites where a regex matches, with the text around it. `--in resources,scripts` looks only in those fields, and `--list sample` only in the smaller sites, or `--list sites` in the top 10,000.
 - `pnpm crawl --report <id>` runs the catalog on every saved site, offline, and lists the sites that show one technology, with the evidence. It reads each page as saved, so a technology added after the crawl is checked without visiting any site again.
-- `pnpm crawl --report` writes how many sites show each technology to [`crawl/README.md`](crawl/README.md). One that shows on far more sites than it could is a false positive to look at.
+- `pnpm crawl --report` writes how many sites show each technology to [`crawl/README.md`](crawl/README.md), and the same counts to `crawl/counts.json`, which the technology pages on prisharp.com are built from. One that shows on far more sites than it could is a false positive to look at.
 
 ## Add technologies from the crawl
 

@@ -10,6 +10,9 @@ import { icons as logoFiles } from "extension/icons";
 import { CHROME_ONLY, firefox, SHIPPED, shipped } from "extension/firefox";
 import { icons as simpleMarks } from "./src/marks";
 import { marquee, typed } from "./src/slices";
+import { slug } from "./src/slug";
+import { ABOUT } from "./src/technologies/about";
+import { examples } from "./src/technologies/pattern";
 import { CHANGELOG, releases, SINCE, type Since } from "./scripts/since";
 
 const extension = fileURLToPath(new URL("../extension", import.meta.url));
@@ -201,8 +204,11 @@ function unreleased() {
 
 const hasLogo = (icon: string) => icon in logoFiles;
 
-/** Imports for these logos, each with its dark variant, and the map to them. */
-function logoModule(icons: string[]) {
+/**
+ * Imports for these logos, each with its dark variant, and the map to them.
+ * With `no-inline` in the query, each stays a file however small it is.
+ */
+function logoModule(icons: string[], query = "url") {
 	const files = [...new Set(icons)]
 		.filter(hasLogo)
 		.flatMap((icon) =>
@@ -212,7 +218,7 @@ function logoModule(icons: string[]) {
 		);
 	const imports = files.map(
 		(file, index) =>
-			`import logo${index} from ${JSON.stringify(`${extension}/assets/icons/tech/${file}.svg?url`)};`,
+			`import logo${index} from ${JSON.stringify(`${extension}/assets/icons/tech/${file}.svg?${query}`)};`,
 	);
 	const logos = files.map(
 		(file, index) => `${JSON.stringify(file)}: logo${index}`,
@@ -270,11 +276,89 @@ function docs() {
 		`() => import(${JSON.stringify(`${LOGOS}${name}`)}).then((m) => m.logos)`;
 	const loaders = categories.map((_, index) => loader(index));
 	return [
-		`export const catalog = ${JSON.stringify(entries(true).map((tech) => ({ ...tech, since: added.get(tech.id) })))};`,
+		`export const catalog = ${JSON.stringify(entries(true).map((tech) => ({ ...tech, since: added.get(tech.id), page: hasPage(tech.id) ? addressOf(tech.name) : undefined })))};`,
 		`export const store = ${JSON.stringify(store)};`,
 		`export const categories = ${JSON.stringify(categories)};`,
 		`export const logoLoaders = [${loaders.join(", ")}];`,
 		`export const recentLogos = ${loader(RECENT)};`,
+	].join("\n");
+}
+
+/** What the crawl of popular sites counted, written by `pnpm crawl --report`. */
+const COUNTS = fileURLToPath(
+	new URL("../workbench/crawl/counts.json", import.meta.url),
+);
+const RANKING = fileURLToPath(
+	new URL("../workbench/crawl/sites.json", import.meta.url),
+);
+
+/** Whether it has a page of its own. One is called `constructor`, so not `in`. */
+const hasPage = (id: string) => Object.hasOwn(ABOUT, id);
+
+/** The address of a technology's own page. It stays once published. */
+const addressOf = (name: string) => `/technologies/${slug(name)}/`;
+
+/**
+ * What tells a technology is there, as its page says it: each fingerprint as
+ * the text it matches, and a header or a meta tag with the value it's known by.
+ */
+function traces(id: string) {
+	const signals: Signal[] = technologies.find((tech) => tech.id === id)
+		?.signals as Signal[];
+	return signals.flatMap((signal) =>
+		evidence(signal).flatMap((line) => {
+			const weak = (signal.weight ?? 100) < 100 ? { weak: true } : {};
+			const matched =
+				signal.script ?? signal.resource ?? signal.css ?? signal.html;
+			const value = (signal.header ?? signal.meta)?.[1];
+			const known = value && examples(value)[0];
+			const texts = signal.label
+				? [line.text]
+				: matched
+					? examples(matched)
+					: [
+							!known
+								? line.text
+								: signal.meta
+									? line.text.replace(">", ` content="${known}">`)
+									: `${line.text}: ${known}`,
+						];
+			return texts.map((text) => ({ ...line, text, ...weak }));
+		}),
+	);
+}
+
+/** The technologies with a page of their own, with their counts, most used first. */
+function techPages() {
+	const { sites, sample } = JSON.parse(readFileSync(COUNTS, "utf8"));
+	const { url } = JSON.parse(readFileSync(RANKING, "utf8"));
+	const all: number[] = Object.values(sites.counts);
+	const list = entries(true)
+		.filter((tech) => hasPage(tech.id))
+		.map((tech) => {
+			const top: number = sites.counts[tech.id] ?? 0;
+			return {
+				...tech,
+				path: addressOf(tech.name),
+				evidence: traces(tech.id),
+				about: ABOUT[tech.id],
+				top,
+				small: sample.counts[tech.id] ?? 0,
+				rank: all.filter((count) => count > top).length + 1,
+			};
+		})
+		.sort((a, b) => b.top - a.top);
+	const { imports, logos } = logoModule(
+		list.map((tech) => tech.icon ?? tech.id),
+		"url&no-inline",
+	);
+	// the page says when and how many, and the counts are on each technology
+	const visits = (list: object) => ({ ...list, counts: undefined });
+	return [
+		...imports,
+		`export const pages = ${JSON.stringify(list)};`,
+		`export const crawl = ${JSON.stringify({ url, sites: visits(sites), sample: visits(sample) })};`,
+		`export const logos = ${logos};`,
 	].join("\n");
 }
 
@@ -293,12 +377,23 @@ function listLogos(name: string) {
 
 const ALL = `${CATALOG}/all`;
 const DOCS = `${CATALOG}/docs`;
+const TECH_PAGES = `${CATALOG}/pages`;
 const LOGOS = `${DOCS}/logos/`;
 const RECENT = "recent";
-const MODULES = [CATALOG, ALL, DOCS];
+const MODULES = [CATALOG, ALL, DOCS, TECH_PAGES];
 
 const catalog = (): Plugin => ({
 	name: "prisharp-catalog",
+	// the build writes each technology's page from one HTML file; the dev server
+	// answers their addresses with it
+	configureServer(server) {
+		server.middlewares.use((request, _response, next) => {
+			if (/^\/technologies\/[\w-]+\/?(?:\?|$)/.test(request.url ?? "")) {
+				request.url = "/technologies/index.html";
+			}
+			next();
+		});
+	},
 	resolveId: (id) =>
 		MODULES.includes(id) || id.startsWith(LOGOS) ? `\0${id}` : undefined,
 	load(id) {
@@ -307,6 +402,7 @@ const catalog = (): Plugin => ({
 			return `export const catalog = ${JSON.stringify(entries())};`;
 		}
 		if (id === `\0${DOCS}`) return docs();
+		if (id === `\0${TECH_PAGES}`) return techPages();
 		if (id.startsWith(`\0${LOGOS}`)) {
 			return listLogos(id.slice(LOGOS.length + 1));
 		}
@@ -326,6 +422,9 @@ export default defineConfig({
 					new URL("./privacy/index.html", import.meta.url),
 				),
 				media: fileURLToPath(new URL("./media/index.html", import.meta.url)),
+				technologies: fileURLToPath(
+					new URL("./technologies/index.html", import.meta.url),
+				),
 				...Object.fromEntries(
 					DOC_PAGES.map((page) => [
 						`docs-${page || "index"}`,

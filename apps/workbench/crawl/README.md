@@ -13,7 +13,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 
 Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a time, and 0.84 MB saved a site, so about 71 minutes and 0.84 GB for all 1000. The run took 85 minutes and saved 670 MB.
 
-461 of 956 technologies show on none of them.
+483 of 994 technologies show on none of them.
 
 | Technology                    | Category           | Sites |
 | ----------------------------- | ------------------ | ----- |
@@ -43,6 +43,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | cdnjs                         | CDN                | 62    |
 | Cloudflare Turnstile          | Bot protection     | 62    |
 | Microsoft Advertising         | Ads & tags         | 56    |
+| PHP                           | Language           | 55    |
 | Vue                           | UI framework       | 54    |
 | Sentry                        | Monitoring         | 49    |
 | Vite                          | Build tool         | 47    |
@@ -80,6 +81,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Radix UI                      | Component library  | 23    |
 | Shop Pay                      | Payments           | 23    |
 | Waypoints                     | JS library         | 23    |
+| Plesk                         | Hosting platform   | 21    |
 | Underscore.js                 | JS library         | 21    |
 | Google Publisher Tag          | Ads & tags         | 20    |
 | Isotope                       | UI widget          | 20    |
@@ -88,6 +90,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Klaviyo                       | Email & push       | 19    |
 | Matomo                        | Analytics          | 19    |
 | unpkg                         | CDN                | 19    |
+| WP Engine                     | Hosting platform   | 19    |
 | Animate.css                   | CSS framework      | 18    |
 | Cookiebot                     | Cookie consent     | 18    |
 | FancyBox                      | UI widget          | 18    |
@@ -107,10 +110,10 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Campaign Manager 360          | Ads & tags         | 14    |
 | Fontsource                    | Font service       | 14    |
 | HubSpot Cookie Banner         | Cookie consent     | 14    |
-| Material Icons                | Icon set           | 14    |
 | Motion                        | JS library         | 14    |
 | Vimeo                         | Video player       | 14    |
 | AOS                           | JS library         | 13    |
+| Material Icons                | Icon set           | 13    |
 | RxJS                          | JS library         | 13    |
 | Alpine.js                     | UI framework       | 12    |
 | CookieYes                     | Cookie consent     | 12    |
@@ -131,14 +134,17 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Nuxt                          | App framework      | 11    |
 | React Router                  | App framework      | 11    |
 | WooCommerce                   | E-commerce         | 11    |
+| WPBakery                      | WordPress plugin   | 11    |
 | Amazon S3                     | Hosting platform   | 10    |
 | Drupal                        | CMS                | 10    |
 | Emotion                       | CSS-in-JS          | 10    |
 | Flickity                      | UI widget          | 10    |
 | IIS                           | Web server         | 10    |
+| Ionicons                      | Icon set           | 10    |
 | RequireJS                     | JS library         | 10    |
 | styled-components             | CSS-in-JS          | 10    |
 | Astro                         | App framework      | 9     |
+| Cloudflare Rocket Loader      | JS library         | 9     |
 | Fastly                        | CDN                | 9     |
 | Google Cloud                  | Hosting platform   | 9     |
 | Google Maps                   | Maps               | 9     |
@@ -174,6 +180,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Base UI                       | Component library  | 6     |
 | Cookie-Script                 | Cookie consent     | 6     |
 | DDoS-Guard                    | CDN                | 6     |
+| Gravity Forms                 | WordPress plugin   | 6     |
 | Lightbox                      | UI widget          | 6     |
 | LiveChat                      | Customer support   | 6     |
 | Picturefill                   | JS library         | 6     |
@@ -195,6 +202,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Crazy Egg                     | Analytics          | 5     |
 | Firebase                      | Backend            | 5     |
 | Google API Client             | JS library         | 5     |
+| HubSpot CMS                   | CMS                | 5     |
 | iubenda                       | Cookie consent     | 5     |
 | js-xss                        | JS library         | 5     |
 | Kinsta                        | Hosting platform   | 5     |
@@ -228,12 +236,12 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | lightGallery                  | UI widget          | 4     |
 | loadCSS                       | JS library         | 4     |
 | Lottie                        | JS library         | 4     |
+| Material Symbols              | Icon set           | 4     |
 | MUI                           | Component library  | 4     |
 | Programmable Search Engine    | Search engine      | 4     |
 | React Aria                    | Component library  | 4     |
 | Snap Pixel                    | Ads & tags         | 4     |
 | StackAdapt                    | Ads & tags         | 4     |
-| Statsig                       | A/B testing        | 4     |
 | Stimulus                      | UI framework       | 4     |
 | Storyblok                     | CMS                | 4     |
 | Taboola                       | Ads & tags         | 4     |
@@ -246,6 +254,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | accessiBe                     | Accessibility      | 3     |
 | Adobe Launch                  | Ads & tags         | 3     |
 | Angular                       | UI framework       | 3     |
+| Apollo Client                 | JS library         | 3     |
 | Apollo.io                     | Analytics          | 3     |
 | Application Insights          | Monitoring         | 3     |
 | Auth.js                       | Authentication     | 3     |
@@ -300,6 +309,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Simpli.fi                     | Ads & tags         | 3     |
 | Smash Balloon                 | WordPress plugin   | 3     |
 | Snowplow                      | Analytics          | 3     |
+| Stencil                       | UI framework       | 3     |
 | Stripe                        | Payments           | 3     |
 | TanStack Start                | App framework      | 3     |
 | Termly                        | Cookie consent     | 3     |
@@ -362,6 +372,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Slate                         | Analytics          | 2     |
 | SmartNews Ads                 | Ads & tags         | 2     |
 | Smartsupp                     | Customer support   | 2     |
+| Statsig                       | A/B testing        | 2     |
 | SvelteKit                     | App framework      | 2     |
 | Tabler Icons                  | Icon set           | 2     |
 | Tawk.to                       | Customer support   | 2     |
@@ -389,6 +400,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Algolia Insights              | Analytics          | 1     |
 | AMP                           | App framework      | 1     |
 | Angie                         | Web server         | 1     |
+| Apache ECharts                | JS library         | 1     |
 | AppLovin                      | Ads & tags         | 1     |
 | Assertive Yield               | Ads & tags         | 1     |
 | Audigent                      | Ads & tags         | 1     |
@@ -431,6 +443,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | htmx                          | UI framework       | 1     |
 | Hugo                          | Site generator     | 1     |
 | HUMAN                         | Bot protection     | 1     |
+| Iconify                       | Icon set           | 1     |
 | Iconoir                       | Icon set           | 1     |
 | iframe-resizer                | JS library         | 1     |
 | impact.com                    | Ads & tags         | 1     |
@@ -465,8 +478,10 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Osano                         | Cookie consent     | 1     |
 | Paddle                        | Payments           | 1     |
 | Panda CSS                     | CSS-in-JS          | 1     |
+| Pantheon                      | Hosting platform   | 1     |
 | Pardot                        | Analytics          | 1     |
 | PartnerStack                  | Ads & tags         | 1     |
+| Partytown                     | JS library         | 1     |
 | Piano Analytics               | Analytics          | 1     |
 | Platform.sh                   | Hosting platform   | 1     |
 | Podscribe                     | Ads & tags         | 1     |
@@ -496,6 +511,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Sucuri                        | CDN                | 1     |
 | Supabase                      | Backend            | 1     |
 | SystemJS                      | JS library         | 1     |
+| TanStack Query                | JS library         | 1     |
 | Tengine                       | Web server         | 1     |
 | Top.Mail.Ru                   | Analytics          | 1     |
 | Typesense                     | Search engine      | 1     |
@@ -515,7 +531,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 
 ## Top sites
 
-90 of 956 technologies show on none of them.
+90 of 994 technologies show on none of them.
 
 | Technology                        | Category           | Sites |
 | --------------------------------- | ------------------ | ----- |
@@ -594,7 +610,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | OpenAI Ads                        | Ads & tags         | 226   |
 | Modernizr                         | JS library         | 216   |
 | Goober                            | CSS-in-JS          | 213   |
-| Drupal                            | CMS                | 211   |
+| Drupal                            | CMS                | 210   |
 | Adobe Fonts                       | Font service       | 208   |
 | styled-components                 | CSS-in-JS          | 207   |
 | Emotion                           | CSS-in-JS          | 205   |
@@ -615,6 +631,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | web-vitals                        | JS library         | 160   |
 | New Relic                         | Monitoring         | 155   |
 | HubSpot Cookie Banner             | Cookie consent     | 154   |
+| PHP                               | Language           | 154   |
 | Amplitude                         | Analytics          | 153   |
 | The Trade Desk                    | Ads & tags         | 153   |
 | FancyBox                          | UI widget          | 147   |
@@ -660,6 +677,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Astro                             | App framework      | 98    |
 | detectIncognito                   | JS library         | 98    |
 | Epsilon                           | Ads & tags         | 98    |
+| Cloudflare Rocket Loader          | JS library         | 93    |
 | Akamai mPulse                     | Monitoring         | 90    |
 | Alpine.js                         | UI framework       | 90    |
 | Optable                           | Ads & tags         | 90    |
@@ -668,7 +686,6 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | G2                                | Ads & tags         | 89    |
 | Blockthrough                      | Ads & tags         | 88    |
 | Parse.ly                          | Analytics          | 88    |
-| Material Icons                    | Icon set           | 87    |
 | Plausible                         | Analytics          | 87    |
 | TrustArc                          | Cookie consent     | 87    |
 | Waypoints                         | JS library         | 87    |
@@ -680,6 +697,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Angular                           | UI framework       | 82    |
 | Google Interactive Media Ads      | Ads & tags         | 82    |
 | vanilla-lazyload                  | JS library         | 82    |
+| WP Engine                         | Hosting platform   | 82    |
 | Yahoo! JAPAN Ads                  | Ads & tags         | 82    |
 | CookieYes                         | Cookie consent     | 81    |
 | 6sense                            | Analytics          | 80    |
@@ -725,7 +743,8 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Marketo Forms                     | Forms & scheduling | 60    |
 | WP Rocket                         | WordPress plugin   | 60    |
 | AppsFlyer                         | Analytics          | 59    |
-| Statsig                           | A/B testing        | 59    |
+| Material Icons                    | Icon set           | 59    |
+| Pantheon                          | Hosting platform   | 59    |
 | Confiant                          | Ads & tags         | 58    |
 | Contact Form 7                    | WordPress plugin   | 58    |
 | Magnite                           | Ads & tags         | 58    |
@@ -736,11 +755,13 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Sailthru                          | Email & push       | 56    |
 | JSON3                             | JS library         | 55    |
 | MUI                               | Component library  | 55    |
+| Statsig                           | A/B testing        | 55    |
 | Yahoo Ads                         | Ads & tags         | 55    |
 | Backbone.js                       | UI framework       | 54    |
 | WordPress Multisite               | CMS                | 54    |
 | Yandex Advertising Network        | Ads & tags         | 54    |
 | Ahrefs Web Analytics              | Analytics          | 53    |
+| Apollo Client                     | JS library         | 53    |
 | ASP.NET                           | Server framework   | 53    |
 | HubSpot Chat                      | Customer support   | 53    |
 | Lottie                            | JS library         | 53    |
@@ -789,11 +810,13 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Quora Pixel                       | Ads & tags         | 40    |
 | Stimulus                          | UI framework       | 40    |
 | DDoS-Guard                        | CDN                | 39    |
+| Heroicons                         | Icon set           | 39    |
 | Integral Ad Science               | Ads & tags         | 39    |
 | Mustache.js                       | JS library         | 39    |
 | Novatiq                           | Ads & tags         | 39    |
 | Sign in with Apple                | Authentication     | 39    |
 | sprintf.js                        | JS library         | 39    |
+| Stencil                           | UI framework       | 39    |
 | Innovid                           | Ads & tags         | 38    |
 | Pardot                            | Analytics          | 38    |
 | PhotoSwipe                        | UI widget          | 38    |
@@ -801,9 +824,11 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Three.js                          | JS library         | 38    |
 | Braze                             | Email & push       | 37    |
 | Ensighten                         | Ads & tags         | 37    |
+| HubSpot CMS                       | CMS                | 37    |
 | QRCode.js                         | JS library         | 37    |
 | Vercel Analytics                  | Analytics          | 37    |
 | AB Tasty                          | A/B testing        | 36    |
+| Baidu Tongji                      | Analytics          | 36    |
 | Heap                              | Analytics          | 36    |
 | Quantum Metric                    | Analytics          | 36    |
 | Salesforce Personalization        | A/B testing        | 36    |
@@ -816,7 +841,6 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | AdRoll                            | Ads & tags         | 34    |
 | Application Insights              | Monitoring         | 34    |
 | Arc XP                            | CMS                | 34    |
-| Baidu Tongji                      | Analytics          | 34    |
 | FullStory                         | Analytics          | 34    |
 | Hugo                              | Site generator     | 34    |
 | Intimate Merger                   | Ads & tags         | 34    |
@@ -831,6 +855,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Intellimize                       | A/B testing        | 32    |
 | iubenda                           | Cookie consent     | 32    |
 | LaunchDarkly                      | A/B testing        | 32    |
+| Plesk                             | Hosting platform   | 32    |
 | Zendesk                           | Customer support   | 32    |
 | FingerprintJS                     | Bot protection     | 31    |
 | Kameleoon                         | A/B testing        | 31    |
@@ -850,6 +875,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | TechTarget                        | Ads & tags         | 29    |
 | Vidyard                           | Video player       | 29    |
 | Clay                              | Analytics          | 28    |
+| Gravity Forms                     | WordPress plugin   | 28    |
 | js-base64                         | JS library         | 28    |
 | loadCSS                           | JS library         | 28    |
 | MediaElement.js                   | Video player       | 28    |
@@ -885,6 +911,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | KaTeX                             | JS library         | 24    |
 | Leaflet                           | Maps               | 24    |
 | Lenis                             | JS library         | 24    |
+| Material Symbols                  | Icon set           | 24    |
 | Mousetrap                         | JS library         | 24    |
 | Polyfill.io                       | JS library         | 24    |
 | PubSubJS                          | JS library         | 24    |
@@ -896,8 +923,10 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Adnami                            | Ads & tags         | 22    |
 | Commanders Act                    | Ads & tags         | 22    |
 | impact.com                        | Ads & tags         | 22    |
+| WPBakery                          | WordPress plugin   | 22    |
 | Ant Design                        | Component library  | 21    |
 | Caddy                             | Web server         | 21    |
+| Jotai                             | JS library         | 21    |
 | Magellan AI                       | Ads & tags         | 21    |
 | Wunderkind                        | Email & push       | 21    |
 | Autosize                          | JS library         | 20    |
@@ -911,6 +940,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Algolia DocSearch                 | Search engine      | 19    |
 | Assertive Yield                   | Ads & tags         | 19    |
 | intl-tel-input                    | UI widget          | 19    |
+| Ionicons                          | Icon set           | 19    |
 | Klaviyo                           | Email & push       | 19    |
 | MathJax                           | JS library         | 19    |
 | Mouseflow                         | Analytics          | 19    |
@@ -926,6 +956,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | AgeVerif                          | Authentication     | 17    |
 | Chakra UI                         | Component library  | 17    |
 | Dreamdata                         | Analytics          | 17    |
+| Iconify                           | Icon set           | 17    |
 | Kong                              | Web server         | 17    |
 | Pingdom RUM                       | Monitoring         | 17    |
 | SAP Customer Data Cloud           | Authentication     | 17    |
@@ -1036,6 +1067,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Clickagy                          | Ads & tags         | 11    |
 | Dropzone                          | JS library         | 11    |
 | Fathom                            | Analytics          | 11    |
+| Floating UI                       | JS library         | 11    |
 | Geniee                            | Ads & tags         | 11    |
 | Invoca                            | Analytics          | 11    |
 | IO Technologies                   | Analytics          | 11    |
@@ -1077,6 +1109,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Skai                              | Ads & tags         | 10    |
 | Sophi                             | Paywall            | 10    |
 | Statuspage                        | Monitoring         | 10    |
+| TanStack Query                    | JS library         | 10    |
 | UnoCSS                            | CSS framework      | 10    |
 | Varioqub                          | A/B testing        | 10    |
 | Aditude                           | Ads & tags         | 9     |
@@ -1135,6 +1168,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Veritonic                         | Ads & tags         | 8     |
 | Vuetify                           | Component library  | 8     |
 | Wemass                            | Ads & tags         | 8     |
+| XRegExp                           | JS library         | 8     |
 | Ada                               | Customer support   | 7     |
 | Admicro                           | Ads & tags         | 7     |
 | Axeptio                           | Cookie consent     | 7     |
@@ -1155,10 +1189,12 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | MGID                              | Ads & tags         | 7     |
 | noUiSlider                        | UI widget          | 7     |
 | Performax                         | Ads & tags         | 7     |
+| ProseMirror                       | Code editor        | 7     |
 | Publift                           | Ads & tags         | 7     |
 | Rambler Top-100                   | Analytics          | 7     |
 | Request Metrics                   | Monitoring         | 7     |
 | Securiti                          | Cookie consent     | 7     |
+| Shiki                             | JS library         | 7     |
 | SortableJS                        | JS library         | 7     |
 | Speed Kit                         | CDN                | 7     |
 | Tilda                             | Website builder    | 7     |
@@ -1184,20 +1220,25 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Keen-Slider                       | UI widget          | 6     |
 | Knockout.js                       | UI framework       | 6     |
 | lightGallery                      | UI widget          | 6     |
+| Media Chrome                      | Video player       | 6     |
 | MediaWiki                         | CMS                | 6     |
 | Mile                              | Ads & tags         | 6     |
 | Onetag                            | Ads & tags         | 6     |
 | Pendo                             | Analytics          | 6     |
+| React Three Fiber                 | JS library         | 6     |
 | Roxot                             | Ads & tags         | 6     |
 | SearchWP                          | WordPress plugin   | 6     |
 | Squarespace                       | Website builder    | 6     |
 | StorifyMe                         | UI widget          | 6     |
+| Tiptap                            | Code editor        | 6     |
 | Typesense                         | Search engine      | 6     |
 | WooCommerce                       | E-commerce         | 6     |
+| Yjs                               | JS library         | 6     |
 | Zoho SalesIQ                      | Customer support   | 6     |
 | A8.net                            | Ads & tags         | 5     |
 | AdPushup                          | Ads & tags         | 5     |
 | AMP                               | App framework      | 5     |
+| Better Auth                       | Authentication     | 5     |
 | Clerk                             | Authentication     | 5     |
 | Clicky                            | Analytics          | 5     |
 | Cloudflare Stream                 | Video player       | 5     |
@@ -1231,9 +1272,11 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Adnuntius                         | Ads & tags         | 4     |
 | Aniview                           | Ads & tags         | 4     |
 | Auth0                             | Authentication     | 4     |
+| Better Stack                      | Monitoring         | 4     |
 | Bloomreach                        | Analytics          | 4     |
 | Bloomreach Discovery              | Search engine      | 4     |
 | Brevo                             | Email & push       | 4     |
+| Chatbase                          | Customer support   | 4     |
 | Clickio                           | Ads & tags         | 4     |
 | EX.CO                             | Ads & tags         | 4     |
 | FirstPromoter                     | Ads & tags         | 4     |
@@ -1250,6 +1293,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Northbeam                         | Analytics          | 4     |
 | OptiMonk                          | Forms & scheduling | 4     |
 | Pagefind                          | Search engine      | 4     |
+| Partytown                         | JS library         | 4     |
 | Quintype                          | CMS                | 4     |
 | Reka UI                           | Component library  | 4     |
 | SearchGov                         | Search engine      | 4     |
@@ -1259,6 +1303,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Warmly                            | Analytics          | 4     |
 | Ace                               | Code editor        | 3     |
 | Affirm                            | Payments           | 3     |
+| Apache ECharts                    | JS library         | 3     |
 | Appcues                           | Product tours      | 3     |
 | beehiiv                           | Email & push       | 3     |
 | Caast                             | Video player       | 3     |
@@ -1274,6 +1319,7 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | glomex                            | Video player       | 3     |
 | Infogram                          | UI widget          | 3     |
 | Intelligems                       | A/B testing        | 3     |
+| Kapa.ai                           | Customer support   | 3     |
 | Lucky Orange                      | Analytics          | 3     |
 | Magento                           | E-commerce         | 3     |
 | Nitro                             | Ads & tags         | 3     |
@@ -1285,16 +1331,20 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | PrimeNG                           | Component library  | 3     |
 | Quasar                            | Component library  | 3     |
 | Read the Docs                     | Hosting platform   | 3     |
+| Recharts                          | JS library         | 3     |
 | Sassy Social Share                | WordPress plugin   | 3     |
 | SearchStax                        | Search engine      | 3     |
 | Silverstripe                      | CMS                | 3     |
 | Simple Analytics                  | Analytics          | 3     |
 | Smash Balloon                     | WordPress plugin   | 3     |
+| Sonner                            | UI widget          | 3     |
 | Supabase                          | Backend            | 3     |
 | SuperNext                         | Video player       | 3     |
 | Telegram Widgets                  | UI widget          | 3     |
+| tRPC                              | JS library         | 3     |
 | Typeform                          | Forms & scheduling | 3     |
 | UserReport                        | Analytics          | 3     |
+| Vike                              | App framework      | 3     |
 | Wisepops                          | Forms & scheduling | 3     |
 | Yieldlove                         | Ads & tags         | 3     |
 | Adhese                            | Ads & tags         | 2     |
@@ -1321,12 +1371,14 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | JivoChat                          | Customer support   | 2     |
 | Jotform                           | Forms & scheduling | 2     |
 | Juicer                            | UI widget          | 2     |
+| Lexical                           | Code editor        | 2     |
 | MailerLite                        | Email & push       | 2     |
 | Mantine                           | Component library  | 2     |
 | Mediavine                         | Ads & tags         | 2     |
 | Meilisearch                       | Search engine      | 2     |
 | Naive UI                          | Component library  | 2     |
 | Pinterest Widgets                 | UI widget          | 2     |
+| Polymer                           | JS library         | 2     |
 | Poool                             | Paywall            | 2     |
 | PrimeVue                          | Component library  | 2     |
 | Railway                           | Hosting platform   | 2     |
@@ -1341,6 +1393,8 @@ Measured before the run, on its first 20 sites: 85 seconds with 8 sites at a tim
 | Tolstoy Comments                  | Comments           | 2     |
 | Transifex                         | Translation        | 2     |
 | Userflow                          | Product tours      | 2     |
+| Vaul                              | UI widget          | 2     |
+| visx                              | JS library         | 2     |
 | VitePress                         | Site generator     | 2     |
 | Airbrake                          | Monitoring         | 1     |
 | Basin                             | Forms & scheduling | 1     |

@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A Language category. PHP shows when the server names it in its `x-powered-by` header, with the version it gives, marked "What the server reports", since a header can be out of date. PHP is not shown behind a WordPress site that doesn't say so.
 - The text of every page on prisharp.com is in the HTML it sends, so it can be read without JavaScript. The technologies page names all of them there. The site also has a `sitemap.xml` and an `llms.txt`.
+- A page on prisharp.com for each of the 50 technologies that show on the most top sites, under [prisharp.com/technologies](https://prisharp.com/technologies/): what it is, how many sites use it and the evidence Prisharp looks for. The counts come from the home pages of 7,888 top sites and 880 smaller ones, opened in December 2026.
 - The small crosses where the lines of the site's frame meet are gone.
 - 81 logos now match the ones the projects use today, such as Netlify, Bootstrap, WooCommerce, Okta and Statamic, or have all their colors, such as Angular, Firebase and Google Maps.
 - A "Recently added" list on the site's Technologies page, first in the menu. It holds the technologies in the dev build that no release has yet, each with its category.
