@@ -126,7 +126,15 @@ test("a second folder is a child's parent only when a name says so", () => {
 		name: "dada-register-child",
 		parent: "dada",
 	});
-	assert.equal(theme("child-one", "shared-resources").parent, undefined);
+	// the child is still the theme, though the other folder has more files
+	assert.deepEqual(
+		wordpress("https://example.com/", [
+			"/wp-content/themes/buddyboss-theme/a.css",
+			"/wp-content/themes/buddyboss-theme/b.css",
+			"/wp-content/themes/cow-buddyboss-child/a.css",
+		]).theme,
+		{ name: "cow-buddyboss-child" },
+	);
 });
 
 test("a folder is spelled as its files spell it, not as the class does", () => {

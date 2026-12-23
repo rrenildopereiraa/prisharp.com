@@ -157,7 +157,8 @@ function wordpress(page) {
 		active = parent
 			? (loaded.find((folder) => CHILD.test(folder)) ??
 				loaded.find((folder) => !same(folder, parent)))
-			: loaded[0];
+			: // a child whose parent the page doesn't say is still the theme
+				(child ?? loaded[0]);
 	}
 
 	const evidence = [];

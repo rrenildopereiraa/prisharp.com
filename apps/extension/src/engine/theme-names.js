@@ -2,8 +2,8 @@
 // sites and the sample of 1,000 smaller ones, the benchmark's holdout left out.
 
 // WordPress: the folder, in lower case, and the name the theme gives itself in
-// its style.css or on wordpress.org. The 50 found on the most sites, those a
-// company made for its own sites left out.
+// its style.css or on wordpress.org. The first 30 were each found on 2 or more
+// sites, most sites first; the other 20 on one.
 export const wordpressThemes = {
 	"hello-elementor": "Hello Elementor",
 	generatepress: "GeneratePress",

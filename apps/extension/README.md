@@ -42,7 +42,7 @@ A WordPress site's theme and a Shopify store's are read by one rule each, in [`s
 
 - **WordPress:** the `wp-theme-<name>` and `wp-child-theme-<name>` classes on `<body>`, which say which theme is the child, and the folder in `/wp-content/themes/<name>/`. Without the classes, the parent comes from the `Template:` line of the theme's `style.css`, or from a folder named as a child of another. When neither says which is whose, no parent is shown.
 - **Shopify:** `Shopify.theme.schema_name`, with its version and its Theme Store id. `Shopify.theme.name` is the store's own label for its copy, so it isn't shown.
-- **Names:** [`src/engine/theme-names.js`](src/engine/theme-names.js) holds the proper names of the 50 WordPress themes found on the most saved sites. Any other shows its folder's name as found.
+- **Names:** [`src/engine/theme-names.js`](src/engine/theme-names.js) holds the proper names of 50 WordPress themes found on the saved sites, each confirmed from the theme's `style.css` or wordpress.org. Any other shows its folder's name as found.
 - **Custom theme:** a theme named after the site it is on, such as `tourdesuisse.ch`, that isn't one of the known themes and has no Theme Store id. Any other unknown theme is not called custom, since the page doesn't say so.
 
 Some of the evidence the fingerprints use, all checked against the packages' own builds:
