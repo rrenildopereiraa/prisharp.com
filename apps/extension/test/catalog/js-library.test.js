@@ -626,3 +626,87 @@ test("React Three Fiber, from its errors beside a Three.js canvas", () => {
 	// its code in a bundle, with nothing drawn on the page
 	assert.ok(!found({ script: code }).includes("React Three Fiber"));
 });
+
+test("Shiki is not found from code blocks Prism highlights", () => {
+	const found = names(
+		detect(
+			page({
+				js: { "Prism.languages": true },
+				dom: {
+					"pre[class*='language-'] .token, code[class*='language-'] .token|": true,
+				},
+			}),
+			technologies,
+		),
+	);
+	assert.deepEqual(found, ["Prism"]);
+});
+
+test("Apollo Client, from the client and the cache it leaves on window", () => {
+	finds([
+		{
+			name: "Apollo Client",
+			version: "3.14.1",
+			page: {
+				js: {
+					"__APOLLO_CLIENT__.version": "3.14.1",
+					"__APOLLO_CLIENT__.cache": true,
+				},
+			},
+		},
+		{
+			name: "Apollo Client",
+			page: {
+				js: { __APOLLO_STATE__: true, "__APOLLO_STATE__.ROOT_QUERY": true },
+			},
+		},
+		// the cache as text, as autohero.com writes it
+		{
+			name: "Apollo Client",
+			page: {
+				js: { __APOLLO_STATE__: '{"ROOT_QUERY":{"__typename":"Query"}}' },
+			},
+		},
+	]);
+});
+
+test("Apollo Client is not found from Apollo.io's tracker, or a name left empty", () => {
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	assert.deepEqual(
+		found({
+			resources: [
+				"https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache=abc",
+			],
+		}),
+		["Apollo.io"],
+	);
+	// the placeholder 500px.com leaves unfilled
+	assert.deepEqual(found({ js: { __APOLLO_STATE__: "__APOLLO_STATE__" } }), []);
+});
+
+test("Cloudflare Rocket Loader, from its script", () => {
+	finds([
+		{
+			name: "Cloudflare Rocket Loader",
+			page: {
+				resources: [
+					"https://thehackernews.com/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js",
+				],
+			},
+		},
+	]);
+});
+
+test("Cloudflare Rocket Loader is not found from Cloudflare's other scripts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://example.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Cloudflare Rocket Loader"), found.join(", "));
+});

@@ -7144,7 +7144,7 @@
 			"evidence": "Out of scope: only in the site's ad auction (DEFINITIONS.md, What counts as present): https://at.teads.tv/fpc?analytics_tag_id=PUB_9400&tfpvi=&gdpr_consent=… and https://at.teads.tv/fpc?analytics_tag_id=PUB_9400&tfpvi=&gdpr_consent=…",
 			"checked": "2026-12-19"
 		},
-		"wpBakery": {
+		"WPBakery": {
 			"verdict": "present",
 			"evidence": "markup <meta name=\"generator\" content=\"Powered by WPBakery Page Builder - drag and drop page builder for WordPress.\">",
 			"checked": "2026-12-19"

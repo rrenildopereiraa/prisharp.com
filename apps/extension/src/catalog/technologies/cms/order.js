@@ -30,4 +30,5 @@ export default [
 	"brightspot",
 	"quintype",
 	"datalife-engine",
+	"hubspot-cms",
 ];

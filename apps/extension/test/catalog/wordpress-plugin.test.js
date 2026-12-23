@@ -193,3 +193,106 @@ test("5 technologies from the crawl of the top 10,000 sites, from what one of th
 		},
 	]);
 });
+
+test("Gravity Forms, from its files and its own add-ons", () => {
+	finds([
+		{
+			name: "Gravity Forms",
+			version: "3.2.3.1",
+			page: {
+				resources: [
+					"https://firmable.ai/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=3.2.3.1",
+				],
+			},
+		},
+		{
+			name: "Gravity Forms",
+			page: {
+				resources: [
+					"https://sportradar.com/wp-content/plugins/gravityformsrecaptcha/js/frontend.min.js",
+				],
+			},
+		},
+	]);
+});
+
+test("WPBakery, from its files, its body classes and its generator tag", () => {
+	finds([
+		{
+			name: "WPBakery",
+			version: "9.2",
+			page: {
+				html: '<html><body class="home wpb-js-composer js-comp-ver-9.2 vc_responsive">',
+			},
+		},
+		{ name: "WPBakery", page: { dom: { "body.wpb-js-composer|": true } } },
+		{
+			name: "WPBakery",
+			page: {
+				resources: [
+					"https://s.24.hu/app/plugins/js_composer/assets/js/dist/js_composer_front.min.js?ver=8.3.1",
+				],
+			},
+		},
+		{
+			name: "WPBakery",
+			page: {
+				meta: {
+					generator:
+						"Powered by WPBakery Page Builder - drag and drop page builder for WordPress.",
+				},
+			},
+		},
+		{
+			name: "WPBakery",
+			page: {
+				meta: {
+					generator:
+						"Powered by Visual Composer - drag and drop page builder for WordPress.",
+				},
+			},
+		},
+	]);
+});
+
+test("look-alikes of Gravity Forms and WPBakery are not them", () => {
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	// a form that borrows the class name, as on icims.com
+	assert.deepEqual(
+		found({ html: '<div class="blog_form_wrapper gform_wrapper">' }),
+		[],
+	);
+	// another plugin whose folder starts with the same word
+	assert.deepEqual(
+		found({
+			resources: [
+				"https://example.com/wp-content/plugins/gravityforms-organic-vs-direct/js/main.js",
+			],
+		}),
+		["WordPress"],
+	);
+	// the product that took Visual Composer's name, as on captioncall.com
+	assert.deepEqual(
+		found({
+			meta: {
+				generator:
+					"Powered by Visual Composer Website Builder - fast and easy-to-use drag and drop visual editor for WordPress.",
+			},
+		}),
+		[],
+	);
+	// its version class quoted in a page's text, not on the body
+	assert.deepEqual(
+		found({ html: "<body><code>body.js-comp-ver-9.2</code></body>" }),
+		[],
+	);
+	// a file's hash is not a version
+	assert.deepEqual(
+		found({
+			resources: [
+				"https://example.com/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=4ad474e3e347",
+			],
+		}),
+		["WordPress", "Gravity Forms"],
+	);
+});

@@ -1142,6 +1142,20 @@ export const technologies = [
 		category: "CMS",
 		signals: [{ js: "dle_login_hash" }, { js: "dle_skin" }],
 	},
+	{
+		id: "hubspot-cms",
+		name: "HubSpot CMS",
+		website: "https://www.hubspot.com/products/cms",
+		category: "CMS",
+		brand: "hubspot",
+		icon: "hubspot",
+		signals: [
+			{ meta: ["generator", /^HubSpot$/] },
+			// the page it served, by its id. `x-hs-portal-id` alone comes with
+			// answers that are not a page of its own.
+			{ header: ["x-hs-content-id", /./] },
+		],
+	},
 	// E-commerce
 	{
 		id: "shopify",
@@ -1495,6 +1509,47 @@ export const technologies = [
 		website: "https://ivorysearch.com",
 		category: "WordPress plugin",
 		signals: [{ resource: /\/plugins\/add-search-to-menu\// }],
+	},
+	{
+		id: "gravity-forms",
+		name: "Gravity Forms",
+		website: "https://www.gravityforms.com",
+		category: "WordPress plugin",
+		icon: "gravityforms",
+		implies: ["wordpress"],
+		signals: [
+			{
+				resource: /\/plugins\/gravityforms\/[^?]+\?ver=(\d+(?:\.\d+)+)(?:&|$)/,
+			},
+			{ resource: /\/plugins\/gravityforms\// },
+			// its own add-ons, which do nothing without it
+			{
+				resource:
+					/\/plugins\/gravityforms(?:recaptcha|turnstile|googleanalytics)\//,
+			},
+		],
+	},
+	{
+		id: "wpbakery",
+		name: "WPBakery",
+		website: "https://wpbakery.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// its version, in a class it writes on the page's body
+			{ html: /\bjs-comp-ver-(\d+(?:\.\d+)+)(?<=<body[^>]*)/ },
+			{ dom: "body.wpb-js-composer" },
+			// its own files, not the libraries it ships beside them
+			{ resource: /\/plugins\/js_composer\/assets\/[^?#]*\/js_composer[\w.-]*/ },
+			// its name now and its name before. "Visual Composer Website Builder" is
+			// another product.
+			{
+				meta: [
+					"generator",
+					/^Powered by (?:WPBakery Page Builder|Visual Composer) - /,
+				],
+			},
+		],
 	},
 	// AI builder
 	{
@@ -2838,6 +2893,40 @@ export const technologies = [
 		npm: "@floating-ui/react",
 		category: "JS library",
 		signals: [{ attrPrefix: "data-floating-ui-" }],
+	},
+	{
+		id: "apollo-client",
+		name: "Apollo Client",
+		website: "https://www.apollographql.com/docs/react",
+		npm: "@apollo/client",
+		category: "JS library",
+		signals: [
+			// the client, left for its developer tools
+			{ js: "__APOLLO_CLIENT__.version", version: true },
+			{ js: "__APOLLO_CLIENT__.cache" },
+			// the cache a server hands over, as an object or as text. A site can
+			// leave the name with nothing of a cache in it.
+			{ js: "__APOLLO_STATE__.ROOT_QUERY" },
+			{ js: "__APOLLO_STATE__", value: /"ROOT_QUERY"/ },
+		],
+	},
+	{
+		id: "rocket-loader",
+		name: "Cloudflare Rocket Loader",
+		website:
+			"https://developers.cloudflare.com/speed/optimization/content/rocket-loader/",
+		category: "JS library",
+		brand: "cloudflare",
+		icon: "cloudflare",
+		implies: ["cloudflare"],
+		// Cloudflare serves it from the site's own address, in a folder it shares
+		// with its other scripts, such as the one that decodes email addresses
+		signals: [
+			{
+				resource:
+					/\/cdn-cgi\/scripts\/[^?#]*cloudflare-static\/rocket-loader(?:\.min)?\.js/,
+			},
+		],
 	},
 	// UI widget
 	{
@@ -6257,8 +6346,9 @@ export const technologies = [
 		name: "Baidu Tongji",
 		website: "https://tongji.baidu.com",
 		category: "Analytics",
-		// its tracking script
-		signals: [{ resource: /\/\/hm\.baidu\.com\/hm\.js/ }],
+		// its tracking script, under its name now or the one before. The `_hmt`
+		// queue is not its own: Convert's script sets one on every site it's on.
+		signals: [{ resource: /\/\/hm\.baidu\.com\/hm?\.js/ }],
 	},
 	{
 		id: "adobe-web-sdk",
