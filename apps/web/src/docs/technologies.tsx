@@ -209,9 +209,18 @@ export function Technologies() {
 			? shown.slice(0, screenRows())
 			: shown;
 	const card = (
-		<Skeleton loading={!drawn(picked)} label={`Loading ${picked.name}`}>
-			<Proof tech={found(picked)} />
-		</Skeleton>
+		<div className="d:f fd:c g:3 max-w:100%">
+			<Skeleton loading={!drawn(picked)} label={`Loading ${picked.name}`}>
+				<Proof tech={found(picked)} />
+			</Skeleton>
+			{picked.page && (
+				<p className="m:0 fs:sm">
+					<a href={`/technologies/${picked.id}/`} className={LINK}>
+						How many sites use {picked.name}
+					</a>
+				</p>
+			)}
+		</div>
 	);
 
 	return (

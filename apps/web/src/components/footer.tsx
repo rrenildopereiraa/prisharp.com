@@ -6,9 +6,12 @@ export function Footer() {
 	return (
 		<footer className="d:f fd:c g:3 py:5 px:4 fs:sm c:hint @md:fd:r @md:ai:c @md:jc:sb @md:g:4 @md:h:16 @md:py:0 @md:px:8">
 			<p className="m:0">© 2026 Prisharp · MIT License</p>
-			<nav className="d:f g:5">
+			<nav className="d:f fw:w g:5">
 				<a href="/docs/" className={LINK}>
 					Docs
+				</a>
+				<a href="/technologies/" className={LINK}>
+					Technologies
 				</a>
 				<a href="/media/" className={LINK}>
 					Media

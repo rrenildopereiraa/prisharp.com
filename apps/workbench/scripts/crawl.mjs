@@ -15,7 +15,8 @@
 //         --list sample           only the sites in crawl/sample.json, or with
 //                                 --list sites only the top sites; both otherwise
 //   pnpm crawl --report           run the catalog on every saved site, offline, and
-//                                 write how many sites show each technology
+//                                 write how many sites show each technology, to
+//                                 crawl/README.md and crawl/counts.json
 //   pnpm crawl --report <id>      the sites that show one technology, with evidence
 //   pnpm crawl --unknown          list what the saved sites load that no technology
 //                                 claims, on 2 or more sites, most sites first:
@@ -74,6 +75,7 @@ const SITES = "../crawl/sites.json";
 const SAMPLE = "../crawl/sample.json";
 const LISTS = { sites: SITES, sample: SAMPLE };
 const REPORT = "../crawl/README.md";
+const COUNTS = "../crawl/counts.json";
 const USER_AGENT =
 	"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
@@ -605,21 +607,14 @@ export async function reader(chromium) {
 	return { browser, context, page: await context.newPage() };
 }
 
-async function report(id) {
+// One share of the saved sites, read with the whole catalog: what each shows,
+// the day it was visited, and the evidence for `id` when one is asked for.
+async function reportShare(hosts, id) {
 	const { chromium } = await import("playwright");
 	const wanted = probes(technologies);
 	const offline = await reader(chromium);
-	// the technologies each saved site shows, then counted per list
-	const shows = new Map();
-	const here = new Set(saved());
-	const hidden = id ? holdout() : new Set();
-	const hosts = [...new Set([...listed(SITES), ...listed(SAMPLE)])].filter(
-		(host) => here.has(host) && !hidden.has(host),
-	);
-	let matched = 0;
-	for (const [index, host] of hosts.entries()) {
-		if (!id && (index + 1) % 500 === 0)
-			console.log(`${index + 1} of ${hosts.length} read.`);
+	const read = [];
+	for (const host of hosts) {
 		const record = load(host);
 		if (record.error) continue;
 		const dom = await selectors(offline, record.html ?? "", wanted);
@@ -628,20 +623,41 @@ async function report(id) {
 			technologies,
 			categories,
 		);
-		shows.set(host, new Set(found.map((tech) => tech.id)));
 		const tech = found.find((one) => one.id === id);
-		if (tech) {
-			matched++;
-			console.log(
-				`${host}${tech.version ? ` (${tech.version})` : ""}: ${tech.evidence
-					.map(({ kind, text }) => `${kind}: ${text}`)
-					.join("; ")}`,
-			);
-		}
+		read.push({
+			host,
+			date: record.date.slice(0, 10),
+			ids: found.map((one) => one.id),
+			hit: tech && {
+				version: tech.version,
+				evidence: tech.evidence.map(({ kind, text }) => `${kind}: ${text}`),
+			},
+		});
 	}
 	await offline.browser.close();
+	return read;
+}
+
+async function report(id) {
+	const here = new Set(saved());
+	const hidden = id ? holdout() : new Set();
+	const hosts = [...new Set([...listed(SITES), ...listed(SAMPLE)])].filter(
+		(host) => here.has(host) && !hidden.has(host),
+	);
+	const read = (await shared({ task: "report", id }, undefined, hosts)).flat();
+	// the technologies each saved site shows, then counted per list
+	const shows = new Map(read.map((site) => [site.host, new Set(site.ids)]));
+	const dates = new Map(read.map((site) => [site.host, site.date]));
 	if (id) {
-		console.log(`${matched} of ${shows.size} sites.`);
+		const hits = new Map(read.map((site) => [site.host, site.hit]));
+		const matched = hosts.filter((host) => hits.get(host));
+		for (const host of matched) {
+			const { version, evidence } = hits.get(host);
+			console.log(
+				`${host}${version ? ` (${version})` : ""}: ${evidence.join("; ")}`,
+			);
+		}
+		console.log(`${matched.length} of ${shows.size} sites.`);
 		return;
 	}
 	const table = (sites) => {
@@ -656,6 +672,12 @@ async function report(id) {
 			);
 		return {
 			opened: opened.length,
+			days: opened.map((host) => dates.get(host)).sort(),
+			counts: Object.fromEntries(
+				rows
+					.filter((row) => row.count > 0)
+					.map(({ tech, count }) => [tech.id, count]),
+			),
 			none: rows.filter((row) => row.count === 0).length,
 			lines: [
 				"| Technology | Category | Sites |",
@@ -680,10 +702,20 @@ async function report(id) {
 		`${topTable.opened} of ${top.length} sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; \`pnpm crawl --report <id>\` lists the sites that show one technology.`,
 		"",
 	];
+	// the same counts for a program to read, as prisharp.com does
+	const plainCounts = ({ opened, days, counts }, sites) => ({
+		sites,
+		opened,
+		from: days[0],
+		to: days.at(-1),
+		counts,
+	});
+	const data = { sites: plainCounts(topTable, top.length) };
 	const sample = existsSync(at(SAMPLE)) ? json(SAMPLE) : undefined;
 	if (sample) {
 		const drawn = sample.sites.filter((host) => here.has(host));
 		const sampleTable = table(drawn);
+		data.sample = plainCounts(sampleTable, drawn.length);
 		lines.push(
 			"- [Top sites](#top-sites)",
 			"- [Smaller sites](#smaller-sites)",
@@ -713,7 +745,8 @@ async function report(id) {
 		"",
 	);
 	writeFileSync(at(REPORT), lines.join("\n"));
-	console.log(`Wrote ${REPORT.slice(3)}.`);
+	writeFileSync(at(COUNTS), `${JSON.stringify(data, null, "\t")}\n`);
+	console.log(`Wrote ${REPORT.slice(3)} and ${COUNTS.slice(3)}.`);
 }
 
 // One share of the saved sites, searched for each regex: what a worker does.
@@ -769,8 +802,8 @@ function unknownShare(hosts) {
 }
 
 // Reading every saved site is the slow part: shared out across the cores.
-async function shared(data, list) {
-	const hosts = readable(list);
+// They are the ones a new signal may come from, unless `hosts` names them.
+async function shared(data, list, hosts = readable(list)) {
 	const workers = Math.max(1, availableParallelism());
 	return Promise.all(
 		Array.from(
@@ -973,7 +1006,9 @@ if (!isMainThread) {
 			? unknownShare(hosts)
 			: task === "check"
 				? await checkShare(hosts, ids)
-				: share(hosts, sources, only),
+				: task === "report"
+					? await reportShare(hosts, workerData.id)
+					: share(hosts, sources, only),
 	);
 }
 
