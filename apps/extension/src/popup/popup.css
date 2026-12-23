@@ -96,8 +96,8 @@ hr {
   height: .5rem;
 }
 
-.a\:\:h\:3:after {
-  height: .75rem;
+.a\:\:h\:4:after {
+  height: 1rem;
 }
 
 .a\:\:l\:1:after {
@@ -148,16 +148,16 @@ hr {
   width: .5rem;
 }
 
-.a\:\:w\:6:after {
-  width: 1.5rem;
+.a\:\:w\:4:after {
+  width: 1rem;
 }
 
 .a\:a\:\:bg\:white\/70:active:after {
   background-color: color-mix(in oklch, #ffffff 70%, transparent);
 }
 
-.a\:a\:\:w\:7:active:after {
-  width: 1.75rem;
+.a\:a\:\:w\:5:active:after {
+  width: 1.25rem;
 }
 
 .a\:b\:\:s\:90:active:before {
@@ -524,8 +524,8 @@ hr {
   background-color: #ffffff;
 }
 
-.on\:a\:\:l\:5[aria-checked=true]:after {
-  left: 1.25rem;
+.on\:a\:\:l\:6[aria-checked=true]:after {
+  left: 1.5rem;
 }
 
 .on\:a\:\:o\:100[aria-checked=true]:after {
@@ -536,8 +536,8 @@ hr {
   scale: 1;
 }
 
-.on\:a\:a\:\:l\:4[aria-checked=true]:active:after {
-  left: 1rem;
+.on\:a\:a\:\:l\:5[aria-checked=true]:active:after {
+  left: 1.25rem;
 }
 
 .on\:b\:\:bg\:accent[aria-checked=true]:before {
@@ -656,8 +656,8 @@ hr {
   width: 100%;
 }
 
-.w\:12 {
-  width: 3rem;
+.w\:11 {
+  width: 2.75rem;
 }
 
 .w\:4 {
