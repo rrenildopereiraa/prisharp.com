@@ -1,5 +1,6 @@
 import { StrictMode, type ReactNode } from "react";
 import { IconArrowRight } from "@tabler/icons-react";
+import { SkulletProvider } from "skullet/react";
 import { count } from "virtual:catalog";
 import {
 	crawl,
@@ -14,6 +15,7 @@ import { Header } from "@/components/header";
 import { LogosContext } from "@/components/logo";
 import { TooltipProvider } from "@/components/tooltip";
 import { LINK, Text } from "@/docs/layout";
+import { SKELETON } from "@/docs/skeleton";
 import { mount } from "@/mount";
 import { DarkContext, useDark } from "@/theme";
 import { Mark } from "./board";
@@ -144,9 +146,11 @@ function Technologies({ page }: { page?: Drawn }) {
 /** An address's page, with the numbers it draws. */
 export const draw = (page?: Drawn) => (
 	<StrictMode>
-		<TooltipProvider>
-			<Technologies page={page} />
-		</TooltipProvider>
+		<SkulletProvider mode="system" theme={SKELETON}>
+			<TooltipProvider>
+				<Technologies page={page} />
+			</TooltipProvider>
+		</SkulletProvider>
 	</StrictMode>
 );
 

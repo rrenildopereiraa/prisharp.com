@@ -1,5 +1,6 @@
 import { createContext, useContext, useDeferredValue, useState } from "react";
 import { IconSearch } from "@tabler/icons-react";
+import { Skeleton } from "skullet/react";
 import { siteLists, tools } from "virtual:catalog/pages";
 import { Logo } from "@/components/logo";
 import Button from "@/components/ui/button";
@@ -135,6 +136,18 @@ function SiteList({ sites, ids }: Rows) {
 	);
 }
 
+// addresses about as long as those that take their place, for the skeleton
+// shown while a list loads: enough rows to fill a drawer
+const HOSTS = ["netflix.com", "nytimes.com", "bbc.co.uk", "theguardian.com"];
+const SAMPLE: Rows = {
+	ids: [],
+	sites: Array.from({ length: 16 }, (_, index) => ({
+		host: HOSTS[index % HOSTS.length],
+		rank: 100 + index,
+		has: () => true,
+	})),
+};
+
 /** The drawer a number opens, with its sites. */
 export function SiteDrawer({
 	list,
@@ -171,15 +184,15 @@ export function SiteDrawer({
 					<a href={reportOf(name)} className={`as:fs fs:sm c:accent ${FOCUS}`}>
 						Report a wrong site
 					</a>
-					{rows ? (
-						<SiteList
-							key={list.title}
-							ids={rows.ids}
-							sites={rows.sites.filter(list.of)}
-						/>
-					) : (
-						<p className="m:0 fs:sm c:hint">Loading the sites…</p>
-					)}
+					<Skeleton data={rows} sample={SAMPLE} label="Loading the sites">
+						{({ ids, sites }) => (
+							<SiteList
+								key={list.title}
+								ids={ids}
+								sites={sites === SAMPLE.sites ? sites : sites.filter(list.of)}
+							/>
+						)}
+					</Skeleton>
 				</div>
 			)}
 		</Drawer>
