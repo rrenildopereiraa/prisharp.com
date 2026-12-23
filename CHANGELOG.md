@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A Language category. PHP shows when the server names it in its `x-powered-by` header, with the version it gives, marked "What the server reports", since a header can be out of date. PHP is not shown behind a WordPress site that doesn't say so.
 - The text of every page on prisharp.com is in the HTML it sends, so it can be read without JavaScript. The technologies page names all of them there. The site also has a `sitemap.xml` and an `llms.txt`.
+- The small crosses where the lines of the site's frame meet are gone.
 - 81 logos now match the ones the projects use today, such as Netlify, Bootstrap, WooCommerce, Okta and Statamic, or have all their colors, such as Angular, Firebase and Google Maps.
 - A "Recently added" list on the site's Technologies page, first in the menu. It holds the technologies in the dev build that no release has yet, each with its category.
 - The theme of a WordPress site or a Shopify store. It shows as a tag on WordPress's or Shopify's page in the popup, with the files or the setting it was read from. A child theme also names its parent, a theme named after the site it is on is marked "Custom theme", and a Shopify theme shows its version. 50 WordPress themes show under their proper names, such as "Hello Elementor"; others show the name of their folder. The copied evidence and Markdown include the theme.
