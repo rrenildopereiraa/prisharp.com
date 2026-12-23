@@ -1,11 +1,11 @@
 import { StrictMode, useState, type ReactNode } from "react";
-import { createRoot } from "react-dom/client";
 import Button from "@/components/ui/button";
 import { Band } from "@/components/band";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { TooltipProvider } from "@/components/tooltip";
 import { LOGOS, MEDIA } from "@/media-kit";
+import { mount } from "@/mount";
 import "./styles.css";
 
 const address = (file: string) => `${location.origin}/media/${file}`;
@@ -179,7 +179,7 @@ function MediaPage() {
 	);
 }
 
-createRoot(document.getElementById("root") as HTMLElement).render(
+export const page = mount(
 	<StrictMode>
 		<TooltipProvider>
 			<MediaPage />

@@ -1,10 +1,10 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
 import { TooltipProvider } from "@/components/tooltip";
+import { mount } from "@/mount";
 import "./styles.css";
 import { App } from "./app";
 
-createRoot(document.getElementById("root") as HTMLElement).render(
+export const page = mount(
 	<StrictMode>
 		<TooltipProvider>
 			<App />

@@ -7,7 +7,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vp dev",
-		"build": "vp build",
+		"build": "vp build && vp build --ssr src/prerender.tsx --outDir node_modules/.prerender && node scripts/prerender.ts",
 		"preview": "vp preview",
 		"test": "vp test run",
 		"since": "node scripts/since.ts"
