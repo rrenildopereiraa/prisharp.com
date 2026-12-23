@@ -194,7 +194,7 @@
 									role="switch"
 									aria-checked="true"
 									aria-labelledby="show-offers-title"
-									data-cycle="showOffers"
+									data-switch="showOffers"
 								></button>
 							</div>
 						</div>
@@ -212,19 +212,17 @@
 									role="switch"
 									aria-checked="false"
 									aria-labelledby="show-copy-title"
-									data-cycle="showCopy"
+									data-switch="showCopy"
 								></button>
 							</div>
 							<div data-setting>
 								<span id="format-title" class="fg:1">Copy as</span>
-								<!-- One button that steps through the choices, as the
-								     settings with more than one value do (see popup.js). -->
-								<button
+								<div
 									id="format"
-									type="button"
-									data-cycle="format"
-									aria-describedby="format-title"
-								></button>
+									role="radiogroup"
+									data-choice="format"
+									aria-labelledby="format-title"
+								></div>
 							</div>
 						</div>
 					</section>
@@ -243,7 +241,7 @@
 									role="switch"
 									aria-checked="true"
 									aria-labelledby="show-inspect-title"
-									data-cycle="showInspect"
+									data-switch="showInspect"
 								></button>
 							</div>
 						</div>
@@ -253,12 +251,12 @@
 						<div class="btw:1 btc:line">
 							<div data-setting>
 								<span id="theme-title" class="fg:1">Theme</span>
-								<button
+								<div
 									id="theme"
-									type="button"
-									data-cycle="theme"
-									aria-describedby="theme-title"
-								></button>
+									role="radiogroup"
+									data-choice="theme"
+									aria-labelledby="theme-title"
+								></div>
 							</div>
 						</div>
 					</section>

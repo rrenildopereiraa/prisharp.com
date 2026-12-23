@@ -70,14 +70,28 @@ const WRAP_CHIP =
 const SHOW =
 	"d:if ai:c fs:0 h:6 px:2 bw:0 bg:accent/10 c:accent h:bg:accent/15 ff:sans fs:xs fw:500 ws:nw c:p fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
-// A setting: one tinted button with the value's name, which steps
-// to the next value on each click. Tinted with the accent, or grey for Off.
-const CYCLE =
-	"p:r d:f ai:c h:8 px:3 bw:0 o:h ff:sans fs:xs fw:500 ws:nw c:p a:s:97 tp:a tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
-const TINT = {
-	on: "bg:accent/10 c:accent h:bg:accent/15",
-	off: "bg:label/5 c:hint h:bg:label/10 h:c:label",
-};
+// A setting that is on or off: a switch with square corners, its knob drawn
+// by ::after. Under the pointer the track takes some of the accent; held
+// down, the knob widens and lets the track show through.
+const SWITCH = [
+	"p:r d:b fs:0 w:12 h:6 bw:0 p:0 bg:well bi-lg:none bs-o:groove c:p tp:a tdu:200 @prm:tp:none",
+	"h:bg:accent/20 on:bg:accent on:bi-lg:b on:bs-o:lit",
+	"a::p:a a::t:calc(0.1875rem) a::l:calc(0.1875rem) a::w:6 a::h:calc(1.125rem) a::bg:white a::bs-o:knob a::tp:a a::tdu:300 a::ttf:spring @prm:a::tp:none",
+	"on:a::l:calc(1.3125rem) a:a::w:7 a:a::bg:white/70 on:a:a::l:calc(1.0625rem)",
+	"fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus",
+].join(" ");
+
+// One of a setting's choices: a square radio, its box drawn by ::before and
+// its dot by ::after, then its name. Under the pointer a grey dot shows.
+const RADIO = [
+	"p:r d:f ai:c g:2 h:8 bw:0 p:0 bg:transparent c:hint ff:sans fs:xs c:p tp:c tdu:150 h:c:label on:c:label",
+	"b::d:b b::fs:0 b::w:5 b::h:5 b::bg:raised b::bs-o:box b::tp:a b::tdu:200 @prm:b::tp:none",
+	"on:b::bg:accent on:b::bi-lg:b on:b::bs-o:lit a:b::s:90",
+	"a::p:a a::t:3 a::l:calc(0.375rem) a::w:2 a::h:2 a::bg:hint a::o:0 a::s:0 a::tp:a a::tdu:200 a::ttf:spring @prm:a::tp:none",
+	"h:a::o:40 h:a::s:100 on:a::bg:white on:a::o:100 on:a::s:100",
+	"fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus",
+].join(" ");
+const CHOICE = "d:f g:4";
 
 // A section's heading, a setting's row, and a link at the foot of the page.
 const SECTION = "m:0 mb:1 fs:xs fw:400 c:hint";
@@ -564,16 +578,8 @@ copy.addEventListener("click", () => {
 
 // Settings
 
-// Each value of a setting, in the order a click steps through them: its
-// name, and "off" for the grey tint.
-const SWITCH = [
-	[true, "On"],
-	[false, "Off", "off"],
-];
+// The choices of a setting with more than two values, in order.
 const CHOICES = {
-	showOffers: SWITCH,
-	showCopy: SWITCH,
-	showInspect: SWITCH,
 	format: [
 		["list", "List"],
 		["markdown", "Markdown"],
@@ -585,90 +591,72 @@ const CHOICES = {
 	],
 };
 
-// Draws a setting's button for its value, as a drum like a receipt roll:
-// the value before peeks in above it and the value after below, cut by the
-// button's edges, on hover. A click rolls the drum up one line, so the value
-// below comes to the middle, and the button eases to its new width. Nothing
-// moves under reduced motion.
-function paintCycle(button, roll = false) {
-	const name = button.dataset.cycle;
-	const choices = CHOICES[name];
-	const index = Math.max(
-		0,
-		choices.findIndex(([value]) => value === setting(name)),
-	);
-	const at = (step) => choices.at((index + step) % choices.length);
-	const [value, text, tint = "on"] = at(0);
-	button.className = `${CYCLE} ${TINT[tint]}`;
-	// a switch says On or Off itself; a choice names the next value
-	if (button.role === "switch") button.ariaChecked = String(value);
-	else button.setAttribute("aria-label", `${text}. Change to ${at(1)[1]}`);
-
-	const width = button.getBoundingClientRect().width;
-	const drum = document.createElement("span");
-	drum.className = "p:r d:b h:4 lh:4";
-	const line = (step, place) => {
-		const span = document.createElement("span");
-		span.className = place
-			? `p:a l:0 ${place} d:b ws:nw tp:a tdu:150 @prm:tp:none`
-			: "d:b";
-		span.textContent = at(step)[1];
-		if (place) {
-			span.dataset.peek = "";
-			span.ariaHidden = "true";
-		}
-		return span;
-	};
-	drum.append(line(-1, "b:100%"), line(0), line(1, "t:100%"));
-	button.replaceChildren(drum);
-	paintPeeks(button);
-	if (!roll || still.matches) return;
-
-	const after = button.getBoundingClientRect().width;
-	const timing = { duration: 360, easing: EASE };
-	paintPeeks(button, true);
-	button.animate([{ width: `${width}px` }, { width: `${after}px` }], timing);
-	drum
-		.animate(
-			[
-				{ transform: "translateY(100%)", filter: "blur(1.5px)" },
-				{ transform: "none", filter: "none" },
-			],
-			timing,
-		)
-		.finished.then(
-			() => paintPeeks(button),
-			() => {},
-		);
-}
-
-// The values above and below show while the pointer is over the button or
-// it has the focus, and while the drum rolls.
-function paintPeeks(button, on = button.matches(":hover, :focus-visible")) {
-	for (const peek of button.querySelectorAll("[data-peek]")) {
-		peek.classList.toggle("o:0", !on);
-		peek.classList.toggle("o:40", on);
+// Keeps a setting and redraws what it changes.
+function change(name, value) {
+	set(name, value);
+	if (name === "theme") applyTheme();
+	if (name === "format" || name === "showCopy") paintCopies();
+	if (name === "showOffers") {
+		paintOffers();
+		if (value) void readOffers();
 	}
 }
 
-for (const button of document.querySelectorAll("[data-cycle]")) {
-	const name = button.dataset.cycle;
-	paintCycle(button);
-	for (const event of ["pointerenter", "pointerleave", "focus", "blur"]) {
-		button.addEventListener(event, () => paintPeeks(button));
-	}
+for (const button of document.querySelectorAll("[data-switch]")) {
+	const name = button.dataset.switch;
+	button.className = SWITCH;
+	button.ariaChecked = String(setting(name));
 	button.addEventListener("click", () => {
-		const values = CHOICES[name].map(([value]) => value);
-		const now = values.indexOf(setting(name));
-		set(name, values[(now + 1) % values.length]);
-		paintCycle(button, true);
-		if (name === "theme") applyTheme();
-		if (name === "format" || name === "showCopy") paintCopies();
-		if (name === "showOffers") {
-			paintOffers();
-			if (setting("showOffers")) void readOffers();
-		}
+		change(name, !setting(name));
+		button.ariaChecked = String(setting(name));
 	});
+}
+
+// A group of radios: Tab reaches the one picked, and the arrow keys pick the
+// one before or after it.
+for (const group of document.querySelectorAll("[data-choice]")) {
+	const name = group.dataset.choice;
+	group.className = CHOICE;
+	const radios = CHOICES[name].map(([value, text]) => {
+		const radio = document.createElement("button");
+		radio.type = "button";
+		radio.role = "radio";
+		radio.className = RADIO;
+		radio.textContent = text;
+		radio.addEventListener("click", () => {
+			change(name, value);
+			paint();
+		});
+		return radio;
+	});
+	const paint = () => {
+		// a value this version doesn't know shows as the first
+		const picked = Math.max(
+			0,
+			CHOICES[name].findIndex(([value]) => value === setting(name)),
+		);
+		for (const [index, radio] of radios.entries()) {
+			radio.ariaChecked = String(index === picked);
+			radio.tabIndex = index === picked ? 0 : -1;
+		}
+	};
+	group.addEventListener("keydown", (event) => {
+		const step = {
+			ArrowRight: 1,
+			ArrowDown: 1,
+			ArrowLeft: -1,
+			ArrowUp: -1,
+		}[event.key];
+		if (!step) return;
+		event.preventDefault();
+		const next = radios.at(
+			(radios.indexOf(document.activeElement) + step) % radios.length,
+		);
+		next.focus();
+		next.click();
+	});
+	paint();
+	group.replaceChildren(...radios);
 }
 
 $("version").textContent = `Prisharp ${chrome.runtime.getManifest().version}`;
