@@ -51,6 +51,9 @@ export type Numbers = {
 	companies?: { tools: string[]; sites: { host: string; on: boolean[] }[] };
 };
 
+/** The numbers as a page gets them, with the color of each line of its chart. */
+export type Drawn = Numbers & { colors: Record<string, string> };
+
 /** Categories whose tools say how a site is made, for the companies' table. */
 const MAKING = new Set([
 	"App framework",

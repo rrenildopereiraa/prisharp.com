@@ -82,7 +82,7 @@ declare module "virtual:catalog/pages" {
 	/** Loads the numbers a page draws, by the technology's id. */
 	export const numbers: Record<
 		string,
-		() => Promise<{ page: import("./technologies/numbers").Numbers }>
+		() => Promise<{ page: import("./technologies/numbers").Drawn }>
 	>;
 	/** Loads the sites behind them, in the order of the crawl's list. */
 	export const siteLists: Record<

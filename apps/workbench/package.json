@@ -10,6 +10,7 @@
 		"bench": "node scripts/bench.mjs",
 		"bench:pick": "node scripts/pick.mjs",
 		"look": "node scripts/look.mjs",
+		"colors": "node scripts/colors.mjs",
 		"crawl": "node scripts/crawl.mjs",
 		"crawl:keep": "node scripts/keep.mjs",
 		"crawl:restore": "node scripts/keep.mjs --restore"

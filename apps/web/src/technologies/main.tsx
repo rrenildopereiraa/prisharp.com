@@ -1,5 +1,6 @@
 import { StrictMode, type ReactNode } from "react";
 import { IconArrowRight } from "@tabler/icons-react";
+import { SkulletProvider } from "skullet/react";
 import { count } from "virtual:catalog";
 import {
 	crawl,
@@ -14,11 +15,12 @@ import { Header } from "@/components/header";
 import { LogosContext } from "@/components/logo";
 import { TooltipProvider } from "@/components/tooltip";
 import { LINK, Text } from "@/docs/layout";
+import { SKELETON } from "@/docs/skeleton";
 import { mount } from "@/mount";
 import { DarkContext, useDark } from "@/theme";
 import { Mark } from "./board";
 import { day, number, pageOf, share } from "./head";
-import type { Numbers } from "./numbers";
+import type { Drawn } from "./numbers";
 import { Technology } from "./technology";
 import "../styles.css";
 
@@ -119,7 +121,7 @@ function Page({ children }: { children: ReactNode }) {
 	);
 }
 
-function Technologies({ page }: { page?: Numbers }) {
+function Technologies({ page }: { page?: Drawn }) {
 	const dark = useDark();
 	const tech = pageOf(location.pathname);
 	return (
@@ -142,11 +144,13 @@ function Technologies({ page }: { page?: Numbers }) {
 }
 
 /** An address's page, with the numbers it draws. */
-export const draw = (page?: Numbers) => (
+export const draw = (page?: Drawn) => (
 	<StrictMode>
-		<TooltipProvider>
-			<Technologies page={page} />
-		</TooltipProvider>
+		<SkulletProvider mode="system" theme={SKELETON}>
+			<TooltipProvider>
+				<Technologies page={page} />
+			</TooltipProvider>
+		</SkulletProvider>
 	</StrictMode>
 );
 
