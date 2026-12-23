@@ -7,8 +7,6 @@ export default defineConfig({
 	source: ["./src/**/*.{js,jsx,ts,tsx}"],
 	theme: {
 		states: {
-			// the item a cmdk menu has picked out, by keyboard or pointer
-			chosen: "[data-selected=true]",
 			closing: "[data-ending-style]",
 			opening: "[data-starting-style]",
 			"from-left": "[data-activation-direction=left]",

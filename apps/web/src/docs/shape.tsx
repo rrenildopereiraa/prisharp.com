@@ -2,7 +2,6 @@ import Button from "@/components/ui/button";
 import { LISTS } from "./category";
 import { useColumns } from "./columns";
 import { Text } from "./layout";
-import { Predict } from "./predict";
 import { screenRows } from "./skeleton";
 
 // names of the lengths the list's own run to, so each row's bar is about as
@@ -29,13 +28,6 @@ export function TechnologiesShape({ category }: { category: string }) {
 	const columns = useColumns();
 	return (
 		<div className="d:f fd:c g:5">
-			<Predict
-				list={[]}
-				label="Search"
-				placeholder="Technologies"
-				logo={() => null}
-				onPick={() => {}}
-			/>
 			<div className="d:f ai:c jc:sb g:3">
 				<p className="m:0 fs:md c:hint">{count} technologies</p>
 				{/* the phone's Categories button, as the page draws it */}

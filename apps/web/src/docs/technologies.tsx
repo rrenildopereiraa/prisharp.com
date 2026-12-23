@@ -8,18 +8,16 @@ import {
 	store,
 } from "virtual:catalog/docs";
 import { LogosContext } from "@/components/logo";
-import { rank } from "@/famous";
 import Button from "@/components/ui/button";
 import Drawer from "@/components/ui/drawer";
 import type { Found } from "@/demo";
 import { REPO } from "@/links";
 import { DarkContext } from "@/theme";
-import { RECENT, show, useCategory } from "./category";
+import { RECENT, useCategory } from "./category";
 import { useColumns } from "./columns";
 import { EvidenceDrawer } from "./evidence";
 import { CategoryIndex } from "./index-list";
 import { LINK, Text } from "./layout";
-import { Predict } from "./predict";
 import { screenRows } from "./skeleton";
 
 type Tech = (typeof catalog)[number];
@@ -108,9 +106,6 @@ function useLogos() {
 const byName = (a: Tech, b: Tech) =>
 	a.name.localeCompare(b.name, "en", { sensitivity: "base" });
 
-/** Every technology, best known first, as the search predicts them. */
-const BY_FAME = [...catalog].sort((a, b) => rank(a.id) - rank(b.id));
-
 // the Add to Chrome dialog's dots: blue for what the latest release added,
 // red for what only the dev build has. The rest say nothing: everyone has it.
 const NEW_DOT = "bg:blue";
@@ -186,7 +181,6 @@ export function Technologies() {
 		[],
 	);
 
-	// the list shows one category; the search finds a technology in any
 	const shown = listOf(category);
 	// a new technology's logo comes with its category's or the recently added's
 	const drawn = (tech: Tech) =>
@@ -203,7 +197,7 @@ export function Technologies() {
 		setSheet(true);
 	};
 
-	// the ⌘K search names a technology in the address, `?t=cmdk`; it opens
+	// the search in the header names a technology in the address, `?t=cmdk`; it opens
 	// that one's evidence whenever the address names a different one
 	const named = useRef(new URLSearchParams(location.search).get("t"));
 	useEffect(() => {
@@ -227,14 +221,7 @@ export function Technologies() {
 		history.replaceState(history.state, "", location.pathname + location.hash);
 	};
 
-	// a prediction moves to its technology's category and opens its evidence
-	const open = (tech: Tech) => {
-		show(tech.category);
-		pick(tech);
-	};
-	const predicted = useCallback((tech: Tech) => load(tech.category), [load]);
-
-	// the list and the evidence card are a skeleton until their logos are in.
+	// the list is a skeleton until its logos are in.
 	// Until then the list has only the rows that fit on the screen: the
 	// skeleton is measured from them, and the rest is below the fold anyway.
 	// The rest come in once the reveal is over, so skullet, which measures what
@@ -267,15 +254,6 @@ export function Technologies() {
 				)}
 
 				<div className="d:f fd:c g:5">
-					<Predict
-						list={BY_FAME}
-						label="Search"
-						placeholder={`${catalog.length} technologies`}
-						logo={(tech) => <Logo tech={tech} ready={drawn(tech)} />}
-						onPredict={predicted}
-						onPick={open}
-					/>
-
 					<div className="d:f ai:c jc:sb g:3">
 						{/* the page's heading names the category */}
 						<p className="m:0 fs:md c:hint">
