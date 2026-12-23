@@ -7,20 +7,28 @@
 		<link rel="stylesheet" href="base.css" />
 		<script type="module" src="popup.js"></script>
 	</head>
-	<!-- Drawn in prisharp.com's style: its serif for names and headings, its
-	     mono for the rest, thin lines between groups and square corners. Three
-	     pages: the list, one technology, and the settings. Classes for the
-	     repeated parts (icon buttons, text buttons, switches) are set in
-	     popup.js. -->
-	<body class="m:0 w:96 bg:raised c:label ff:sans fs:sm">
+	<!-- Drawn in prisharp.com's style: raised cards with square corners on the
+	     site's grey. Four pages: the list, one technology or site check, the
+	     settings, and the site checks. Classes for the repeated parts (cards,
+	     back buttons, settings) are set in popup.js. -->
+	<body class="m:0 w:96 bg:paper c:label ff:sans fs:sm">
 		<main>
-			<section id="home" aria-label="Technologies">
-				<!-- The logotype, as on prisharp.com, heads every page, so a
-				     screenshot of the popup says which extension it is. The site's
-				     address is on the line under it; on the other pages, the way
-				     back is. -->
-				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
-					<span class="d:f ai:c g:2 c:label">
+			<section id="home" aria-label="Technologies" class="d:f fd:c g:2 p:3">
+				<!-- The site's address leads. The logotype, as on prisharp.com, is on
+				     every page, so a screenshot of the popup says which extension it
+				     is. -->
+				<header class="d:f ai:c jc:sb g:4 px:1 pt:1 pb:1">
+					<div class="min-w:0">
+						<h1
+							id="host"
+							class="m:0 min-h:6 fs:lg fw:500 lh:3 o:h to:e ws:nw"
+						></h1>
+						<!-- How many were found, or why nothing is listed. -->
+						<p id="status" role="status" class="m:0 fs:xs lh:4 c:hint">
+							Reading the page…
+						</p>
+					</div>
+					<span class="d:f ai:c fs:0 g:2 c:label">
 						<svg
 							viewBox="0 0 40 48"
 							aria-hidden="true"
@@ -37,55 +45,47 @@
 						</svg>
 						<span class="ff:serif fw:400 ls:2 fs:xl lh:1">Prisharp</span>
 					</span>
-					<span class="d:f fs:0">
-						<button
-							id="open-settings"
-							type="button"
-							data-icon
-							aria-label="Settings"
-						>
-							<span data-symbol="settings" class="d:f w:4 h:4"></span>
-						</button>
-						<button type="button" data-close data-icon aria-label="Close">
-							<span data-symbol="close" class="d:f w:4 h:4"></span>
-						</button>
-					</span>
 				</header>
-				<p id="host" class="m:0 mt:3 mx:5 fs:xs c:hint o:h to:e ws:nw"></p>
-				<!-- How many were found, or why nothing is listed. -->
-				<p
-					id="status"
-					role="status"
-					class="m:0 mt:1 mx:5 min-h:7 d:f ai:c fs:sm c:label"
-				>
-					Reading the page…
-				</p>
-				<ul
-					id="list"
-					hidden
-					class="d:g gtc:2 cg:3 m:0 mt:3 mx:5 p:0 py:2 lst:none btw:1 bbw:1 btc:line bbc:line"
-				></ul>
-				<div id="copies" hidden class="px:5 pt:4">
-					<button id="copy" type="button" data-text>
+				<!-- One card per group of categories, drawn in popup.js. -->
+				<ul id="list" hidden class="d:f fd:c g:2 m:0 p:0 lst:none"></ul>
+				<div id="copies" hidden>
+					<button id="copy" type="button" data-row>
 						<span data-caption>Copy the list</span>
 					</button>
 				</div>
-				<!-- Site checks open on a page of their own. Hidden by its
-				     setting. -->
-				<div id="offers-link" hidden class="mt:4 mx:5">
-					<button id="offers-open" type="button" data-next>
-						<span>Site checks</span>
-						<span class="fg:1"></span>
-						<span id="offers-count" class="c:hint"></span>
-						<span data-symbol="forward" class="d:f w:4 h:4 c:hint"></span>
+				<div class="d:f jc:fe g:2">
+					<!-- Site checks open on a page of their own. Hidden by its
+					     setting. -->
+					<div id="offers-link" hidden class="fg:1">
+						<button id="offers-open" type="button" data-row>
+							<span class="fg:1">Site checks</span>
+							<span id="offers-count" class="fs:xs c:hint"></span>
+							<span data-symbol="forward" class="d:f w:4 h:4 c:hint"></span>
+						</button>
+					</div>
+					<button
+						id="open-settings"
+						type="button"
+						data-key
+						aria-label="Settings"
+					>
+						<span data-symbol="settings" class="d:f w:4 h:4"></span>
 					</button>
 				</div>
-				<div class="h:5"></div>
 			</section>
 
-			<section id="detail" hidden aria-labelledby="name">
-				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
-					<span class="d:f ai:c g:2 c:label">
+			<section
+				id="detail"
+				hidden
+				aria-labelledby="name"
+				class="d:f fd:c g:2 p:3"
+			>
+				<header class="d:f ai:c jc:sb g:4 h:8 px:1">
+					<button id="back" type="button" data-back aria-label="Back">
+						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
+						<span id="back-label">All</span>
+					</button>
+					<span class="d:f ai:c fs:0 g:2 c:label">
 						<svg
 							viewBox="0 0 40 48"
 							aria-hidden="true"
@@ -102,55 +102,59 @@
 						</svg>
 						<span class="ff:serif fw:400 ls:2 fs:xl lh:1">Prisharp</span>
 					</span>
-					<button type="button" data-close data-icon aria-label="Close">
-						<span data-symbol="close" class="d:f w:4 h:4"></span>
-					</button>
 				</header>
-				<div class="mt:2 px:5">
-					<button id="back" type="button" data-back>
-						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
-						<span id="back-label">All</span>
-					</button>
+				<div data-card class="p:3">
+					<div class="d:f ai:c g:3">
+						<span id="badge" class="d:f fs:0"></span>
+						<h2
+							id="name"
+							class="fg:1 m:0 min-w:0 ff:sans fs:xl fw:500 lh:2 ow:bw"
+						></h2>
+						<a
+							id="website"
+							href="#"
+							target="_blank"
+							rel="noreferrer"
+							class="fs:0 max-w:40 fs:xs c:accent td:none o:h to:e ws:nw h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
+						></a>
+					</div>
+					<p id="tags" class="d:f fw:w ai:c g:2 m:0 mt:3 fs:xs"></p>
 				</div>
-				<div class="d:f ai:c g:3 mt:4 px:5">
-					<span id="badge" class="d:f fs:0"></span>
-					<h2
-						id="name"
-						class="m:0 min-w:0 ff:sans fs:xl fw:500 lh:2 ow:bw"
-					></h2>
-				</div>
-				<p id="tags" class="d:f fw:w ai:c g:2 m:0 mt:3 px:5 fs:xs"></p>
-				<h3
-					id="evidence-title"
-					class="d:f jc:sb m:0 mt:6 mb:1 px:5 fs:xs fw:400 c:hint"
-				>
-					<span id="evidence-heading">Found in the page</span>
+				<div class="d:f ai:c g:3 px:1 pt:1 fs:xs c:hint">
+					<h3 id="evidence-heading" class="fg:1 m:0 fs:xs fw:400">
+						Found in the page
+					</h3>
 					<span id="evidence-count"></span>
-				</h3>
-				<!-- Each match on a row of its own, with room on its top line for
-				     where it came from and an action on it. -->
-				<ul
-					id="evidence"
-					aria-labelledby="evidence-title"
-					class="m:0 mx:5 p:0 btw:1 btc:line fs:xs"
-				></ul>
-				<div class="d:f ai:c jc:sb g:4 p:5 fs:xs">
-					<a
-						id="website"
-						href="#"
-						target="_blank"
-						rel="noreferrer"
-						class="min-w:0 c:accent td:none o:h to:e ws:nw h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
-					></a>
 					<button id="copy-evidence" type="button" hidden data-text>
 						<span data-caption>Copy</span>
 					</button>
 				</div>
+				<!-- Each match on a card of its own, with room on its top line for
+				     where it came from and an action on it. -->
+				<ul
+					id="evidence"
+					aria-labelledby="evidence-heading"
+					class="d:f fd:c g:2 m:0 p:0 lst:none fs:xs"
+				></ul>
 			</section>
 
-			<section id="settings" hidden aria-label="Settings">
-				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
-					<span class="d:f ai:c g:2 c:label">
+			<section
+				id="settings"
+				hidden
+				aria-label="Settings"
+				class="d:f fd:c g:2 p:3"
+			>
+				<header class="d:f ai:c jc:sb g:4 h:8 px:1">
+					<button
+						id="settings-back"
+						type="button"
+						data-back
+						aria-label="Back from Settings"
+					>
+						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
+						<span>Settings</span>
+					</button>
+					<span class="d:f ai:c fs:0 g:2 c:label">
 						<svg
 							viewBox="0 0 40 48"
 							aria-hidden="true"
@@ -167,105 +171,75 @@
 						</svg>
 						<span class="ff:serif fw:400 ls:2 fs:xl lh:1">Prisharp</span>
 					</span>
-					<button type="button" data-close data-icon aria-label="Close">
-						<span data-symbol="close" class="d:f w:4 h:4"></span>
-					</button>
 				</header>
-				<div class="mt:2 px:5">
-					<button id="settings-back" type="button" data-back>
-						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
-						<span>Back from Settings</span>
-					</button>
+				<!-- Site checks: Open Graph, feeds, a manifest, robots.txt and the
+				     like. Off, robots.txt and sitemap.xml are not asked for either. -->
+				<div data-card class="px:3">
+					<div data-setting>
+						<span id="show-offers-title" class="fg:1">Show site checks</span>
+						<button
+							id="show-offers"
+							type="button"
+							role="switch"
+							aria-checked="true"
+							aria-labelledby="show-offers-title"
+							data-switch="showOffers"
+						></button>
+					</div>
 				</div>
-				<div class="d:f fd:c g:4 mt:4 mx:5">
-					<section aria-labelledby="popup-title">
-						<h3 id="popup-title" data-section>Popup</h3>
-						<div class="btw:1 btc:line">
-							<!-- The section under the list: Open Graph, feeds, a manifest,
-							     robots.txt and the like. Off, robots.txt and sitemap.xml
-							     are not asked for either. -->
-							<div data-setting>
-								<span id="show-offers-title" class="fg:1"
-									>Show site checks</span
-								>
-								<button
-									id="show-offers"
-									type="button"
-									role="switch"
-									aria-checked="true"
-									aria-labelledby="show-offers-title"
-									data-cycle="showOffers"
-								></button>
-							</div>
+				<div data-card class="px:3">
+					<div data-setting>
+						<span id="show-copy-title" class="fg:1">Show the copy button</span>
+						<button
+							id="show-copy"
+							type="button"
+							role="switch"
+							aria-checked="false"
+							aria-labelledby="show-copy-title"
+							data-switch="showCopy"
+						></button>
+					</div>
+					<div class="btw:1 btc:line">
+						<div data-setting>
+							<span id="format-title" class="fg:1">Copy as</span>
+							<div
+								id="format"
+								role="radiogroup"
+								data-choice="format"
+								aria-labelledby="format-title"
+							></div>
 						</div>
-					</section>
-					<section aria-labelledby="copying-title">
-						<h3 id="copying-title" data-section>Copying</h3>
-						<div class="btw:1 btc:line">
-							<div data-setting>
-								<span id="show-copy-title" class="fg:1"
-									>Show the copy button</span
-								>
-								<button
-									id="show-copy"
-									type="button"
-									role="switch"
-									aria-checked="false"
-									aria-labelledby="show-copy-title"
-									data-cycle="showCopy"
-								></button>
-							</div>
-							<div data-setting>
-								<span id="format-title" class="fg:1">Copy as</span>
-								<!-- One button that steps through the choices, as the
-								     settings with more than one value do (see popup.js). -->
-								<button
-									id="format"
-									type="button"
-									data-cycle="format"
-									aria-describedby="format-title"
-								></button>
-							</div>
-						</div>
-					</section>
-					<section aria-labelledby="evidence-setting-title">
-						<h3 id="evidence-setting-title" data-section>Evidence</h3>
-						<div class="btw:1 btc:line">
-							<!-- "Show on page" on matches found on elements. Where each
-							     match came from shows either way. -->
-							<div data-setting>
-								<span id="show-inspect-title" class="fg:1"
-									>Show the inspect button</span
-								>
-								<button
-									id="show-inspect"
-									type="button"
-									role="switch"
-									aria-checked="true"
-									aria-labelledby="show-inspect-title"
-									data-cycle="showInspect"
-								></button>
-							</div>
-						</div>
-					</section>
-					<section aria-labelledby="appearance-title">
-						<h3 id="appearance-title" data-section>Appearance</h3>
-						<div class="btw:1 btc:line">
-							<div data-setting>
-								<span id="theme-title" class="fg:1">Theme</span>
-								<button
-									id="theme"
-									type="button"
-									data-cycle="theme"
-									aria-describedby="theme-title"
-								></button>
-							</div>
-						</div>
-					</section>
+					</div>
 				</div>
-				<footer
-					class="d:f ai:c jc:sb g:4 h:12 mt:6 px:5 btw:1 btc:line fs:xs c:hint"
-				>
+				<!-- "Show on page" on matches found on elements. Where each match
+				     came from shows either way. -->
+				<div data-card class="px:3">
+					<div data-setting>
+						<span id="show-inspect-title" class="fg:1"
+							>Show the inspect button</span
+						>
+						<button
+							id="show-inspect"
+							type="button"
+							role="switch"
+							aria-checked="true"
+							aria-labelledby="show-inspect-title"
+							data-switch="showInspect"
+						></button>
+					</div>
+				</div>
+				<div data-card class="px:3">
+					<div data-setting>
+						<span id="theme-title" class="fg:1">Theme</span>
+						<div
+							id="theme"
+							role="radiogroup"
+							data-choice="theme"
+							aria-labelledby="theme-title"
+						></div>
+					</div>
+				</div>
+				<footer class="d:f ai:c jc:sb g:4 h:8 px:1 fs:xs c:hint">
 					<span id="version"></span>
 					<span class="d:f g:4">
 						<a
@@ -296,9 +270,23 @@
 			<!-- Site checks: the site's Open Graph and share card, feed,
 			     manifest, service worker, sitemap, robots.txt, structured data
 			     and icons, each with what was found or "Not found". -->
-			<section id="offers" hidden aria-labelledby="offers-title">
-				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
-					<span class="d:f ai:c g:2 c:label">
+			<section
+				id="offers"
+				hidden
+				aria-label="Site checks"
+				class="d:f fd:c g:2 p:3"
+			>
+				<header class="d:f ai:c jc:sb g:4 h:8 px:1">
+					<button
+						id="offers-back"
+						type="button"
+						data-back
+						aria-label="Back from Site checks"
+					>
+						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
+						<span>Site checks</span>
+					</button>
+					<span class="d:f ai:c fs:0 g:2 c:label">
 						<svg
 							viewBox="0 0 40 48"
 							aria-hidden="true"
@@ -315,22 +303,9 @@
 						</svg>
 						<span class="ff:serif fw:400 ls:2 fs:xl lh:1">Prisharp</span>
 					</span>
-					<button type="button" data-close data-icon aria-label="Close">
-						<span data-symbol="close" class="d:f w:4 h:4"></span>
-					</button>
 				</header>
-				<div class="mt:2 px:5">
-					<button id="offers-back" type="button" data-back>
-						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
-						<span>Back from Site checks</span>
-					</button>
-				</div>
-				<h2 id="offers-title" class="m:0 mt:4 px:5 ff:sans fs:xl fw:500 lh:2">
-					Site checks
-				</h2>
-				<p id="offers-summary" class="m:0 mt:1 px:5 fs:xs c:hint"></p>
-				<ul id="offers-list" class="m:0 mt:4 mx:5 p:0 btw:1 btc:line"></ul>
-				<div class="h:5"></div>
+				<p id="offers-summary" class="m:0 px:1 fs:xs c:hint"></p>
+				<ul id="offers-list" data-card class="m:0 px:3 lst:none"></ul>
 			</section>
 		</main>
 	</body>

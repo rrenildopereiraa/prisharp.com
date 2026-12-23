@@ -23,6 +23,14 @@
 	display: none;
 }
 
+/* The settings' switches and radios are drawn by their pseudo-elements, which
+   need a content to show; Stylecent has no class for it. */
+[role="switch"]::after,
+[role="radio"]::before,
+[role="radio"]::after {
+	content: "";
+}
+
 /* A logo keeps its own proportions, letterboxed in its square: Parcel is 4:3,
    and cover cropped it. */
 img[data-logo] {

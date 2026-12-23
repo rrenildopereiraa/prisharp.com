@@ -30,7 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The popup has a new design with square corners and the blue accent. The list shows two technologies to a row with larger logos and names, in category order. The Settings page lists its options in plain sections, and each option is one button that steps to its next value when clicked, with the values before and after it showing above and below on hover. The technology and site checks pages use the same tags and buttons.
+- The popup has a new design: raised cards with square corners and the blue accent. The list is grouped into Code, Content, Hosting, Features, Analytics, Marketing and Protection. A group shows how many technologies it holds and its first five logos, and a click opens it, two technologies to a row. Groups start open when they all fit without scrolling. The site's address leads, with the Prisharp logo on the right and the settings at the foot. Each piece of evidence is on its own card, and site checks have a ticked or an empty box. The settings are switches, and rows of square radios that show every choice at once.
+- The site's buttons, search field and the version choice in "Add Prisharp" have the look of the popup's new switches and radios: a lit edge, a soft gradient, and a blue glow on the main action. The version choice is a pair of square radios.
 - The count on the toolbar icon is always on, in a blue circle in the upper right of the Prisharp mark, up to 99+. A page no extension may read, such as the Chrome Web Store, shows a red cross and opens no popup. A blank tab or one of the browser's own pages shows the mark alone and opens nothing. Prisharp now asks for access to every site when it is installed, and for `storage`, to keep each tab's count until the browser closes.
 - Material Symbols shows as its own icon set, from the classes its icons are drawn with. Material Icons shows only for the Material Icons font, no longer for Material Symbols.
 - Copy as Markdown writes one line per technology, its category then its name, without brand groups.
@@ -41,7 +42,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- The Group by menu: the list is always in category order.
+- The Group by menu: the list is always in the same groups.
+- The popup's close button. A click outside the popup or Escape on the list closes it.
 - The "Count on the toolbar icon" setting, since the count is always on.
 
 - The popup's text is set in Outfit. The Prisharp logotype stays in Instrument Serif, and code quoted as evidence stays in Geist Mono.

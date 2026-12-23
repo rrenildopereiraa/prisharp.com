@@ -56,6 +56,8 @@ export default defineConfig({
 
 			well: { light: "#eaecf1", dark: "#0a0c10" },
 			fill: { light: "#2b44ff", dark: "#8394ff" },
+			// the edge of what is lit in the accent
+			"fill-edge": { light: "#1c30c9", dark: "#6a7df5" },
 			"on-fill": { light: "#ffffff", dark: "#0d0f14" },
 			rim: { light: "#c7cbd5", dark: "#2f3542" },
 			shadow: { light: "#b9bfcc", dark: "#000000" },
@@ -95,7 +97,10 @@ export default defineConfig({
 		},
 
 		boxShadow: {
-			key: "inset 0 1px 0 light-dark(oklch(1 0 0), oklch(1 0 0 / .11)), 0 1px 0 light-dark(oklch(0.18 0.008 286 / .1), oklch(0 0 0 / .45)), 0 2px 4px -1px light-dark(oklch(0.18 0.008 286 / .08), oklch(0 0 0 / .4))",
+			// raised like glass, as the popup's switches and radios are: a white key
+			// with a lit rim, and one lit in the accent with a glow
+			key: "inset 0 0 0 1px light-dark(oklch(1 0 0), oklch(1 0 0 / .05)), inset 0 -6px 6px light-dark(oklch(0.18 0.008 286 / .03), oklch(0 0 0 / .12)), 0 2px 3px light-dark(oklch(0.18 0.008 286 / .08), oklch(0 0 0 / .4))",
+			lit: "inset 0 0 0 2px oklch(1 0 0 / .28), 0 3px 8px light-dark(#2b44ff40, #8394ff59)",
 			"key-fill":
 				"inset 0 1px 0 light-dark(oklch(1 0 0 / .14), oklch(1 0 0 / .7)), 0 1px 0 light-dark(oklch(0.18 0.008 286 / .25), oklch(0 0 0 / 0)), 0 2px 4px -1px light-dark(oklch(0.18 0.008 286 / .2), oklch(0 0 0 / .35))",
 			sunk: "inset 0 1px 2px light-dark(oklch(0 0 0 / .05), oklch(0 0 0 / .45))",
