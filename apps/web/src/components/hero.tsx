@@ -162,6 +162,13 @@ const ROW = "d:f ai:c g:3 px:5 py:3 btw:1 bc:line fs:sm";
 // the key's column, wide enough for "Permissions"
 const KEY = "w:20 fs:0 c:hint";
 
+// a square radio, as in the popup's settings: a white key, lit in the accent
+// with a white dot when picked
+const RADIO =
+	"a:none d:b m:0 w:5 h:5 bw:1 bc:rim bg:raised bs-o:key c:i tp:a tdu:200 @prm:tp:none c:bg:fill c:bi-lg:b c:bc:fill-edge c:bs-o:lit fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+const DOT =
+	"p:a t:calc(0.375rem) l:calc(0.375rem) w:2 h:2 bg:white pe:none tp:a tdu:200 ttf:out-back @prm:tp:none";
+
 /**
  * Where to get Prisharp for this browser, as a short sheet: its store, the
  * released version, or the zip built from main, unreleased. Firefox has no
@@ -202,15 +209,21 @@ function GetDialog({
 								source === option.value ? "bg:well" : "h:bg:well/50"
 							}`}
 						>
-							<input
-								type="radio"
-								name="source"
-								value={option.value}
-								checked={source === option.value}
-								disabled={option.disabled}
-								onChange={() => setSource(option.value)}
-								className="m:0 w:4 h:4 fs:0 ac:accent"
-							/>
+							<span className="p:r d:f fs:0">
+								<input
+									type="radio"
+									name="source"
+									value={option.value}
+									checked={source === option.value}
+									disabled={option.disabled}
+									onChange={() => setSource(option.value)}
+									className={RADIO}
+								/>
+								<span
+									aria-hidden="true"
+									className={`${DOT} ${source === option.value ? "" : "o:0 s:0"}`}
+								/>
+							</span>
 							<span className={KEY}>{option.key}</span>
 							<span className="d:f ai:c g:2 c:label min-w:0">
 								<span
@@ -223,7 +236,7 @@ function GetDialog({
 					))}
 				</div>
 				<div className={ROW}>
-					<span aria-hidden="true" className="w:4 fs:0" />
+					<span aria-hidden="true" className="w:5 fs:0" />
 					<span className={KEY}>Permissions</span>
 					<span className="min-w:0 c:label">{PERMISSIONS}</span>
 				</div>

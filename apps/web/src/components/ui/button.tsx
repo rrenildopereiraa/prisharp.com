@@ -21,7 +21,7 @@ const BASE = "d:if ai:c jc:c g:2 bw:1 fw:500 ws:nw us:none";
 const MOTION = "tdu:150 ttf:out-quart a:s:98 wc:s @prm:tp:none @prm:a:s:100";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg:fill bc:edge c:on-fill bs-o:key-fill",
+  primary: "bg:fill bi-lg:b bc:fill-edge c:on-fill bs-o:lit",
   secondary: "bg:raised bs-o:key bc:rim c:label",
   subtle: "bg:well bc:transparent c:hint",
   ghost: "bg:transparent bc:transparent c:label",
