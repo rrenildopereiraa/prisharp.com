@@ -32,10 +32,8 @@ export default defineConfig({
 			focus: { light: "#2b44ff", dark: "#8394ff" },
 		},
 		boxShadow: {
-			// the raised edges of the site's buttons: a white key, a filled one
-			key: "inset 0 1px 0 light-dark(oklch(1 0 0), oklch(1 0 0 / .11)), 0 1px 0 light-dark(oklch(0.18 0.008 286 / .1), oklch(0 0 0 / .45)), 0 2px 4px -1px light-dark(oklch(0.18 0.008 286 / .08), oklch(0 0 0 / .4))",
-			"key-fill":
-				"inset 0 1px 0 light-dark(oklch(1 0 0 / .14), oklch(1 0 0 / .7)), 0 1px 0 light-dark(oklch(0.18 0.008 286 / .25), oklch(0 0 0 / 0)), 0 2px 4px -1px light-dark(oklch(0.18 0.008 286 / .2), oklch(0 0 0 / .35))",
+			// a card or a button: white, raised, with a lit rim, as on the site
+			key: "inset 0 0 0 1px light-dark(oklch(1 0 0), oklch(1 0 0 / .05)), inset 0 -6px 6px light-dark(oklch(0.18 0.008 286 / .03), oklch(0 0 0 / .12)), 0 2px 3px light-dark(oklch(0.18 0.008 286 / .08), oklch(0 0 0 / .4))",
 			// the settings' switches and radios, raised like glass: a groove when off,
 			// lit with a rim and a glow in the accent when on, and the switch's knob
 			groove:

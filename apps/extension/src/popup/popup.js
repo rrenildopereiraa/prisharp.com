@@ -2,6 +2,7 @@ import { blocked, idle, show as badge } from "../background/badge.js";
 import { collect, offers } from "../page/collect.js";
 import { detect, merge, probes } from "../engine/detect.js";
 import { recall, remember } from "../background/looks.js";
+import { grouped } from "./groups.js";
 import { icons } from "../catalog/icons.js";
 import { markdown } from "./markdown.js";
 import { offered } from "../engine/offers.js";
@@ -29,33 +30,42 @@ const offersLink = $("offers-link");
 // The tab the popup read, for "Show on page".
 let tabId;
 
-// A square button with only an icon: Settings and Close.
-const ICON =
-	"d:f ai:c jc:c fs:0 w:8 h:8 bw:0 p:0 bg:transparent c:hint c:p h:c:label fv:os:s fv:ow:2 fv:oc:focus";
+const OUTLINE = "fv:os:s fv:ow:2 fv:oc:focus";
+
+// A raised card with a lit rim: a group, a match, a setting.
+const CARD = "bg:raised bw:1 bc:rim bs-o:key";
+
+// A card that is one button: Site checks, Copy the list, and Settings with
+// only its icon.
+const ROW = `d:f ai:c g:2 w:100% h:11 px:3 ${CARD} c:label ff:sans fs:sm ta:l c:p h:bg:paper ${OUTLINE}`;
+const KEY = `d:f ai:c jc:c fs:0 w:11 h:11 p:0 ${CARD} c:hint c:p h:bg:paper h:c:label ${OUTLINE}`;
 
 // A quiet button that reads as text: Copy, Copy the list.
 const TEXT =
 	"d:if ai:c g:2 bw:0 p:0 bg:transparent c:accent ff:sans fs:xs c:p h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
-// Back to the page before, in the hint's color: "Back to all 7 technologies".
-const BACK = TEXT.replace("c:accent", "c:hint h:c:label").replace(
-	" h:td:u",
-	"",
-);
-const BACK_SIZE = " h:8";
+// Back to the page before, in the hint's color: "All 7 technologies".
+const BACK =
+	"d:if ai:c g:2 h:8 bw:0 p:0 bg:transparent c:hint h:c:label ff:sans fs:xs c:p fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
-// A technology in the list: two to a row, its logo and name, which wraps
+// A group's heading, which opens and closes it, and the strip of logos it
+// shows while closed.
+const GROUP =
+	"d:f ai:c g:3 w:100% h:11 px:3 bw:0 bg:transparent c:label ff:sans fs:sm ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+const TILE = "d:f ai:c jc:c w:7 h:7 ml:-px bw:1 bc:line bg:raised";
+const STRIP = 5;
+
+// A technology in a group: two to a row, its logo and name, which wraps
 // rather than being cut short.
 const CELL =
-	"d:f ai:c g:3 w:100% min-h:11 py:2 px:1 bw:0 bg:transparent c:label ff:sans fs:xs ta:l td:none c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% min-h:10 py:1 px:1 bw:0 bg:transparent c:label ff:sans fs:sm lh:2 ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
-// The row at the foot of the list that opens the site checks.
-const NEXT =
-	"d:f ai:c g:2 w:100% h:9 px:1 bw:0 btw:1 bbw:1 btc:line bbc:line bg:transparent c:label ff:sans fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
-
-// A site check's row, as tall as a setting's.
+// A site check's row, and the box before it: ticked for found, empty for not.
 const OFFER =
-	"d:f ai:c g:3 w:100% min-h:12 px:1 bw:0 bg:transparent c:label ff:sans fs:sm ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+	"d:f ai:c g:3 w:100% min-h:10 p:0 bw:0 bg:transparent c:label ff:sans fs:sm ta:l c:p h:c:accent fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+const BOX = "d:f ai:c jc:c fs:0 w:5 h:5";
+const TICKED = `${BOX} bg:accent bi-lg:b bs-o:lit c:white`;
+const EMPTY = `${BOX} bg:raised bs-o:box`;
 
 // A tag: a flat tinted block like a setting's button, in the accent for what
 // stands out (a version, what a check found) or grey for the rest.
@@ -66,9 +76,8 @@ const GREY_CHIP = `${CHIP} bg:label/5 c:hint`;
 const WRAP_CHIP =
 	"d:if ai:c min-h:6 max-w:100% px:2 fs:xs fw:500 ow:bw bg:accent/10 c:accent";
 
-// "Show on page": a small tinted button on a match's line.
-const SHOW =
-	"d:if ai:c fs:0 h:6 px:2 bw:0 bg:accent/10 c:accent h:bg:accent/15 ff:sans fs:xs fw:500 ws:nw c:p fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+// "Show on page": a small raised button on a match's line.
+const SHOW = `d:if ai:c fs:0 h:6 px:2 ${CARD} c:accent h:bg:paper ff:sans fs:xs fw:500 ws:nw c:p ${OUTLINE}`;
 
 // A setting that is on or off: a switch with square corners, its knob drawn
 // by ::after. Under the pointer the track takes some of the accent; held
@@ -93,9 +102,8 @@ const RADIO = [
 ].join(" ");
 const CHOICE = "d:f g:4";
 
-// A section's heading, a setting's row, and a link at the foot of the page.
-const SECTION = "m:0 mb:1 fs:xs fw:400 c:hint";
-const SETTING = "d:f ai:c g:3 min-h:12 bbw:1 bbc:line";
+// A setting's row, and a link at the foot of the page.
+const SETTING = "d:f ai:c g:3 min-h:11";
 const FOOTER =
 	"c:hint td:none h:c:label h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
@@ -106,29 +114,21 @@ const label = (tech) => [tech.name, tech.version].filter(Boolean).join(" ");
 for (const element of document.querySelectorAll("[data-symbol]")) {
 	element.append(symbol(element.dataset.symbol, "d:b w:100% h:100%"));
 }
-for (const element of document.querySelectorAll("[data-icon]")) {
-	element.className = ICON;
+// Cards keep the padding their markup gives them.
+for (const element of document.querySelectorAll("[data-card]")) {
+	element.className += ` ${CARD}`;
 }
-for (const element of document.querySelectorAll("[data-text]")) {
-	element.className = TEXT;
-}
-for (const element of document.querySelectorAll("[data-back]")) {
-	element.className = BACK + BACK_SIZE;
-}
-for (const element of document.querySelectorAll("[data-section]")) {
-	element.className = SECTION;
-}
-for (const element of document.querySelectorAll("[data-setting]")) {
-	element.className = SETTING;
-}
-for (const element of document.querySelectorAll("[data-next]")) {
-	element.className = NEXT;
-}
-for (const element of document.querySelectorAll("[data-footer]")) {
-	element.className = FOOTER;
-}
-for (const button of document.querySelectorAll("[data-close]")) {
-	button.addEventListener("click", () => window.close());
+for (const [name, classes] of Object.entries({
+	row: ROW,
+	key: KEY,
+	text: TEXT,
+	back: BACK,
+	setting: SETTING,
+	footer: FOOTER,
+})) {
+	for (const element of document.querySelectorAll(`[data-${name}]`)) {
+		element.className = classes;
+	}
 }
 
 // The theme: the browser's, or the one picked in Settings. The colors are
@@ -157,7 +157,7 @@ function icon(tech, size) {
 	const name = tech.icon ?? tech.id;
 	const letter = () => {
 		const span = document.createElement("span");
-		span.className = `${size} d:f ai:c jc:c fs:0 bg:well ff:sans fs:md c:hint`;
+		span.className = `${size} d:f ai:c jc:c fs:0 bg:well ff:sans fs:sm c:hint`;
 		span.textContent = tech.name[0];
 		return span;
 	};
@@ -307,10 +307,10 @@ function inspect(tech, where) {
 // the accent, with a little of the text around it.
 function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 	const item = document.createElement("li");
-	item.className = "d:f fd:c g:1 py:3 px:1 bbw:1 bbc:line";
+	item.className = `d:f fd:c g:2 p:3 ${CARD}`;
 
 	const top = document.createElement("span");
-	top.className = "d:f ai:c g:2 min-w:0";
+	top.className = "d:f ai:c g:2 min-w:0 min-h:6";
 	const meta = document.createElement("span");
 	meta.className = where ? "fs:0 c:hint" : "c:hint wb:ba";
 	meta.textContent = value === undefined || where ? kind : `${kind} · ${value}`;
@@ -358,6 +358,7 @@ function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 // badge, its tags, every match, and a link to learn more.
 function view(tech, { back, badge, tags, heading }, row, from = home) {
 	$("back-label").textContent = back;
+	$("back").setAttribute("aria-label", `Back to ${back}`);
 	$("name").textContent = tech.name;
 	$("badge").replaceChildren(...(badge ? [badge] : []));
 	$("badge").hidden = !badge;
@@ -414,9 +415,7 @@ function open(tech, all, row) {
 		tech,
 		{
 			back:
-				all.length === 1
-					? "Back to the technology list"
-					: `Back to all ${all.length} technologies`,
+				all.length === 1 ? "Technologies" : `All ${all.length} technologies`,
 			badge: icon(tech, "w:6 h:6"),
 			tags,
 			heading: "Found in the page",
@@ -429,9 +428,9 @@ function openOffer(item, row) {
 	view(
 		item,
 		{
-			back: "Back to Site checks",
+			back: "Site checks",
 			badge: null,
-			tags: [tag(item.summary, ACCENT_CHIP), tag("Site checks", GREY_CHIP)],
+			tags: [tag(item.summary, ACCENT_CHIP)],
 			heading: "What was found",
 		},
 		row,
@@ -439,34 +438,35 @@ function openOffer(item, row) {
 	);
 }
 
-// One thing the site can offer: found, a row that opens what was found, with
-// it in a tag; not found, a quiet row with a grey "Not found" tag.
-function offerRow(item) {
+// One thing the site can offer: found, a ticked row that opens what was
+// found; not found, a quiet row with an empty box.
+function offerRow(item, index) {
 	const li = document.createElement("li");
-	li.className = "bbw:1 bbc:line";
+	li.className = index === 0 ? "" : "btw:1 btc:line";
+	const box = document.createElement("span");
+	box.className = item.found ? TICKED : EMPTY;
+	if (item.found) box.append(symbol("check", "d:b w:4 h:4"));
 	const name = document.createElement("span");
-	name.className = `fg:1 min-w:0 o:h to:e ws:nw ${item.found ? "c:label" : "c:hint"}`;
+	name.className = "fg:1 min-w:0 o:h to:e ws:nw";
 	name.textContent = item.name;
+	const summary = document.createElement("span");
+	summary.className = "fs:0 max-w:40 fs:xs c:hint o:h to:e ws:nw";
+	summary.textContent = item.found ? item.summary : "Not found";
 
-	if (!item.found) {
-		const row = document.createElement("span");
-		row.className = "d:f ai:c g:3 min-h:12 px:1 fs:sm";
-		row.append(name, tag("Not found", GREY_CHIP));
-		li.append(row);
-		return li;
+	const row = document.createElement(item.found ? "button" : "span");
+	if (item.found) {
+		row.type = "button";
+		row.className = OFFER;
+		row.setAttribute(
+			"aria-label",
+			`${item.name}, ${item.summary}. Show what was found`,
+		);
+		row.addEventListener("click", () => openOffer(item, row));
+	} else {
+		row.className = "d:f ai:c g:3 min-h:10 fs:sm c:hint";
 	}
-	const summary = tag(item.summary, `${ACCENT_CHIP} fs:0 max-w:40 o:h to:e`);
-	summary.className = summary.className.replace("d:if", "d:b lh:6");
-	const button = document.createElement("button");
-	button.type = "button";
-	button.className = OFFER;
-	button.setAttribute(
-		"aria-label",
-		`${item.name}, ${item.summary}. Show what was found`,
-	);
-	button.append(name, summary);
-	button.addEventListener("click", () => openOffer(item, button));
-	li.append(button);
+	row.append(box, name, summary);
+	li.append(row);
 	return li;
 }
 
@@ -514,7 +514,7 @@ function paintOffers() {
 	else resize(() => (offersLink.hidden = hide));
 }
 
-// A technology in the list: its logo and name, which opens its evidence.
+// A technology in a group: its logo and name, which opens its evidence.
 function cell(tech, all) {
 	const button = document.createElement("button");
 	button.type = "button";
@@ -524,7 +524,7 @@ function cell(tech, all) {
 		`${label(tech)}, ${tech.category}. Show the evidence`,
 	);
 	const name = document.createElement("span");
-	name.className = "min-w:0 ff:sans fs:lg lh:2 c:label ow:bw";
+	name.className = "min-w:0 ow:bw";
 	name.textContent = tech.name;
 	button.append(icon(tech, "w:6 h:6"), name);
 	button.addEventListener("click", () => open(tech, all, button));
@@ -534,11 +534,76 @@ function cell(tech, all) {
 	return item;
 }
 
-// The list: every technology found, two to a row, in category order.
+// A group: a card with its name, how many it holds and its first logos,
+// which a click opens in place onto all of them, two to a row.
+function group({ name, techs }, index, all) {
+	const heading = document.createElement("button");
+	heading.type = "button";
+	heading.className = GROUP;
+	heading.setAttribute("aria-controls", `group-${index}`);
+	heading.setAttribute("aria-label", `${name}, ${techs.length}`);
+	const title = document.createElement("span");
+	title.className = "fg:1 fw:500";
+	const count = document.createElement("span");
+	count.className = "ml:2 fs:xs fw:400 c:hint";
+	count.textContent = techs.length;
+	title.append(name, count);
+
+	const strip = document.createElement("span");
+	strip.className = "d:f";
+	for (const tech of techs.slice(0, STRIP)) {
+		const tile = document.createElement("span");
+		tile.className = TILE;
+		tile.append(icon(tech, "w:5 h:5"));
+		strip.append(tile);
+	}
+	const closed = document.createElement("span");
+	closed.className = "d:f fs:0 w:4 h:4 c:hint";
+	closed.append(symbol("forward", "d:b w:100% h:100%"));
+	const opened = document.createElement("span");
+	opened.className = closed.className;
+	opened.append(symbol("down", "d:b w:100% h:100%"));
+	heading.append(title, strip, closed, opened);
+
+	const cells = document.createElement("ul");
+	cells.id = `group-${index}`;
+	cells.className = "d:g gtc:2 cg:2 m:0 mx:2 p:0 py:1 lst:none btw:1 btc:line";
+	cells.append(...techs.map((tech) => cell(tech, all)));
+
+	const toggle = (expanded) => {
+		heading.ariaExpanded = String(expanded);
+		cells.hidden = opened.hidden = !expanded;
+		strip.hidden = closed.hidden = expanded;
+	};
+	heading.addEventListener("click", () => resize(() => toggle(cells.hidden)));
+
+	const item = document.createElement("li");
+	item.className = CARD;
+	const top = document.createElement("h2");
+	top.className = "m:0";
+	top.append(heading);
+	item.append(top, cells);
+	return { item, toggle };
+}
+
+// The tallest a popup can be in Chrome, in pixels.
+const TALLEST = 600;
+
+// The list, by group. Every group starts open when they all fit without
+// scrolling, or when there is only one; otherwise every group starts closed.
 function paintList() {
-	if (!found) return;
 	const { all } = found;
-	list.replaceChildren(...all.map((tech) => cell(tech, all)));
+	const cards = grouped(all).map((one, index) => group(one, index, all));
+	const toggle = (expanded) => {
+		for (const card of cards) card.toggle(expanded);
+	};
+	list.replaceChildren(...cards.map(({ item }) => item));
+	list.hidden = false;
+	paintCopies();
+	toggle(true);
+	if (cards.length > 1 && main.getBoundingClientRect().height > TALLEST) {
+		toggle(false);
+	}
 }
 
 // The copy buttons show only when turned on in Settings. As a list, "Copy
@@ -556,14 +621,10 @@ let pageUrl = "";
 function show(all, hostname) {
 	found = { all, hostname };
 	go(home, undefined, () => {
-		// "7 technologies", small beside the menu: the toolbar icon can show
-		// the count before the popup opens
 		status.textContent = `${all.length} ${
 			all.length === 1 ? "technology" : "technologies"
 		}`;
 		paintList();
-		list.hidden = false;
-		paintCopies();
 	});
 }
 

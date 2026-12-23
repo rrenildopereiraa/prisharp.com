@@ -4,7 +4,7 @@
 //
 //   - App framework: [Next.js](https://nextjs.org) 16.4.6
 //
-// One line per technology in the order the popup lists them, each linked to
+// One line per technology in category order, each linked to
 // its site, with its version when Prisharp read one, and a WordPress site's
 // or Shopify store's theme after it.
 
