@@ -1,6 +1,8 @@
 // Scores a page snapshot from `collect` against the technologies. Pure, so
 // it runs the same in the popup and in tests.
 
+import { themeOf, themeSignals } from "./themes.js";
+
 const threshold = 100;
 
 const domKey = ({ dom, attr, prop }) => `${dom}|${attr ?? prop ?? ""}`;
@@ -20,8 +22,12 @@ export function probes(technologies) {
 	const dom = new Map();
 	const script = new Map();
 	const file = new Map();
-	for (const { signals, unless = [] } of technologies) {
-		for (const signal of [...signals, ...unless]) {
+	for (const { id, signals, unless = [] } of technologies) {
+		for (const signal of [
+			...signals,
+			...unless,
+			...(themeSignals.get(id) ?? []),
+		]) {
 			if (signal.js) found.js.add(signal.js);
 			if (signal.jsPrefix) found.jsPrefix.add(signal.jsPrefix);
 			if (signal.domKey) {
@@ -351,12 +357,25 @@ export function detect(page, technologies, categories = []) {
 		}
 	}
 
+	// The theme goes with what it is a theme for.
+	for (const [id, one] of found) {
+		const read = themeOf(id, page);
+		if (!read) continue;
+		one.theme = read.theme;
+		one.evidence.push(...read.evidence);
+	}
+
 	const order = (tech) => {
 		const index = categories.indexOf(tech.category);
 		return index === -1 ? categories.length : index;
 	};
 	return [...found.values()]
-		.map(({ tech, version, evidence }) => ({ ...tech, version, evidence }))
+		.map(({ tech, version, theme, evidence }) => ({
+			...tech,
+			version,
+			...(theme && { theme }),
+			evidence,
+		}))
 		.sort(
 			(a, b) => order(a) - order(b) || position.get(a.id) - position.get(b.id),
 		);
@@ -364,22 +383,30 @@ export function detect(page, technologies, categories = []) {
 
 // One list from several looks at the same page, such as one at load and one
 // a few seconds later: each technology once, with the evidence of every
-// look and the first version any of them read. Each look is scored on its
+// look, the first version any of them read, and the first theme, unless a
+// later look also saw its parent. Each look is scored on its
 // own first, so one look's `unless` can't act on another's signals.
 export function merge(looks, technologies, categories = []) {
 	const byId = new Map(technologies.map((tech) => [tech.id, tech]));
 	const position = new Map(technologies.map((tech, index) => [tech.id, index]));
 	const found = new Map();
 	for (const look of looks) {
-		for (const { id, version, evidence = [] } of look) {
+		for (const { id, version, theme, evidence = [] } of look) {
 			const tech = byId.get(id);
 			if (!tech) continue;
 			const known = found.get(id);
 			if (!known) {
-				found.set(id, { ...tech, version, evidence: [...evidence] });
+				found.set(id, {
+					...tech,
+					version,
+					...(theme && { theme }),
+					evidence: [...evidence],
+				});
 				continue;
 			}
 			known.version ??= version;
+			if (theme && (!known.theme || (theme.parent && !known.theme.parent)))
+				known.theme = theme;
 			for (const item of evidence) {
 				const same = known.evidence.some(
 					(one) => one.kind === item.kind && one.text === item.text,

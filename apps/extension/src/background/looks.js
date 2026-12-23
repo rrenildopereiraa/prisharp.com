@@ -1,7 +1,7 @@
 // What Prisharp has found on each tab's page so far, kept for the session, so
 // a second look a few seconds after load, and the popup's own look, add to
-// the first instead of replacing it. Only each technology's id, version and
-// evidence are kept; nothing is sent anywhere.
+// the first instead of replacing it. Only each technology's id, version,
+// theme and evidence are kept; nothing is sent anywhere.
 
 const key = (tabId) => `found:${tabId}`;
 
@@ -11,9 +11,10 @@ export const remember = (tabId, url, found) =>
 		?.set({
 			[key(tabId)]: {
 				url,
-				found: found.map(({ id, version, evidence }) => ({
+				found: found.map(({ id, version, theme, evidence }) => ({
 					id,
 					version,
+					theme,
 					evidence,
 				})),
 			},

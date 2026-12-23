@@ -36,6 +36,15 @@ Every technology leaves evidence in what it ships to the browser: a global it de
 2. **Score.** [`src/engine/detect.js`](src/engine/detect.js) matches each technology's signals against that snapshot. A signal weighs 100 by default and a technology shows from 100, so one strong signal is enough and a weak one (50) needs a second. Every signal that matched is kept as evidence, which the popup lists under each technology.
 3. **Relate.** `implies` adds what a technology is built on (Next.js gives React). `requires` drops one unless its partners were found too (Radix Icons needs Radix UI). `unless` rules one out (GitHub Pages is never github.com itself).
 
+### The theme
+
+A WordPress site's theme and a Shopify store's are read by one rule each, in [`src/engine/themes.js`](src/engine/themes.js), and go with the WordPress or Shopify finding, as its version does. They are not technologies of their own in the catalog.
+
+- **WordPress:** the `wp-theme-<name>` and `wp-child-theme-<name>` classes on `<body>`, which say which theme is the child, and the folder in `/wp-content/themes/<name>/`. Without the classes, the parent comes from the `Template:` line of the theme's `style.css`, or from a folder named as a child of another. When neither says which is whose, no parent is shown.
+- **Shopify:** `Shopify.theme.schema_name`, with its version and its Theme Store id. `Shopify.theme.name` is the store's own label for its copy, so it isn't shown.
+- **Names:** [`src/engine/theme-names.js`](src/engine/theme-names.js) holds the proper names of 50 WordPress themes found on the saved sites, each confirmed from the theme's `style.css` or wordpress.org. Any other shows its folder's name as found.
+- **Custom theme:** a theme named after the site it is on, such as `tourdesuisse.ch`, that isn't one of the known themes and has no Theme Store id. Any other unknown theme is not called custom, since the page doesn't say so.
+
 Some of the evidence the fingerprints use, all checked against the packages' own builds:
 
 | Technology                  | Evidence                                                                                                      |
@@ -98,7 +107,7 @@ Before it's added, a new technology passes `pnpm crawl --check <id>`, run from [
 manifest.json
 src/
   page/         runs inside the site: collect.js reads it, outline.js marks an element on it
-  engine/       matching, with no browser APIs: detect.js, offers.js
+  engine/       matching, with no browser APIs: detect.js, themes.js, offers.js
   popup/        the popup: popup.html, popup.js, its settings, copying, symbols and styles
   background/   the toolbar icon: its count, and the offscreen page that tints it
   catalog/
