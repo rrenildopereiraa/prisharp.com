@@ -15,10 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New technologies:
   - Language: PHP
   - Hosting platform: WP Engine, Pantheon, Plesk
+  - CMS: HubSpot CMS
+  - WordPress plugin: Gravity Forms, WPBakery
   - Icon set: Heroicons, Iconify, Ionicons, Material Symbols
   - App framework: Vike
   - UI framework: Stencil
-  - JS library: Shiki, tRPC, TanStack Query, Jotai, Yjs, React Three Fiber, XRegExp, Polymer, Partytown, Floating UI, Apache ECharts, Recharts, visx
+  - JS library: Shiki, tRPC, TanStack Query, Jotai, Yjs, React Three Fiber, XRegExp, Polymer, Partytown, Floating UI, Apache ECharts, Recharts, visx, Apollo Client, Cloudflare Rocket Loader
   - UI widget: Sonner, Vaul
   - Code editor: Tiptap, ProseMirror, Lexical
   - Customer support: Kapa.ai, Chatbase
@@ -47,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Baidu Tongji is also found from `h.js`, the earlier name of its script.
 - TanStack Start shows only on sites that leave its own global, `__TSS_START_OPTIONS__`. A site that uses TanStack Router alone, such as monkeytype.com, no longer shows Start as well.
 - Statsig no longer shows on shops that only load Affirm's pay-over-time widget, which carries a Statsig client of its own.
 - Evidence that rules a technology out is now read from the page itself. Drupal no longer shows on Backdrop sites, Underscore on sites that load Lodash 1.x, or Select2 on sites that load SelectWoo.

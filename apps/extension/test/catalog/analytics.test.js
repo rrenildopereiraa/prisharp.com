@@ -1229,3 +1229,31 @@ test("True Anthem from the crawl of the top 10,000 sites, from what one of them 
 		},
 	]);
 });
+
+test("Baidu Tongji, from its script under its earlier name", () => {
+	finds([
+		{
+			name: "Baidu Tongji",
+			page: {
+				resources: [
+					"https://hm.baidu.com/h.js?1fc983b4c305d209e7e05d96e713939f",
+				],
+			},
+		},
+	]);
+});
+
+test("Baidu Tongji is not found from the queue Convert's script sets", () => {
+	const found = names(
+		detect(
+			page({
+				js: { _hmt: true },
+				resources: [
+					"https://cdn-4.convertexperiments.com/v1/js/10016478-10017097.js?environment=production",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Baidu Tongji"), found.join(", "));
+});

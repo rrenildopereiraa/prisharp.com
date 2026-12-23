@@ -518,3 +518,38 @@ test("3 technologies from the crawl of the top 10,000 sites, from what one of th
 		{ name: "DataLife Engine", page: { js: { dle_login_hash: true } } },
 	]);
 });
+
+test("HubSpot CMS, from its generator tag and the page it served", () => {
+	finds([
+		{ name: "HubSpot CMS", page: { meta: { generator: "HubSpot" } } },
+		{
+			name: "HubSpot CMS",
+			page: { headers: { "x-hs-content-id": "95674021836" } },
+		},
+	]);
+});
+
+test("HubSpot CMS is not found on a site that only hosts forms and images with HubSpot", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://48259581.fs1.hubspotusercontent-na1.net/hub/48259581/hubfs/Step1-white.png?width=594&height=64",
+					"https://js.hsforms.net/forms/embed/v2.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.deepEqual(found, ["HubSpot Forms"]);
+	// an answer from HubSpot that is not a page of its CMS, as on tinypic.com
+	assert.deepEqual(
+		names(
+			detect(
+				page({ headers: { "x-hs-portal-id": "149173764" } }),
+				technologies,
+			),
+		),
+		[],
+	);
+});

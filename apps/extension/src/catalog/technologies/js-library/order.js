@@ -97,4 +97,6 @@ export default [
 	"recharts",
 	"visx",
 	"floating-ui",
+	"apollo-client",
+	"rocket-loader",
 ];

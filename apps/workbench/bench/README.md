@@ -2,9 +2,9 @@
 
 What Prisharp and Wappalyzer each find on the sites in [`sites.json`](sites.json), judged against verdicts checked by hand in [`verdicts.json`](verdicts.json), by the rules in [`DEFINITIONS.md`](DEFINITIONS.md). Written by `pnpm bench`; see [`scripts/bench.mjs`](../scripts/bench.mjs) for how it's counted. How the sites were picked, and the hand audit, are in [`SITES.md`](SITES.md).
 
-Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was opened twice, once refusing its cookie banner and once accepting it.
+Run on 2026-12-23, Prisharp 1.5.0 against Wappalyzer 6.12.15. Each site was opened twice, once refusing its cookie banner and once accepting it.
 
-- **Cookies refused:** 192 of 192 sites opened. A banner's button was seen on 36 of them, and the "refuse" button clicked on 21. The search for a banner was given up on after 15 seconds on 3.
+- **Cookies refused:** 192 of 192 sites opened. A banner's button was seen on 36 of them, and the "refuse" button clicked on 20. The search for a banner was given up on after 15 seconds on 6.
 - **Cookies accepted:** 192 of 192 sites opened. A banner's button was seen on 36 of them, and the "accept" button clicked on 34. The search for a banner was given up on after 15 seconds on 4.
 
 ## Test set and holdout
@@ -13,19 +13,19 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 
 | Run                          | Precision | Recall | Right | Wrong | Missed | Versions right     | Versions unchecked | Unverified |
 | ---------------------------- | --------- | ------ | ----- | ----- | ------ | ------------------ | ------------------ | ---------- |
-| Prisharp, cookies refused    | 98.2%     | 92.4%  | 1764  | 32    | 146    | 97.8% (315 of 322) | 65                 | 41         |
-| Wappalyzer, cookies refused  | 89.7%     | 74.3%  | 1420  | 163   | 490    | 95.0% (230 of 242) | 109                | 154        |
-| Prisharp, cookies accepted   | 98.0%     | 93.2%  | 1840  | 37    | 134    | 97.6% (322 of 330) | 69                 | 43         |
-| Wappalyzer, cookies accepted | 89.9%     | 74.6%  | 1473  | 165   | 501    | 95.2% (236 of 248) | 110                | 155        |
+| Prisharp, cookies refused    | 98.3%     | 92.8%  | 1772  | 31    | 137    | 97.6% (320 of 328) | 66                 | 59         |
+| Wappalyzer, cookies refused  | 90.5%     | 70.8%  | 1351  | 141   | 558    | 93.9% (229 of 244) | 146                | 177        |
+| Prisharp, cookies accepted   | 98.1%     | 93.9%  | 1847  | 36    | 119    | 95.5% (318 of 333) | 72                 | 61         |
+| Wappalyzer, cookies accepted | 90.7%     | 70.8%  | 1391  | 143   | 575    | 92.7% (230 of 248) | 147                | 172        |
 
 ### Holdout: 76 sites
 
 | Run                          | Precision | Recall | Right | Wrong | Missed | Versions right     | Versions unchecked | Unverified |
 | ---------------------------- | --------- | ------ | ----- | ----- | ------ | ------------------ | ------------------ | ---------- |
-| Prisharp, cookies refused    | 98.0%     | 94.9%  | 1200  | 24    | 64     | 97.9% (238 of 243) | 34                 | 20         |
-| Wappalyzer, cookies refused  | 91.3%     | 75.0%  | 948   | 90    | 316    | 95.5% (169 of 177) | 77                 | 110        |
-| Prisharp, cookies accepted   | 97.9%     | 94.7%  | 1225  | 26    | 68     | 98.8% (246 of 249) | 33                 | 21         |
-| Wappalyzer, cookies accepted | 91.6%     | 75.5%  | 976   | 90    | 317    | 95.0% (172 of 181) | 81                 | 114        |
+| Prisharp, cookies refused    | 98.0%     | 94.9%  | 1200  | 24    | 64     | 98.0% (247 of 252) | 37                 | 44         |
+| Wappalyzer, cookies refused  | 91.9%     | 75.3%  | 952   | 84    | 312    | 96.0% (191 of 199) | 116                | 143        |
+| Prisharp, cookies accepted   | 98.0%     | 94.8%  | 1240  | 25    | 68     | 98.8% (254 of 257) | 39                 | 37         |
+| Wappalyzer, cookies accepted | 92.0%     | 74.2%  | 971   | 84    | 337    | 96.1% (196 of 204) | 116                | 141        |
 
 - **Precision:** right ÷ (right + wrong).
 - **Recall:** right ÷ everything confirmed present: what at least one tool found, and on the 15 audited sites, what the audit saw that neither found.
@@ -41,90 +41,90 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 
 | Group                                                      | Set     | Sites | Prisharp precision | Prisharp recall | Wappalyzer precision | Wappalyzer recall | Unverified |
 | ---------------------------------------------------------- | ------- | ----- | ------------------ | --------------- | -------------------- | ----------------- | ---------- |
-| Well-known sites, picked by hand                           | test    | 40    | 99.2%              | 98.4%           | 90.4%                | 75.2%             | 25         |
-| Small WordPress sites                                      | test    | 11    | 99.4%              | 94.5%           | 92.5%                | 81.8%             | 55         |
-| Small WordPress sites                                      | holdout | 11    | 98.3%              | 92.6%           | 92.2%                | 87.8%             | 18         |
-| Shopify and WooCommerce stores                             | test    | 11    | 95.2%              | 87.1%           | 86.6%                | 75.4%             | 38         |
-| Shopify and WooCommerce stores                             | holdout | 11    | 97.9%              | 92.8%           | 91.5%                | 77.5%             | 28         |
-| B2B software marketing sites                               | test    | 11    | 98.8%              | 93.3%           | 92.6%                | 73.6%             | 23         |
-| B2B software marketing sites                               | holdout | 11    | 96.8%              | 95.1%           | 94.0%                | 77.1%             | 28         |
-| News and media                                             | test    | 11    | 98.0%              | 85.3%           | 87.0%                | 65.6%             | 19         |
-| News and media                                             | holdout | 11    | 99.1%              | 97.9%           | 88.4%                | 67.2%             | 24         |
-| Sites in German, Japanese, Portuguese, Russian and Chinese | test    | 10    | 99.1%              | 91.7%           | 91.7%                | 72.7%             | 12         |
-| Sites in German, Japanese, Portuguese, Russian and Chinese | holdout | 10    | 99.0%              | 93.5%           | 90.4%                | 70.1%             | 18         |
-| Small-business sites made with website builders            | test    | 11    | 95.1%              | 87.4%           | 83.3%                | 76.6%             | 16         |
-| Small-business sites made with website builders            | holdout | 11    | 96.9%              | 95.4%           | 91.5%                | 81.7%             | 11         |
-| Developer and documentation sites                          | test    | 11    | 98.9%              | 88.1%           | 94.2%                | 80.2%             | 7          |
-| Developer and documentation sites                          | holdout | 11    | 98.4%              | 97.7%           | 90.5%                | 59.4%             | 3          |
+| Well-known sites, picked by hand                           | test    | 40    | 99.4%              | 98.6%           | 91.8%                | 69.4%             | 41         |
+| Small WordPress sites                                      | test    | 11    | 99.3%              | 86.7%           | 91.9%                | 75.2%             | 53         |
+| Small WordPress sites                                      | holdout | 11    | 98.3%              | 93.0%           | 92.0%                | 86.1%             | 22         |
+| Shopify and WooCommerce stores                             | test    | 11    | 95.1%              | 87.8%           | 88.4%                | 71.8%             | 46         |
+| Shopify and WooCommerce stores                             | holdout | 11    | 97.9%              | 92.7%           | 91.4%                | 77.4%             | 37         |
+| B2B software marketing sites                               | test    | 11    | 98.7%              | 94.0%           | 92.2%                | 70.9%             | 26         |
+| B2B software marketing sites                               | holdout | 11    | 96.7%              | 95.8%           | 94.6%                | 73.6%             | 57         |
+| News and media                                             | test    | 11    | 98.1%              | 90.1%           | 88.4%                | 67.7%             | 28         |
+| News and media                                             | holdout | 11    | 99.1%              | 97.9%           | 89.5%                | 68.1%             | 33         |
+| Sites in German, Japanese, Portuguese, Russian and Chinese | test    | 10    | 99.1%              | 91.5%           | 92.5%                | 73.5%             | 14         |
+| Sites in German, Japanese, Portuguese, Russian and Chinese | holdout | 10    | 99.0%              | 93.5%           | 91.5%                | 70.1%             | 15         |
+| Small-business sites made with website builders            | test    | 11    | 95.1%              | 89.0%           | 83.5%                | 69.7%             | 18         |
+| Small-business sites made with website builders            | holdout | 11    | 97.4%              | 94.4%           | 92.7%                | 79.4%             | 13         |
+| Developer and documentation sites                          | test    | 11    | 98.9%              | 90.1%           | 93.9%                | 76.2%             | 10         |
+| Developer and documentation sites                          | holdout | 11    | 98.1%              | 97.2%           | 91.6%                | 70.4%             | 10         |
 
 ### Cookies accepted
 
 | Group                                                      | Set     | Sites | Prisharp precision | Prisharp recall | Wappalyzer precision | Wappalyzer recall | Unverified |
 | ---------------------------------------------------------- | ------- | ----- | ------------------ | --------------- | -------------------- | ----------------- | ---------- |
-| Well-known sites, picked by hand                           | test    | 40    | 99.1%              | 98.4%           | 90.4%                | 75.5%             | 23         |
-| Small WordPress sites                                      | test    | 11    | 98.8%              | 95.4%           | 92.6%                | 78.9%             | 54         |
-| Small WordPress sites                                      | holdout | 11    | 98.3%              | 92.0%           | 92.1%                | 87.7%             | 19         |
-| Shopify and WooCommerce stores                             | test    | 11    | 94.8%              | 87.1%           | 86.9%                | 74.7%             | 39         |
-| Shopify and WooCommerce stores                             | holdout | 11    | 97.2%              | 93.2%           | 91.3%                | 75.1%             | 29         |
-| B2B software marketing sites                               | test    | 11    | 98.8%              | 92.6%           | 92.3%                | 74.6%             | 27         |
-| B2B software marketing sites                               | holdout | 11    | 97.1%              | 94.7%           | 94.1%                | 77.3%             | 34         |
-| News and media                                             | test    | 11    | 98.2%              | 90.0%           | 88.2%                | 69.4%             | 19         |
-| News and media                                             | holdout | 11    | 99.1%              | 97.2%           | 89.8%                | 69.0%             | 20         |
-| Sites in German, Japanese, Portuguese, Russian and Chinese | test    | 10    | 99.1%              | 91.6%           | 92.6%                | 73.9%             | 12         |
-| Sites in German, Japanese, Portuguese, Russian and Chinese | holdout | 10    | 99.1%              | 94.1%           | 90.0%                | 68.1%             | 20         |
-| Small-business sites made with website builders            | test    | 11    | 94.2%              | 87.5%           | 82.7%                | 76.8%             | 16         |
-| Small-business sites made with website builders            | holdout | 11    | 96.9%              | 95.4%           | 91.5%                | 82.4%             | 10         |
-| Developer and documentation sites                          | test    | 11    | 98.0%              | 90.8%           | 94.3%                | 75.2%             | 8          |
-| Developer and documentation sites                          | holdout | 11    | 98.4%              | 97.7%           | 90.3%                | 65.6%             | 3          |
+| Well-known sites, picked by hand                           | test    | 40    | 99.2%              | 98.6%           | 91.4%                | 68.6%             | 39         |
+| Small WordPress sites                                      | test    | 11    | 98.8%              | 95.4%           | 92.7%                | 80.0%             | 59         |
+| Small WordPress sites                                      | holdout | 11    | 98.3%              | 93.0%           | 92.0%                | 86.0%             | 22         |
+| Shopify and WooCommerce stores                             | test    | 11    | 94.7%              | 88.8%           | 88.0%                | 70.1%             | 43         |
+| Shopify and WooCommerce stores                             | holdout | 11    | 97.2%              | 93.2%           | 91.4%                | 76.9%             | 39         |
+| B2B software marketing sites                               | test    | 11    | 98.8%              | 93.7%           | 93.5%                | 69.6%             | 25         |
+| B2B software marketing sites                               | holdout | 11    | 97.0%              | 94.9%           | 94.6%                | 74.2%             | 56         |
+| News and media                                             | test    | 11    | 98.2%              | 90.8%           | 88.7%                | 69.3%             | 29         |
+| News and media                                             | holdout | 11    | 99.2%              | 98.0%           | 89.9%                | 65.4%             | 29         |
+| Sites in German, Japanese, Portuguese, Russian and Chinese | test    | 10    | 99.1%              | 91.5%           | 92.6%                | 74.4%             | 11         |
+| Sites in German, Japanese, Portuguese, Russian and Chinese | holdout | 10    | 99.1%              | 94.1%           | 92.0%                | 67.2%             | 16         |
+| Small-business sites made with website builders            | test    | 11    | 94.3%              | 89.2%           | 82.8%                | 69.4%             | 16         |
+| Small-business sites made with website builders            | holdout | 11    | 97.9%              | 93.3%           | 93.7%                | 79.2%             | 12         |
+| Developer and documentation sites                          | test    | 11    | 98.1%              | 92.7%           | 94.2%                | 74.3%             | 11         |
+| Developer and documentation sites                          | holdout | 11    | 98.1%              | 97.2%           | 90.2%                | 68.5%             | 4          |
 
 ## By category, cookies refused
 
 | Category           | Prisharp precision | Prisharp recall | Wappalyzer precision | Wappalyzer recall |
 | ------------------ | ------------------ | --------------- | -------------------- | ----------------- |
-| A/B testing        | 100.0%             | 100.0%          | 100.0%               | 80.6%             |
+| A/B testing        | 100.0%             | 96.7%           | 100.0%               | 80.0%             |
 | Accessibility      | 100.0%             | 100.0%          | 100.0%               | 100.0%            |
-| Ads & tags         | 93.7%              | 97.0%           | 79.2%                | 67.5%             |
-| Analytics          | 96.1%              | 97.0%           | 93.4%                | 80.5%             |
-| App framework      | 98.6%              | 100.0%          | 100.0%               | 70.0%             |
-| Authentication     | 100.0%             | 100.0%          | 93.3%                | 93.3%             |
+| Ads & tags         | 93.7%              | 97.3%           | 80.4%                | 66.2%             |
+| Analytics          | 96.2%              | 97.3%           | 94.0%                | 80.2%             |
+| App framework      | 100.0%             | 100.0%          | 100.0%               | 70.0%             |
+| Authentication     | 100.0%             | 100.0%          | 92.3%                | 75.0%             |
 | Backend            | 100.0%             | 83.3%           | 100.0%               | 66.7%             |
-| Bot protection     | 100.0%             | 96.9%           | 68.3%                | 87.5%             |
-| Build tool         | 100.0%             | 98.5%           | 100.0%               | 23.1%             |
-| CDN                | 100.0%             | 97.1%           | 95.8%                | 86.7%             |
-| CMS                | 100.0%             | 95.6%           | 100.0%               | 80.9%             |
+| Bot protection     | 100.0%             | 96.9%           | 78.4%                | 90.6%             |
+| Build tool         | 100.0%             | 97.7%           | 100.0%               | 23.8%             |
+| CDN                | 100.0%             | 98.0%           | 95.5%                | 82.4%             |
+| CMS                | 100.0%             | 95.7%           | 100.0%               | 82.6%             |
 | Code editor        | –                  | 0.0%            | 0.0%                 | 0.0%              |
 | Comments           | 100.0%             | 100.0%          | –                    | 0.0%              |
-| Component library  | 100.0%             | 100.0%          | 96.8%                | 62.5%             |
-| Cookie consent     | 100.0%             | 95.1%           | 100.0%               | 78.0%             |
-| CSS framework      | 100.0%             | 100.0%          | 74.0%                | 86.4%             |
-| CSS-in-JS          | 100.0%             | 100.0%          | 100.0%               | 85.3%             |
+| Component library  | 100.0%             | 100.0%          | 100.0%               | 62.5%             |
+| Cookie consent     | 100.0%             | 93.8%           | 100.0%               | 77.8%             |
+| CSS framework      | 100.0%             | 100.0%          | 74.7%                | 89.4%             |
+| CSS-in-JS          | 100.0%             | 97.0%           | 100.0%               | 81.8%             |
 | Customer support   | 100.0%             | 87.5%           | 100.0%               | 87.5%             |
-| E-commerce         | 100.0%             | 90.3%           | 100.0%               | 96.8%             |
-| Email & push       | 100.0%             | 88.0%           | 100.0%               | 100.0%            |
-| Font service       | 98.6%              | 98.6%           | 92.9%                | 75.4%             |
-| Forms & scheduling | 100.0%             | 100.0%          | 100.0%               | 17.6%             |
+| E-commerce         | 100.0%             | 90.3%           | 100.0%               | 93.5%             |
+| Email & push       | 100.0%             | 88.0%           | 100.0%               | 96.0%             |
+| Font service       | 98.5%              | 97.0%           | 92.2%                | 70.1%             |
+| Forms & scheduling | 100.0%             | 100.0%          | 100.0%               | 25.0%             |
 | Hiring             | 100.0%             | 50.0%           | 100.0%               | 50.0%             |
-| Hosting platform   | 100.0%             | 92.7%           | 78.4%                | 90.3%             |
-| Icon set           | 100.0%             | 85.7%           | 86.8%                | 78.6%             |
-| JS library         | 100.0%             | 96.0%           | 99.7%                | 68.3%             |
-| Language           | 100.0%             | 100.0%          | 100.0%               | 100.0%            |
+| Hosting platform   | 100.0%             | 92.2%           | 77.5%                | 78.9%             |
+| Icon set           | 100.0%             | 90.7%           | 87.2%                | 79.1%             |
+| JS library         | 100.0%             | 97.0%           | 99.6%                | 64.0%             |
+| Language           | 100.0%             | 88.9%           | 100.0%               | 88.9%             |
 | Maps               | 100.0%             | 100.0%          | 100.0%               | 100.0%            |
-| Monitoring         | 100.0%             | 96.3%           | 100.0%               | 79.3%             |
-| Other              | –                  | 0.0%            | 77.5%                | 98.8%             |
-| Payments           | 100.0%             | 97.8%           | 100.0%               | 87.0%             |
+| Monitoring         | 100.0%             | 96.3%           | 100.0%               | 76.3%             |
+| Other              | –                  | 0.0%            | 79.1%                | 98.6%             |
+| Payments           | 100.0%             | 100.0%          | 100.0%               | 80.0%             |
 | Paywall            | 100.0%             | 85.7%           | 100.0%               | 28.6%             |
 | Product tours      | 100.0%             | 100.0%          | –                    | 0.0%              |
-| Reviews            | 100.0%             | 86.4%           | 100.0%               | 90.9%             |
-| Search engine      | 100.0%             | 84.6%           | 100.0%               | 50.0%             |
+| Reviews            | 100.0%             | 86.4%           | 100.0%               | 86.4%             |
+| Search engine      | 100.0%             | 84.0%           | 100.0%               | 48.0%             |
 | Server framework   | 100.0%             | 100.0%          | 100.0%               | 60.0%             |
 | Site generator     | 100.0%             | 100.0%          | 100.0%               | 70.0%             |
 | Translation        | 100.0%             | 100.0%          | 100.0%               | 66.7%             |
-| UI framework       | 100.0%             | 95.7%           | 100.0%               | 84.9%             |
-| UI widget          | 100.0%             | 92.9%           | 100.0%               | 79.5%             |
-| Video player       | 100.0%             | 93.5%           | 88.5%                | 74.2%             |
-| Web server         | 100.0%             | 100.0%          | 91.8%                | 91.8%             |
+| UI framework       | 100.0%             | 94.9%           | 100.0%               | 83.9%             |
+| UI widget          | 100.0%             | 93.2%           | 100.0%               | 80.5%             |
+| Video player       | 100.0%             | 93.8%           | 92.3%                | 75.0%             |
+| Web server         | 100.0%             | 100.0%          | 93.3%                | 87.5%             |
 | Website builder    | 100.0%             | 95.8%           | 100.0%               | 95.8%             |
-| WordPress plugin   | 100.0%             | 82.8%           | 100.0%               | 82.8%             |
+| WordPress plugin   | 100.0%             | 83.1%           | 100.0%               | 83.1%             |
 
 ## Prisharp, cookies refused: false positives
 
@@ -134,7 +134,6 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - HubSpot Analytics (livechatenterprise.com, foursquare.com)
 - LinkedIn Insight Tag (eufylife.com, infura.io)
 - Microsoft Advertising (sangoma.net, wyze.com, vapestore.co.uk, eufylife.com, plesk.com, livescience.com, foreignaffairs.com, biprecherche.com, tradedoubler.com)
-- TanStack Start (stripe.com)
 - TikTok Pixel (eufylife.com, infura.io)
 - X Pixel (eufylife.com, infura.io)
 
@@ -142,22 +141,19 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 
 - 1C-Bitrix (itmexpo.ru)
 - 6sense (dsiglobal.com)
-- AddShoppers (eufylife.com)
 - Adobe Experience Platform Identity Service (f5.com, esri.com, cbsnews.com)
-- AdRoll CMP System (plesk.com)
 - Adtraction (vapestore.co.uk)
 - Advanced Ads (inmaricopa.com)
-- Affirm (eufylife.com)
 - AgeChecked (vapestore.co.uk)
 - Algolia (paycomonline.net, cloudinary.com)
 - Alpine.js (august.com)
 - Amazon S3 (webflow.com)
-- Amazon Web Services (stripe.com, bbc.com, webflow.com, algolianet.com, arcpublishing.com, browserstack.com, abplive.com, sphinx-doc.org, alchemy.com)
+- Amazon Web Services (nike.com, bbc.com, webflow.com, onesignal.com, algolianet.com, browserstack.com, abplive.com, amazon.com.br, sphinx-doc.org, alchemy.com)
 - AngularJS (lovable.dev, fireplacejunction.com, wiki.gg, leetcode.com)
-- Apollo Client (snapkit.com)
 - Appstle Loyalty (vapestore.co.uk)
 - ArcGIS API for JavaScript (esri.com)
 - Astra (medgenome.com)
+- Axeptio (guedelon.fr)
 - BeTheme (udoym.edu.do)
 - BigDataCloud IP Geolocation (pushd.com)
 - Black Crow (comfrt.com)
@@ -169,48 +165,41 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Buttonizer (marinerschurch.org)
 - Campaign Manager 360 (irishtimes.com)
 - Ceros (f5.com)
-- Cloudflare Rocket Loader (onesignal.com, thehackernews.com, steaminventoryhelper.com, bitcoin.org)
 - Cloudflare Web Analytics (inmaricopa.com, wiki.gg)
 - Contact Form 7 (agrarmonitor.de, pratico-pratiques.com, personalelectrictransport.co.uk)
 - Contentful (snapkit.com)
 - Cookie Control (vapestore.co.uk, pushd.com, nishinippon.co.jp)
-- core-js (inmaricopa.com, sponichi.co.jp)
+- core-js (guedelon.fr, sponichi.co.jp)
 - Coveo (f5.com)
 - Cxense (morgenpost.de)
 - D.Engage (saya.pk)
 - DocsBot (value-domain.com)
 - Dreamdata (f5.com, onesignal.com)
-- Elementor (inmaricopa.com)
 - Elementor Pro (inmaricopa.com)
 - ElementsKit (inmaricopa.com)
 - Everflow (eufylife.com)
 - Extend (august.com)
-- Facebook SDK for JavaScript (inmaricopa.com)
-- Fastly (esri.com, docs.rs)
+- Fastly (docs.rs)
 - Firebase (nishinippon.co.jp)
-- Flatpickr (inmaricopa.com)
 - FlyingPress (sistemas24h.com)
-- Font Awesome (fecanbaloncesto.com, inmaricopa.com, sphinx-doc.org)
+- Font Awesome (fecanbaloncesto.com, sphinx-doc.org)
 - Formidable Forms (inmaricopa.com)
 - Foursixty (ivycityco.com)
-- FreakOut (suumo.jp)
 - Freshworks CRM (linkplay.com)
 - Google Ads (ridgewaysprayers.co.uk)
 - Google AdSense (cbsnews.com, wiki.gg)
-- Google Analytics (inmaricopa.com, wiki.gg)
+- Google Analytics (wiki.gg)
 - Google Cloud (snapkit.com, google.dev)
-- Google Fonts (inmaricopa.com)
+- Google Fonts (guedelon.fr, inmaricopa.com)
 - Google for WooCommerce (ridgewaysprayers.co.uk)
 - Google Hosted Libraries (inmaricopa.com)
-- Google Publisher Tag (inmaricopa.com)
-- Google Tag Manager (inmaricopa.com, netbird.io)
+- Google Tag Manager (guedelon.fr, netbird.io)
 - Google Tag Manager for WordPress (sistemas24h.com)
 - Google Translate (value-domain.com)
-- GSAP (wiki.gg)
+- GSAP (guedelon.fr, wiki.gg)
 - Hello Bar (macworld.com)
-- Hello Elementor (ucu.ac.ug, fecanbaloncesto.com)
+- Hello Elementor (ucu.ac.ug, fecanbaloncesto.com, inmaricopa.com)
 - Highlight.js (xero.com, onesignal.com)
-- Iconify (vite.dev)
 - INFOnline (kurier.at)
 - Intercom (cbsnews.com)
 - intl-tel-input (inmaricopa.com)
@@ -219,8 +208,7 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - IPinfo (ipinfo.io)
 - Izooto (abplive.com)
 - JavaScript Infovis Toolkit (alchemy.com)
-- Jotai (elle.com)
-- jQuery (vapestore.co.uk, hinatalife.com, inmaricopa.com, abplive.com, tradedoubler.com)
+- jQuery (vapestore.co.uk, hinatalife.com, abplive.com)
 - jQuery CDN (abplive.com, sponichi.co.jp)
 - jQuery Migrate (halledelamachine.fr)
 - Kadence WP Kadence (wasistwas.de)
@@ -229,8 +217,7 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - LiteSpeed Cache (lecrazyhorseparis.com)
 - Loggly (newatlas.com)
 - Lucide (vite.dev)
-- Masonry (udoym.edu.do, agrarmonitor.de, saya.pk, hinatalife.com, persistentcasting.com)
-- Mediavine (inmaricopa.com)
+- Masonry (udoym.edu.do, agrarmonitor.de, saya.pk, hinatalife.com, persistentcasting.com, keystone.work)
 - Microsoft Advertising (poshhaus.com)
 - MonsterInsights (ucu.ac.ug)
 - Nativo (eepurl.com)
@@ -239,6 +226,8 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Ometria (vapestore.co.uk)
 - OverlayScrollbars (poshhaus.com)
 - Ownbit Consent Manager (tourdesuisse.ch)
+- Packery (keystone.work)
+- PHP (guedelon.fr)
 - Phusion Passenger (pushd.com, uni-hamburg.de)
 - Piano (elle.com, kurier.at)
 - Pinterest Tag (poshhaus.com)
@@ -248,25 +237,26 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Post Views Counter (inmaricopa.com)
 - Prebid.js (military.com, abplive.com)
 - Pushly (elle.com, countryliving.com)
-- React (wiki.gg)
+- React (guedelon.fr, wiki.gg)
 - reCAPTCHA (foreignaffairs.com)
 - Recart (comfrt.com)
 - RequireJS (shopee.tw)
 - Riskified (august.com, therabody.eu)
 - Rive (redis.io)
-- Salesforce Data 360 (trimble.com)
 - Sandpack (react.dev)
 - Schema App (xero.com)
 - Seal Subscriptions (vapestore.co.uk)
-- Seel (eufylife.com)
 - Sensors Data (eufylife.com)
 - Sentry (united-domains.de, shopee.tw, wiki.gg)
 - SharpSpring (marinerschurch.org)
 - Simple Icons (vite.dev)
-- Site Kit (medgenome.com, lecrazyhorseparis.com, biprecherche.com)
+- Site Kit (medgenome.com, lecrazyhorseparis.com, biprecherche.com, keystone.work)
+- Slider Revolution (guedelon.fr)
 - Smart Ad Server (nintendo-town.fr)
 - Squarespace Commerce (digimedia.com, podscribe.com, linkplay.com, youradchoices.ca)
+- Statsig (august.com)
 - Storyblok (morgenpost.de)
+- styled-components (guedelon.fr)
 - Taboola (macworld.com)
 - Tagalys (vapestore.co.uk)
 - Tapcart (ivycityco.com)
@@ -280,13 +270,13 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - VK Pixel (itmexpo.ru)
 - VueUse (vite.dev)
 - Wair (comfrt.com)
-- Webpack (inmaricopa.com, wiki.gg)
+- Webpack (guedelon.fr, inmaricopa.com, wiki.gg)
 - WhatsApp Business Chat (diecutsmart.com, ladesk.com)
 - Wix (wiki.gg)
 - WooCommerce (personalelectrictransport.co.uk)
-- WordPress (inmaricopa.com)
-- wpBakery (nintendo-town.fr)
-- YouTube (inmaricopa.com)
+- WordPress (guedelon.fr)
+- WPML (guedelon.fr)
+- YouTube (guedelon.fr)
 - Zod (wiki.gg)
 - Zucks (kamigame.jp)
 
@@ -299,17 +289,15 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Akamai Connected Cloud (paycomonline.net)
 - Amazon Ads (eufylife.com, amazon.com.br)
 - Amazon ALB (theverge.com, irishtimes.com)
-- Amazon S3 (stripe.com, github.com, kyliecosmetics.com, v0.app, sangoma.net, agrarmonitor.de, comfrt.com, pushd.com, august.com, hinatalife.com, algolianet.com, tradedoubler.com, netbird.io)
-- Amazon Web Services (github.com, kyliecosmetics.com, theverge.com, v0.app, sangoma.net, agrarmonitor.de, comfrt.com, vapestore.co.uk, crashgate.jp, august.com, therabody.eu, hinatalife.com, ivycityco.com, livechatenterprise.com, elle.com, countryliving.com, irishtimes.com, tradedoubler.com, netbird.io, mux.com)
-- Amazon Webstore (nike.com, pushd.com, therabody.eu, eufylife.com, eepurl.com)
-- AppNexus (eufylife.com)
+- Amazon S3 (github.com, kyliecosmetics.com, v0.app, sangoma.net, agrarmonitor.de, comfrt.com, pushd.com, august.com, hinatalife.com, algolianet.com, netbird.io)
+- Amazon Web Services (github.com, kyliecosmetics.com, theverge.com, v0.app, sangoma.net, agrarmonitor.de, comfrt.com, vapestore.co.uk, crashgate.jp, august.com, therabody.eu, hinatalife.com, livechatenterprise.com, eepurl.com, elle.com, inmaricopa.com, irishtimes.com, netbird.io, mux.com)
+- Amazon Webstore (pushd.com, therabody.eu, eepurl.com)
 - ArcSpan (military.com)
 - Azure Edge Network (ivycityco.com)
-- Base UI (tailwindcss.com)
 - Bidmatic (pratico-pratiques.com, abplive.com)
 - Bootstrap (posthog.com, clerk.com, bbc.com, ucu.ac.ug, wyze.com, elle.com, countryliving.com, kurier.at, pensador.com, biprecherche.com, admaster.cc, ukrainealarm.com, uadns.com, psychprep.com, aylanetworks.com, dmac-solutions.net, tradedoubler.com, nic.ai, programmaticx.ai, mysterium.network)
 - Bunny CDN (august.com)
-- Campaign Manager 360 (notion.com, clerk.com, theverge.com, bbc.com, techcrunch.com, bolt.new, webflow.com, openexo.com, marinerschurch.org, dirxion.com, medgenome.com, agrarmonitor.de, halledelamachine.fr, pratico-pratiques.com, saya.pk, comfrt.com, crashgate.jp, pushd.com, ivycityco.com, redis.io, onesignal.com, ladesk.com, aditude.io, trimble.com, algolianet.com, elle.com, jagran.com, newatlas.com, cbsnews.com, countryliving.com, andhrajyothy.com, sbs.com.au, nishinippon.co.jp, macworld.com, purepeople.com, livescience.com, foreignaffairs.com, abplive.com, kamigame.jp, value-domain.com, sponichi.co.jp, pensador.com, uadns.com, psychprep.com, tradedoubler.com, podscribe.com, dsiglobal.com, saharaai.com, mux.com, alchemy.com)
+- Campaign Manager 360 (clerk.com, theverge.com, techcrunch.com, webflow.com, openexo.com, marinerschurch.org, dirxion.com, medgenome.com, agrarmonitor.de, halledelamachine.fr, pratico-pratiques.com, saya.pk, comfrt.com, crashgate.jp, pushd.com, ivycityco.com, redis.io, ladesk.com, aditude.io, algolianet.com, elle.com, jagran.com, newatlas.com, cbsnews.com, countryliving.com, andhrajyothy.com, sbs.com.au, time.com, nishinippon.co.jp, macworld.com, purepeople.com, foreignaffairs.com, abplive.com, kamigame.jp, value-domain.com, sponichi.co.jp, pensador.com, uadns.com, psychprep.com, tradedoubler.com, podscribe.com, dsiglobal.com, saharaai.com, alchemy.com)
 - cdnjs (nike.com)
 - Cloudflare (nike.com, theverge.com, wired.com, 105.net, agrarmonitor.de, sponichi.co.jp, youradchoices.ca)
 - CUE (bbc.com)
@@ -318,35 +306,32 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Fourthwall (bbc.com)
 - GitHub Pages (github.com)
 - Google Ads (mailgun.net)
-- Google Analytics (stripe.com, clerk.com, allbirds.com, bbc.com, halledelamachine.fr, nintendo-town.fr, comfrt.com, wellbeinn.com, eufylife.com, smartadserver.com, psychprep.com, mailgun.net)
+- Google Analytics (clerk.com, allbirds.com, halledelamachine.fr, nintendo-town.fr, comfrt.com, wellbeinn.com, eufylife.com, smartadserver.com, psychprep.com, mailgun.net)
 - Google Fonts (vite.dev, agrarmonitor.de, lecrazyhorseparis.com, sbs.com.au)
 - Google Tag Manager (tourdesuisse.ch, udoym.edu.do, halledelamachine.fr, nintendo-town.fr, wyze.com, poshhaus.com, diecutsmart.com, wellbeinn.com, pushd.com, august.com, eufylife.com, f5.com, mosyle.com, ladesk.com, elle.com, cbsnews.com, countryliving.com, andhrajyothy.com, military.com, mariefrance.fr, sbs.com.au, purepeople.com, thehackernews.com, united-domains.de, wpscdn.cn, ukrainealarm.com, psychprep.com, dmac-solutions.net, linkplay.com, youradchoices.ca, saharaai.com, perl.com, dev.to, gitbook.io, mailgun.net)
 - HubSpot Analytics (livechatenterprise.com, foursquare.com)
 - ID5 (comfrt.com, eufylife.com)
 - Integral Ad Science (bbc.com)
-- Kaltura (bbc.com, irishtimes.com, morgenpost.de)
+- Kaltura (irishtimes.com, morgenpost.de)
 - LazySizes (kyliecosmetics.com)
 - Leafly (nextjs.org)
-- Linkedin Insight Tag (gymshark.com, blog.cloudflare.com, macworld.com, snapkit.com, mailgun.net)
-- LinkedIn Insight Tag (eufylife.com)
+- Linkedin Insight Tag (blog.cloudflare.com, macworld.com, snapkit.com, mailgun.net)
 - LiteSpeed (nintendo-town.fr, lecrazyhorseparis.com)
 - Microsoft Advertising (eufylife.com)
 - Monaco Editor (supabase.com, clerk.com)
 - Naver Analytics (posthog.com)
-- Nginx (arcpublishing.com, irishtimes.com)
-- PyScript (webflow.com)
-- reCAPTCHA (bbc.com, elle.com, jagran.com, newatlas.com, cbsnews.com, countryliving.com, andhrajyothy.com, sbs.com.au, nishinippon.co.jp, abplive.com, kamigame.jp, sponichi.co.jp, pensador.com)
+- Nginx (irishtimes.com)
+- reCAPTCHA (bbc.com, elle.com, newatlas.com, countryliving.com, sbs.com.au, abplive.com, kamigame.jp, sponichi.co.jp)
 - SHE Media (theverge.com)
 - Sign in with Google (wired.com)
 - StackPath (ridgewaysprayers.co.uk)
 - SWC (wired.com)
 - Taboola (bbc.com, eufylife.com, cbsnews.com, time.com, abplive.com, sponichi.co.jp)
-- TikTok Pixel (saya.pk, wellbeinn.com, hinatalife.com, eufylife.com, infura.io)
-- X Pixel (eufylife.com)
-- Yahoo Ads (suumo.jp)
+- TikTok Pixel (saya.pk, wellbeinn.com, hinatalife.com, infura.io)
 
 ## Wappalyzer, cookies refused: false negatives
 
+- 33Across (livescience.com)
 - AdForge (military.com)
 - Adnami (macworld.com)
 - Adobe Analytics (f5.com)
@@ -365,42 +350,48 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Algolia (docs.astro.build, vite.dev, vuejs.org, paycomonline.net, videojs.com, mux.com)
 - Algolia DocSearch (docs.astro.build, vite.dev, vuejs.org, videojs.com, mux.com)
 - Algolia Insights (gymshark.com, kyliecosmetics.com, comfrt.com, paycomonline.net, algolianet.com)
-- Amazon CloudFront (nishinippon.co.jp)
-- Amazon Web Services (nishinippon.co.jp)
+- Amazon CloudFront (figma.com, gymshark.com, 105.net, nishinippon.co.jp)
+- Amazon S3 (xero.com)
+- Amazon Web Services (figma.com, gymshark.com, 105.net, nishinippon.co.jp)
 - Amplitude (notion.com, allbirds.com, ipinfo.io)
 - Animate.css (agrarmonitor.de, persistentcasting.com)
-- Apollo Client (snapkit.com)
+- Apollo Client (zoominfo.com, nishinippon.co.jp, snapkit.com)
+- Apple Pay (allbirds.com)
 - AppLovin (comfrt.com, pushd.com)
 - Appstle Loyalty (vapestore.co.uk)
+- Attentive (allbirds.com)
 - Audigent (theverge.com, macworld.com, abplive.com, pensador.com)
 - Auth0 (chip.de)
-- Base UI (linear.app, supabase.com, resend.com, bolt.new, v0.app, sangoma.net)
+- Axeptio (guedelon.fr)
+- Base UI (notion.com, supabase.com, resend.com, bolt.new, v0.app, sangoma.net)
 - Bizible (f5.com, onesignal.com)
 - Blockthrough (theverge.com, elle.com, countryliving.com, military.com, time.com)
 - Bombora (theverge.com, eepurl.com, livescience.com)
-- Bootstrap (medgenome.com, personalelectrictransport.co.uk, perl.com, virtualmin.com, postgresql.org)
+- Bootstrap (medgenome.com, virtualmin.com, postgresql.org)
 - Brandmetrics (techcrunch.com, elle.com, countryliving.com, livescience.com, 20min.ch)
 - Breeze (inmaricopa.com)
 - BrightEdge (eepurl.com)
 - Bunny CDN (personalelectrictransport.co.uk)
 - Calendly (sangoma.net)
-- Campaign Manager 360 (nike.com, suumo.jp)
-- Capterra (ladesk.com, ipinfo.io)
+- CaliberMind (cloudinary.com)
+- Campaign Manager 360 (nike.com, eufylife.com, suumo.jp)
+- Capterra (ladesk.com)
 - Captify (livescience.com)
 - Clay (webflow.com, trimble.com, alchemy.com)
 - Clearbit (webflow.com)
-- ClickCease (onesignal.com)
-- Cloudflare (linear.app, notion.com, allbirds.com, livescience.com, gitbook.io)
+- Cloudflare (linear.app, notion.com, allbirds.com, techcrunch.com, bolt.new, hinatalife.com, redis.io, zoominfo.com, livescience.com, gitbook.io, epicgames.dev, alchemy.com)
 - Cloudflare Web Analytics (sistemas24h.com, inmaricopa.com, wiki.gg)
 - cmdk (supabase.com, resend.com, v0.app, alchemy.com)
 - Common Room (webflow.com)
-- Comscore (cbsnews.com)
+- Comscore (bbc.com, cbsnews.com)
 - Connexity (eufylife.com)
 - Contentful (github.com, gymshark.com, trimble.com, zoominfo.com)
 - Contentsquare (xero.com)
 - CookieHub (tradedoubler.com)
 - Coral (theverge.com)
-- core-js (onesignal.com, inmaricopa.com, ipinfo.io)
+- core-js (notion.com, allbirds.com, guedelon.fr, eufylife.com, onesignal.com)
+- Criteo (eufylife.com)
+- Datadog (allbirds.com)
 - Day.js (figma.com, posthog.com, theguardian.com, wyze.com, diecutsmart.com, hinatalife.com, eufylife.com, redis.io, f5.com, xero.com, trimble.com, sbs.com.au, time.com, livescience.com, 20min.ch, mos.ru, vedomosti.ru, netbird.io)
 - detectIncognito (github.com, diecutsmart.com, ivycityco.com, mariefrance.fr)
 - DocsBot (value-domain.com)
@@ -412,59 +403,56 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Dynatrace (esri.com)
 - Echobox (20min.ch)
 - ElasticPress (mariefrance.fr)
-- Elementor (inmaricopa.com)
 - Elementor Pro (inmaricopa.com)
-- ElementsKit (inmaricopa.com)
 - Elevar (vee-collective.com, ivycityco.com)
-- Envoy (f5.com)
+- Emotion (macworld.com)
+- Envoy (f5.com, spotify.dev)
 - Epsilon (theverge.com, time.com, purepeople.com, abplive.com, pensador.com)
 - Equativ (nintendo-town.fr)
 - European Unified ID (livescience.com)
 - Express (vedomosti.ru)
-- Facebook Pixel (onesignal.com, ipinfo.io)
-- Facebook SDK for JavaScript (inmaricopa.com)
+- Facebook Pixel (notion.com, plesk.com, onesignal.com)
 - Fastly (theverge.com, bbc.com, time.com, livescience.com, adobe.io)
 - Firebase (abplive.com)
 - Flatpickr (ucu.ac.ug, plesk.com, inmaricopa.com)
 - fluct (kamigame.jp)
 - focus-visible (ikea.com, dev.to)
-- Font Awesome (ridgewaysprayers.co.uk, inmaricopa.com, snapkit.com)
+- Font Awesome (ridgewaysprayers.co.uk, keystone.work, snapkit.com)
 - Formidable Forms (inmaricopa.com)
 - Forter (ivycityco.com)
 - Fred (developer.mozilla.org)
 - Fumadocs (nextjs.org)
-- G2 (paycomonline.net, onesignal.com, algolianet.com, ipinfo.io)
+- G2 (paycomonline.net, onesignal.com, algolianet.com)
 - GeoEdge (macworld.com)
 - GLightbox (diecutsmart.com)
-- GoDaddy (biprecherche.com)
-- Goober (wellbeinn.com, pushd.com, vee-collective.com, ipinfo.io)
-- Google Ads (notion.com, clerk.com, kyliecosmetics.com, nike.com, theverge.com, bbc.com, techcrunch.com, wired.com, bolt.new, webflow.com, openexo.com, dirxion.com, medgenome.com, agrarmonitor.de, comfrt.com, poshhaus.com, diecutsmart.com, crashgate.jp, wellbeinn.com, therabody.eu, ivycityco.com, eufylife.com, redis.io, paycomonline.net, plesk.com, f5.com, eepurl.com, onesignal.com, ladesk.com, aditude.io, trimble.com, algolianet.com, jagran.com, macworld.com, foreignaffairs.com, suumo.jp, aylanetworks.com, tradedoubler.com, dsiglobal.com, ipinfo.io, mux.com, alchemy.com)
+- GoDaddy (biprecherche.com, keystone.work)
+- Goober (wellbeinn.com, pushd.com, vee-collective.com)
+- Google Ads (notion.com, clerk.com, kyliecosmetics.com, nike.com, theverge.com, bbc.com, techcrunch.com, wired.com, bolt.new, webflow.com, openexo.com, dirxion.com, medgenome.com, agrarmonitor.de, comfrt.com, poshhaus.com, diecutsmart.com, crashgate.jp, wellbeinn.com, therabody.eu, ivycityco.com, eufylife.com, redis.io, paycomonline.net, plesk.com, f5.com, eepurl.com, onesignal.com, ladesk.com, cloudinary.com, aditude.io, trimble.com, algolianet.com, jagran.com, macworld.com, foreignaffairs.com, suumo.jp, aylanetworks.com, tradedoubler.com, dsiglobal.com, mux.com, alchemy.com)
 - Google AdSense (bbc.com, redis.io, military.com, mariefrance.fr, wiki.gg)
-- Google Analytics (sistemas24h.com, personalelectrictransport.co.uk, inmaricopa.com, biprecherche.com, wiki.gg, ipinfo.io)
+- Google Analytics (notion.com, supabase.com, sistemas24h.com, personalelectrictransport.co.uk, biprecherche.com, wiki.gg)
 - Google API Client (wired.com)
 - Google Cloud (linear.app, ipinfo.io, spotify.dev)
-- Google Fonts (vuejs.org, sangoma.net, saya.pk, wellbeinn.com, pushd.com, vee-collective.com, sistemas24h.com, inmaricopa.com, jagran.com, mariefrance.fr, purepeople.com, pensador.com, adtec.ru, snapkit.com)
+- Google Fonts (vuejs.org, allbirds.com, kyliecosmetics.com, guedelon.fr, sangoma.net, saya.pk, pushd.com, vee-collective.com, sistemas24h.com, inmaricopa.com, jagran.com, mariefrance.fr, macworld.com, purepeople.com, pensador.com, adtec.ru, snapkit.com)
 - Google Hosted Libraries (ivycityco.com, inmaricopa.com)
 - Google Interactive Media Ads (andhrajyothy.com)
-- Google Publisher Tag (inmaricopa.com, time.com, chip.de)
+- Google Publisher Tag (bbc.com, inmaricopa.com, jagran.com, livescience.com, chip.de)
 - Google Reader Revenue Manager (wired.com, andhrajyothy.com, military.com, livescience.com, pensador.com)
-- Google Tag Manager (personalelectrictransport.co.uk, inmaricopa.com, ipinfo.io)
+- Google Tag Manager (guedelon.fr, personalelectrictransport.co.uk)
 - Google Translate (value-domain.com)
 - Greenhouse (august.com)
-- GSAP (wiki.gg)
+- GSAP (allbirds.com, guedelon.fr, wiki.gg)
 - GTranslate (ucu.ac.ug)
 - hCaptcha (foreignaffairs.com)
 - Heroku (dev.to)
-- hls.js (arcpublishing.com, military.com, sbs.com.au, irishtimes.com)
+- hls.js (military.com, sbs.com.au, irishtimes.com)
 - Hotjar (eufylife.com, plesk.com, infura.io)
-- HubSpot Ads (openexo.com, dirxion.com, infura.io, aditude.io, podscribe.com, dsiglobal.com, ipinfo.io, gitbook.io)
-- HubSpot Analytics (ipinfo.io)
-- HubSpot Cookie Banner (bolt.new, openexo.com, dirxion.com, aditude.io, podscribe.com, saharaai.com, ipinfo.io, gitbook.io)
-- HubSpot Forms (techcrunch.com, sangoma.net, openexo.com, medgenome.com, infura.io, foursquare.com, arcpublishing.com, podscribe.com, dsiglobal.com, saharaai.com, ipinfo.io)
+- HubSpot Ads (openexo.com, dirxion.com, infura.io, aditude.io, podscribe.com, dsiglobal.com, gitbook.io)
+- HubSpot Cookie Banner (bolt.new, openexo.com, dirxion.com, aditude.io, podscribe.com, saharaai.com, gitbook.io)
+- HubSpot Forms (techcrunch.com, sangoma.net, openexo.com, medgenome.com, infura.io, foursquare.com, arcpublishing.com, podscribe.com, dsiglobal.com, saharaai.com)
 - Iconify (vite.dev)
 - iframe-resizer (techcrunch.com, uni-hamburg.de)
 - IIS (adtec.ru)
-- IMask (eufylife.com, mos.ru, vedomosti.ru)
+- IMask (eufylife.com, inmaricopa.com, mos.ru, vedomosti.ru)
 - INFOnline (kurier.at)
 - InMobi Choice (anonymised.io)
 - Instagram Embed (sangoma.net)
@@ -478,120 +466,126 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - ipapi (smartadserver.com)
 - iSpot.tv (therabody.eu)
 - Jotai (elle.com)
-- jQuery (vapestore.co.uk, inmaricopa.com)
+- jQuery (vapestore.co.uk)
 - js-cookie (marinerschurch.org, agrarmonitor.de, sistemas24h.com, niotekint.com, personalelectrictransport.co.uk, persistentcasting.com, wasistwas.de, foreignaffairs.com)
 - js-sha256 (shopee.tw)
 - js-xss (ikea.com, vee-collective.com, mos.ru, ukrainealarm.com, aylanetworks.com, tradedoubler.com)
-- jsDelivr (trimble.com, jagran.com, time.com)
+- jsDelivr (trimble.com, jagran.com, cbsnews.com, livescience.com)
 - JSON3 (figma.com, wired.com, eufylife.com)
 - jsrsasign (allbirds.com)
+- Judge.me (eufylife.com)
 - KaTeX (v0.app, mux.com)
 - KickFire (macworld.com)
 - Leadfeeder (onesignal.com)
-- LinkedIn Insight Tag (plesk.com, ipinfo.io)
-- Lit (ipinfo.io)
-- LiteSpeed (hostingrip.com)
+- LinkedIn Insight Tag (framer.com, plesk.com, onesignal.com, trimble.com)
 - LiveInternet (vedomosti.ru)
 - LiveRamp (theverge.com, elle.com, countryliving.com, time.com, purepeople.com, livescience.com)
 - loadCSS (plesk.com)
+- Lodash (nike.com, eufylife.com, admaster.cc, ukrainealarm.com, uadns.com, psychprep.com, aylanetworks.com, dmac-solutions.net, tradedoubler.com, nic.ai, programmaticx.ai, mysterium.network, snapkit.com)
 - LogRocket (pushd.com)
 - Lotame (elle.com, jagran.com, cbsnews.com, countryliving.com, andhrajyothy.com, time.com, purepeople.com, livescience.com, abplive.com, pensador.com)
 - Lucide (vite.dev)
 - Marketo (onesignal.com)
 - Marketo Forms (webflow.com)
-- Material Icons (value-domain.com, google.dev)
+- Material Icons (keystone.work, google.dev)
 - Matomo (agrarmonitor.de)
 - Maze (onesignal.com)
-- Mediavine (inmaricopa.com)
 - Metadata.io (notion.com)
 - Micromodal.js (vapestore.co.uk, crashgate.jp, hinatalife.com)
-- Microsoft Advertising (supabase.com, gymshark.com, poshhaus.com, onesignal.com, ipinfo.io)
-- Microsoft Clarity (eufylife.com, plesk.com, onesignal.com, ipinfo.io)
+- Microsoft Advertising (notion.com, supabase.com, gymshark.com, poshhaus.com, onesignal.com)
+- Microsoft Clarity (notion.com, eufylife.com, plesk.com, onesignal.com, trimble.com)
 - Modernizr (saultstemarie.com)
 - Monotype Fonts (esri.com)
 - Motion (allbirds.com)
 - Mousetrap (sangoma.net, fecanbaloncesto.com, eufylife.com, personalelectrictransport.co.uk)
 - Mux (videojs.com, mux.com)
-- Navattic (eepurl.com, onesignal.com, zoominfo.com)
-- Netlify (trimble.com)
+- Navattic (onesignal.com, zoominfo.com)
+- Netlify (figma.com, eufylife.com, trimble.com)
 - Next.js App Router (vercel.com, figma.com, supabase.com, clerk.com, resend.com, nextjs.org, tailwindcss.com, overreacted.io, v0.app, redis.io, f5.com, trimble.com, sbs.com.au, time.com, nishinippon.co.jp, zstaticcdn.com, netbird.io, ipinfo.io, epicgames.dev, mux.com, alchemy.com)
-- Nginx (nishinippon.co.jp)
+- Nginx (stripe.com, 105.net, nishinippon.co.jp)
 - Nielsen (105.net)
 - Novatiq (cbsnews.com, time.com)
 - Okendo (ivycityco.com)
 - OneTrust (allbirds.com, cbsnews.com)
-- OpenAI Ads (onesignal.com)
-- OpenX (jagran.com, andhrajyothy.com, abplive.com)
+- OpenAI Ads (notion.com, plesk.com, onesignal.com)
+- OpenX (jagran.com, andhrajyothy.com, time.com, abplive.com, pensador.com)
 - Optable (theverge.com, elle.com, countryliving.com)
 - OverlayScrollbars (poshhaus.com)
 - Owl Carousel (august.com)
 - Ownbit Consent Manager (tourdesuisse.ch)
 - Panda CSS (epicgames.dev)
 - Parcel (chip.de)
-- Payload (vercel.com)
-- PayPal (ivycityco.com)
+- Parse.ly (macworld.com)
+- PayPal (allbirds.com, ivycityco.com)
 - Phosphor Icons (alchemy.com)
-- PhotoSwipe (theverge.com, wellbeinn.com, ridgewaysprayers.co.uk)
+- PhotoSwipe (theverge.com, wellbeinn.com)
+- PHP (guedelon.fr)
 - Piano (elle.com, kurier.at)
 - Podscribe (paycomonline.net, eepurl.com)
 - Popper (eepurl.com)
 - Post Views Counter (inmaricopa.com)
-- Preact (wellbeinn.com)
+- Preact (wellbeinn.com, macworld.com)
 - Pubstack (nintendo-town.fr, purepeople.com)
-- Qualtrics (cbsnews.com)
-- Quora Pixel (infura.io, onesignal.com, ipinfo.io)
+- Quora Pixel (infura.io, onesignal.com)
 - Radix UI (resend.com, react.dev, blog.cloudflare.com, zoominfo.com, livescience.com, shopee.tw, epicgames.dev)
-- React (wired.com, blog.cloudflare.com, smashingmagazine.com, marinerschurch.org, medgenome.com, wyze.com, hinatalife.com, esri.com, foursquare.com, purepeople.com, wiki.gg, digimedia.com, podscribe.com, linkplay.com, youradchoices.ca, dsiglobal.com)
+- React (stripe.com, wired.com, blog.cloudflare.com, smashingmagazine.com, guedelon.fr, medgenome.com, wyze.com, hinatalife.com, esri.com, foursquare.com, wiki.gg, digimedia.com, podscribe.com, linkplay.com, youradchoices.ca, dsiglobal.com)
 - React Aria (supabase.com, zstaticcdn.com)
 - reCAPTCHA (persistentcasting.com)
-- Reddit Pixel (ipinfo.io)
+- Reddit Pixel (bolt.new, onesignal.com, trimble.com)
 - Rive (redis.io)
 - Rollbar (wyze.com, esri.com)
-- Rolldown (docs.astro.build, ikea.com, anonymised.io, videojs.com)
+- Rolldown (docs.astro.build, anonymised.io, videojs.com)
 - Rspack (clerk.com, elle.com, countryliving.com, livescience.com, shopee.tw, digimedia.com, podscribe.com, linkplay.com, youradchoices.ca)
 - RTB House (jagran.com, newatlas.com, cbsnews.com, andhrajyothy.com, time.com, nishinippon.co.jp, abplive.com, kamigame.jp, pensador.com)
 - Ruby on Rails (declic.ro)
 - RxJS (figma.com, wyze.com, redis.io, f5.com, algolianet.com, zoominfo.com, elle.com, countryliving.com, gitbook.io, mux.com)
 - Salesforce Personalization (trimble.com)
 - Sandpack (react.dev)
+- SAP Customer Data Cloud (105.net)
 - Sentry (hinatalife.com, foreignaffairs.com, wiki.gg, epicgames.dev, spotify.dev)
 - shadcn/ui (nextjs.org, f5.com, zstaticcdn.com)
-- Shop Pay (saya.pk, vapestore.co.uk, poshhaus.com, diecutsmart.com, crashgate.jp)
+- Shiki (supabase.com, tailwindcss.com)
+- Shop Pay (allbirds.com, saya.pk, vapestore.co.uk, poshhaus.com, diecutsmart.com, crashgate.jp)
+- Shopify (pushd.com)
 - ShopMy (kyliecosmetics.com, therabody.eu, vee-collective.com, ivycityco.com)
+- Sign in with Google (bolt.new, eufylife.com)
 - Simple Icons (vite.dev)
 - Slick (udoym.edu.do, pratico-pratiques.com, pushd.com, therabody.eu, foursquare.com, uni-hamburg.de, itmexpo.ru)
+- Slider Revolution (guedelon.fr)
 - SmartNews Ads (nishinippon.co.jp)
 - Smash Balloon (tourdesuisse.ch)
 - Snap Pixel (kyliecosmetics.com, nike.com, wired.com, marinerschurch.org, pushd.com)
-- Snowplow (ladesk.com, morgenpost.de, ipinfo.io)
+- Snowplow (ladesk.com, morgenpost.de)
 - Solid (allbirds.com, august.com)
 - Sophi (wired.com, irishtimes.com)
 - Sourcepoint (bbc.com, theguardian.com, livescience.com)
 - Sparteo (mariefrance.fr)
+- SpeedCurve (bbc.com)
 - Sphinx (sphinx-doc.org)
 - Splide (hinatalife.com, ladesk.com)
-- Spotify Pixel (eepurl.com, suumo.jp)
+- Spotify Pixel (suumo.jp)
 - sprintf.js (persistentcasting.com)
 - Statuspage (mux.com)
 - Stimulus (livechatenterprise.com)
+- styled-components (guedelon.fr)
 - SuperNext (chip.de)
+- Swiper (allbirds.com, keystone.work)
 - Tagalys (vapestore.co.uk)
 - Tailwind (sistemas24h.com, ipinfo.io)
-- Tealium (cbsnews.com, morgenpost.de, chip.de)
+- Tealium (morgenpost.de)
 - Termly (podscribe.com)
-- The Events Calendar (inmaricopa.com)
+- TikTok Pixel (nike.com)
 - Top.Mail.Ru (mos.ru, vedomosti.ru)
 - Trackonomics (wired.com)
 - Trustpilot (personalelectrictransport.co.uk)
 - tvScientific (comfrt.com)
 - Typesense (personalelectrictransport.co.uk)
-- Underscore.js (agrarmonitor.de)
+- Underscore.js (agrarmonitor.de, persistentcasting.com, wasistwas.de, plesk.com)
 - unpkg (redis.io, mariefrance.fr)
 - Usercentrics (supabase.com)
 - vanilla-lazyload (nintendo-town.fr, lecrazyhorseparis.com, mariefrance.fr, mailgun.net)
 - Varioqub (vedomosti.ru)
-- Vercel (vercel.com, notion.com, clerk.com, f5.com)
-- Vercel Analytics (vercel.com)
+- Vercel (notion.com, supabase.com, clerk.com, resend.com, redis.io, f5.com, infura.io, alchemy.com)
 - Vercel Speed Insights (notion.com, clerk.com, v0.app, redis.io, mux.com, alchemy.com)
 - Viafoura (livescience.com)
 - VideoAmp (paycomonline.net)
@@ -599,34 +593,37 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Vimeo (figma.com)
 - Viously (mariefrance.fr)
 - Visually (ivycityco.com)
-- Vite (docs.astro.build, allbirds.com, ikea.com, blog.cloudflare.com, openexo.com, anonymised.io, nishinippon.co.jp, purepeople.com, vedomosti.ru, adtec.ru, admaster.cc, ukrainealarm.com, psychprep.com, dmac-solutions.net, tradedoubler.com, mysterium.network, videojs.com)
+- Vite (docs.astro.build, allbirds.com, ikea.com, blog.cloudflare.com, openexo.com, anonymised.io, nishinippon.co.jp, purepeople.com, vedomosti.ru, adtec.ru, admaster.cc, psychprep.com, dmac-solutions.net, tradedoubler.com, nic.ai, mysterium.network, videojs.com)
 - VK Open API (itmexpo.ru)
+- Vue (allbirds.com)
 - VueUse (vite.dev)
 - Waypoints (udoym.edu.do, declic.ro, persistentcasting.com, military.com)
-- Webpack (figma.com, supabase.com, react.dev, allbirds.com, gymshark.com, kyliecosmetics.com, nike.com, theverge.com, theguardian.com, techcrunch.com, wired.com, overreacted.io, bolt.new, guedelon.fr, 105.net, tourdesuisse.ch, pratico-pratiques.com, fecanbaloncesto.com, wyze.com, comfrt.com, crashgate.jp, wellbeinn.com, pushd.com, august.com, therabody.eu, hinatalife.com, vee-collective.com, ivycityco.com, eufylife.com, persistentcasting.com, livechatenterprise.com, f5.com, eepurl.com, infura.io, xero.com, aditude.io, algolianet.com, arcpublishing.com, sportschau.de, inmaricopa.com, jagran.com, newatlas.com, cbsnews.com, andhrajyothy.com, mariefrance.fr, sbs.com.au, time.com, nishinippon.co.jp, irishtimes.com, macworld.com, purepeople.com, livescience.com, morgenpost.de, 20min.ch, foreignaffairs.com, kurier.at, chip.de, united-domains.de, mos.ru, vedomosti.ru, wpscdn.cn, whatspos.com, wiki.gg, digimedia.com, podscribe.com, linkplay.com, youradchoices.ca, ipinfo.io, spotify.dev)
+- Webpack (figma.com, supabase.com, react.dev, allbirds.com, gymshark.com, kyliecosmetics.com, nike.com, theverge.com, theguardian.com, techcrunch.com, wired.com, overreacted.io, bolt.new, guedelon.fr, 105.net, tourdesuisse.ch, pratico-pratiques.com, fecanbaloncesto.com, wyze.com, comfrt.com, crashgate.jp, wellbeinn.com, pushd.com, august.com, therabody.eu, hinatalife.com, vee-collective.com, ivycityco.com, eufylife.com, persistentcasting.com, livechatenterprise.com, f5.com, eepurl.com, infura.io, xero.com, cloudinary.com, aditude.io, algolianet.com, sportschau.de, inmaricopa.com, jagran.com, newatlas.com, cbsnews.com, andhrajyothy.com, mariefrance.fr, sbs.com.au, time.com, nishinippon.co.jp, irishtimes.com, macworld.com, purepeople.com, livescience.com, morgenpost.de, 20min.ch, foreignaffairs.com, kurier.at, chip.de, united-domains.de, mos.ru, wpscdn.cn, whatspos.com, wiki.gg, digimedia.com, keystone.work, podscribe.com, linkplay.com, youradchoices.ca, ipinfo.io, spotify.dev)
 - Wix (wiki.gg)
-- WordPress (openexo.com, crashgate.jp, livechatenterprise.com, inmaricopa.com, nishinippon.co.jp, united-domains.de, kamigame.jp, suumo.jp)
+- WordPress (guedelon.fr, openexo.com, crashgate.jp, livechatenterprise.com, nishinippon.co.jp, united-domains.de, kamigame.jp, suumo.jp)
+- WordPress VIP (techcrunch.com)
+- WPBakery (browserstack.com)
+- WPML (guedelon.fr)
 - Wysistat (mariefrance.fr)
-- X Pixel (ipinfo.io)
+- X Pixel (notion.com)
 - Yahoo Ads (wired.com, eepurl.com)
 - Yahoo ConnectID (jagran.com, cbsnews.com, andhrajyothy.com, time.com, abplive.com, pensador.com)
 - Yahoo! JAPAN Ads (crashgate.jp, trimble.com, value-domain.com, suumo.jp)
 - Yandex Advertising Network (vedomosti.ru)
-- Yoast SEO (thesnowcloud.com)
-- YouTube (inmaricopa.com, time.com, foreignaffairs.com)
+- Yoast SEO (thesnowcloud.com, keystone.work)
+- YouTube (guedelon.fr, time.com, foreignaffairs.com)
 - Zephr (theverge.com)
-- Zod (linear.app, github.com, clerk.com, resend.com, allbirds.com, theguardian.com, blog.cloudflare.com, bolt.new, v0.app, vee-collective.com, ivycityco.com, eufylife.com, f5.com, trimble.com, arcpublishing.com, sportschau.de, military.com, time.com, livescience.com, morgenpost.de, chip.de, vedomosti.ru, wiki.gg, admaster.cc, ukrainealarm.com, psychprep.com, dmac-solutions.net, tradedoubler.com)
+- Zod (linear.app, github.com, clerk.com, resend.com, allbirds.com, theguardian.com, blog.cloudflare.com, bolt.new, v0.app, vee-collective.com, ivycityco.com, eufylife.com, f5.com, trimble.com, sportschau.de, military.com, time.com, livescience.com, morgenpost.de, chip.de, vedomosti.ru, wiki.gg, admaster.cc, psychprep.com, dmac-solutions.net, nic.ai, mysterium.network)
 - ZoomInfo (medgenome.com, paycomonline.net, esri.com, algolianet.com)
 
 ## Prisharp, cookies accepted: false positives
 
 - Google Analytics (clerk.com, allbirds.com, bbc.com, halledelamachine.fr, comfrt.com, wellbeinn.com, eufylife.com, ridgewaysprayers.co.uk, wasistwas.de, smartadserver.com, suumo.jp, psychprep.com)
 - Google Fonts (wired.com)
-- Google Tag Manager (ikea.com, tourdesuisse.ch, udoym.edu.do, halledelamachine.fr, poshhaus.com, diecutsmart.com, wellbeinn.com, pushd.com, august.com, eufylife.com, ridgewaysprayers.co.uk, wasistwas.de, f5.com, mosyle.com, ladesk.com, elle.com, countryliving.com, andhrajyothy.com, military.com, thehackernews.com, wpscdn.cn, ukrainealarm.com, psychprep.com, dmac-solutions.net, linkplay.com, youradchoices.ca, mysterium.network, saharaai.com, perl.com, dev.to, gitbook.io)
+- Google Tag Manager (ikea.com, tourdesuisse.ch, udoym.edu.do, halledelamachine.fr, poshhaus.com, diecutsmart.com, wellbeinn.com, pushd.com, august.com, eufylife.com, ridgewaysprayers.co.uk, wasistwas.de, f5.com, mosyle.com, ladesk.com, elle.com, countryliving.com, andhrajyothy.com, military.com, thehackernews.com, wpscdn.cn, ukrainealarm.com, psychprep.com, dmac-solutions.net, linkplay.com, mysterium.network, saharaai.com, perl.com, dev.to, gitbook.io)
 - HubSpot Analytics (livechatenterprise.com, foursquare.com, netbird.io)
 - LinkedIn Insight Tag (eufylife.com, infura.io)
 - Microsoft Advertising (sangoma.net, wyze.com, vapestore.co.uk, eufylife.com, plesk.com, livescience.com, foreignaffairs.com, biprecherche.com, tradedoubler.com)
-- TanStack Start (stripe.com)
 - TikTok Pixel (eufylife.com, infura.io)
 - X Pixel (eufylife.com, infura.io)
 
@@ -634,51 +631,45 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 
 - 1C-Bitrix (itmexpo.ru)
 - 6sense (dsiglobal.com)
-- AddShoppers (eufylife.com)
 - Adex (chip.de)
-- Adobe Experience Platform Identity Service (f5.com, esri.com)
+- Adobe Experience Platform Identity Service (f5.com, esri.com, cbsnews.com)
 - AdRoll CMP System (plesk.com)
 - Adtraction (vapestore.co.uk)
 - Advanced Ads (inmaricopa.com)
-- Affirm (eufylife.com)
 - AgeChecked (vapestore.co.uk)
 - Algolia (paycomonline.net, cloudinary.com)
 - Alpine.js (august.com)
-- Amazon Ads (cbsnews.com)
 - Amazon S3 (webflow.com)
-- Amazon Web Services (stripe.com, bbc.com, webflow.com, onesignal.com, algolianet.com, arcpublishing.com, browserstack.com, abplive.com, sphinx-doc.org, alchemy.com)
+- Amazon Web Services (stripe.com, nike.com, webflow.com, onesignal.com, browserstack.com, abplive.com, sphinx-doc.org, alchemy.com)
 - AngularJS (lovable.dev, fireplacejunction.com, wiki.gg, leetcode.com)
-- Apollo Client (snapkit.com)
 - Appstle Loyalty (vapestore.co.uk)
 - ArcGIS API for JavaScript (esri.com)
 - Astra (medgenome.com)
 - BeTheme (udoym.edu.do)
 - BigDataCloud IP Geolocation (pushd.com)
 - Black Crow (comfrt.com)
-- Blocksy (niotekint.com)
+- Blocksy (niotekint.com, plesk.com)
 - Blocksy Companion (niotekint.com)
 - BlokID (comfrt.com)
 - Breeze (inmaricopa.com)
 - Bricks (dirxion.com)
 - Buttonizer (marinerschurch.org)
 - Ceros (f5.com)
-- Cloudflare Rocket Loader (onesignal.com, thehackernews.com, steaminventoryhelper.com, bitcoin.org)
+- Cloudflare (zoominfo.com)
 - Cloudflare Web Analytics (inmaricopa.com, wiki.gg)
 - Contact Form 7 (agrarmonitor.de, pratico-pratiques.com, personalelectrictransport.co.uk)
 - Contentful (snapkit.com)
 - ConvertFlow (xero.com)
 - Cookie Control (vapestore.co.uk, pushd.com, nishinippon.co.jp)
 - core-js (sponichi.co.jp)
-- Coveo (f5.com)
 - Cxense (morgenpost.de)
 - D.Engage (saya.pk)
 - DocsBot (value-domain.com)
 - Dreamdata (f5.com, onesignal.com, zoominfo.com)
 - Elementor Pro (inmaricopa.com)
 - ElementsKit (inmaricopa.com)
-- Everflow (eufylife.com)
 - Extend (august.com)
-- Fastly (esri.com, docs.rs)
+- Fastly (docs.rs)
 - Firebase (nishinippon.co.jp)
 - FlyingPress (sistemas24h.com)
 - Font Awesome (fecanbaloncesto.com, sphinx-doc.org)
@@ -686,6 +677,7 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Foursixty (ivycityco.com)
 - FreakOut (suumo.jp)
 - Freshworks CRM (linkplay.com)
+- Google Ads (keystone.work)
 - Google AdSense (cbsnews.com, wiki.gg)
 - Google Analytics (wiki.gg)
 - Google Cloud (snapkit.com, google.dev)
@@ -698,7 +690,6 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Hello Bar (macworld.com)
 - Hello Elementor (ucu.ac.ug, fecanbaloncesto.com, inmaricopa.com)
 - Highlight.js (xero.com, onesignal.com)
-- Iconify (vite.dev)
 - INFOnline (kurier.at)
 - Intercom (cbsnews.com)
 - intl-tel-input (inmaricopa.com)
@@ -707,8 +698,7 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - IPinfo (ipinfo.io)
 - Izooto (abplive.com)
 - JavaScript Infovis Toolkit (alchemy.com)
-- Jotai (elle.com)
-- jQuery (vapestore.co.uk, hinatalife.com, abplive.com, tradedoubler.com)
+- jQuery (vapestore.co.uk, abplive.com)
 - jQuery CDN (abplive.com, sponichi.co.jp)
 - jQuery Migrate (halledelamachine.fr)
 - Kadence WP Kadence (wasistwas.de)
@@ -716,17 +706,17 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - LiteSpeed Cache (lecrazyhorseparis.com)
 - Loggly (newatlas.com)
 - Lucide (vite.dev)
-- Masonry (udoym.edu.do, agrarmonitor.de, saya.pk, hinatalife.com, persistentcasting.com)
+- Masonry (udoym.edu.do, agrarmonitor.de, saya.pk, hinatalife.com, persistentcasting.com, keystone.work)
 - Microsoft Advertising (poshhaus.com)
 - MonsterInsights (ucu.ac.ug)
 - Nativo (eepurl.com)
 - Naver Analytics (saharaai.com)
 - NoFraud (ivycityco.com)
 - Ometria (vapestore.co.uk)
-- OpenX (cbsnews.com)
 - Outbrain (zoominfo.com)
 - OverlayScrollbars (poshhaus.com)
 - Ownbit Consent Manager (tourdesuisse.ch)
+- Packery (keystone.work)
 - Phusion Passenger (pushd.com, uni-hamburg.de)
 - Piano (elle.com, kurier.at)
 - Pinterest Tag (poshhaus.com)
@@ -742,22 +732,21 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - RequireJS (shopee.tw)
 - Riskified (august.com, therabody.eu)
 - Rive (redis.io)
-- Salesforce Data 360 (trimble.com)
 - Sandpack (react.dev)
 - Schema App (xero.com)
 - Seal Subscriptions (vapestore.co.uk)
-- Seel (eufylife.com)
 - Sensors Data (eufylife.com)
 - Sentry (shopee.tw, wiki.gg)
 - SharpSpring (marinerschurch.org)
 - Simple Icons (vite.dev)
-- Site Kit (medgenome.com, lecrazyhorseparis.com, biprecherche.com)
+- Site Kit (medgenome.com, lecrazyhorseparis.com, biprecherche.com, keystone.work)
 - Smart Ad Server (nintendo-town.fr)
-- Squarespace Commerce (digimedia.com, podscribe.com, linkplay.com, youradchoices.ca)
+- Squarespace (youradchoices.ca)
+- Squarespace Commerce (digimedia.com, podscribe.com, linkplay.com)
+- Statsig (august.com)
 - Storyblok (morgenpost.de)
 - Taboola (macworld.com)
 - Tagalys (vapestore.co.uk)
-- Tailwind (august.com)
 - Tapcart (ivycityco.com)
 - The Events Calendar (saultstemarie.com, inmaricopa.com)
 - Translate WordPress (ucu.ac.ug)
@@ -773,67 +762,60 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - WhatsApp Business Chat (diecutsmart.com, ladesk.com)
 - Wix (wiki.gg)
 - WooCommerce (personalelectrictransport.co.uk)
-- WP Rocket (marinerschurch.org)
-- wpBakery (nintendo-town.fr)
 - Zod (wiki.gg)
 - Zucks (kamigame.jp)
 
 ## Wappalyzer, cookies accepted: false positives
 
 - Adform (pensador.com)
-- AdRoll CMP System (esri.com, cloudinary.com, algolianet.com)
+- AdRoll CMP System (cloudinary.com, algolianet.com)
 - Ahrefs Web Analytics (v0.app, redis.io, plesk.com, browserstack.com)
 - Akamai (paycomonline.net)
 - Akamai Connected Cloud (paycomonline.net)
 - Amazon Ads (eufylife.com)
 - Amazon ALB (theverge.com, irishtimes.com)
-- Amazon S3 (stripe.com, github.com, kyliecosmetics.com, v0.app, sangoma.net, agrarmonitor.de, comfrt.com, august.com, hinatalife.com, algolianet.com, tradedoubler.com, netbird.io)
-- Amazon Web Services (github.com, kyliecosmetics.com, theverge.com, v0.app, sangoma.net, agrarmonitor.de, wyze.com, comfrt.com, vapestore.co.uk, crashgate.jp, august.com, therabody.eu, hinatalife.com, livechatenterprise.com, eepurl.com, elle.com, inmaricopa.com, countryliving.com, irishtimes.com, tradedoubler.com, netbird.io, mux.com)
-- Amazon Webstore (gymshark.com, nike.com, pushd.com, therabody.eu, eufylife.com, eepurl.com, xero.com)
-- AppNexus (eufylife.com)
-- ArcSpan (military.com)
+- Amazon S3 (stripe.com, kyliecosmetics.com, v0.app, sangoma.net, agrarmonitor.de, comfrt.com, pushd.com, august.com, hinatalife.com, netbird.io)
+- Amazon Web Services (kyliecosmetics.com, theverge.com, v0.app, sangoma.net, agrarmonitor.de, comfrt.com, vapestore.co.uk, crashgate.jp, august.com, therabody.eu, hinatalife.com, livechatenterprise.com, elle.com, inmaricopa.com, countryliving.com, irishtimes.com, netbird.io, mux.com)
+- Amazon Webstore (gymshark.com, nike.com, pushd.com, therabody.eu, eepurl.com, xero.com)
 - Azure Edge Network (ivycityco.com)
-- Bidmatic (pratico-pratiques.com)
+- Bidmatic (pratico-pratiques.com, abplive.com)
 - Bootstrap (posthog.com, clerk.com, bbc.com, ucu.ac.ug, wyze.com, elle.com, countryliving.com, kurier.at, pensador.com, biprecherche.com, admaster.cc, ukrainealarm.com, uadns.com, psychprep.com, aylanetworks.com, dmac-solutions.net, tradedoubler.com, nic.ai, programmaticx.ai, mysterium.network)
 - Bunny CDN (august.com)
-- Campaign Manager 360 (notion.com, clerk.com, theverge.com, bbc.com, techcrunch.com, bolt.new, webflow.com, openexo.com, marinerschurch.org, dirxion.com, medgenome.com, agrarmonitor.de, halledelamachine.fr, pratico-pratiques.com, saya.pk, comfrt.com, crashgate.jp, pushd.com, ivycityco.com, redis.io, onesignal.com, ladesk.com, aditude.io, trimble.com, algolianet.com, zoominfo.com, elle.com, jagran.com, countryliving.com, andhrajyothy.com, sbs.com.au, time.com, nishinippon.co.jp, macworld.com, purepeople.com, livescience.com, foreignaffairs.com, abplive.com, kamigame.jp, value-domain.com, sponichi.co.jp, pensador.com, uadns.com, psychprep.com, tradedoubler.com, podscribe.com, dsiglobal.com, saharaai.com, gitbook.io, mux.com, alchemy.com)
+- Campaign Manager 360 (clerk.com, theverge.com, techcrunch.com, webflow.com, openexo.com, marinerschurch.org, dirxion.com, medgenome.com, agrarmonitor.de, halledelamachine.fr, pratico-pratiques.com, saya.pk, comfrt.com, crashgate.jp, pushd.com, ivycityco.com, redis.io, ladesk.com, aditude.io, algolianet.com, zoominfo.com, elle.com, jagran.com, newatlas.com, cbsnews.com, countryliving.com, andhrajyothy.com, sbs.com.au, nishinippon.co.jp, macworld.com, purepeople.com, foreignaffairs.com, abplive.com, kamigame.jp, value-domain.com, sponichi.co.jp, pensador.com, uadns.com, psychprep.com, tradedoubler.com, podscribe.com, dsiglobal.com, saharaai.com, gitbook.io, alchemy.com)
 - cdnjs (nike.com)
-- Cloudflare (nike.com, theverge.com, wired.com, 105.net, agrarmonitor.de, sponichi.co.jp, youradchoices.ca)
+- Cloudflare (nike.com, theverge.com, wired.com, 105.net, agrarmonitor.de, sponichi.co.jp)
 - CUE (bbc.com)
 - Fastly (crashgate.jp)
 - Font Awesome (bbc.com, ivycityco.com, algolianet.com, livescience.com, foreignaffairs.com)
 - Fourthwall (bbc.com)
-- GitHub Pages (github.com)
 - Google Ads (mailgun.net)
-- Google Analytics (stripe.com, clerk.com, allbirds.com, bbc.com, halledelamachine.fr, nintendo-town.fr, comfrt.com, wellbeinn.com, eufylife.com, smartadserver.com, psychprep.com, mailgun.net)
+- Google Analytics (clerk.com, allbirds.com, halledelamachine.fr, nintendo-town.fr, comfrt.com, wellbeinn.com, eufylife.com, smartadserver.com, psychprep.com, mailgun.net)
 - Google Fonts (vite.dev, agrarmonitor.de, lecrazyhorseparis.com, sbs.com.au)
-- Google Tag Manager (ikea.com, tourdesuisse.ch, udoym.edu.do, halledelamachine.fr, nintendo-town.fr, wyze.com, poshhaus.com, diecutsmart.com, wellbeinn.com, pushd.com, august.com, eufylife.com, ridgewaysprayers.co.uk, wasistwas.de, f5.com, mosyle.com, ladesk.com, elle.com, cbsnews.com, countryliving.com, andhrajyothy.com, military.com, mariefrance.fr, sbs.com.au, purepeople.com, thehackernews.com, chip.de, united-domains.de, wpscdn.cn, ukrainealarm.com, psychprep.com, dmac-solutions.net, linkplay.com, youradchoices.ca, mysterium.network, saharaai.com, perl.com, dev.to, gitbook.io, mailgun.net)
+- Google Tag Manager (ikea.com, tourdesuisse.ch, udoym.edu.do, halledelamachine.fr, nintendo-town.fr, wyze.com, poshhaus.com, diecutsmart.com, wellbeinn.com, pushd.com, august.com, eufylife.com, ridgewaysprayers.co.uk, wasistwas.de, f5.com, mosyle.com, ladesk.com, elle.com, cbsnews.com, countryliving.com, andhrajyothy.com, military.com, mariefrance.fr, sbs.com.au, purepeople.com, thehackernews.com, chip.de, united-domains.de, wpscdn.cn, ukrainealarm.com, psychprep.com, dmac-solutions.net, linkplay.com, mysterium.network, saharaai.com, perl.com, dev.to, gitbook.io, mailgun.net)
 - HubSpot Analytics (livechatenterprise.com, foursquare.com)
 - ID5 (comfrt.com, eufylife.com)
 - Integral Ad Science (bbc.com)
-- Kaltura (irishtimes.com, morgenpost.de)
+- Kaltura (bbc.com, irishtimes.com, morgenpost.de)
 - LazySizes (kyliecosmetics.com)
 - Leafly (nextjs.org)
-- Linkedin Insight Tag (gymshark.com, blog.cloudflare.com, macworld.com, snapkit.com, mailgun.net)
-- LinkedIn Insight Tag (eufylife.com)
+- Linkedin Insight Tag (blog.cloudflare.com, macworld.com, snapkit.com, mailgun.net)
 - LiteSpeed (nintendo-town.fr, lecrazyhorseparis.com)
-- Microsoft Advertising (eufylife.com)
 - Monaco Editor (supabase.com, clerk.com)
 - Naver Analytics (posthog.com)
-- Nginx (arcpublishing.com, irishtimes.com)
-- PyScript (webflow.com)
-- reCAPTCHA (bbc.com, wired.com, elle.com, jagran.com, countryliving.com, andhrajyothy.com, sbs.com.au, nishinippon.co.jp, abplive.com, kamigame.jp, sponichi.co.jp, pensador.com)
+- Nginx (irishtimes.com)
+- reCAPTCHA (wired.com, elle.com, jagran.com, countryliving.com, sbs.com.au, nishinippon.co.jp, abplive.com, sponichi.co.jp)
 - SHE Media (theverge.com)
 - Sign in with Google (wired.com)
 - StackPath (ridgewaysprayers.co.uk)
 - SWC (wired.com)
-- Taboola (bbc.com, eufylife.com, cbsnews.com, abplive.com, sponichi.co.jp)
-- TikTok Pixel (saya.pk, wellbeinn.com, eufylife.com, infura.io)
-- X Pixel (eufylife.com)
+- Taboola (bbc.com, eufylife.com, cbsnews.com, time.com, abplive.com, sponichi.co.jp)
+- TikTok Pixel (saya.pk, wellbeinn.com, hinatalife.com, infura.io)
 - Yahoo Ads (suumo.jp)
 
 ## Wappalyzer, cookies accepted: false negatives
 
+- 6sense (f5.com)
+- Ad Lightning (sbs.com.au)
 - Adagio (20min.ch)
 - AdForge (military.com)
 - Adnami (macworld.com, chip.de)
@@ -853,44 +835,47 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Algolia (docs.astro.build, vite.dev, vuejs.org, paycomonline.net, videojs.com, mux.com)
 - Algolia DocSearch (docs.astro.build, vite.dev, vuejs.org, videojs.com, mux.com)
 - Algolia Insights (gymshark.com, kyliecosmetics.com, comfrt.com, paycomonline.net, trimble.com, algolianet.com)
-- Amazon CloudFront (nishinippon.co.jp)
+- Amazon CloudFront (gymshark.com, 105.net, nishinippon.co.jp)
 - Amazon S3 (xero.com)
-- Amazon Web Services (nishinippon.co.jp)
+- Amazon Web Services (gymshark.com, 105.net, nishinippon.co.jp)
 - Amplitude (notion.com, allbirds.com, ipinfo.io)
 - Animate.css (agrarmonitor.de, persistentcasting.com)
-- Apollo Client (snapkit.com)
+- Apollo Client (zoominfo.com, nishinippon.co.jp, snapkit.com)
+- Apple Pay (allbirds.com)
 - AppLovin (gymshark.com, comfrt.com, pushd.com)
 - Appstle Loyalty (vapestore.co.uk)
-- Audigent (theverge.com, macworld.com, pensador.com)
+- Attentive (allbirds.com)
+- Audigent (theverge.com, macworld.com, abplive.com, pensador.com)
 - Auth0 (chip.de)
-- Base UI (vercel.com, linear.app, notion.com, supabase.com, resend.com, bolt.new, v0.app, sangoma.net, videojs.com)
+- Base UI (notion.com, supabase.com, resend.com, nextjs.org, bolt.new, v0.app, sangoma.net)
 - Bizible (f5.com, onesignal.com, zoominfo.com)
 - Blockthrough (theverge.com, elle.com, countryliving.com, military.com, time.com)
 - Bombora (theverge.com, eepurl.com, livescience.com)
-- Bootstrap (medgenome.com, personalelectrictransport.co.uk, perl.com, virtualmin.com, postgresql.org)
+- Bootstrap (medgenome.com, virtualmin.com, postgresql.org)
 - Brandmetrics (techcrunch.com, elle.com, countryliving.com, livescience.com, 20min.ch)
 - Breeze (inmaricopa.com)
 - BrightEdge (eepurl.com)
 - Bunny CDN (personalelectrictransport.co.uk)
 - Calendly (sangoma.net)
 - CaliberMind (cloudinary.com)
-- Campaign Manager 360 (nike.com, eepurl.com)
-- Capterra (ladesk.com, ipinfo.io)
+- Campaign Manager 360 (nike.com, eufylife.com, f5.com, xero.com, suumo.jp)
+- Capterra (ladesk.com)
 - Captify (livescience.com)
-- Chartbeat (cbsnews.com)
 - Clay (webflow.com, trimble.com, alchemy.com)
 - Clearbit (webflow.com)
 - Clickagy (zoominfo.com)
-- Cloudflare (linear.app, allbirds.com, hinatalife.com, epicgames.dev)
+- Cloudflare (linear.app, notion.com, tailwindcss.com, allbirds.com, bolt.new, hinatalife.com, redis.io, livescience.com, gitbook.io, epicgames.dev)
 - Cloudflare Web Analytics (sistemas24h.com, inmaricopa.com, wiki.gg)
 - cmdk (supabase.com, resend.com, v0.app, alchemy.com)
 - Common Room (webflow.com)
+- Comscore (cbsnews.com)
 - Connexity (eufylife.com)
-- Contentful (github.com, gymshark.com, trimble.com)
+- Contentful (github.com, gymshark.com, eepurl.com, trimble.com)
 - CookieHub (tradedoubler.com)
 - Coral (theverge.com)
-- core-js (onesignal.com, ipinfo.io)
-- Criteo (irishtimes.com)
+- core-js (notion.com, allbirds.com, bolt.new, eufylife.com, onesignal.com)
+- Criteo (eufylife.com, cbsnews.com)
+- Datadog (allbirds.com)
 - Day.js (figma.com, posthog.com, theguardian.com, wyze.com, diecutsmart.com, hinatalife.com, eufylife.com, redis.io, f5.com, xero.com, trimble.com, sbs.com.au, time.com, livescience.com, 20min.ch, mos.ru, vedomosti.ru, netbird.io)
 - detectIncognito (github.com, diecutsmart.com, ivycityco.com, mariefrance.fr)
 - DocsBot (value-domain.com)
@@ -904,48 +889,50 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Elementor Pro (inmaricopa.com)
 - Elevar (vee-collective.com, ivycityco.com)
 - Envoy (f5.com, spotify.dev)
-- Epsilon (theverge.com, time.com, purepeople.com, chip.de, pensador.com)
+- Epsilon (theverge.com, time.com, purepeople.com, abplive.com, chip.de, pensador.com)
 - Equativ (nintendo-town.fr)
 - European Unified ID (livescience.com)
 - Express (vedomosti.ru)
-- Facebook Pixel (vee-collective.com, onesignal.com, irishtimes.com, ipinfo.io)
-- Fastly (theverge.com, bbc.com, adobe.io)
+- Facebook Pixel (notion.com, onesignal.com)
+- Facebook SDK for JavaScript (pensador.com)
+- Fastly (theverge.com, bbc.com, time.com, livescience.com, adobe.io)
 - Flatpickr (ucu.ac.ug, plesk.com, inmaricopa.com)
 - fluct (kamigame.jp)
 - focus-visible (ikea.com, dev.to)
-- Font Awesome (ridgewaysprayers.co.uk, snapkit.com)
+- Font Awesome (ridgewaysprayers.co.uk, keystone.work, snapkit.com)
 - Formidable Forms (inmaricopa.com)
 - Forter (ivycityco.com)
 - Fred (developer.mozilla.org)
 - Fumadocs (nextjs.org)
-- G2 (paycomonline.net, onesignal.com, algolianet.com, ipinfo.io)
+- G2 (paycomonline.net, onesignal.com, algolianet.com)
 - GeoEdge (macworld.com)
 - GLightbox (diecutsmart.com)
-- GoDaddy (biprecherche.com)
-- Goober (sangoma.net, wellbeinn.com, pushd.com, vee-collective.com)
-- Google Ads (notion.com, clerk.com, gymshark.com, kyliecosmetics.com, nike.com, theverge.com, bbc.com, techcrunch.com, wired.com, bolt.new, framer.com, webflow.com, sangoma.net, openexo.com, dirxion.com, medgenome.com, agrarmonitor.de, comfrt.com, poshhaus.com, diecutsmart.com, crashgate.jp, wellbeinn.com, therabody.eu, vee-collective.com, ivycityco.com, eufylife.com, sistemas24h.com, wasistwas.de, redis.io, paycomonline.net, plesk.com, f5.com, eepurl.com, xero.com, onesignal.com, ladesk.com, cloudinary.com, aditude.io, trimble.com, algolianet.com, zoominfo.com, jagran.com, irishtimes.com, macworld.com, foreignaffairs.com, aylanetworks.com, tradedoubler.com, dsiglobal.com, netbird.io, ipinfo.io, mux.com, alchemy.com)
+- GoDaddy (biprecherche.com, keystone.work)
+- Goober (bolt.new, sangoma.net, wellbeinn.com, pushd.com, august.com, vee-collective.com)
+- Google Ads (notion.com, clerk.com, gymshark.com, kyliecosmetics.com, nike.com, theverge.com, bbc.com, techcrunch.com, wired.com, bolt.new, framer.com, webflow.com, sangoma.net, openexo.com, dirxion.com, medgenome.com, agrarmonitor.de, comfrt.com, poshhaus.com, diecutsmart.com, crashgate.jp, wellbeinn.com, therabody.eu, vee-collective.com, ivycityco.com, eufylife.com, sistemas24h.com, wasistwas.de, redis.io, paycomonline.net, plesk.com, f5.com, eepurl.com, xero.com, onesignal.com, ladesk.com, cloudinary.com, aditude.io, trimble.com, algolianet.com, zoominfo.com, jagran.com, irishtimes.com, macworld.com, foreignaffairs.com, aylanetworks.com, tradedoubler.com, dsiglobal.com, netbird.io, mux.com, alchemy.com)
 - Google AdSense (bbc.com, redis.io, military.com, mariefrance.fr, wiki.gg)
-- Google Analytics (guedelon.fr, sangoma.net, vee-collective.com, sistemas24h.com, personalelectrictransport.co.uk, irishtimes.com, wiki.gg)
+- Google Analytics (notion.com, supabase.com, bolt.new, sangoma.net, wiki.gg)
 - Google API Client (wired.com)
 - Google Cloud (linear.app, ipinfo.io, spotify.dev)
-- Google Fonts (vuejs.org, kyliecosmetics.com, sangoma.net, saya.pk, wellbeinn.com, pushd.com, vee-collective.com, sistemas24h.com, wasistwas.de, inmaricopa.com, jagran.com, mariefrance.fr, purepeople.com, pensador.com, adtec.ru, snapkit.com)
-- Google Hosted Libraries (ivycityco.com, inmaricopa.com)
+- Google Fonts (vuejs.org, allbirds.com, kyliecosmetics.com, sangoma.net, saya.pk, pushd.com, vee-collective.com, sistemas24h.com, wasistwas.de, inmaricopa.com, jagran.com, mariefrance.fr, purepeople.com, pensador.com, adtec.ru, snapkit.com)
+- Google Hosted Libraries (ivycityco.com, xero.com, inmaricopa.com)
 - Google Interactive Media Ads (andhrajyothy.com)
-- Google Publisher Tag (inmaricopa.com, chip.de)
+- Google Publisher Tag (bbc.com, inmaricopa.com, time.com, livescience.com, 20min.ch, chip.de)
 - Google Reader Revenue Manager (wired.com, andhrajyothy.com, military.com, livescience.com, pensador.com)
+- Google Tag Manager (notion.com, supabase.com)
 - Google Translate (value-domain.com)
 - Greenhouse (august.com)
-- GSAP (wiki.gg)
+- GSAP (allbirds.com, wiki.gg)
 - GTranslate (ucu.ac.ug)
 - hCaptcha (foreignaffairs.com)
 - Heap (xero.com)
 - Heroku (dev.to)
-- hls.js (arcpublishing.com, military.com, sbs.com.au, irishtimes.com)
-- Hotjar (sangoma.net, vee-collective.com, plesk.com, infura.io, chip.de, netbird.io)
-- HubSpot Ads (openexo.com, dirxion.com, infura.io, aditude.io, podscribe.com, dsiglobal.com, ipinfo.io, gitbook.io)
-- HubSpot Analytics (sangoma.net)
-- HubSpot Cookie Banner (bolt.new, sangoma.net, openexo.com, dirxion.com, aditude.io, podscribe.com, saharaai.com, ipinfo.io, gitbook.io)
-- HubSpot Forms (techcrunch.com, sangoma.net, openexo.com, medgenome.com, infura.io, foursquare.com, arcpublishing.com, podscribe.com, dsiglobal.com, saharaai.com, ipinfo.io)
+- hls.js (military.com, sbs.com.au, irishtimes.com)
+- Hotjar (sangoma.net, vee-collective.com, eufylife.com, plesk.com, infura.io, chip.de, netbird.io)
+- HubSpot Ads (openexo.com, dirxion.com, infura.io, aditude.io, podscribe.com, dsiglobal.com, gitbook.io)
+- HubSpot Analytics (bolt.new, sangoma.net)
+- HubSpot Cookie Banner (bolt.new, sangoma.net, openexo.com, dirxion.com, aditude.io, podscribe.com, saharaai.com, gitbook.io)
+- HubSpot Forms (techcrunch.com, sangoma.net, openexo.com, medgenome.com, infura.io, foursquare.com, arcpublishing.com, podscribe.com, dsiglobal.com, saharaai.com)
 - Iconify (vite.dev)
 - iframe-resizer (techcrunch.com, uni-hamburg.de)
 - IIS (adtec.ru)
@@ -967,89 +954,97 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - js-cookie (marinerschurch.org, agrarmonitor.de, sistemas24h.com, niotekint.com, personalelectrictransport.co.uk, persistentcasting.com, wasistwas.de, foreignaffairs.com)
 - js-sha256 (shopee.tw)
 - js-xss (ikea.com, vee-collective.com, mos.ru, ukrainealarm.com, aylanetworks.com, tradedoubler.com)
-- jsDelivr (trimble.com)
+- jsDelivr (trimble.com, cbsnews.com, time.com, livescience.com)
 - JSON3 (figma.com, wired.com, eufylife.com)
 - jsrsasign (allbirds.com)
+- Judge.me (eufylife.com)
 - KaTeX (v0.app, mux.com)
 - KickFire (macworld.com)
-- LinkedIn Insight Tag (plesk.com, irishtimes.com)
-- LiteSpeed (hostingrip.com)
+- Leadfeeder (onesignal.com)
+- LinkedIn Insight Tag (framer.com, plesk.com, f5.com, onesignal.com, trimble.com)
 - LiveInternet (vedomosti.ru)
 - LiveRamp (theverge.com, elle.com, countryliving.com, time.com, purepeople.com, livescience.com, chip.de)
 - loadCSS (plesk.com)
+- Lodash (nike.com, eufylife.com, admaster.cc, ukrainealarm.com, uadns.com, psychprep.com, aylanetworks.com, dmac-solutions.net, tradedoubler.com, nic.ai, programmaticx.ai, mysterium.network, snapkit.com)
 - LogRocket (pushd.com)
-- Lotame (elle.com, jagran.com, countryliving.com, andhrajyothy.com, time.com, purepeople.com, livescience.com, abplive.com, chip.de, pensador.com)
+- Lotame (elle.com, jagran.com, cbsnews.com, countryliving.com, andhrajyothy.com, time.com, purepeople.com, livescience.com, abplive.com, chip.de, pensador.com)
 - Lucide (vite.dev)
 - Lucky Orange (wasistwas.de)
-- Marketo (onesignal.com, cloudinary.com)
+- Marketo (onesignal.com)
 - Marketo Forms (webflow.com)
-- Material Icons (value-domain.com, google.dev)
+- Material Icons (keystone.work, google.dev)
 - Matomo (agrarmonitor.de)
 - Maze (onesignal.com)
 - Metadata.io (notion.com)
 - Micromodal.js (vapestore.co.uk, crashgate.jp, hinatalife.com)
-- Microsoft Advertising (supabase.com, poshhaus.com)
-- Microsoft Clarity (eufylife.com, sistemas24h.com, personalelectrictransport.co.uk, plesk.com, onesignal.com, netbird.io, ipinfo.io)
-- Mixpanel (zoominfo.com)
+- Microsoft Advertising (notion.com, supabase.com, bolt.new, poshhaus.com, onesignal.com)
+- Microsoft Clarity (notion.com, eufylife.com, sistemas24h.com, personalelectrictransport.co.uk, plesk.com, xero.com, onesignal.com, trimble.com, algolianet.com, netbird.io)
+- Mixpanel (bolt.new, zoominfo.com)
 - Modernizr (saultstemarie.com)
 - Monotype Fonts (esri.com)
+- Motion (allbirds.com)
 - Mousetrap (sangoma.net, fecanbaloncesto.com, eufylife.com, personalelectrictransport.co.uk)
 - Mux (videojs.com, mux.com)
 - Navattic (onesignal.com, zoominfo.com)
-- Netlify (eufylife.com)
+- Netlify (eufylife.com, trimble.com)
 - Next.js App Router (vercel.com, figma.com, supabase.com, clerk.com, resend.com, nextjs.org, tailwindcss.com, overreacted.io, v0.app, redis.io, f5.com, trimble.com, sbs.com.au, time.com, nishinippon.co.jp, zstaticcdn.com, netbird.io, ipinfo.io, epicgames.dev, mux.com, alchemy.com)
-- Nginx (nishinippon.co.jp)
+- Nginx (105.net, nishinippon.co.jp)
 - Nielsen (105.net)
+- Novatiq (cbsnews.com, time.com)
 - Okendo (ivycityco.com)
-- OneTrust (allbirds.com)
-- OpenAI Ads (sistemas24h.com, cloudinary.com)
-- OpenX (jagran.com, andhrajyothy.com, irishtimes.com, abplive.com)
+- OneTrust (allbirds.com, cbsnews.com)
+- OpenAI Ads (notion.com, onesignal.com)
+- OpenX (jagran.com, andhrajyothy.com, time.com, irishtimes.com, abplive.com, pensador.com)
 - Optable (theverge.com, elle.com, countryliving.com)
 - OverlayScrollbars (poshhaus.com)
 - Owl Carousel (august.com)
 - Ownbit Consent Manager (tourdesuisse.ch)
 - Panda CSS (epicgames.dev)
 - Parcel (chip.de)
-- PayPal (ivycityco.com)
+- PayPal (allbirds.com, ivycityco.com)
 - Phosphor Icons (alchemy.com)
-- PhotoSwipe (theverge.com, wellbeinn.com, ridgewaysprayers.co.uk)
+- PhotoSwipe (theverge.com, wellbeinn.com)
 - Piano (elle.com, kurier.at)
 - Piwik PRO (wasistwas.de)
 - Podscribe (paycomonline.net, eepurl.com)
 - Popper (eepurl.com)
 - Post Views Counter (inmaricopa.com)
-- Preact (wellbeinn.com)
+- Preact (wellbeinn.com, macworld.com)
 - Pubstack (nintendo-town.fr, purepeople.com)
+- Qualtrics (cbsnews.com)
 - Quora Pixel (infura.io, onesignal.com)
-- Radix UI (resend.com, react.dev, zoominfo.com, livescience.com, shopee.tw, epicgames.dev)
-- React (wired.com, smashingmagazine.com, marinerschurch.org, medgenome.com, wyze.com, hinatalife.com, esri.com, foursquare.com, purepeople.com, wiki.gg, digimedia.com, podscribe.com, linkplay.com, youradchoices.ca, dsiglobal.com)
+- Radix UI (resend.com, react.dev, zoominfo.com, time.com, livescience.com, shopee.tw, epicgames.dev)
+- React (stripe.com, wired.com, smashingmagazine.com, marinerschurch.org, medgenome.com, wyze.com, hinatalife.com, esri.com, foursquare.com, wiki.gg, digimedia.com, podscribe.com, linkplay.com, dsiglobal.com)
 - React Aria (supabase.com, zstaticcdn.com)
 - reCAPTCHA (persistentcasting.com)
-- Reddit Pixel (gymshark.com, netbird.io, ipinfo.io)
+- Reddit Pixel (gymshark.com, bolt.new, xero.com, onesignal.com, trimble.com, netbird.io)
 - Rive (redis.io)
-- Rokt (eufylife.com)
 - Rollbar (wyze.com, esri.com)
-- Rolldown (docs.astro.build, ikea.com, anonymised.io, videojs.com)
-- Rspack (clerk.com, elle.com, countryliving.com, livescience.com, shopee.tw, digimedia.com, podscribe.com, linkplay.com, youradchoices.ca)
-- RTB House (jagran.com, newatlas.com, andhrajyothy.com, nishinippon.co.jp, irishtimes.com, 20min.ch, abplive.com, kamigame.jp, pensador.com)
+- Rolldown (docs.astro.build, anonymised.io, videojs.com)
+- Rspack (clerk.com, elle.com, countryliving.com, livescience.com, shopee.tw, digimedia.com, podscribe.com, linkplay.com)
+- RTB House (jagran.com, newatlas.com, cbsnews.com, andhrajyothy.com, time.com, nishinippon.co.jp, irishtimes.com, 20min.ch, abplive.com, kamigame.jp, pensador.com)
 - Ruby on Rails (declic.ro)
 - RxJS (figma.com, wyze.com, redis.io, f5.com, algolianet.com, zoominfo.com, elle.com, countryliving.com, gitbook.io, mux.com)
 - Salesforce Personalization (xero.com, trimble.com)
 - Sandpack (react.dev)
 - Sentry (hinatalife.com, foreignaffairs.com, wiki.gg, epicgames.dev, spotify.dev)
 - shadcn/ui (nextjs.org, f5.com, zstaticcdn.com)
-- Shop Pay (saya.pk, vapestore.co.uk, poshhaus.com, diecutsmart.com, crashgate.jp)
+- Shiki (supabase.com, tailwindcss.com)
+- Shop Pay (allbirds.com, saya.pk, vapestore.co.uk, poshhaus.com, diecutsmart.com, crashgate.jp, hinatalife.com)
+- Shopify (framer.com, pushd.com)
 - ShopMy (kyliecosmetics.com, therabody.eu, vee-collective.com, ivycityco.com)
+- Sign in with Google (figma.com, bolt.new, eufylife.com)
 - Simple Icons (vite.dev)
 - Slick (udoym.edu.do, pratico-pratiques.com, pushd.com, therabody.eu, foursquare.com, uni-hamburg.de, itmexpo.ru)
 - SmartNews Ads (nishinippon.co.jp)
 - Smash Balloon (tourdesuisse.ch)
 - Snap Pixel (kyliecosmetics.com, nike.com, wired.com, marinerschurch.org, pushd.com, zoominfo.com)
-- Snowplow (ladesk.com, morgenpost.de, ipinfo.io)
+- Snowplow (ladesk.com, morgenpost.de)
 - Solid (allbirds.com, august.com)
 - Sophi (wired.com, irishtimes.com)
 - Sourcepoint (bbc.com, theguardian.com, livescience.com)
 - Sparteo (mariefrance.fr)
+- SpeedCurve (bbc.com, f5.com)
 - Sphinx (sphinx-doc.org)
 - Splide (hinatalife.com, ladesk.com)
 - Spotify Pixel (suumo.jp)
@@ -1057,23 +1052,25 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Statuspage (mux.com)
 - Stimulus (livechatenterprise.com)
 - SuperNext (chip.de)
+- Swiper (allbirds.com, keystone.work)
 - Tagalys (vapestore.co.uk)
-- Tailwind (sistemas24h.com, ipinfo.io)
-- Tealium (cbsnews.com, morgenpost.de, chip.de)
+- Tailwind (ivycityco.com, sistemas24h.com, ipinfo.io)
+- Tealium (morgenpost.de)
 - Termly (podscribe.com)
-- TikTok Pixel (irishtimes.com)
 - Top.Mail.Ru (mos.ru, vedomosti.ru)
 - Trackonomics (wired.com)
+- Turbopack (time.com)
 - tvScientific (comfrt.com)
 - Typesense (personalelectrictransport.co.uk)
-- Underscore.js (agrarmonitor.de)
+- Underscore.js (agrarmonitor.de, persistentcasting.com, wasistwas.de, plesk.com)
 - Unify (xero.com)
 - unpkg (redis.io, mariefrance.fr)
 - Usercentrics (supabase.com)
 - vanilla-lazyload (nintendo-town.fr, lecrazyhorseparis.com, mariefrance.fr, mailgun.net)
 - Varioqub (vedomosti.ru)
 - Vector (netbird.io)
-- Vercel (supabase.com, clerk.com, resend.com, f5.com)
+- Vercel (notion.com, supabase.com, clerk.com, resend.com, tailwindcss.com, redis.io, f5.com, mux.com)
+- Vercel Analytics (svelte.dev, mux.com)
 - Vercel Speed Insights (notion.com, clerk.com, v0.app, redis.io, mux.com, alchemy.com)
 - Viafoura (livescience.com)
 - VideoAmp (paycomonline.net)
@@ -1081,24 +1078,26 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Vimeo (figma.com)
 - Viously (mariefrance.fr)
 - Visually (ivycityco.com)
-- Vite (docs.astro.build, allbirds.com, ikea.com, blog.cloudflare.com, openexo.com, anonymised.io, nishinippon.co.jp, purepeople.com, vedomosti.ru, adtec.ru, admaster.cc, psychprep.com, dmac-solutions.net, tradedoubler.com, nic.ai, mysterium.network, videojs.com)
+- Vite (docs.astro.build, allbirds.com, ikea.com, blog.cloudflare.com, openexo.com, anonymised.io, nishinippon.co.jp, purepeople.com, vedomosti.ru, adtec.ru, admaster.cc, ukrainealarm.com, psychprep.com, dmac-solutions.net, tradedoubler.com, nic.ai, mysterium.network, videojs.com)
 - VK Open API (itmexpo.ru)
+- Vue (allbirds.com)
 - VueUse (vite.dev)
 - Waypoints (udoym.edu.do, declic.ro, persistentcasting.com, military.com)
-- Webpack (figma.com, supabase.com, react.dev, allbirds.com, gymshark.com, kyliecosmetics.com, nike.com, theverge.com, theguardian.com, techcrunch.com, wired.com, overreacted.io, bolt.new, guedelon.fr, 105.net, tourdesuisse.ch, pratico-pratiques.com, fecanbaloncesto.com, wyze.com, comfrt.com, crashgate.jp, wellbeinn.com, pushd.com, august.com, therabody.eu, hinatalife.com, vee-collective.com, ivycityco.com, eufylife.com, persistentcasting.com, livechatenterprise.com, f5.com, eepurl.com, infura.io, xero.com, cloudinary.com, aditude.io, algolianet.com, arcpublishing.com, sportschau.de, inmaricopa.com, jagran.com, newatlas.com, cbsnews.com, andhrajyothy.com, mariefrance.fr, sbs.com.au, time.com, nishinippon.co.jp, irishtimes.com, macworld.com, purepeople.com, livescience.com, morgenpost.de, 20min.ch, foreignaffairs.com, kurier.at, chip.de, united-domains.de, mos.ru, vedomosti.ru, wpscdn.cn, whatspos.com, wiki.gg, digimedia.com, podscribe.com, linkplay.com, youradchoices.ca, netbird.io, ipinfo.io, spotify.dev)
+- Webpack (figma.com, supabase.com, react.dev, allbirds.com, gymshark.com, kyliecosmetics.com, nike.com, theverge.com, theguardian.com, techcrunch.com, wired.com, overreacted.io, bolt.new, guedelon.fr, 105.net, tourdesuisse.ch, pratico-pratiques.com, fecanbaloncesto.com, wyze.com, comfrt.com, crashgate.jp, wellbeinn.com, pushd.com, august.com, therabody.eu, hinatalife.com, vee-collective.com, ivycityco.com, eufylife.com, persistentcasting.com, livechatenterprise.com, f5.com, eepurl.com, infura.io, xero.com, cloudinary.com, aditude.io, algolianet.com, sportschau.de, inmaricopa.com, jagran.com, newatlas.com, cbsnews.com, andhrajyothy.com, mariefrance.fr, sbs.com.au, time.com, nishinippon.co.jp, irishtimes.com, macworld.com, purepeople.com, livescience.com, morgenpost.de, 20min.ch, foreignaffairs.com, kurier.at, chip.de, united-domains.de, mos.ru, wpscdn.cn, whatspos.com, wiki.gg, digimedia.com, keystone.work, podscribe.com, linkplay.com, netbird.io, ipinfo.io, spotify.dev)
 - Wix (wiki.gg)
 - WordPress (openexo.com, crashgate.jp, livechatenterprise.com, nishinippon.co.jp, united-domains.de, kamigame.jp, suumo.jp)
+- WPBakery (browserstack.com)
 - Wysistat (mariefrance.fr)
-- X Pixel (framer.com, irishtimes.com)
+- X Pixel (notion.com, bolt.new)
 - Xandr (20min.ch, chip.de)
 - Yahoo Ads (wired.com, eepurl.com)
-- Yahoo ConnectID (jagran.com, andhrajyothy.com, abplive.com, pensador.com)
+- Yahoo ConnectID (jagran.com, cbsnews.com, andhrajyothy.com, time.com, abplive.com, pensador.com)
 - Yahoo! JAPAN Ads (crashgate.jp, trimble.com, value-domain.com, suumo.jp)
 - Yandex Advertising Network (vedomosti.ru)
-- Yoast SEO (thesnowcloud.com)
-- YouTube (foreignaffairs.com)
+- Yoast SEO (thesnowcloud.com, keystone.work)
+- YouTube (time.com, foreignaffairs.com)
 - Zephr (theverge.com)
-- Zod (linear.app, github.com, clerk.com, resend.com, allbirds.com, theguardian.com, blog.cloudflare.com, bolt.new, v0.app, vee-collective.com, ivycityco.com, eufylife.com, f5.com, trimble.com, arcpublishing.com, sportschau.de, military.com, time.com, livescience.com, morgenpost.de, chip.de, vedomosti.ru, wiki.gg, admaster.cc, dmac-solutions.net, tradedoubler.com, nic.ai, mysterium.network)
+- Zod (linear.app, github.com, clerk.com, resend.com, allbirds.com, theguardian.com, blog.cloudflare.com, bolt.new, v0.app, vee-collective.com, ivycityco.com, eufylife.com, f5.com, trimble.com, sportschau.de, military.com, time.com, livescience.com, morgenpost.de, chip.de, vedomosti.ru, wiki.gg, admaster.cc, ukrainealarm.com, psychprep.com, dmac-solutions.net, tradedoubler.com, nic.ai, mysterium.network)
 - ZoomInfo (medgenome.com, paycomonline.net, esri.com, algolianet.com)
 
 ## Unverified
@@ -1114,37 +1113,41 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - AdRoll (bbc.com)
 - Afterpay (gymshark.com, kyliecosmetics.com, wellbeinn.com, august.com)
 - Ahoy (dev.to)
-- Akamai Bot Manager (nike.com, eepurl.com, xero.com)
+- Akamai (amazon.com.br)
+- Akamai Bot Manager (nike.com, eepurl.com, xero.com, amazon.com.br)
 - Akamai mPulse (eepurl.com)
-- Algolia (notion.com, trimble.com)
 - All in One SEO (105.net)
 - Amazon Pay (august.com)
-- Amazon S3 (resend.com, poshhaus.com)
-- Amazon Web Services (resend.com, hostingrip.com, pushd.com, ladesk.com, notion.com, poshhaus.com)
+- Amazon Web Services (notion.com, hostingrip.com, pushd.com, ladesk.com, pensador.com, wellbeinn.com)
 - amCharts (hostingrip.com)
 - Angler AI (comfrt.com)
 - Animate.css (hostingrip.com)
 - Anime.js (hostingrip.com)
 - Ant Design (whatspos.com)
+- Apollo (infura.io, zoominfo.com, nishinippon.co.jp, snapkit.com)
+- Apollo Client (infura.io)
 - Apple Pay (poshhaus.com)
 - Auryc (alchemy.com)
 - Backbone.js (hostingrip.com, ivycityco.com)
+- Base UI (posthog.com)
+- Bidmatic (andhrajyothy.com)
 - Bitmovin (kurier.at)
-- Black Book (countryliving.com)
 - Blogger (thehackernews.com)
 - Bootstrap (hostingrip.com)
 - Borlabs Cookie (wasistwas.de)
 - Brightcove (newatlas.com)
-- BSS Commerce (crashgate.jp)
-- BugSnag (eepurl.com)
+- BugSnag (kyliecosmetics.com, saya.pk, wyze.com, vapestore.co.uk, poshhaus.com, diecutsmart.com, crashgate.jp, wellbeinn.com, august.com, therabody.eu, vee-collective.com, ivycityco.com, eepurl.com)
 - Calendly (poshhaus.com)
-- Campaign Manager 360 (20min.ch)
+- Campaign Manager 360 (arcpublishing.com, keystone.work)
 - Channel.io (crashgate.jp, hinatalife.com)
 - Chaty (hostingrip.com)
+- Clay (mux.com)
 - CleverReach (tourdesuisse.ch)
+- Cloudflare (arcpublishing.com)
 - Cloudflare Bot Management (marinerschurch.org, mailgun.net)
 - Cloudflare Turnstile (hostingrip.com)
 - Contact Form 7 (hostingrip.com)
+- Contentsquare (livescience.com)
 - Contentstack (time.com)
 - Conversant Consent Tool (abplive.com)
 - core-js (hostingrip.com)
@@ -1157,60 +1160,76 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - ecbeing (crashgate.jp)
 - Elementor (hostingrip.com)
 - Elementor Header & Footer Builder (ucu.ac.ug)
-- Emarsys (eufylife.com, united-domains.de)
-- Emotion (guedelon.fr, infura.io)
+- Emarsys (united-domains.de)
+- Emotion (infura.io, guedelon.fr)
+- Enllax (udoym.edu.do)
+- Facebook Pixel (arcpublishing.com)
 - Fathom (esri.com)
 - FiboSearch (sistemas24h.com, ridgewaysprayers.co.uk)
 - FingerprintJS (macworld.com)
 - Firebase (sportschau.de)
+- Font Awesome (kyliecosmetics.com)
 - Formidable Form (inmaricopa.com)
 - Frontify (algolianet.com)
+- G2 (cloudinary.com)
 - GitBook (gitbook.io)
-- Google AdSense (pensador.com)
-- Google Fonts (hostingrip.com, marinerschurch.org, sponichi.co.jp)
+- Goober (arcpublishing.com)
+- Google Ads (personalelectrictransport.co.uk, arcpublishing.com)
+- Google AdSense (jagran.com, 20min.ch, pensador.com)
+- Google Fonts (techcrunch.com, hostingrip.com)
+- Google for WooCommerce (personalelectrictransport.co.uk)
 - Google Pay (poshhaus.com, wellbeinn.com)
+- GraphQL (infura.io, zoominfo.com, nishinippon.co.jp, snapkit.com)
 - GrowthBook (cbsnews.com)
-- GSAP (hostingrip.com, pratico-pratiques.com, plesk.com)
+- GSAP (hostingrip.com, pratico-pratiques.com, plesk.com, arcpublishing.com)
 - Gutenberg (niotekint.com)
 - Handlebars (saya.pk)
-- hCaptcha (supabase.com, resend.com, notion.com)
-- HubSpot Analytics (arcpublishing.com)
-- HubSpot Cookie Banner (infura.io)
+- Heroicons (tailwindcss.com, eufylife.com, livescience.com)
+- HubSpot Ads (arcpublishing.com, mux.com)
+- HubSpot Analytics (arcpublishing.com, mux.com)
+- HubSpot Cookie Banner (arcpublishing.com, mux.com, infura.io)
 - HubSpot WordPress plugin (medgenome.com)
-- ID5 (kamigame.jp)
+- Iconify (ipinfo.io)
 - Imgix (guedelon.fr)
 - Impact (pushd.com, eufylife.com)
-- Infolinks (cbsnews.com)
-- Instant.page (esri.com)
+- Instant.page (poshhaus.com, wellbeinn.com, hinatalife.com, esri.com)
 - InstantClick (dev.to)
-- ipify (abplive.com)
+- Ionicons (dirxion.com)
 - Jahia DX (algolianet.com)
 - JetTabs (plesk.com)
 - Joinchat (persistentcasting.com)
-- jQuery (amazon.com.br, xero.com)
+- Jotai (gymshark.com, countryliving.com)
+- jPlayer (udoym.edu.do)
+- jQuery (arcpublishing.com, amazon.com.br)
 - jQuery Migrate (hostingrip.com, cbsnews.com, itmexpo.ru)
 - jQuery UI (hostingrip.com)
+- js-cookie (ridgewaysprayers.co.uk)
 - JW Player (macworld.com)
+- Kaltura (elle.com)
 - Keen-Slider (comfrt.com)
+- Laravel (openexo.com)
 - LazySizes (cbsnews.com)
 - LeanData (foursquare.com)
 - Lever (smartadserver.com)
 - libphonenumber (vee-collective.com)
-- LiteSpeed Cache (nintendo-town.fr)
+- LinkedIn Insight Tag (arcpublishing.com, mux.com)
+- LiteSpeed (medgenome.com)
+- LiteSpeed Cache (hostingrip.com, medgenome.com, nintendo-town.fr)
 - LiveAgent (ladesk.com)
 - Loadable-Components (livescience.com)
-- Lodash (agrarmonitor.de)
 - Login with Amazon (military.com)
 - Loop Returns (gymshark.com)
-- Lotame (kamigame.jp)
 - Lottie (onesignal.com, dsiglobal.com, bitcoin.org)
+- Magnite (andhrajyothy.com)
 - MailChimp (feliciadarling.com)
 - MailChimp for WordPress (feliciadarling.com)
 - Mapp (105.net)
+- Marketo (notion.com)
 - Matomo Tag Manager (netbird.io)
 - Micromodal.js (hostingrip.com)
 - Microsoft Advertising (guedelon.fr)
-- MUI (sbs.com.au, 20min.ch, guedelon.fr)
+- Moment Timezone (sangoma.net)
+- MUI (sbs.com.au, guedelon.fr, 20min.ch)
 - Nagich (plesk.com)
 - Nielsen (sportschau.de)
 - NitroPack (plesk.com)
@@ -1219,80 +1238,87 @@ Run on 2026-12-20, Prisharp 1.5.0 against Wappalyzer 6.12.12. Each site was open
 - Onsen UI (august.com, morgenpost.de, tradedoubler.com, nic.ai, mysterium.network)
 - Owl Carousel (hostingrip.com)
 - Oxygen (sistemas24h.com)
+- Packery (sponichi.co.jp)
 - PayPal (sistemas24h.com, united-domains.de)
 - PayU Payment (agrarmonitor.de)
-- Pendo (xero.com)
+- Piano Analytics (bbc.com, sportschau.de)
 - Pinterest Tag (wellbeinn.com, ivycityco.com, vee-collective.com)
 - Plyr (marinerschurch.org)
 - Polylang (gamerheadlines.com)
 - Popper (hostingrip.com)
 - Popup Maker (sangoma.net)
 - Post Affiliate Pro (ladesk.com)
+- Powerful Form (crashgate.jp)
 - Preact (docs.astro.build, theguardian.com, wired.com, wordpress.org, comfrt.com, august.com, vee-collective.com, ivycityco.com, esri.com, anonymised.io, onesignal.com, algolianet.com, elle.com, countryliving.com, time.com, livescience.com, kurier.at, chip.de, mos.ru, vedomosti.ru, podscribe.com, dsiglobal.com)
 - Premio Chaty (hostingrip.com)
 - prettyPhoto (ridgewaysprayers.co.uk)
 - Product Hunt (livechatenterprise.com)
+- ProseMirror (resend.com, bolt.new, v0.app)
 - Pure CSS (docs.rs)
 - Pygments (sphinx-doc.org)
 - PyScript (paycomonline.net, f5.com, esri.com, algolianet.com, zoominfo.com)
-- Rapid Search (diecutsmart.com)
 - React (august.com, sistemas24h.com, eepurl.com)
 - React Native for Web (fecanbaloncesto.com)
 - Redux (shopee.tw)
-- ResolvePay (eufylife.com)
 - Responsive Lightbox & Gallery (agrarmonitor.de)
-- Salesforce (trimble.com, xero.com)
-- Salesforce Data 360 (xero.com)
 - scrollreveal (foursquare.com)
 - SeedGrow (diecutsmart.com)
-- Segment (bolt.new, zoominfo.com)
+- Segment (bolt.new, cloudinary.com, zoominfo.com)
+- Select2 (ridgewaysprayers.co.uk)
 - SEOmatic (onesignal.com)
 - SeQura (wellbeinn.com)
 - ServiceNow (esri.com, cbsnews.com, suumo.jp)
 - shadcn/ui (adtec.ru)
 - SharpSpring Ads (marinerschurch.org)
-- Shopify (marinerschurch.org, saultstemarie.com, zoominfo.com)
 - Shoplift (wellbeinn.com, august.com)
 - Sign in with Google (google.dev)
 - Signals (cloudinary.com)
 - Skrollr (personalelectrictransport.co.uk)
 - Slider Revolution (hostingrip.com)
-- Smarter Click (eufylife.com)
 - SnatchBot (sangoma.net)
-- Snowplow (cbsnews.com, andhrajyothy.com, military.com, nishinippon.co.jp, abplive.com, kamigame.jp, pensador.com, jagran.com)
+- Snowplow (andhrajyothy.com, military.com, time.com, nishinippon.co.jp, abplive.com, pensador.com, jagran.com)
 - Social Snowball (algolianet.com)
 - Stackable (niotekint.com)
+- Stay AI (bbc.com)
 - Store Vantage (admaster.cc, ukrainealarm.com, psychprep.com, aylanetworks.com, dmac-solutions.net, tradedoubler.com, nic.ai, programmaticx.ai, mysterium.network)
 - Substack (pensador.com)
 - Supabase (supabase.com, bolt.new)
 - Surge (anonymised.io, dmac-solutions.net, tradedoubler.com)
 - Svelte (ivycityco.com)
 - Swell (smashingmagazine.com)
-- Swiper (lecrazyhorseparis.com, hinatalife.com, ivycityco.com, sportschau.de)
+- Swiper (lecrazyhorseparis.com, hinatalife.com, ivycityco.com, arcpublishing.com, sportschau.de, jagran.com)
 - Swym Wishlist Plus (ivycityco.com)
 - Talkable (august.com)
 - Tangiblee (vee-collective.com)
-- TanStack Router (nike.com)
+- TanStack Query (github.com)
 - Tatari (pushd.com)
 - Tawk.to (hostingrip.com)
+- Tiptap (resend.com, bolt.new, v0.app)
 - Trident AB (eufylife.com)
+- tRPC (resend.com)
 - Twenty Twenty-One (halledelamachine.fr)
+- TypeScript (infura.io, zoominfo.com, nishinippon.co.jp, snapkit.com)
 - U-KOMI (hinatalife.com)
 - Underscore.js (hostingrip.com, ivycityco.com)
 - unpkg (cloudinary.com)
-- Video.js (marinerschurch.org, cloudinary.com, sbs.com.au)
+- Video.js (marinerschurch.org, cloudinary.com, andhrajyothy.com, sbs.com.au)
+- Vidyard (arcpublishing.com)
 - Vike (chip.de)
-- Vite (chip.de)
+- Vite (chip.de, programmaticx.ai)
 - Vue (saultstemarie.com, kamigame.jp, wpscdn.cn)
-- web-vitals (mos.ru)
+- Waypoints (ridgewaysprayers.co.uk)
+- Webflow (arcpublishing.com)
 - Webpushr (ucu.ac.ug)
 - WhatsApp Business Chat (hostingrip.com, wellbeinn.com, persistentcasting.com)
-- Wix eCommerce (ukrainealarm.com, uadns.com, psychprep.com, aylanetworks.com, dmac-solutions.net, tradedoubler.com, nic.ai, mysterium.network)
+- Wix eCommerce (admaster.cc, ukrainealarm.com, uadns.com, psychprep.com, aylanetworks.com, dmac-solutions.net, tradedoubler.com, nic.ai, programmaticx.ai, mysterium.network)
 - Wootric (pushd.com)
 - WP-PageNavi (105.net)
+- WPBakery (personalelectrictransport.co.uk)
+- X Pixel (cloudinary.com)
 - Xtremepush (irishtimes.com)
-- Yahoo ConnectID (kamigame.jp)
 - Yii (onesignal.com)
+- Yoast SEO Premium (declic.ro, thesnowcloud.com, foursquare.com, inmaricopa.com, mariefrance.fr, macworld.com, techcrunch.com)
+- YouTube (theverge.com)
 - ZoomInfo (eepurl.com)
 - ZURB Foundation (agrarmonitor.de)
 
@@ -1308,14 +1334,14 @@ Well-known sites, picked by hand, test set.
 | ------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Next.js            | 16.6.0-canary.24  | ✓                   | 16.6.0-canary.24   | ✓                    | present      |
 | Next.js App Router | ✓                 |                     | ✓                  |                      | present      |
-| Payload            | ✓                 |                     | ✓                  | ✓                    | present      |
+| Payload            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Base UI            | ✓                 | ✓                   | ✓                  |                      | present      |
+| Base UI            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Radix UI           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React Aria         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Tailwind           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Vercel             | ✓                 |                     | ✓                  | ✓                    | present      |
-| Vercel Analytics   | ✓                 |                     | ✓                  | ✓                    | present      |
+| Vercel             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Vercel Analytics   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sentry             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sift               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
@@ -1328,19 +1354,17 @@ Well-known sites, picked by hand, test set.
 
 | Technology          | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
-| TanStack Start      | ✓                 |                     | ✓                  |                      | absent       |
-| React               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| React               | ✓                 |                     | ✓                  |                      | present      |
 | TanStack Router     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Three.js            | 178               | 178                 | 178                | 178                  | present      |
 | core-js             | 3.6.5             | 3.6.5               | 3.6.5              | 3.6.5                | present      |
-| Nginx               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Nginx               | ✓                 |                     | ✓                  | ✓                    | present      |
 | Sentry              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Amazon S3           |                   | ✓                   |                    | ✓                    | absent       |
-| Amazon Web Services |                   | ✓                   |                    | ✓                    | present      |
 | Cart Functionality  |                   | ✓                   |                    | ✓                    | out of scope |
-| Google Analytics    |                   | ✓                   |                    | ✓                    | absent       |
 | Open Graph          |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints      |                   | ✓                   |                    | ✓                    | out of scope |
+| Amazon S3           |                   |                     |                    | ✓                    | absent       |
+| Amazon Web Services |                   |                     |                    | ✓                    | present      |
 
 ### https://linear.app/
 
@@ -1353,7 +1377,7 @@ Well-known sites, picked by hand, test set.
 | Motion            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | MobX              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Zod               | ✓                 |                     | ✓                  |                      | present      |
-| Base UI           | ✓                 |                     | ✓                  |                      | present      |
+| Base UI           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | styled-components | 6.1.24            | 6.1.24              | 6.1.24             | 6.1.24               | present      |
 | Cloudflare        | ✓                 |                     | ✓                  |                      | present      |
 | Google Cloud      | ✓                 |                     | ✓                  |                      | present      |
@@ -1374,18 +1398,19 @@ Well-known sites, picked by hand, test set.
 | React               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Lit                 | 1.4.1             | 1.4.1               | 1.4.1              | 1.4.1                | present      |
 | Turbo               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| TanStack Query      | ✓                 |                     | ✓                  |                      | unverified   |
 | Three.js            | 148               | 148                 | 148                | 148                  | present      |
 | GSAP                | 3.15.1            | ✓                   | 3.15.1             | ✓                    | present      |
 | Zod                 | ✓                 |                     | ✓                  |                      | present      |
 | detectIncognito     | ✓                 |                     | ✓                  |                      | present      |
 | Tailwind            | 4.3.5             | ✓                   | 4.3.5              | ✓                    | present      |
-| Amazon S3           |                   | ✓                   |                    | ✓                    | absent       |
-| Amazon Web Services |                   | ✓                   |                    | ✓                    | absent       |
-| GitHub Pages        |                   | ✓                   |                    | ✓                    | absent       |
+| FullStory           | ✓                 | ✓                   |                    |                      | present      |
+| Amazon S3           |                   | ✓                   |                    |                      | absent       |
+| Amazon Web Services |                   | ✓                   |                    |                      | absent       |
+| GitHub Pages        |                   | ✓                   |                    |                      | absent       |
 | Open Graph          |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints      |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                 |                   | ✓                   |                    | ✓                    | out of scope |
-| FullStory           |                   |                     | ✓                  | ✓                    | present      |
 
 ### https://www.notion.com/
 
@@ -1395,34 +1420,32 @@ Well-known sites, picked by hand, test set.
 | --------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Next.js               | 16.4.6            | 16.4.6              | 16.4.6             | 16.4.6               | present      |
 | React                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| core-js               | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
-| Base UI               | ✓                 | ✓                   | ✓                  |                      | present      |
+| core-js               | 3.32.2            |                     | 3.32.2             |                      | present      |
+| Base UI               | ✓                 |                     | ✓                  |                      | present      |
 | Tailwind              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Turbopack             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Vercel                | ✓                 |                     | ✓                  | ✓                    | present      |
-| Cloudflare            | ✓                 |                     | ✓                  | ✓                    | present      |
-| Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Vercel                | ✓                 |                     | ✓                  |                      | present      |
+| Cloudflare            | ✓                 |                     | ✓                  |                      | present      |
+| Google Analytics      | ✓                 |                     | ✓                  |                      | present      |
+| Microsoft Clarity     | ✓                 |                     | ✓                  |                      | present      |
 | Amplitude             | ✓                 |                     | ✓                  |                      | present      |
+| Marketo               | ✓                 |                     | ✓                  |                      | unverified   |
 | Naver Analytics       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Statsig               | ✓                 | 3.33.3              | ✓                  | 3.33.3               | present      |
 | Sentry                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Vercel Speed Insights | ✓                 |                     | ✓                  |                      | present      |
-| Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
+| Google Tag Manager    | ✓                 | ✓                   | ✓                  |                      | present      |
+| Facebook Pixel        | 2.9.451           |                     | 2.9.454            |                      | present      |
 | LinkedIn Insight Tag  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Microsoft Advertising | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Microsoft Advertising | ✓                 |                     | ✓                  |                      | present      |
 | Google Ads            | ✓                 |                     | ✓                  |                      | present      |
-| X Pixel               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| OpenAI Ads            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| X Pixel               | ✓                 |                     | ✓                  |                      | present      |
+| OpenAI Ads            | ✓                 |                     | ✓                  |                      | present      |
 | Metadata.io           | ✓                 |                     | ✓                  |                      | present      |
-| Transcend             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Campaign Manager 360  |                   | ✓                   |                    | ✓                    | absent       |
+| Transcend             | ✓                 | 4.31.0              | ✓                  | 4.31.0               | present      |
+| Amazon Web Services   |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
-| Algolia               |                   |                     |                    | ✓                    | unverified   |
-| Amazon Web Services   |                   |                     |                    | ✓                    | unverified   |
-| hCaptcha              |                   |                     |                    | ✓                    | unverified   |
 
 ### https://www.figma.com/
 
@@ -1440,17 +1463,17 @@ Well-known sites, picked by hand, test set.
 | JSON3               | ✓                 |                     | ✓                  |                      | present      |
 | Emotion             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack             | ✓                 |                     | ✓                  |                      | present      |
-| Netlify             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Amazon Web Services | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Amazon CloudFront   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Sign in with Google | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Netlify             | ✓                 |                     | ✓                  | ✓                    | present      |
+| Amazon Web Services | ✓                 |                     | ✓                  | ✓                    | present      |
+| Amazon CloudFront   | ✓                 |                     | ✓                  | ✓                    | present      |
+| Sign in with Google | ✓                 | ✓                   | ✓                  |                      | present      |
 | Statsig             | ✓                 | 3.29.1              | ✓                  | 3.29.1               | present      |
 | Sentry              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Vimeo               | ✓                 |                     | ✓                  |                      | present      |
-| HTTP/3              |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph          |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints      |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                 |                   | ✓                   |                    | ✓                    | out of scope |
+| HTTP/3              |                   |                     |                    | ✓                    | out of scope |
 
 ### https://supabase.com/
 
@@ -1462,6 +1485,7 @@ Well-known sites, picked by hand, test set.
 | Next.js App Router    | ✓                 |                     | ✓                  |                      | present      |
 | React                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Motion                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Shiki                 | ✓                 |                     | ✓                  |                      | present      |
 | cmdk                  | ✓                 |                     | ✓                  |                      | present      |
 | Base UI               | ✓                 |                     | ✓                  |                      | present      |
 | Radix UI              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -1470,14 +1494,13 @@ Well-known sites, picked by hand, test set.
 | Tailwind              | 4.2.4             | ✓                   | 4.2.4              | ✓                    | present      |
 | Lucide                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack               | ✓                 |                     | ✓                  |                      | present      |
-| Vercel                | ✓                 | ✓                   | ✓                  |                      | present      |
-| Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | present      |
+| Vercel                | ✓                 |                     | ✓                  |                      | present      |
+| Google Analytics      | ✓                 |                     | ✓                  |                      | present      |
 | PostHog               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sentry                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Tag Manager    | ✓                 | ✓                   | ✓                  |                      | present      |
 | Microsoft Advertising | ✓                 |                     | ✓                  |                      | present      |
 | Usercentrics          | ✓                 |                     | ✓                  |                      | present      |
-| hCaptcha              |                   | ✓                   |                    |                      | unverified   |
 | Monaco Editor         |                   | ✓                   |                    | ✓                    | absent       |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | PostgreSQL            |                   | ✓                   |                    | ✓                    | out of scope |
@@ -1504,6 +1527,7 @@ Well-known sites, picked by hand, test set.
 | Vercel          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudinary      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | PostHog         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Base UI         |                   | ✓                   |                    | ✓                    | unverified   |
 | Bootstrap       |                   | ✓                   |                    | ✓                    | absent       |
 | Naver Analytics |                   | ✓                   |                    | ✓                    | absent       |
 | Open Graph      |                   | ✓                   |                    | ✓                    | out of scope |
@@ -1549,30 +1573,30 @@ Well-known sites, picked by hand, test set.
 
 Well-known sites, picked by hand, test set.
 
-| Technology          | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
-| ------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
-| Next.js             | 16.5.0            | 16.5.0              | 16.5.0             | 16.5.0               | present      |
-| Next.js App Router  | ✓                 |                     | ✓                  |                      | present      |
-| React               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Three.js            | 149               | 149                 | 149                | 149                  | present      |
-| Motion              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| core-js             | 3.49.0            | 3.49.0              | 3.49.0             | 3.49.0               | present      |
-| Prism               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Zod                 | ✓                 |                     | ✓                  |                      | present      |
-| cmdk                | ✓                 |                     | ✓                  |                      | present      |
-| Base UI             | ✓                 |                     | ✓                  |                      | present      |
-| Radix UI            | ✓                 |                     | ✓                  |                      | present      |
-| Tailwind            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Turbopack           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Vercel              | ✓                 | ✓                   | ✓                  |                      | present      |
-| PostHog             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Datadog             | 7.5.0             | ✓                   | 7.5.0              | ✓                    | present      |
-| Amazon S3           |                   | ✓                   |                    |                      | unverified   |
-| Amazon Web Services |                   | ✓                   |                    |                      | unverified   |
-| hCaptcha            |                   | ✓                   |                    |                      | unverified   |
-| Open Graph          |                   | ✓                   |                    | ✓                    | out of scope |
-| Priority Hints      |                   | ✓                   |                    | ✓                    | out of scope |
-| RSS                 |                   | ✓                   |                    | ✓                    | out of scope |
+| Technology         | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
+| ------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
+| Next.js            | 16.5.0            | 16.5.0              | 16.5.0             | 16.5.0               | present      |
+| Next.js App Router | ✓                 |                     | ✓                  |                      | present      |
+| React              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Three.js           | 149               | 149                 | 149                | 149                  | present      |
+| Motion             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| core-js            | 3.49.0            | 3.49.0              | 3.49.0             | 3.49.0               | present      |
+| Prism              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Zod                | ✓                 |                     | ✓                  |                      | present      |
+| tRPC               | ✓                 |                     | ✓                  |                      | unverified   |
+| cmdk               | ✓                 |                     | ✓                  |                      | present      |
+| Tiptap             | ✓                 |                     | ✓                  |                      | unverified   |
+| ProseMirror        | ✓                 |                     | ✓                  |                      | unverified   |
+| Base UI            | ✓                 |                     | ✓                  |                      | present      |
+| Radix UI           | ✓                 |                     | ✓                  |                      | present      |
+| Tailwind           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Turbopack          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Vercel             | ✓                 |                     | ✓                  |                      | present      |
+| PostHog            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Datadog            | 7.5.0             | ✓                   | 7.5.0              | ✓                    | present      |
+| Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
+| Priority Hints     |                   | ✓                   |                    | ✓                    | out of scope |
+| RSS                |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://react.dev/
 
@@ -1605,7 +1629,7 @@ Well-known sites, picked by hand, test set.
 | Next.js App Router | ✓                 |                     | ✓                  |                      | present      |
 | Fumadocs           | ✓                 |                     | ✓                  |                      | present      |
 | React              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Base UI            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Base UI            | ✓                 | ✓                   | ✓                  |                      | present      |
 | Radix UI           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | shadcn/ui          | ✓                 |                     | ✓                  |                      | present      |
 | React Aria         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -1644,16 +1668,17 @@ Well-known sites, picked by hand, test set.
 | Next.js App Router | ✓                 |                     | ✓                  |                      | present      |
 | React              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Motion             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Shiki              | ✓                 |                     | ✓                  |                      | present      |
 | Headless UI        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Tailwind           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Heroicons          | ✓                 |                     | ✓                  |                      | unverified   |
 | Turbopack          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Vercel             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Cloudflare         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Vercel             | ✓                 | ✓                   | ✓                  |                      | present      |
+| Cloudflare         | ✓                 | ✓                   | ✓                  |                      | present      |
 | Google Analytics   | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Google Tag Manager | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Algolia            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Algolia DocSearch  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Base UI            |                   | ✓                   |                    |                      | absent       |
 | Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints     |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                |                   | ✓                   |                    | ✓                    | out of scope |
@@ -1668,6 +1693,7 @@ Well-known sites, picked by hand, test set.
 | VitePress         | 2.0.0             | ✓                   | 2.0.0              | ✓                    | present      |
 | Vue               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Tailwind          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Iconify           | ✓                 |                     | ✓                  |                      | present      |
 | Vite              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Netlify           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Algolia           | ✓                 |                     | ✓                  |                      | present      |
@@ -1676,7 +1702,6 @@ Well-known sites, picked by hand, test set.
 | Open Graph        |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS               |                   | ✓                   |                    | ✓                    | out of scope |
 | VueUse            |                   |                     |                    |                      | present      |
-| Iconify           |                   |                     |                    |                      | present      |
 | Lucide            |                   |                     |                    |                      | present      |
 | Simple Icons      |                   |                     |                    |                      | present      |
 
@@ -1694,7 +1719,7 @@ Well-known sites, picked by hand, test set.
 | Priority Hints |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA            |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS            |                   | ✓                   |                    | ✓                    | out of scope |
-| Varnish        |                   | 1.1                 |                    | 1.1                  | out of scope |
+| Varnish        |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://svelte.dev/
 
@@ -1703,10 +1728,10 @@ Well-known sites, picked by hand, test set.
 | Technology       | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ---------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | SvelteKit        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Svelte           | 5                 | ✓                   | 5                  | ✓                    | present      |
+| Svelte           | 5                 | 5                   | 5                  | 5                    | present      |
 | Vite             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Vercel           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Vercel Analytics | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Vercel Analytics | ✓                 | ✓                   | ✓                  |                      | present      |
 | Priority Hints   |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA              |                   | ✓                   |                    | ✓                    | out of scope |
 
@@ -1730,34 +1755,32 @@ Well-known sites, picked by hand, test set.
 
 Well-known sites, picked by hand, test set.
 
-| Technology         | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
-| ------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
-| Shopify            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| React              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Vue                | 3.5.31            | ✓                   | 3.5.31             | ✓                    | present      |
-| Solid              | ✓                 |                     | ✓                  |                      | present      |
-| GSAP               | 3.14.2            | ✓                   | 3.14.2             | ✓                    | present      |
-| Motion             | ✓                 |                     | ✓                  | ✓                    | present      |
-| core-js            | 2.6.12            | 2.6.12              | 3.37.0             | 3.37.0               | present      |
-| Zod                | ✓                 |                     | ✓                  |                      | present      |
-| jsrsasign          | ✓                 |                     | ✓                  |                      | present      |
-| Swiper             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Tailwind           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Fonts       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Vite               | ✓                 |                     | ✓                  |                      | present      |
-| Webpack            | ✓                 |                     | ✓                  |                      | present      |
-| Cloudflare         | ✓                 |                     | ✓                  |                      | present      |
-| PayPal             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Shop Pay           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Apple Pay          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics   | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
-| Amplitude          | ✓                 |                     | ✓                  |                      | present      |
-| Datadog            | 6.22.0            | ✓                   | 6.22.0             | ✓                    | present      |
-| Google Tag Manager | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| OneTrust           | ✓                 |                     | ✓                  |                      | present      |
-| Attentive          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
-| Priority Hints     |                   | ✓                   |                    | ✓                    | out of scope |
+| Technology         | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict |
+| ------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------- |
+| Shopify            | ✓                 | ✓                   | ✓                  | ✓                    | present |
+| React              | ✓                 | ✓                   | ✓                  | ✓                    | present |
+| Vue                | 3.5.31            |                     | 3.5.31             |                      | present |
+| Solid              | ✓                 |                     | ✓                  |                      | present |
+| GSAP               | 3.14.2            |                     | 3.14.2             |                      | present |
+| Motion             | ✓                 |                     | ✓                  |                      | present |
+| core-js            | 2.6.12            |                     | 3.37.0             |                      | present |
+| Zod                | ✓                 |                     | ✓                  |                      | present |
+| jsrsasign          | ✓                 |                     | ✓                  |                      | present |
+| Swiper             | ✓                 |                     | ✓                  |                      | present |
+| Tailwind           | ✓                 | ✓                   | ✓                  | ✓                    | present |
+| Google Fonts       | ✓                 |                     | ✓                  |                      | present |
+| Vite               | ✓                 |                     | ✓                  |                      | present |
+| Webpack            | ✓                 |                     | ✓                  |                      | present |
+| Cloudflare         | ✓                 |                     | ✓                  |                      | present |
+| PayPal             | ✓                 |                     | ✓                  |                      | present |
+| Shop Pay           | ✓                 |                     | ✓                  |                      | present |
+| Apple Pay          | ✓                 |                     | ✓                  |                      | present |
+| Google Analytics   | ✓                 | ✓                   | ✓                  | ✓                    | absent  |
+| Amplitude          | ✓                 |                     | ✓                  |                      | present |
+| Datadog            | 6.22.0            |                     | 6.22.0             |                      | present |
+| Google Tag Manager | ✓                 | ✓                   | ✓                  | ✓                    | present |
+| OneTrust           | ✓                 |                     | ✓                  |                      | present |
+| Attentive          | ✓                 |                     | ✓                  |                      | present |
 
 ### https://www.gymshark.com/
 
@@ -1771,24 +1794,24 @@ Well-known sites, picked by hand, test set.
 | Loop Returns          | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | React                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | core-js               | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
+| Jotai                 | ✓                 |                     | ✓                  |                      | unverified   |
 | Webpack               | ✓                 |                     | ✓                  |                      | present      |
-| Amazon Web Services   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Amazon CloudFront     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Amazon Web Services   | ✓                 |                     | ✓                  |                      | present      |
+| Amazon CloudFront     | ✓                 |                     | ✓                  |                      | present      |
 | Afterpay              | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | Google Analytics      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| mParticle             | ✓                 | 2.3                 | ✓                  | 2.3                  | present      |
+| mParticle             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Algolia Insights      | ✓                 |                     | ✓                  |                      | present      |
 | Dynamic Yield         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Datadog               | 6.7.0             | ✓                   | 6.7.0              | ✓                    | present      |
 | Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
+| Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.454            | 2.9.454              | present      |
 | Microsoft Advertising | ✓                 |                     | ✓                  | ✓                    | present      |
 | Algolia               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | OneTrust              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Intercom              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Braze                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cart Functionality    |                   | ✓                   |                    | ✓                    | out of scope |
-| Linkedin Insight Tag  |                   | ✓                   |                    | ✓                    | absent       |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                   |                   | ✓                   |                    | ✓                    | out of scope |
 | Amazon Ads            |                   |                     | ✓                  | ✓                    | present      |
@@ -1813,9 +1836,9 @@ Well-known sites, picked by hand, test set.
 | Vue                   | 3.5.38            | ✓                   | 3.5.38             | ✓                    | present      |
 | Lit                   | 4.2.2             | 3.3.3               | 4.2.2              | 3.3.3                | present      |
 | core-js               | 2.6.12            | 2.6.12              | 2.6.12             | 2.6.12               | present      |
-| Instant.page          | 5.2.0             | ✓                   | 5.2.0              | ✓                    | present      |
+| Instant.page          | 5.2.0             | 5.2.0               | 5.2.0              | 5.2.0                | present      |
 | Swiper                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Fonts          | ✓                 | ✓                   | ✓                  |                      | present      |
+| Google Fonts          | ✓                 |                     | ✓                  |                      | present      |
 | Webpack               | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -1830,7 +1853,7 @@ Well-known sites, picked by hand, test set.
 | Algolia Insights      | ✓                 |                     | ✓                  |                      | present      |
 | AB Tasty              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
+| Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.454            | 2.9.454              | present      |
 | TikTok Pixel          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Microsoft Advertising | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Ads            | ✓                 |                     | ✓                  |                      | present      |
@@ -1853,7 +1876,9 @@ Well-known sites, picked by hand, test set.
 | Afterpay              |                   | ✓                   |                    | ✓                    | unverified   |
 | Amazon S3             |                   | ✓                   |                    | ✓                    | absent       |
 | Amazon Web Services   |                   | ✓                   |                    | ✓                    | absent       |
+| BugSnag               |                   | 7.22.2              |                    | 7.22.2               | unverified   |
 | Cart Functionality    |                   | ✓                   |                    | ✓                    | out of scope |
+| Font Awesome          |                   | ✓                   |                    | ✓                    | unverified   |
 | HTTP/3                |                   | ✓                   |                    | ✓                    | out of scope |
 | LazySizes             |                   | ✓                   |                    | ✓                    | absent       |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
@@ -1868,38 +1893,38 @@ Well-known sites, picked by hand, test set.
 | Next.js               | 15.5.11           | 15.5.11             | 15.5.11            | 15.5.11              | present      |
 | React                 | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | core-js               | 3.47.0            | 3.47.0              | 3.47.0             | 3.47.0               | present      |
-| Lodash                | 4.17.21           | 4.17.21             | 4.17.21            | 4.17.21              | present      |
+| Lodash                | 4.17.21           |                     | 4.17.21            |                      | present      |
 | Radix UI              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Bootstrap             | ✓                 | 30c7d6              | ✓                  | ✓                    | present      |
+| Bootstrap             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Emotion               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack               | ✓                 |                     | ✓                  |                      | present      |
 | Akamai                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | New Relic             | 1.325.1           | ✓                   | 1.325.1            | ✓                    | present      |
 | Akamai mPulse         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Boomerang             | 1.792.20          | ✓                   | 1.792.20           | ✓                    | present      |
+| Boomerang             | 1.792.20          | 1.792.20            | 1.792.20           | 1.792.20             | present      |
 | Zipkin                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon Ads            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
-| TikTok Pixel          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.454            | 2.9.454              | present      |
+| TikTok Pixel          | ✓                 |                     | ✓                  | ✓                    | present      |
 | Microsoft Advertising | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Ads            | ✓                 |                     | ✓                  |                      | present      |
 | Pinterest Tag         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Snap Pixel            | ✓                 |                     | ✓                  |                      | present      |
 | Reddit Pixel          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| OpenAI Ads            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| OpenAI Ads            | ✓                 | 0.1.106             | ✓                  | 0.1.106              | present      |
 | The Trade Desk        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Campaign Manager 360  | ✓                 |                     | ✓                  |                      | present      |
 | Video.js              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Kasada                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Akamai Bot Manager    |                   | ✓                   |                    | ✓                    | unverified   |
-| Amazon Webstore       |                   | ✓                   |                    | ✓                    | absent       |
+| Amazon Web Services   |                   | ✓                   |                    | ✓                    | present      |
 | Cart Functionality    |                   | ✓                   |                    | ✓                    | out of scope |
 | cdnjs                 |                   | ✓                   |                    | ✓                    | absent       |
 | Cloudflare            |                   | ✓                   |                    | ✓                    | absent       |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
-| TanStack Router       |                   | ✓                   |                    |                      | unverified   |
+| Amazon Webstore       |                   |                     |                    | ✓                    | absent       |
 
 ### https://www.ikea.com/
 
@@ -1908,11 +1933,10 @@ Well-known sites, picked by hand, test set.
 | Technology         | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Astro              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Svelte             | 5                 | ✓                   | 5                  | ✓                    | present      |
+| Svelte             | 5                 | 5                   | 5                  | 5                    | present      |
 | js-xss             | ✓                 |                     | ✓                  |                      | present      |
 | focus-visible      | ✓                 |                     | ✓                  |                      | present      |
 | Vite               | ✓                 |                     | ✓                  |                      | present      |
-| Rolldown           | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sentry             | ✓                 | 9.12.0              | ✓                  | 9.12.0               | present      |
 | OneTrust           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -1930,7 +1954,7 @@ Well-known sites, picked by hand, test set.
 | Fastly     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | DataDome   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | HTTP/3     |                   | ✓                   |                    | ✓                    | out of scope |
-| Varnish    |                   | 1.1                 |                    | 1.1                  | out of scope |
+| Varnish    |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://www.theverge.com/
 
@@ -1943,7 +1967,7 @@ Well-known sites, picked by hand, test set.
 | WordPress Multisite  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | MobX                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| core-js              | 2.5.7             | 2.5.7               | 3.36.1             | 3.36.1               | present      |
+| core-js              | 3.36.1            | 3.36.1              | 3.36.1             | 3.36.1               | present      |
 | PhotoSwipe           | ✓                 |                     | ✓                  |                      | present      |
 | Headless UI          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Tailwind             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -1952,14 +1976,14 @@ Well-known sites, picked by hand, test set.
 | Fastly               | ✓                 |                     | ✓                  |                      | present      |
 | cdnjs                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics     | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Parse.ly             | 2.3.0             | ✓                   | 2.3.0              | ✓                    | present      |
+| Parse.ly             | 2.3.0             | 2.3.0               | 2.3.0              | 2.3.0                | present      |
 | Comscore             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sentry               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Prebid.js            | 11.37.0           | 11.37.0             | 11.37.0            | 11.37.0              | present      |
 | Amazon Ads           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel       | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
+| Facebook Pixel       | 2.9.451           | 2.9.451             | 2.9.454            | 2.9.454              | present      |
 | Criteo               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Ads           | ✓                 |                     | ✓                  |                      | present      |
 | Permutive            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -1976,6 +2000,7 @@ Well-known sites, picked by hand, test set.
 | Bombora              | ✓                 |                     | ✓                  |                      | present      |
 | Epsilon              | ✓                 |                     | ✓                  |                      | present      |
 | Zephr                | 1.9.1             |                     | 1.9.1              |                      | present      |
+| YouTube              | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | reCAPTCHA            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | OneTrust             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Coral                | ✓                 |                     | ✓                  |                      | present      |
@@ -2020,35 +2045,36 @@ Well-known sites, picked by hand, test set.
 | styled-components    | 6.1.19            | 6.1.19              | 6.1.19             | 6.1.19               | present      |
 | Turbopack            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Fastly               | ✓                 |                     | ✓                  |                      | present      |
-| Google Analytics     | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
+| Google Analytics     | ✓                 |                     | ✓                  |                      | absent       |
 | Chartbeat            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Comscore             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Comscore             | ✓                 |                     | ✓                  | ✓                    | present      |
 | Cxense               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | mParticle            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Optimizely           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| SpeedCurve           | ✓                 | 4.5.3               | ✓                  | 4.5.3                | present      |
+| SpeedCurve           | ✓                 |                     | ✓                  |                      | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag | ✓                 |                     | ✓                  |                      | present      |
 | Google Ads           | ✓                 |                     | ✓                  |                      | present      |
 | Permutive            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | DoubleVerify         | ✓                 |                     | ✓                  |                      | present      |
 | Google AdSense       | ✓                 |                     | ✓                  |                      | present      |
 | Piano                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sourcepoint          | ✓                 |                     | ✓                  |                      | present      |
-| AdRoll               |                   | ✓                   |                    | ✓                    | unverified   |
-| Amazon Web Services  |                   | ✓                   |                    | ✓                    | present      |
+| AdRoll               |                   | ✓                   |                    |                      | unverified   |
+| Amazon Web Services  |                   | ✓                   |                    |                      | present      |
 | Bootstrap            |                   | ✓                   |                    | ✓                    | absent       |
 | CUE                  |                   | ✓                   |                    | ✓                    | absent       |
-| Campaign Manager 360 |                   | ✓                   |                    | ✓                    | absent       |
 | Font Awesome         |                   | ✓                   |                    | ✓                    | absent       |
 | Fourthwall           |                   | ✓                   |                    | ✓                    | absent       |
 | Integral Ad Science  |                   | ✓                   |                    | ✓                    | absent       |
-| Kaltura              |                   | ✓                   |                    |                      | absent       |
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
+| Piano Analytics      |                   | 6.15.2              |                    | 6.15.2               | unverified   |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                  |                   | ✓                   |                    | ✓                    | out of scope |
-| reCAPTCHA            |                   | ✓                   |                    | ✓                    | absent       |
+| reCAPTCHA            |                   | ✓                   |                    |                      | absent       |
+| Stay AI              |                   | ✓                   |                    | ✓                    | unverified   |
 | Taboola              |                   | ✓                   |                    | ✓                    | absent       |
+| Kaltura              |                   |                     |                    | ✓                    | absent       |
 
 ### https://www.theguardian.com/
 
@@ -2056,7 +2082,7 @@ Well-known sites, picked by hand, test set.
 
 | Technology         | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
-| Svelte             | 5                 | ✓                   | 5                  | ✓                    | present      |
+| Svelte             | 5                 | 5                   | 5                  | 5                    | present      |
 | Preact             | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | core-js            | 3.10.2            | 3.10.2              | 3.10.2             | 3.10.2               | present      |
 | Day.js             | ✓                 |                     | ✓                  |                      | present      |
@@ -2086,18 +2112,19 @@ Well-known sites, picked by hand, test set.
 | web-vitals           | 4                 | 4                   | 4                  | 4                    | present      |
 | Twemoji              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | iframe-resizer       | ✓                 |                     | ✓                  |                      | present      |
+| Google Fonts         | ✓                 | ✓                   |                    |                      | unverified   |
 | Webpack              | ✓                 |                     | ✓                  |                      | present      |
-| Cloudflare           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| WordPress VIP        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Cloudflare           | ✓                 |                     | ✓                  | ✓                    | present      |
+| WordPress VIP        | ✓                 |                     | ✓                  | ✓                    | present      |
 | unpkg                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics     | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity    | 0.8.82-beta       | ✓                   | 0.8.82-beta        | ✓                    | present      |
+| Microsoft Clarity    | 0.8.78            | 0.8.78              | 0.8.78             | 0.8.78               | present      |
 | HubSpot Analytics    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Parse.ly             | 2.3.0             | ✓                   | 2.3.0              | ✓                    | present      |
+| Parse.ly             | 2.3.0             | 2.3.0               | 2.3.0              | 2.3.0                | present      |
 | Comscore             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel       | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
+| Google Publisher Tag | ✓                 | ✓                   | ✓                  | 202612100101         | present      |
+| Facebook Pixel       | 2.9.451           | 2.9.451             | 2.9.454            | 2.9.454              | present      |
 | LinkedIn Insight Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Ads           | ✓                 |                     | ✓                  |                      | present      |
 | Admiral              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -2111,7 +2138,6 @@ Well-known sites, picked by hand, test set.
 | Amazon Ads           |                   | ✓                   |                    | ✓                    | out of scope |
 | Bidmatic             |                   | 1.3.4               |                    | 1.3.4                | out of scope |
 | Campaign Manager 360 |                   | ✓                   |                    | ✓                    | absent       |
-| HTTP/3               |                   | ✓                   |                    | ✓                    | out of scope |
 | Index Exchange       |                   | ✓                   |                    | ✓                    | out of scope |
 | MySQL                |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
@@ -2119,6 +2145,8 @@ Well-known sites, picked by hand, test set.
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
 | PubMatic             |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                  |                   | ✓                   |                    | ✓                    | out of scope |
+| HTTP/3               |                   |                     |                    | ✓                    | out of scope |
+| Yoast SEO Premium    |                   |                     |                    | 25.1                 | unverified   |
 
 ### https://www.wired.com/
 
@@ -2140,18 +2168,18 @@ Well-known sites, picked by hand, test set.
 | Amazon Web Services           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon CloudFront             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | cdnjs                         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics              | ✓                 | GA4                 | ✓                  | GA4                  | present      |
+| Google Analytics              | ✓                 | GA4                 | ✓                  | ✓                    | present      |
 | Snowplow                      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Parse.ly                      | 2.3.0             | ✓                   | 2.3.0              | ✓                    | present      |
+| Parse.ly                      | 2.3.0             | 2.3.0               | 2.3.0              | 2.3.0                | present      |
 | Comscore                      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Treasure Data                 | ✓                 | 2.2.0               | ✓                  | 2.2.0                | present      |
 | DotMetrics                    | ✓                 |                     | ✓                  |                      | present      |
-| Boomerang                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Boomerang                     | ✓                 | ✓                   | 1.0.0              | ✓                    | present      |
 | Google Tag Manager            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag          | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Prebid.js                     | 11.55.0           | 11.55.0             | 11.55.0            | 11.55.0              | present      |
 | Amazon Ads                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel                | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
+| Facebook Pixel                | 2.9.451           | 2.9.451             | 2.9.454            | ✓                    | present      |
 | TikTok Pixel                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | LinkedIn Insight Tag          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Microsoft Advertising         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -2299,34 +2327,35 @@ Well-known sites, picked by hand, test set.
 | React Router          | 7.18.7            | 7.18.7              | 7.18.7             | 7.18.7               | present      |
 | React                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Motion                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| core-js               | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
+| core-js               | 3.32.2            | 3.32.2              | 3.32.2             |                      | present      |
 | Zod                   | ✓                 |                     | ✓                  |                      | present      |
+| Tiptap                | ✓                 |                     | ✓                  |                      | unverified   |
+| ProseMirror           | ✓                 |                     | ✓                  |                      | unverified   |
 | Base UI               | ✓                 |                     | ✓                  |                      | present      |
 | Radix UI              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | UnoCSS                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Goober                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Goober                | ✓                 | ✓                   | ✓                  |                      | present      |
 | Google Fonts          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack               | ✓                 |                     | ✓                  |                      | present      |
-| Cloudflare            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Sign in with Google   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| HubSpot Analytics     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Mixpanel              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Cloudflare            | ✓                 |                     | ✓                  |                      | present      |
+| Sign in with Google   | ✓                 |                     | ✓                  |                      | present      |
+| Google Analytics      | ✓                 | ✓                   | ✓                  |                      | present      |
+| HubSpot Analytics     | ✓                 | ✓                   | ✓                  |                      | present      |
+| Mixpanel              | ✓                 | ✓                   | ✓                  |                      | present      |
 | LaunchDarkly          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sentry                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
+| Facebook Pixel        | 2.9.451           | ✓                   | 2.9.451            | ✓                    | present      |
 | TikTok Pixel          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | LinkedIn Insight Tag  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Microsoft Advertising | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Microsoft Advertising | ✓                 | ✓                   | ✓                  |                      | present      |
 | Google Ads            | ✓                 |                     | ✓                  |                      | present      |
-| Reddit Pixel          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| X Pixel               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Reddit Pixel          | ✓                 |                     | ✓                  |                      | present      |
+| X Pixel               | ✓                 | ✓                   | ✓                  |                      | present      |
 | HubSpot Cookie Banner | ✓                 |                     | ✓                  |                      | present      |
-| Campaign Manager 360  |                   | ✓                   |                    | ✓                    | absent       |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | PostgreSQL            |                   | ✓                   |                    | ✓                    | out of scope |
-| Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
+| Priority Hints        |                   | ✓                   |                    |                      | out of scope |
 | PWA                   |                   | ✓                   |                    | ✓                    | out of scope |
 | Segment               |                   | ✓                   |                    | ✓                    | unverified   |
 | Supabase              |                   | ✓                   |                    | ✓                    | unverified   |
@@ -2345,6 +2374,8 @@ Well-known sites, picked by hand, test set.
 | Zod                   | ✓                 |                     | ✓                  |                      | present      |
 | DOMPurify             | 3.4.17            |                     | 3.4.17             |                      | present      |
 | cmdk                  | ✓                 |                     | ✓                  |                      | present      |
+| Tiptap                | ✓                 |                     | ✓                  |                      | unverified   |
+| ProseMirror           | ✓                 |                     | ✓                  |                      | unverified   |
 | Base UI               | ✓                 |                     | ✓                  |                      | present      |
 | Radix UI              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | shadcn/ui             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -2368,22 +2399,21 @@ Well-known sites, picked by hand, test set.
 | Technology           | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | -------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Framer               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Shopify              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Shopify              | ✓                 | ✓                   | ✓                  |                      | present      |
 | React                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Motion               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sign in with Google  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Analytics     | ✓                 | ✓                   | ✓                  | GA4                  | present      |
 | HubSpot Analytics    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Dub                  | ✓                 |                     | ✓                  |                      | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| LinkedIn Insight Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| OpenAI Ads           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| HTTP/3               |                   | ✓                   |                    | ✓                    | out of scope |
+| LinkedIn Insight Tag | ✓                 |                     | ✓                  |                      | present      |
+| OpenAI Ads           | ✓                 | 0.1.106             | ✓                  | 0.1.106              | present      |
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
 | Google Ads           |                   |                     | ✓                  |                      | present      |
-| X Pixel              |                   |                     | ✓                  |                      | present      |
+| X Pixel              |                   |                     | ✓                  | ✓                    | present      |
 
 ### https://webflow.com/
 
@@ -2396,7 +2426,7 @@ Well-known sites, picked by hand, test set.
 | Three.js                | 128               | 128                 | 128                | 128                  | present      |
 | GSAP                    | 3.15.0            | 3.15.0              | 3.15.0             | 3.15.0               | present      |
 | core-js                 | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
-| Swiper                  | 11.2.10           | ✓                   | 11.2.10            | ✓                    | present      |
+| Swiper                  | 11.2.10           | 11.2.10             | 11.2.10            | 11.2.10              | present      |
 | Jetboost                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -2406,7 +2436,7 @@ Well-known sites, picked by hand, test set.
 | Google Hosted Libraries | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sign in with Google     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics        | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Marketo                 | ✓                 | 165                 | ✓                  | 165                  | present      |
+| Marketo                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Clearbit                | ✓                 |                     | ✓                  |                      | present      |
 | Clay                    | ✓                 |                     | ✓                  |                      | present      |
 | Common Room             | ✓                 |                     | ✓                  |                      | present      |
@@ -2420,7 +2450,7 @@ Well-known sites, picked by hand, test set.
 | PartnerStack            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | StackAdapt              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | reCAPTCHA               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Transcend               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Transcend               | ✓                 | 4.30.3              | ✓                  | 4.30.3               | present      |
 | Qualified               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Marketo Forms           | ✓                 |                     | ✓                  |                      | present      |
 | Amazon S3               |                   | ✓                   |                    | ✓                    | present      |
@@ -2429,8 +2459,6 @@ Well-known sites, picked by hand, test set.
 | HTTP/3                  |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph              |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints          |                   | ✓                   |                    | ✓                    | out of scope |
-| PyScript                |                   | ✓                   |                    | ✓                    | absent       |
-| Python                  |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://guedelon.fr/
 
@@ -2438,29 +2466,29 @@ Small WordPress sites, test set.
 
 | Technology            | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | --------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
-| PHP                   | 8.4.29            | 8.4.29              | 8.4.29             | 8.4.29               | present      |
-| WordPress             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| WPML                  | 5.4.2             | 5.4.2               | 5.4.2              | 5.4.2                | present      |
-| Slider Revolution     | ✓                 | 7.2.8               | ✓                  | 7.2.8                | present      |
-| React                 | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
-| GSAP                  | 3.12.7            | ✓                   | 3.12.7             | ✓                    | present      |
-| core-js               | 3.18.3            | 3.18.3              | 3.18.3             | 3.18.3               | present      |
-| Day.js                | ✓                 |                     | ✓                  |                      | unverified   |
-| styled-components     | 5.3.1             | 5.3.1               | 5.3.1              | 5.3.1                | present      |
-| Emotion               | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
-| Google Fonts          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack               | ✓                 |                     | ✓                  |                      | present      |
 | Plesk                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Nginx                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Microsoft Advertising | ✓                 |                     | ✓                  |                      | unverified   |
-| YouTube               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Axeptio               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Imgix                 |                   | ✓                   |                    | ✓                    | unverified   |
-| MySQL                 |                   | ✓                   |                    | ✓                    | out of scope |
-| Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
-| Google Analytics      |                   |                     | ✓                  |                      | present      |
+| WordPress             |                   |                     | ✓                  | ✓                    | present      |
+| WPML                  |                   |                     | 5.4.2              | 5.4.2                | present      |
+| Slider Revolution     |                   |                     | ✓                  | 7.2.8                | present      |
+| GSAP                  |                   |                     | 3.12.7             | ✓                    | present      |
+| React                 |                   |                     | 18.3.1             | 18.3.1               | present      |
+| Webpack               |                   |                     | ✓                  |                      | present      |
+| core-js               |                   |                     | 3.18.3             | 3.18.3               | present      |
+| styled-components     |                   |                     | 5.3.1              | 5.3.1                | present      |
+| Axeptio               |                   |                     | ✓                  | 1.16.7               | present      |
+| Google Tag Manager    |                   |                     | ✓                  | ✓                    | present      |
+| YouTube               |                   |                     | ✓                  | ✓                    | present      |
+| Google Fonts          |                   |                     | ✓                  | ✓                    | present      |
+| PHP                   |                   |                     | 8.4.29             | 8.4.29               | present      |
+| Day.js                |                   |                     | ✓                  |                      | unverified   |
+| Emotion               |                   |                     | ✓                  | ✓                    | unverified   |
+| Google Analytics      |                   |                     | ✓                  | ✓                    | present      |
+| Microsoft Advertising |                   |                     | ✓                  |                      | unverified   |
+| Imgix                 |                   |                     |                    | ✓                    | unverified   |
 | MUI                   |                   |                     |                    | ✓                    | unverified   |
+| MySQL                 |                   |                     |                    | ✓                    | out of scope |
+| Priority Hints        |                   |                     |                    | ✓                    | out of scope |
 
 ### https://105.net/
 
@@ -2473,15 +2501,15 @@ Small WordPress sites, holdout.
 | jQuery Migrate          | 3.4.1             | 3.4.1               | 3.4.1              | 3.4.1                | present      |
 | Swiper                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Lightbox                | 2.11.3            | ✓                   | 2.11.3             | ✓                    | present      |
-| AddToAny                | ✓                 | 1.1                 | ✓                  | 1.1                  | present      |
+| AddToAny                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Tailwind                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Font Awesome            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack                 | ✓                 |                     | ✓                  |                      | present      |
-| Amazon Web Services     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Amazon CloudFront       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Amazon Web Services     | ✓                 |                     | ✓                  |                      | present      |
+| Amazon CloudFront       | ✓                 |                     | ✓                  |                      | present      |
 | cdnjs                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Nginx                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| SAP Customer Data Cloud | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Nginx                   | ✓                 |                     | ✓                  |                      | present      |
+| SAP Customer Data Cloud | ✓                 |                     | ✓                  | ✓                    | present      |
 | Nielsen                 | ✓                 |                     | ✓                  |                      | present      |
 | Google Tag Manager      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon Ads              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -2489,12 +2517,11 @@ Small WordPress sites, holdout.
 | Didomi                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | All in One SEO          |                   | ✓                   |                    | ✓                    | unverified   |
 | Cloudflare              |                   | ✓                   |                    | ✓                    | absent       |
-| HTTP/3                  |                   | ✓                   |                    | ✓                    | out of scope |
 | Mapp                    |                   | ✓                   |                    | ✓                    | unverified   |
 | MySQL                   |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph              |                   | ✓                   |                    | ✓                    | out of scope |
 | PHP                     |                   | ✓                   |                    | ✓                    | out of scope |
-| WP-PageNavi             |                   | ✓                   |                    | ✓                    | unverified   |
+| WP-PageNavi             |                   | 3.0.1               |                    | 3.0.1                | unverified   |
 
 ### https://ucu.ac.ug/
 
@@ -2503,7 +2530,7 @@ Small WordPress sites, holdout.
 | Technology                        | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | --------------------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress                         | 7.2               | 7.2                 | 7.2                | 7.2                  | present      |
-| Elementor                         | 4.4.3             | 4.4.3               | 4.4.3              | 4.4.3                | present      |
+| Elementor                         | 4.4.4             | 4.4.4               | 4.4.4              | 4.4.4                | present      |
 | All in One SEO                    | 5.0.7             | ✓                   | 5.0.7              | ✓                    | present      |
 | React                             | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | jQuery                            | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
@@ -2512,8 +2539,7 @@ Small WordPress sites, holdout.
 | Flatpickr                         | ✓                 |                     | ✓                  |                      | present      |
 | SweetAlert2                       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jQuery UI                         | 1.14.2            | 1.14.2              | 1.14.2             | 1.14.2               | present      |
-| Swiper                            | 8.4.5             | ✓                   | 8.4.5              | ✓                    | present      |
-| Tiny Slider                       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Swiper                            | 8.4.5             | 8.4.5               | 8.4.5              | 8.4.5                | present      |
 | Font Awesome                      | 5.15.3            | ✓                   | 5.15.3             | ✓                    | present      |
 | Google Fonts                      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Nginx                             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -2522,13 +2548,14 @@ Small WordPress sites, holdout.
 | Google Tag Manager                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | GTranslate                        | ✓                 |                     | ✓                  |                      | present      |
 | Bootstrap                         |                   | ✓                   |                    | ✓                    | absent       |
-| Elementor Header & Footer Builder |                   | ✓                   |                    | ✓                    | unverified   |
+| Elementor Header & Footer Builder |                   | 2.9.9               |                    | 2.9.9                | unverified   |
 | Hello Elementor                   |                   | 3.5.2               |                    | 3.5.2                | present      |
 | HTTP/3                            |                   | ✓                   |                    | ✓                    | out of scope |
 | MonsterInsights                   |                   | 11.3.1              |                    | 11.3.1               | present      |
 | MySQL                             |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph                        |                   | ✓                   |                    | ✓                    | out of scope |
 | PHP                               |                   | ✓                   |                    | ✓                    | out of scope |
+| Priority Hints                    |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                               |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                               |                   | ✓                   |                    | ✓                    | out of scope |
 | Translate WordPress               |                   | 7.0.2               |                    | 7.0.2                | present      |
@@ -2562,7 +2589,7 @@ Small WordPress sites, test set.
 | Open Graph               |                   | ✓                   |                    | ✓                    | out of scope |
 | Ownbit Consent Manager   |                   |                     |                    |                      | present      |
 | core-js                  |                   |                     | 3.32.2             | 3.32.2               | present      |
-| Hammer.js                |                   |                     | 2.0.7              | 2.0.7                | present      |
+| Hammer.js                |                   |                     | 2.0.7              | 2                    | present      |
 | Facebook Pixel           |                   |                     | 2.9.451            | ✓                    | present      |
 
 ### https://udoym.edu.do/
@@ -2591,7 +2618,9 @@ Small WordPress sites, holdout.
 | Google Tag Manager       | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
 | reCAPTCHA                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | BeTheme                  |                   | 21.9                |                    | 21.9                 | present      |
+| Enllax                   |                   | 1.1.0               |                    | 1.1.0                | unverified   |
 | HTTP/3                   |                   | ✓                   |                    | ✓                    | out of scope |
+| jPlayer                  |                   | 2.5.0               |                    | 2.5.0                | unverified   |
 | Masonry                  |                   | ✓                   |                    | ✓                    | present      |
 | MySQL                    |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                      |                   | ✓                   |                    | ✓                    | out of scope |
@@ -2612,23 +2641,24 @@ Small WordPress sites, test set.
 | GSAP                   | 3.9.1             | ✓                   | 3.9.1              | ✓                    | unverified   |
 | core-js                | 3.46.0            | 3.46.0              | 3.46.0             | 3.46.0               | unverified   |
 | Popper                 | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
-| Underscore.js          | 1.13.8            | 1.13.8              | 1.13.8             | 1.13.8               | unverified   |
+| Underscore.js          | 1.13.8            | ✓                   | 1.13.8             | ✓                    | unverified   |
 | Anime.js               | 3.2.1             | 3.2.1               | 3.2.1              | 3.2.1                | unverified   |
 | Micromodal.js          | ✓                 |                     | ✓                  |                      | unverified   |
 | jQuery UI              | 1.14.2            | 1.14.2              | 1.14.2             | 1.14.2               | unverified   |
-| Owl Carousel           | 2.3.4             | ✓                   | 2.3.4              | ✓                    | unverified   |
+| Owl Carousel           | 2.3.4             | 2.3.4               | 2.3.4              | 2.3.4                | unverified   |
 | Bootstrap              | 4.2.1             | 4.2.1               | 4.2.1              | 4.2.1                | unverified   |
 | Animate.css            | 3.7.0             |                     | 3.7.0              |                      | unverified   |
 | Font Awesome           | 5.15.1            | ✓                   | 5.15.1             | ✓                    | present      |
 | Google Fonts           | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
-| LiteSpeed              | ✓                 |                     | ✓                  |                      | present      |
+| LiteSpeed              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare Turnstile   | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | Tawk.to                | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
-| Amazon Web Services    |                   | ✓                   |                    |                      | unverified   |
+| Amazon Web Services    |                   | ✓                   |                    | ✓                    | unverified   |
 | amCharts               |                   | ✓                   |                    | ✓                    | unverified   |
 | Cart Functionality     |                   | ✓                   |                    | ✓                    | out of scope |
 | Chaty                  |                   | ✓                   |                    | ✓                    | unverified   |
 | HTTP/3                 |                   | ✓                   |                    | ✓                    | out of scope |
+| LiteSpeed Cache        |                   | 7.9.5               |                    | 7.9.5                | unverified   |
 | MySQL                  |                   | ✓                   |                    | ✓                    | out of scope |
 | PHP                    |                   | ✓                   |                    | ✓                    | out of scope |
 | Premio Chaty           |                   | ✓                   |                    | ✓                    | unverified   |
@@ -2642,7 +2672,7 @@ Small WordPress sites, test set.
 | Technology            | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | --------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress             | 7.2               | 7.2                 | 7.2                | 7.2                  | present      |
-| Yoast SEO             | 28.8              | ✓                   | 28.8               | ✓                    | present      |
+| Yoast SEO             | 28.8              | 28.8                | 28.8               | ✓                    | present      |
 | React                 | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | jQuery                | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
 | jQuery Migrate        | 3.6.0             | 3.6.0               | 3.6.0              | 3.6.0                | present      |
@@ -2665,6 +2695,7 @@ Small WordPress sites, test set.
 | Amazon S3             |                   | ✓                   |                    | ✓                    | absent       |
 | Amazon Web Services   |                   | ✓                   |                    | ✓                    | absent       |
 | Linkedin Insight Tag  |                   | ✓                   |                    |                      | present      |
+| Moment Timezone       |                   | 0.5.43              |                    | 0.5.43               | unverified   |
 | MySQL                 |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | PHP                   |                   | ✓                   |                    | ✓                    | out of scope |
@@ -2707,7 +2738,9 @@ Small WordPress sites, test set.
 | HubSpot Forms            | ✓                 |                     | ✓                  |                      | present      |
 | Campaign Manager 360     |                   | ✓                   |                    | ✓                    | absent       |
 | HTTP/3                   |                   | ✓                   |                    | ✓                    | out of scope |
+| Laravel                  |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph               |                   | ✓                   |                    | ✓                    | out of scope |
+| PHP                      |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://marinerschurch.org/
 
@@ -2716,10 +2749,10 @@ Small WordPress sites, holdout.
 | Technology                | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Yoast SEO                 | 29.1              | ✓                   | 29.1               | ✓                    | present      |
-| WP Rocket                 | 3.24.3            | 3.24.3              |                    | ✓                    | present      |
-| Smash Balloon             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| React                     | ✓                 |                     | ✓                  |                      | present      |
+| Yoast SEO                 | 29.1              | 29.1                | 29.1               | 29.1                 | present      |
+| WP Rocket                 | 3.24.3            | 3.24.3              | 3.24.3             | 3.24.3               | present      |
+| Smash Balloon             | ✓                 | 6.18.0              | ✓                  | 6.18.0               | present      |
+| React                     | ✓                 | ✓                   | ✓                  |                      | present      |
 | jQuery                    | 3.4.1             | 3.4.1               | 3.4.1              | 3.4.1                | present      |
 | core-js                   | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
 | AOS                       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -2750,11 +2783,9 @@ Small WordPress sites, holdout.
 | Plyr                      |                   | ✓                   |                    | ✓                    | unverified   |
 | Priority Hints            |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                       |                   | ✓                   |                    | ✓                    | out of scope |
-| SharpSpring               |                   | 2.4.0               |                    | 2.4.0                | present      |
+| SharpSpring               |                   | ✓                   |                    | ✓                    | present      |
 | SharpSpring Ads           |                   | ✓                   |                    | ✓                    | unverified   |
-| Shopify                   |                   | ✓                   |                    | ✓                    | unverified   |
 | Video.js                  |                   | ✓                   |                    | ✓                    | unverified   |
-| Google Fonts              |                   |                     |                    | ✓                    | unverified   |
 
 ### https://gamerheadlines.com/
 
@@ -2786,8 +2817,9 @@ Small WordPress sites, holdout.
 | core-js               | 3.0.1             | 3.0.1               | 3.0.1              | 3.0.1                | present      |
 | Twemoji               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Swiper                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Splide                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Splide                | ✓                 | 4.1.4               | ✓                  | 4.1.4                | present      |
 | Font Awesome          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Ionicons              | ✓                 |                     | ✓                  |                      | unverified   |
 | Google Fonts          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | WP Engine             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -2815,8 +2847,8 @@ Small WordPress sites, holdout.
 | Technology               | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Elementor                | 4.4.3             | 4.4.3               | 4.4.3              | 4.4.3                | present      |
-| Yoast SEO                | 29.1              | ✓                   | 29.1               | ✓                    | present      |
+| Elementor                | 4.4.4             | 4.4.4               | 4.4.4              | 4.4.4                | present      |
+| Yoast SEO                | 29.1              | 29.1                | 29.1               | 29.1                 | present      |
 | Contact Form 7           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React                    | ✓                 |                     | ✓                  |                      | present      |
 | jQuery                   | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
@@ -2825,13 +2857,13 @@ Small WordPress sites, holdout.
 | Twemoji                  | ✓                 | ✓                   |                    |                      | present      |
 | DOMPurify                | 3.5.1             |                     | 3.5.1              |                      | present      |
 | jQuery UI                | 1.14.2            | 1.14.2              | 1.14.2             | 1.14.2               | present      |
-| Swiper                   | 8.4.5             | ✓                   | 8.4.5              | ✓                    | present      |
+| Swiper                   | 8.4.5             | 8.4.5               | 8.4.5              | 8.4.5                | present      |
 | Bootstrap                | 4.0.0             |                     | 4.0.0              |                      | present      |
 | Goober                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | WP Engine                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics         | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity        | 0.8.78            | 0.8.78              | 0.8.82-beta        | ✓                    | present      |
+| Microsoft Clarity        | 0.8.82-beta       | ✓                   | 0.8.82-beta        | ✓                    | present      |
 | HubSpot Analytics        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | ZoomInfo                 | ✓                 |                     | ✓                  |                      | present      |
 | Google Tag Manager       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -2844,35 +2876,39 @@ Small WordPress sites, holdout.
 | Campaign Manager 360     |                   | ✓                   |                    | ✓                    | absent       |
 | HTTP/3                   |                   | ✓                   |                    | ✓                    | out of scope |
 | HubSpot WordPress plugin |                   | 11.3.85             |                    | 11.3.85              | unverified   |
+| LiteSpeed                |                   | ✓                   |                    | ✓                    | unverified   |
+| LiteSpeed Cache          |                   | 7.9.5               |                    | 7.9.5                | unverified   |
 | MySQL                    |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph               |                   | ✓                   |                    | ✓                    | out of scope |
 | PHP                      |                   | ✓                   |                    | ✓                    | out of scope |
+| Priority Hints           |                   | ✓                   |                    | ✓                    | out of scope |
 | Site Kit                 |                   | 1.194.0             |                    | 1.194.0              | present      |
 
 ### https://declic.ro/
 
 Small WordPress sites, test set.
 
-| Technology     | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
-| -------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
-| Ruby on Rails  | ✓                 |                     | ✓                  |                      | present      |
-| WordPress      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Yoast SEO      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Contact Form 7 | 6.2.6             | 6.2.6               | 6.2.6              | 6.2.6                | present      |
-| jQuery         | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
-| jQuery Migrate | 3.6.0             | 3.6.0               | 3.6.0              | 3.6.0                | present      |
-| core-js        | 3.48.0            | 3.48.0              | 3.48.0             | 3.48.0               | present      |
-| Waypoints      | ✓                 |                     | ✓                  |                      | present      |
-| Slick          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Bootstrap      | 4.1.3             | 4.1.3               | 4.1.3              | 4.1.3                | present      |
-| Font Awesome   | 5.14.0            | 5.14.0              | 5.14.0             | 5.14.0               | present      |
-| Cloudflare     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| cdnjs          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| MySQL          |                   | ✓                   |                    | ✓                    | out of scope |
-| Open Graph     |                   | ✓                   |                    | ✓                    | out of scope |
-| PHP            |                   | ✓                   |                    | ✓                    | out of scope |
-| Priority Hints |                   | ✓                   |                    | ✓                    | out of scope |
-| RSS            |                   | ✓                   |                    | ✓                    | out of scope |
+| Technology        | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
+| ----------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
+| Ruby on Rails     | ✓                 |                     | ✓                  |                      | present      |
+| WordPress         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Yoast SEO         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Contact Form 7    | 6.2.6             | 6.2.6               | 6.2.6              | 6.2.6                | present      |
+| jQuery            | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
+| jQuery Migrate    | 3.6.0             | 3.6.0               | 3.6.0              | 3.6.0                | present      |
+| core-js           | 3.48.0            | 3.48.0              | 3.48.0             | 3.48.0               | present      |
+| Waypoints         | ✓                 |                     | ✓                  |                      | present      |
+| Slick             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Bootstrap         | 4.1.3             | 4.1.3               | 4.1.3              | 4.1.3                | present      |
+| Font Awesome      | 5.14.0            | 5.14.0              | 5.14.0             | 5.14.0               | present      |
+| Cloudflare        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| cdnjs             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| MySQL             |                   | ✓                   |                    | ✓                    | out of scope |
+| Open Graph        |                   | ✓                   |                    | ✓                    | out of scope |
+| PHP               |                   | ✓                   |                    | ✓                    | out of scope |
+| Priority Hints    |                   | ✓                   |                    | ✓                    | out of scope |
+| RSS               |                   | ✓                   |                    | ✓                    | out of scope |
+| Yoast SEO Premium |                   | 29.1                |                    | 29.1                 | unverified   |
 
 ### https://thesnowcloud.com/
 
@@ -2892,6 +2928,7 @@ Small WordPress sites, test set.
 | Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
 | PHP                |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                |                   | ✓                   |                    | ✓                    | out of scope |
+| Yoast SEO Premium  |                   | 9.2.1               |                    | 9.2.1                | unverified   |
 
 ### https://agrarmonitor.de/
 
@@ -2900,7 +2937,7 @@ Small WordPress sites, test set.
 | Technology                    | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ----------------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress                     | 7.2               | 7.2                 | 7.2                | 7.2                  | present      |
-| Yoast SEO                     | 28.0              | ✓                   | 28.0               | ✓                    | present      |
+| Yoast SEO                     | 28.0              | 28.0                | 28.0               | 28.0                 | present      |
 | jQuery                        | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
 | jQuery Migrate                | 3.6.0             | 3.6.0               | 3.6.0              | 3.6.0                | present      |
 | core-js                       | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
@@ -2923,8 +2960,7 @@ Small WordPress sites, test set.
 | Contact Form 7                |                   | ✓                   |                    | ✓                    | present      |
 | Campaign Manager 360          |                   | ✓                   |                    | ✓                    | absent       |
 | Google Fonts                  |                   | ✓                   |                    | ✓                    | absent       |
-| Lodash                        |                   | 1.13.8              |                    | 1.13.8               | unverified   |
-| Masonry                       |                   | ✓                   |                    | ✓                    | present      |
+| Masonry                       |                   | 4.2.2               |                    | 4.2.2                | present      |
 | MySQL                         |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph                    |                   | ✓                   |                    | ✓                    | out of scope |
 | PayU Payment                  |                   | ✓                   |                    | ✓                    | unverified   |
@@ -2945,7 +2981,7 @@ Small WordPress sites, holdout.
 | WPML                 | 4.6.4             | 4.6.4               | 4.6.4              | 4.6.4                | present      |
 | jQuery               | 3.6.4             | 3.6.4               | 3.6.4              | 3.6.4                | present      |
 | Flickity             | 2.3.0             | ✓                   | 2.3.0              | ✓                    | present      |
-| Masonry              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Masonry              | ✓                 | 4.2.2               | ✓                  | 4.2.2                | present      |
 | Google Fonts         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Apache HTTP Server   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics     | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
@@ -2966,10 +3002,10 @@ Small WordPress sites, holdout.
 | Technology           | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | -------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Yoast SEO            | 28.7              | ✓                   | 28.7               | ✓                    | present      |
+| Yoast SEO            | 28.7              | 28.7                | 28.7               | 28.7                 | present      |
 | jQuery               | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
 | jQuery Migrate       | 3.4.1             | 3.4.1               | 3.4.1              | 3.4.1                | present      |
-| core-js              | 3.39.0            | 3.39.0              | 3.32.2             | 3.32.2               | present      |
+| core-js              | 3.39.0            | 3.39.0              | 3.39.0             | 3.39.0               | present      |
 | ScrollMagic          | 2.0.8             | 2.0.8               | 2.0.8              | 2.0.8                | present      |
 | Slick                | ✓                 |                     | ✓                  |                      | present      |
 | Bootstrap            | 4.6.0             | 4.6.0               | 4.6.0              | 4.6.0                | present      |
@@ -2978,7 +3014,7 @@ Small WordPress sites, holdout.
 | Cloudflare           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics     | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Prebid.js            | 10.18.0           | 10.18.0             | 10.18.0            | 10.18.0              | present      |
 | Facebook Pixel       | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
 | Admiral              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3003,6 +3039,7 @@ Small WordPress sites, holdout.
 | ------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Yoast SEO          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| WPBakery           | 9.2               | ✓                   | 9.2                | ✓                    | present      |
 | core-js            | 3.19.1            | 3.19.1              | 3.19.1             | 3.19.1               | present      |
 | vanilla-lazyload   | ✓                 |                     | ✓                  |                      | present      |
 | Font Awesome       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3013,15 +3050,14 @@ Small WordPress sites, holdout.
 | Google Tag Manager |                   | ✓                   |                    | ✓                    | absent       |
 | ID5                |                   | ✓                   |                    | ✓                    | out of scope |
 | LiteSpeed          |                   | ✓                   |                    | ✓                    | absent       |
-| LiteSpeed Cache    |                   | ✓                   |                    | ✓                    | unverified   |
+| LiteSpeed Cache    |                   | 7.9.5               |                    | 7.9.5                | unverified   |
 | MySQL              |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
 | PHP                |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                |                   | ✓                   |                    | ✓                    | out of scope |
+| Magnite            |                   | ✓                   |                    | ✓                    | out of scope |
 | Smart Ad Server    |                   | ✓                   |                    | ✓                    | present      |
 | Teads              |                   | ✓                   |                    | ✓                    | out of scope |
-| wpBakery           |                   | ✓                   |                    | ✓                    | present      |
-| Magnite            |                   |                     |                    | ✓                    | out of scope |
 
 ### https://saultstemarie.com/
 
@@ -3030,7 +3066,7 @@ Small WordPress sites, test set.
 | Technology          | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Yoast SEO           | 29.1              | ✓                   | 29.1               | ✓                    | present      |
+| Yoast SEO           | 29.1              | 29.1                | 29.1               | 29.1                 | present      |
 | Slider Revolution   | ✓                 | 6.8.2               | ✓                  | 6.8.2                | present      |
 | jQuery              | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
 | jQuery Migrate      | 3.4.1             | 3.4.1               | 3.4.1              | 3.4.1                | present      |
@@ -3057,7 +3093,6 @@ Small WordPress sites, test set.
 | PHP                 |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints      |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                 |                   | ✓                   |                    | ✓                    | out of scope |
-| Shopify             |                   | ✓                   |                    |                      | unverified   |
 | The Events Calendar |                   | ✓                   |                    | ✓                    | present      |
 | Vue                 |                   | 2.7.9               |                    | 2.7.9                | unverified   |
 
@@ -3069,18 +3104,18 @@ Small WordPress sites, test set.
 | -------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Elementor            | 4.4.3             | 4.4.3               | 4.4.3              | 4.4.3                | present      |
-| Yoast SEO            | 29.1              | ✓                   | 29.1               | ✓                    | present      |
+| Yoast SEO            | 29.1              | 29.1                | 29.1               | 29.1                 | present      |
 | WP Rocket            | 3.24.4            | 3.24.4              | 3.24.4             | 3.24.4               | present      |
 | React                | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | Backbone.js          | 1.6.1             | 1.6.1               | 1.6.1              | 1.6.1                | present      |
 | jQuery               | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
 | jQuery Migrate       | 3.6.0             | 3.6.0               | 3.6.0              | 3.6.0                | present      |
 | core-js              | 3.46.0            | 3.46.0              | 3.46.0             | 3.46.0               | present      |
-| Underscore.js        | 1.13.8            | 1.13.8              | 1.13.8             | 1.13.8               | present      |
+| Underscore.js        | 1.13.8            | ✓                   | 1.13.8             | ✓                    | present      |
 | Mousetrap            | ✓                 |                     | ✓                  |                      | present      |
 | jQuery UI            | 1.14.2            | 1.14.2              | 1.14.2             | 1.14.2               | present      |
 | Slick                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Swiper               | 8.4.5             | ✓                   | 8.4.5              | ✓                    | present      |
+| Swiper               | 8.4.5             | 8.4.5               | 8.4.5              | 8.4.5                | present      |
 | Webpack              | ✓                 |                     | ✓                  |                      | present      |
 | Apache HTTP Server   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | CookieYes            | ✓                 | 3.6.0               | ✓                  | 3.6.0                | present      |
@@ -3123,7 +3158,7 @@ Small WordPress sites, test set.
 | Nginx            | 1.22.1            | 1.22.1              | 1.22.1             | 1.22.1               | present      |
 | Google Fonts     |                   | ✓                   |                    | ✓                    | absent       |
 | LiteSpeed        |                   | ✓                   |                    | ✓                    | absent       |
-| LiteSpeed Cache  |                   | ✓                   |                    | ✓                    | present      |
+| LiteSpeed Cache  |                   | 7.9.5               |                    | 7.9.5                | present      |
 | MySQL            |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph       |                   | ✓                   |                    | ✓                    | out of scope |
 | PHP              |                   | ✓                   |                    | ✓                    | out of scope |
@@ -3141,7 +3176,7 @@ Shopify and WooCommerce stores, holdout.
 | jQuery                  | 3.6.0             | 1.12.0              | 3.6.0              | 1.12.0               | present      |
 | core-js                 | 3.37.0            | 3.37.0              | 3.37.0             | 3.37.0               | present      |
 | Day.js                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Swiper                  | 11.1.1            | ✓                   | 11.1.1             | ✓                    | present      |
+| Swiper                  | 11.1.1            | 11.1.1              | 11.1.1             | 11.1.1               | present      |
 | PhotoSwipe              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts            | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3154,6 +3189,7 @@ Shopify and WooCommerce stores, holdout.
 | Google Ads              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Judge.me                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Mailchimp               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| BugSnag                 |                   | 7.22.2              |                    | 7.22.2               | unverified   |
 | Cart Functionality      |                   | ✓                   |                    | ✓                    | out of scope |
 | D.Engage                |                   | ✓                   |                    | ✓                    | present      |
 | Campaign Manager 360    |                   | ✓                   |                    | ✓                    | absent       |
@@ -3186,23 +3222,23 @@ Shopify and WooCommerce stores, holdout.
 | Recharge              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Shop Pay              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Apple Pay             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Microsoft Clarity     | 0.8.82-beta       | ✓                   | 0.8.78             | 0.8.78               | present      |
+| Microsoft Clarity     | 0.8.82-beta       | ✓                   | 0.8.82-beta        | ✓                    | present      |
 | Intelligems           | ✓                 |                     | ✓                  |                      | present      |
 | Sentry                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Rollbar               | 2.26.4            |                     | 2.26.4             |                      | present      |
 | Microsoft Advertising | ✓                 |                     | ✓                  |                      | absent       |
-| Osano                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Osano                 | ✓                 | ✓                   | ✓                  | 2026.11.9            | present      |
 | Klaviyo Reviews       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Bazaarvoice           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Klaviyo               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Weglot                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Bootstrap             |                   | ✓                   |                    | ✓                    | absent       |
+| BugSnag               |                   | 7.22.2              |                    | 7.22.2               | unverified   |
 | Cart Functionality    |                   | ✓                   |                    | ✓                    | out of scope |
 | Google Tag Manager    |                   | ✓                   |                    | ✓                    | absent       |
 | HTTP/3                |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
-| Amazon Web Services   |                   |                     |                    | ✓                    | absent       |
 
 ### https://comfrt.com/
 
@@ -3213,7 +3249,7 @@ Shopify and WooCommerce stores, holdout.
 | Shopify              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Preact               | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | Lit                  | 2.8.0             | 2.8.0               | 2.8.0              | 2.8.0                | present      |
-| core-js              | 3.43.0            | 3.43.0              | 3.43.0             | 3.43.0               | present      |
+| core-js              | 3.50.0            | 3.50.0              | 3.50.0             | 3.50.0               | present      |
 | Tailwind             | 3.2.4             | ✓                   | 3.2.4              | ✓                    | present      |
 | Webpack              | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3221,8 +3257,8 @@ Shopify and WooCommerce stores, holdout.
 | Snowplow             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | FullStory            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Northbeam            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| mParticle            | ✓                 | 2.8                 | ✓                  | 2.8                  | present      |
-| AppsFlyer            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| mParticle            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| AppsFlyer            | ✓                 | 0.0.70              | ✓                  | 0.0.70               | present      |
 | Algolia Insights     | ✓                 |                     | ✓                  |                      | present      |
 | Datadog              | 7.19.0            | ✓                   | 7.19.0             | ✓                    | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3235,11 +3271,10 @@ Shopify and WooCommerce stores, holdout.
 | AppLovin             | ✓                 |                     | ✓                  |                      | present      |
 | LiveIntent           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | RTB House            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Osano                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Osano                | ✓                 | 2026.12.4           | ✓                  | 2026.12.4            | present      |
 | Amazon S3            |                   | ✓                   |                    | ✓                    | absent       |
 | Amazon Web Services  |                   | ✓                   |                    | ✓                    | absent       |
 | Angler AI            |                   | ✓                   |                    | ✓                    | unverified   |
-| AppNexus             |                   | ✓                   |                    | ✓                    | out of scope |
 | Black Crow           |                   | ✓                   |                    | ✓                    | present      |
 | BlokID               |                   | ✓                   |                    | ✓                    | present      |
 | Campaign Manager 360 |                   | ✓                   |                    | ✓                    | absent       |
@@ -3248,7 +3283,8 @@ Shopify and WooCommerce stores, holdout.
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
 | Recart               |                   | ✓                   |                    | ✓                    | present      |
-| Wair                 |                   | ✓                   |                    | ✓                    | present      |
+| Wair                 |                   | 4.64.18             |                    | 4.64.18              | present      |
+| AppNexus             |                   |                     |                    | ✓                    | out of scope |
 
 ### https://vapestore.co.uk/
 
@@ -3259,19 +3295,20 @@ Shopify and WooCommerce stores, test set.
 | Shopify               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | core-js               | 3.37.0            | 3.37.0              | 3.37.0             | 3.37.0               | present      |
 | Micromodal.js         | ✓                 |                     | ✓                  |                      | present      |
-| Swiper                | 11.1.4            | ✓                   | 11.1.4             | ✓                    | present      |
+| Swiper                | 11.1.4            | 11.1.4              | 11.1.4             | 11.1.4               | present      |
 | Tailwind              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | PayPal                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Shop Pay              | ✓                 |                     | ✓                  |                      | present      |
 | Google Analytics      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Microsoft Clarity     | 0.8.82-beta       | ✓                   | 0.8.82-beta        | ✓                    | present      |
+| Microsoft Clarity     | 0.8.78            | 0.8.78              | 0.8.78             | 0.8.78               | present      |
 | Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Microsoft Advertising | ✓                 |                     | ✓                  |                      | absent       |
-| Cookiebot             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Cookiebot             | ✓                 | 2.153.0             | ✓                  | 2.153.0              | present      |
 | Judge.me              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon Web Services   |                   | ✓                   |                    | ✓                    | absent       |
+| BugSnag               |                   | 7.22.2              |                    | 7.22.2               | unverified   |
 | Cart Functionality    |                   | ✓                   |                    | ✓                    | out of scope |
 | Cookie Control        |                   | ✓                   |                    | ✓                    | present      |
 | HTTP/3                |                   | ✓                   |                    | ✓                    | out of scope |
@@ -3305,10 +3342,12 @@ Shopify and WooCommerce stores, test set.
 | Google Ads            | ✓                 |                     | ✓                  |                      | present      |
 | American Express      |                   | ✓                   |                    | ✓                    | out of scope |
 | Apple Pay             |                   | ✓                   |                    | ✓                    | unverified   |
+| BugSnag               |                   | 7.22.2              |                    | 7.22.2               | unverified   |
 | Calendly              |                   | ✓                   |                    | ✓                    | unverified   |
 | Cart Functionality    |                   | ✓                   |                    | ✓                    | out of scope |
 | Google Pay            |                   | ✓                   |                    | ✓                    | unverified   |
 | HTTP/3                |                   | ✓                   |                    | ✓                    | out of scope |
+| Instant.page          |                   | 5.2.0               |                    | 5.2.0                | unverified   |
 | Mastercard            |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | Pinterest Tag         |                   | ✓                   |                    | ✓                    | present      |
@@ -3316,8 +3355,6 @@ Shopify and WooCommerce stores, test set.
 | Visa                  |                   | ✓                   |                    | ✓                    | out of scope |
 | Microsoft Advertising |                   |                     |                    |                      | present      |
 | OverlayScrollbars     |                   |                     |                    |                      | present      |
-| Amazon S3             |                   |                     |                    | ✓                    | unverified   |
-| Amazon Web Services   |                   |                     |                    | ✓                    | unverified   |
 
 ### https://diecutsmart.com/
 
@@ -3339,11 +3376,11 @@ Shopify and WooCommerce stores, test set.
 | Google Tag Manager     | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
 | Facebook Pixel         | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
 | Google Ads             | ✓                 |                     | ✓                  |                      | present      |
+| BugSnag                |                   | 7.22.2              |                    | 7.22.2               | unverified   |
 | Cart Functionality     |                   | ✓                   |                    | ✓                    | out of scope |
 | HTTP/3                 |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph             |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints         |                   | ✓                   |                    | ✓                    | out of scope |
-| Rapid Search           |                   | ✓                   |                    | ✓                    | unverified   |
 | SeedGrow               |                   | ✓                   |                    | ✓                    | unverified   |
 | WhatsApp Business Chat |                   | ✓                   |                    | ✓                    | present      |
 
@@ -3358,7 +3395,7 @@ Shopify and WooCommerce stores, test set.
 | jQuery                  | 3.6.0             | 3.6.0               | 3.6.0              | 3.6.0                | present      |
 | core-js                 | 3.37.0            | 3.37.0              | 3.37.0             | 3.37.0               | present      |
 | Micromodal.js           | ✓                 |                     | ✓                  |                      | present      |
-| Swiper                  | 11.2.10           | ✓                   | 11.2.10            | ✓                    | present      |
+| Swiper                  | 11.2.10           | 11.0.5              | 11.2.10            | 11.0.5               | present      |
 | styled-components       | 5.3.9             | 5.3.9               | 5.3.9              | 5.3.9                | present      |
 | Google Fonts            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack                 | ✓                 |                     | ✓                  |                      | present      |
@@ -3368,7 +3405,7 @@ Shopify and WooCommerce stores, test set.
 | PayPal                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Shop Pay                | ✓                 |                     | ✓                  |                      | present      |
 | Google Analytics        | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity       | 0.8.82-beta       | ✓                   | 0.8.82-beta        | ✓                    | present      |
+| Microsoft Clarity       | 0.8.78            | 0.8.78              | 0.8.82-beta        | ✓                    | present      |
 | Google Tag Manager      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel          | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
 | Microsoft Advertising   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3376,7 +3413,7 @@ Shopify and WooCommerce stores, test set.
 | Yahoo! JAPAN Ads        | ✓                 |                     | ✓                  |                      | present      |
 | Judge.me                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon Web Services     |                   | ✓                   |                    | ✓                    | absent       |
-| BSS Commerce            |                   | ✓                   |                    |                      | unverified   |
+| BugSnag                 |                   | 7.22.2              |                    | 7.22.2               | unverified   |
 | Cart Functionality      |                   | ✓                   |                    | ✓                    | out of scope |
 | Channel.io              |                   | ✓                   |                    | ✓                    | unverified   |
 | Campaign Manager 360    |                   | ✓                   |                    | ✓                    | absent       |
@@ -3384,6 +3421,7 @@ Shopify and WooCommerce stores, test set.
 | Fastly                  |                   | ✓                   |                    | ✓                    | absent       |
 | HTTP/3                  |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph              |                   | ✓                   |                    | ✓                    | out of scope |
+| Powerful Form           |                   | ✓                   |                    | ✓                    | unverified   |
 | Priority Hints          |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://wellbeinn.com/
@@ -3399,14 +3437,13 @@ Shopify and WooCommerce stores, holdout.
 | Flickity               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Tailwind               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Goober                 | ✓                 |                     | ✓                  |                      | present      |
-| Google Fonts           | ✓                 |                     | ✓                  |                      | present      |
 | Webpack                | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | PayPal                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Shop Pay               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Apple Pay              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics       | ✓                 | GA4                 | ✓                  | GA4                  | absent       |
-| Microsoft Clarity      | 0.8.78            | 0.8.78              | 0.8.82-beta        | ✓                    | present      |
+| Microsoft Clarity      | 0.8.82-beta       | ✓                   | 0.8.78             | 0.8.78               | present      |
 | VWO                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Intelligems            | ✓                 |                     | ✓                  |                      | present      |
 | Google Tag Manager     | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
@@ -3418,9 +3455,11 @@ Shopify and WooCommerce stores, holdout.
 | Klaviyo                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Afterpay               |                   | ✓                   |                    | ✓                    | unverified   |
 | American Express       |                   | ✓                   |                    | ✓                    | out of scope |
+| BugSnag                |                   | 7.22.2              |                    | 7.22.2               | unverified   |
 | Cart Functionality     |                   | ✓                   |                    | ✓                    | out of scope |
 | Google Pay             |                   | ✓                   |                    | ✓                    | unverified   |
 | HTTP/3                 |                   | ✓                   |                    | ✓                    | out of scope |
+| Instant.page           |                   | 5.2.0               |                    | 5.2.0                | unverified   |
 | Mastercard             |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph             |                   | ✓                   |                    | ✓                    | out of scope |
 | Pinterest Tag          |                   | ✓                   |                    | ✓                    | unverified   |
@@ -3430,6 +3469,7 @@ Shopify and WooCommerce stores, holdout.
 | TikTok Pixel           |                   | ✓                   |                    | ✓                    | absent       |
 | Visa                   |                   | ✓                   |                    | ✓                    | out of scope |
 | WhatsApp Business Chat |                   | ✓                   |                    | ✓                    | unverified   |
+| Amazon Web Services    |                   |                     |                    | ✓                    | unverified   |
 
 ### https://pushd.com/
 
@@ -3438,7 +3478,7 @@ Shopify and WooCommerce stores, holdout.
 | Technology                  | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | --------------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Ruby on Rails               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Shopify                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Shopify                     | ✓                 |                     | ✓                  |                      | present      |
 | jQuery                      | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
 | GSAP                        | 3.13.0            | 3.13.0              | 3.13.0             | 3.13.0               | present      |
 | core-js                     | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
@@ -3456,7 +3496,7 @@ Shopify and WooCommerce stores, holdout.
 | LogRocket                   | ✓                 |                     | ✓                  |                      | present      |
 | VWO                         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Airbrake                    | ✓                 |                     | ✓                  |                      | present      |
-| Pingdom RUM                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Pingdom RUM                 | ✓                 | ✓                   | ✓                  | 1.4.1                | present      |
 | Google Tag Manager          | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
 | Amazon Ads                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel              | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
@@ -3466,12 +3506,12 @@ Shopify and WooCommerce stores, holdout.
 | Pinterest Tag               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Snap Pixel                  | ✓                 |                     | ✓                  |                      | present      |
 | Reddit Pixel                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| OpenAI Ads                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| OpenAI Ads                  | ✓                 | 0.1.106             | ✓                  | 0.1.106              | present      |
 | AppLovin                    | ✓                 |                     | ✓                  |                      | present      |
 | Nextdoor Ads                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Cookiebot                   | ✓                 | 1                   | ✓                  | 1                    | present      |
+| Cookiebot                   | ✓                 | 2.153.0             | ✓                  | 2.153.0              | present      |
 | Klaviyo                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Amazon S3                   |                   | ✓                   |                    |                      | absent       |
+| Amazon S3                   |                   | ✓                   |                    | ✓                    | absent       |
 | Amazon Webstore             |                   | ✓                   |                    | ✓                    | absent       |
 | BigDataCloud IP Geolocation |                   | ✓                   |                    | ✓                    | present      |
 | Cart Functionality          |                   | ✓                   |                    | ✓                    | out of scope |
@@ -3498,13 +3538,13 @@ Shopify and WooCommerce stores, test set.
 | Preact              | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | Knockout.js         | 3.5.0             | 3.5.0               | 3.5.0              | 3.5.0                | present      |
 | jQuery              | 2.2.4             | 2.2.4               | 2.2.4              | 2.2.4                | present      |
-| core-js             | 3.37.0            | 3.37.0              | 3.37.0             | 3.37.0               | present      |
+| core-js             | 2.6.12            | 2.6.12              | 3.37.0             | 3.37.0               | present      |
 | AOS                 | ✓                 | 2.3.1               | ✓                  | 2.3.1                | present      |
 | Slick               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Swiper              | 11.2.10           | ✓                   | 11.2.10            | ✓                    | present      |
+| Swiper              | 11.2.10           | 11.2.10             | 11.2.10            | 11.2.10              | present      |
 | Owl Carousel        | ✓                 |                     | ✓                  |                      | present      |
-| Tailwind            | ✓                 | ✓                   |                    | ✓                    | present      |
-| Goober              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Tailwind            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Goober              | ✓                 | ✓                   | ✓                  |                      | present      |
 | Webpack             | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | cdnjs               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3518,11 +3558,10 @@ Shopify and WooCommerce stores, test set.
 | Google Analytics    | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Microsoft Clarity   | 0.8.82-beta       | ✓                   | 0.8.82-beta        | ✓                    | present      |
 | VWO                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Statsig             | ✓                 | 3.14.1              | ✓                  | 3.14.1               | present      |
 | Sentry              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager  | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
 | Facebook Pixel      | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
-| Ketch               | 2.12              | ✓                   | ✓                  | ✓                    | present      |
+| Ketch               | 2.12              | ✓                   | 2.12               | ✓                    | present      |
 | Greenhouse          | ✓                 |                     | ✓                  |                      | present      |
 | Bazaarvoice         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Klaviyo             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3531,6 +3570,7 @@ Shopify and WooCommerce stores, test set.
 | Amazon Pay          |                   | ✓                   |                    | ✓                    | unverified   |
 | Amazon S3           |                   | ✓                   |                    | ✓                    | absent       |
 | Amazon Web Services |                   | ✓                   |                    | ✓                    | absent       |
+| BugSnag             |                   | 7.22.2              |                    | 7.22.2               | unverified   |
 | Bunny CDN           |                   | ✓                   |                    | ✓                    | absent       |
 | Cart Functionality  |                   | ✓                   |                    | ✓                    | out of scope |
 | Extend              |                   | 1                   |                    | 1                    | present      |
@@ -3538,10 +3578,11 @@ Shopify and WooCommerce stores, test set.
 | Onsen UI            |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph          |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints      |                   | ✓                   |                    | ✓                    | out of scope |
-| React               |                   | ✓                   |                    | ✓                    | unverified   |
+| React               |                   | ✓                   |                    |                      | unverified   |
 | Riskified           |                   | ✓                   |                    | ✓                    | present      |
 | Shoplift            |                   | ✓                   |                    | ✓                    | unverified   |
-| Talkable            |                   | 5.3.1               |                    | 5.3.1                | unverified   |
+| Statsig             |                   | 3.14.1              |                    | 3.14.1               | present      |
+| Talkable            |                   | 5.3.10              |                    | 5.3.10               | unverified   |
 | UpSellit            |                   | ✓                   |                    | ✓                    | present      |
 
 ### https://therabody.eu/
@@ -3564,7 +3605,7 @@ Shopify and WooCommerce stores, holdout.
 | FullStory            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon Ads           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel       | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
+| Facebook Pixel       | 2.9.451           | ✓                   | 2.9.451            | 2.9.451              | present      |
 | TikTok Pixel         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Ads           | ✓                 |                     | ✓                  |                      | present      |
 | Pinterest Tag        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3577,6 +3618,7 @@ Shopify and WooCommerce stores, holdout.
 | UserWay              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon Web Services  |                   | ✓                   |                    | ✓                    | absent       |
 | Amazon Webstore      |                   | ✓                   |                    | ✓                    | absent       |
+| BugSnag              |                   | 7.22.2              |                    | 7.22.2               | unverified   |
 | Cart Functionality   |                   | ✓                   |                    | ✓                    | out of scope |
 | HTTP/3               |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
@@ -3591,20 +3633,20 @@ Shopify and WooCommerce stores, test set.
 | ----------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Shopify                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React                   | ✓                 |                     | ✓                  |                      | present      |
-| core-js                 | 3.37.0            | 3.37.0              | 2.6.12             | 2.6.12               | present      |
+| core-js                 | 3.37.0            | 3.37.0              | 3.37.0             | 3.37.0               | present      |
 | Day.js                  | ✓                 |                     | ✓                  |                      | present      |
 | Micromodal.js           | ✓                 |                     | ✓                  |                      | present      |
 | Swiper                  | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | Splide                  | ✓                 |                     | ✓                  |                      | present      |
-| styled-components       | 5.3.9             | 5.3.9               | 5.3.9              | 5.3.9                | present      |
+| styled-components       | 5.3.9             | 5.3.9               |                    |                      | present      |
 | Google Fonts            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack                 | ✓                 |                     | ✓                  |                      | present      |
-| Cloudflare              | ✓                 | ✓                   | ✓                  |                      | present      |
-| Google Hosted Libraries | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Shop Pay                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Cloudflare              | ✓                 |                     | ✓                  |                      | present      |
+| Google Hosted Libraries | ✓                 | ✓                   |                    |                      | present      |
+| Shop Pay                | ✓                 | ✓                   | ✓                  |                      | present      |
 | Apple Pay               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics        | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity       | 0.8.82-beta       | ✓                   | 0.8.82-beta        | ✓                    | present      |
+| Microsoft Clarity       | 0.8.78            | 0.8.78              | 0.8.78             | 0.8.78               | present      |
 | Sentry                  | ✓                 |                     | ✓                  |                      | present      |
 | Google Tag Manager      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel          | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
@@ -3612,13 +3654,13 @@ Shopify and WooCommerce stores, test set.
 | Amazon S3               |                   | ✓                   |                    | ✓                    | absent       |
 | Amazon Web Services     |                   | ✓                   |                    | ✓                    | absent       |
 | Cart Functionality      |                   | ✓                   |                    | ✓                    | out of scope |
-| Channel.io              |                   | ✓                   |                    | ✓                    | unverified   |
-| HTTP/3                  |                   | ✓                   |                    |                      | out of scope |
-| jQuery                  |                   | 3.1.0               |                    | 3.1.0                | present      |
+| Channel.io              |                   | ✓                   |                    |                      | unverified   |
+| Instant.page            |                   | 5.1.1               |                    |                      | unverified   |
+| jQuery                  |                   | 3.1.0               |                    |                      | present      |
 | Masonry                 |                   | ✓                   |                    | ✓                    | present      |
 | Open Graph              |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints          |                   | ✓                   |                    | ✓                    | out of scope |
-| TikTok Pixel            |                   | ✓                   |                    |                      | absent       |
+| TikTok Pixel            |                   | ✓                   |                    | ✓                    | absent       |
 | U-KOMI                  |                   | ✓                   |                    | ✓                    | unverified   |
 
 ### https://vee-collective.com/
@@ -3633,7 +3675,7 @@ Shopify and WooCommerce stores, holdout.
 | core-js            | 3.37.0            | 3.37.0              | 3.37.0             | 3.37.0               | present      |
 | Zod                | ✓                 |                     | ✓                  |                      | present      |
 | js-xss             | ✓                 |                     | ✓                  |                      | present      |
-| Swiper             | 11.2.10           | ✓                   | 11.2.10            | ✓                    | present      |
+| Swiper             | 11.2.10           | 11.2.10             | 11.2.10            | 11.2.10              | present      |
 | Tailwind           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Goober             | ✓                 |                     | ✓                  |                      | present      |
 | Google Fonts       | ✓                 |                     | ✓                  |                      | present      |
@@ -3645,7 +3687,7 @@ Shopify and WooCommerce stores, holdout.
 | Venmo              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Shop Pay           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Apple Pay          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics   | ✓                 | ✓                   | ✓                  |                      | present      |
+| Google Analytics   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Elevar             | ✓                 |                     | ✓                  |                      | present      |
 | ShopMy             | ✓                 |                     | ✓                  |                      | present      |
@@ -3653,6 +3695,7 @@ Shopify and WooCommerce stores, holdout.
 | Klaviyo Reviews    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Judge.me           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Klaviyo            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| BugSnag            |                   | 7.22.2              |                    | 7.22.2               | unverified   |
 | HTTP/3             |                   | ✓                   |                    | ✓                    | out of scope |
 | libphonenumber     |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
@@ -3660,7 +3703,7 @@ Shopify and WooCommerce stores, holdout.
 | Tangiblee          |                   | ✓                   |                    | ✓                    | unverified   |
 | Varify             |                   | ✓                   |                    | ✓                    | present      |
 | Hotjar             |                   |                     | ✓                  |                      | present      |
-| Facebook Pixel     |                   |                     | 2.9.451            |                      | present      |
+| Facebook Pixel     |                   |                     | 2.9.451            | ✓                    | present      |
 | Google Ads         |                   |                     | ✓                  |                      | present      |
 | Pinterest Tag      |                   |                     |                    | ✓                    | unverified   |
 
@@ -3679,7 +3722,7 @@ Shopify and WooCommerce stores, test set.
 | Mustache.js             | 3.0.1             | 3.0.1               | 3.0.1              | 3.0.1                | present      |
 | detectIncognito         | ✓                 |                     | ✓                  |                      | present      |
 | Swiper                  | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
-| Tailwind                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Tailwind                | ✓                 | ✓                   | ✓                  |                      | present      |
 | Goober                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack                 | ✓                 |                     | ✓                  |                      | present      |
@@ -3690,7 +3733,7 @@ Shopify and WooCommerce stores, test set.
 | Shop Pay                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Apple Pay               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics        | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity       | 0.8.78            | 0.8.78              | 0.8.82-beta        | ✓                    | present      |
+| Microsoft Clarity       | 0.8.78            | 0.8.78              | 0.8.78             | 0.8.78               | present      |
 | Visually                | ✓                 |                     | ✓                  |                      | present      |
 | Sentry                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -3706,9 +3749,9 @@ Shopify and WooCommerce stores, test set.
 | Okendo                  | ✓                 |                     | ✓                  |                      | present      |
 | Klaviyo                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | accessiBe               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Amazon Web Services     |                   | ✓                   |                    |                      | absent       |
 | Azure Edge Network      |                   | ✓                   |                    | ✓                    | absent       |
 | Backbone.js             |                   | ✓                   |                    | ✓                    | unverified   |
+| BugSnag                 |                   | 7.22.2              |                    | 7.22.2               | unverified   |
 | Cart Functionality      |                   | ✓                   |                    | ✓                    | out of scope |
 | Campaign Manager 360    |                   | ✓                   |                    | ✓                    | absent       |
 | Font Awesome            |                   | ✓                   |                    | ✓                    | absent       |
@@ -3734,8 +3777,8 @@ Shopify and WooCommerce stores, test set.
 | Shopify               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | GSAP                  | 3.13.0            | ✓                   | 3.13.0             | ✓                    | present      |
-| core-js               | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
-| Lodash                | 4.18.1            | 4.18.1              | 4.18.1             | 4.18.1               | present      |
+| core-js               | 3.32.2            |                     | 3.32.2             |                      | present      |
+| Lodash                | 4.18.1            |                     | 4.18.1             |                      | present      |
 | Day.js                | ✓                 |                     | ✓                  |                      | present      |
 | Zod                   | ✓                 |                     | ✓                  |                      | present      |
 | JSON3                 | ✓                 |                     | ✓                  |                      | present      |
@@ -3744,51 +3787,43 @@ Shopify and WooCommerce stores, test set.
 | Swiper                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Radix UI              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Tailwind              | 3.4.19            | ✓                   | 3.4.19             | ✓                    | present      |
+| Heroicons             | ✓                 |                     | ✓                  |                      | unverified   |
 | Webpack               | ✓                 |                     | ✓                  |                      | present      |
-| Netlify               | ✓                 | ✓                   | ✓                  |                      | present      |
-| Sign in with Google   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | absent       |
-| Microsoft Clarity     | 0.8.78            |                     | 0.8.82-beta        |                      | present      |
-| Hotjar                | ✓                 |                     | ✓                  | ✓                    | present      |
-| mParticle             | ✓                 | 2.8                 | ✓                  | 2.8                  | present      |
+| Netlify               | ✓                 |                     | ✓                  |                      | present      |
+| Sign in with Google   | ✓                 |                     | ✓                  |                      | present      |
+| Google Analytics      | ✓                 | GA4                 | ✓                  | ✓                    | absent       |
+| Microsoft Clarity     | 0.8.82-beta       |                     | 0.8.82-beta        |                      | present      |
+| Hotjar                | ✓                 |                     | ✓                  |                      | present      |
+| mParticle             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | VWO                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Statsig               | ✓                 | 3.14.1              | ✓                  | 3.14.1               | present      |
 | Sentry                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
-| Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
-| TikTok Pixel          | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
-| LinkedIn Insight Tag  | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
-| Criteo                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Microsoft Advertising | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
+| Facebook Pixel        | 2.9.451           | ✓                   | 2.9.451            | ✓                    | present      |
+| TikTok Pixel          | ✓                 |                     | ✓                  |                      | absent       |
+| LinkedIn Insight Tag  | ✓                 |                     | ✓                  |                      | absent       |
+| Criteo                | ✓                 |                     | ✓                  |                      | present      |
+| Microsoft Advertising | ✓                 | ✓                   | ✓                  |                      | absent       |
 | Google Ads            | ✓                 |                     | ✓                  |                      | present      |
-| X Pixel               | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
+| X Pixel               | ✓                 |                     | ✓                  |                      | absent       |
 | OpenAI Ads            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Campaign Manager 360  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Campaign Manager 360  | ✓                 |                     | ✓                  |                      | present      |
+| Rokt                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | RTB House             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Connexity             | ✓                 |                     | ✓                  |                      | present      |
 | Firework              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | reCAPTCHA             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Judge.me              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| AddShoppers           |                   | ✓                   |                    | ✓                    | present      |
-| Affirm                |                   | ✓                   |                    | ✓                    | present      |
+| Judge.me              | ✓                 |                     | ✓                  |                      | present      |
 | Amazon Ads            |                   | ✓                   |                    | ✓                    | absent       |
-| Amazon Webstore       |                   | ✓                   |                    | ✓                    | absent       |
-| AppNexus              |                   | ✓                   |                    | ✓                    | absent       |
 | Cart Functionality    |                   | ✓                   |                    | ✓                    | out of scope |
-| Emarsys               |                   | ✓                   |                    | ✓                    | unverified   |
-| Everflow              |                   | ✓                   |                    | ✓                    | present      |
+| Everflow              |                   | ✓                   |                    |                      | present      |
 | ID5                   |                   | ✓                   |                    | ✓                    | absent       |
 | Impact                |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                   |                   | ✓                   |                    | ✓                    | out of scope |
-| ResolvePay            |                   | ✓                   |                    | ✓                    | unverified   |
-| Seel                  |                   | ✓                   |                    | ✓                    | present      |
 | Sensors Data          |                   | ✓                   |                    | ✓                    | present      |
-| Smarter Click         |                   | ✓                   |                    | ✓                    | unverified   |
 | Taboola               |                   | ✓                   |                    | ✓                    | absent       |
 | Trident AB            |                   | ✓                   |                    | ✓                    | unverified   |
-| Rokt                  |                   |                     | ✓                  |                      | present      |
 
 ### https://sistemas24h.com/
 
@@ -3809,7 +3844,7 @@ Shopify and WooCommerce stores, holdout.
 | Font Awesome                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts                     | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare                       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics                 | ✓                 |                     | ✓                  |                      | present      |
+| Google Analytics                 | ✓                 |                     | ✓                  | ✓                    | present      |
 | Cloudflare Web Analytics         | ✓                 |                     | ✓                  |                      | present      |
 | Google Tag Manager               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel                   | 2.0               | ✓                   | 2.9.451            | ✓                    | present      |
@@ -3817,6 +3852,7 @@ Shopify and WooCommerce stores, holdout.
 | DHL                              |                   | ✓                   |                    | ✓                    | out of scope |
 | FiboSearch                       |                   | ✓                   |                    | ✓                    | unverified   |
 | FlyingPress                      |                   | ✓                   |                    | ✓                    | present      |
+| GLS                              |                   | ✓                   |                    | ✓                    | out of scope |
 | Google Tag Manager for WordPress |                   | ✓                   |                    | ✓                    | present      |
 | HTTP/3                           |                   | ✓                   |                    | ✓                    | out of scope |
 | MySQL                            |                   | ✓                   |                    | ✓                    | out of scope |
@@ -3825,11 +3861,10 @@ Shopify and WooCommerce stores, holdout.
 | PayPal                           |                   | ✓                   |                    | ✓                    | unverified   |
 | PHP                              |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints                   |                   | ✓                   |                    | ✓                    | out of scope |
-| Microsoft Clarity                |                   |                     | 0.8.82-beta        |                      | present      |
+| Tipsa                            |                   | ✓                   |                    | ✓                    | out of scope |
+| Microsoft Clarity                |                   |                     | 0.8.78             |                      | present      |
 | Google Ads                       |                   |                     | ✓                  |                      | present      |
-| OpenAI Ads                       |                   |                     | ✓                  |                      | present      |
-| GLS                              |                   |                     |                    | ✓                    | out of scope |
-| Tipsa                            |                   |                     |                    | ✓                    | out of scope |
+| OpenAI Ads                       |                   |                     | ✓                  | 0.1.106              | present      |
 
 ### https://ridgewaysprayers.co.uk/
 
@@ -3844,15 +3879,17 @@ Shopify and WooCommerce stores, test set.
 | jQuery                 | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
 | jQuery Migrate         | 3.6.0             | 3.6.0               | 3.6.0              | 3.6.0                | present      |
 | core-js                | 3.36.1            | 3.36.1              | 3.36.1             | 3.36.1               | present      |
+| js-cookie              | ✓                 |                     | ✓                  |                      | unverified   |
+| Waypoints              | ✓                 |                     | ✓                  |                      | unverified   |
 | Slick                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| PhotoSwipe             | ✓                 |                     | ✓                  |                      | present      |
+| PhotoSwipe             | 4.1.3             | ✓                   | 4.1.3              | ✓                    | present      |
 | Font Awesome           | 6.5.2             |                     | 6.5.2              |                      | present      |
 | Google Fonts           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Apache HTTP Server     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics       | ✓                 |                     | ✓                  |                      | absent       |
 | CookieYes              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cart Functionality     |                   | ✓                   |                    | ✓                    | out of scope |
-| FiboSearch             |                   | ✓                   |                    | ✓                    | unverified   |
+| FiboSearch             |                   | 1.34.3              |                    | 1.34.3               | unverified   |
 | Google Ads             |                   | ✓                   | ✓                  | ✓                    | present      |
 | Google for WooCommerce |                   | ✓                   |                    | ✓                    | present      |
 | MySQL                  |                   | ✓                   |                    | ✓                    | out of scope |
@@ -3860,6 +3897,7 @@ Shopify and WooCommerce stores, test set.
 | prettyPhoto            |                   | ✓                   |                    | ✓                    | unverified   |
 | Priority Hints         |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                    |                   | ✓                   |                    | ✓                    | out of scope |
+| Select2                |                   | 4.0.3               |                    | 4.0.3                | unverified   |
 | StackPath              |                   | ✓                   |                    | ✓                    | absent       |
 | Google Tag Manager     |                   |                     | ✓                  | ✓                    | absent       |
 
@@ -3898,24 +3936,27 @@ Shopify and WooCommerce stores, holdout.
 | ------------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Rank Math                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| WPBakery                 | 9.0.1             |                     | 9.0.1              |                      | unverified   |
 | React                    | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | jQuery                   | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
 | jQuery Migrate           | 3.4.1             | 3.4.1               | 3.4.1              | 3.4.1                | present      |
 | js-cookie                | ✓                 |                     | ✓                  |                      | present      |
 | Mousetrap                | ✓                 |                     | ✓                  |                      | present      |
 | jQuery UI                | 1.12.1            | 1.12.1              | 1.12.1             | 1.12.1               | present      |
-| Bootstrap                | 3.2.0             |                     | 3.2.0              |                      | present      |
-| UIkit                    | 3.2.3             | ✓                   | 3.2.3              | ✓                    | present      |
+| Bootstrap                | 3.2.0             | ✓                   | 3.2.0              | ✓                    | present      |
+| UIkit                    | 3.2.3             | 3.2.3               | 3.2.3              | 3.2.3                | present      |
 | Cloudflare               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Hosted Libraries  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Bunny CDN                | ✓                 |                     | ✓                  |                      | present      |
-| Google Analytics         | ✓                 |                     | ✓                  |                      | present      |
+| Google Analytics         | ✓                 |                     | ✓                  | ✓                    | present      |
 | Cloudflare Web Analytics | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager       | ✓                 |                     | ✓                  | ✓                    | present      |
 | Typesense                | ✓                 |                     | ✓                  |                      | present      |
 | Trustpilot               | ✓                 |                     | ✓                  | ✓                    | present      |
 | Cart Functionality       |                   | ✓                   |                    | ✓                    | out of scope |
 | Contact Form 7           |                   | ✓                   |                    | ✓                    | present      |
+| Google Ads               |                   | ✓                   |                    | ✓                    | unverified   |
+| Google for WooCommerce   |                   | ✓                   |                    | ✓                    | unverified   |
 | HTTP/3                   |                   | ✓                   |                    | ✓                    | out of scope |
 | MySQL                    |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph               |                   | ✓                   |                    | ✓                    | out of scope |
@@ -3952,7 +3993,7 @@ Shopify and WooCommerce stores, test set.
 | Lit                      | 4.2.2             | 3.3.3               | 4.2.2              | 3.3.3                | present      |
 | jQuery                   | 1.12.4            | 1.12.4              | 1.12.4             | 1.12.4               | present      |
 | core-js                  | 3.19.1            | 3.19.1              | 3.19.1             | 3.19.1               | present      |
-| Underscore.js            | 1.13.3            | 1.13.3              | 1.13.3             | 1.13.3               | present      |
+| Underscore.js            | 1.13.3            |                     | 1.13.3             |                      | present      |
 | js-cookie                | ✓                 |                     | ✓                  |                      | present      |
 | Waypoints                | ✓                 |                     | ✓                  |                      | present      |
 | sprintf.js               | ✓                 |                     | ✓                  |                      | present      |
@@ -3960,7 +4001,7 @@ Shopify and WooCommerce stores, test set.
 | Swiper                   | 5.3.6             | ✓                   | 5.3.6              | ✓                    | present      |
 | FancyBox                 | 3.5.2             | 3.5.2               | 3.5.2              | 3.5.2                | present      |
 | Owl Carousel             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Isotope                  | 3.0.2             | ✓                   | 3.0.2              | ✓                    | present      |
+| Isotope                  | 3.0.2             | 3.0.6               | 3.0.2              | 3.0.2                | present      |
 | Bootstrap                | ✓                 | 3.3.6               | ✓                  | 3.3.6                | present      |
 | Animate.css              | 3.5.1             |                     | 3.5.1              |                      | present      |
 | Font Awesome             | 5.15.3            | ✓                   | 5.15.3             | ✓                    | present      |
@@ -3969,7 +4010,7 @@ Shopify and WooCommerce stores, test set.
 | Cloudflare               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | cdnjs                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare Web Analytics | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Maps              | 3.67.5c           | ✓                   | 3.67.5c            | ✓                    | present      |
+| Google Maps              | 3.67.5c           | 3.67.5c             | 3.67.5c            | 3.67.5c              | present      |
 | reCAPTCHA                | ✓                 |                     | ✓                  |                      | present      |
 | HTTP/3                   |                   | ✓                   |                    | ✓                    | out of scope |
 | Joinchat                 |                   | ✓                   |                    | ✓                    | unverified   |
@@ -3993,14 +4034,14 @@ Shopify and WooCommerce stores, holdout.
 | jQuery             | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
 | jQuery Migrate     | 3.6.0             | 3.6.0               | 3.6.0              | 3.6.0                | present      |
 | core-js            | 3.46.0            | 3.46.0              | 3.46.0             | 3.46.0               | present      |
-| Underscore.js      | 1.13.8            | 1.13.8              | 1.13.8             | 1.13.8               | present      |
+| Underscore.js      | 1.13.8            |                     | 1.13.8             |                      | present      |
 | js-cookie          | ✓                 |                     | ✓                  |                      | present      |
 | jQuery UI          | 1.14.2            | 1.14.2              | 1.14.2             | 1.14.2               | present      |
 | Slick              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | PhotoSwipe         | 4.1.3             | ✓                   | 4.1.3              | ✓                    | present      |
 | Font Awesome       | 5.15.3            | ✓                   | 5.15.3             | ✓                    | present      |
 | Apache HTTP Server | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Borlabs Cookie     |                   | ✓                   |                    | ✓                    | unverified   |
+| Borlabs Cookie     |                   | 3.5.2               |                    | 3.5.2                | unverified   |
 | Kadence WP Kadence |                   | 1.6.0.2             |                    | 1.6.0.2              | present      |
 | MySQL              |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
@@ -4029,10 +4070,10 @@ B2B software marketing sites, holdout.
 | Netlify              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Akamai               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics     | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity    | 0.8.82-beta       | ✓                   | 0.8.78             | 0.8.78               | present      |
+| Microsoft Clarity    | 0.8.78            | 0.8.78              | 0.8.82-beta        | ✓                    | present      |
 | HubSpot Analytics    | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
 | Akamai mPulse        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Boomerang            | 1.720.0           | ✓                   | 1.720.0            | ✓                    | present      |
+| Boomerang            | 1.720.0           | 1.720.0             | 1.720.0            | 1.720.0              | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel       | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
 | LinkedIn Insight Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -4059,8 +4100,8 @@ B2B software marketing sites, test set.
 | Day.js                   | ✓                 |                     | ✓                  |                      | present      |
 | RxJS                     | ✓                 |                     | ✓                  |                      | present      |
 | Turbopack                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Vercel                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Cloudflare               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Vercel                   | ✓                 |                     | ✓                  |                      | present      |
+| Cloudflare               | ✓                 |                     | ✓                  |                      | present      |
 | unpkg                    | ✓                 |                     | ✓                  |                      | present      |
 | Google Analytics         | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Cloudflare Web Analytics | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -4131,7 +4172,7 @@ B2B software marketing sites, holdout.
 | jQuery Migrate         | 3.6.0             | 3.6.0               | 3.6.0              | 3.6.0                | present      |
 | core-js                | 3.46.0            | 3.46.0              | 3.46.0             | 3.46.0               | present      |
 | LazySizes              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Underscore.js          | 1.13.8            | 1.13.8              | 1.13.8             | 1.13.8               | present      |
+| Underscore.js          | 1.13.8            |                     | 1.13.8             |                      | present      |
 | Anime.js               | 2.2.0             | 2.2.0               | 2.2.0              | 2.2.0                | present      |
 | Flatpickr              | ✓                 |                     | ✓                  |                      | present      |
 | loadCSS                | ✓                 |                     | ✓                  |                      | present      |
@@ -4140,23 +4181,22 @@ B2B software marketing sites, holdout.
 | Cloudflare             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Plesk                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | LiteSpeed              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics       | ✓                 | GA4                 | ✓                  | GA4                  | present      |
+| Google Analytics       | ✓                 | ✓                   | ✓                  | GA4                  | present      |
 | Microsoft Clarity      | 0.8.82-beta       |                     | 0.8.78             |                      | present      |
 | Hotjar                 | ✓                 |                     | ✓                  |                      | present      |
 | VWO                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel         | 2.9.451           | ✓                   | 2.9.451            | ✓                    | present      |
+| Facebook Pixel         | 2.9.451           |                     | 2.9.451            | ✓                    | present      |
 | LinkedIn Insight Tag   | ✓                 |                     | ✓                  |                      | present      |
 | Microsoft Advertising  | ✓                 |                     | ✓                  |                      | absent       |
 | Google Ads             | ✓                 |                     | ✓                  |                      | present      |
 | Reddit Pixel           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| OpenAI Ads             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| OpenAI Ads             | ✓                 |                     | ✓                  | ✓                    | present      |
 | FirstPromoter          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | PartnerStack           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | AdRoll                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Usercentrics           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| EqualWeb               | 5.1.13            | ✓                   | 5.1.13             | ✓                    | present      |
-| AdRoll CMP System      |                   | ✓                   |                    | ✓                    | present      |
+| EqualWeb               | 5.1.13            | 5                   | 5.1.13             | 5                    | present      |
 | Ahrefs Web Analytics   |                   | ✓                   |                    | ✓                    | absent       |
 | Crocoblock JetElements |                   | ✓                   |                    | ✓                    | unverified   |
 | GSAP                   |                   | 2.0.2               |                    | 2.0.2                | unverified   |
@@ -4168,6 +4208,8 @@ B2B software marketing sites, holdout.
 | Open Graph             |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints         |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                    |                   | ✓                   |                    | ✓                    | out of scope |
+| AdRoll CMP System      |                   |                     |                    | ✓                    | present      |
+| Blocksy                |                   |                     |                    | ✓                    | present      |
 
 ### https://f5.com/
 
@@ -4188,28 +4230,28 @@ B2B software marketing sites, test set.
 | Webpack                                    | ✓                 |                     | ✓                  |                      | present      |
 | Vercel                                     | ✓                 |                     | ✓                  |                      | present      |
 | Envoy                                      | ✓                 |                     | ✓                  |                      | present      |
-| Google Analytics                           | ✓                 | GA4                 | ✓                  | GA4                  | present      |
+| Google Analytics                           | ✓                 | GA4                 | ✓                  | ✓                    | present      |
 | Amplitude                                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Marketo                                    | ✓                 | 165                 | ✓                  | 165                  | present      |
-| 6sense                                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Marketo                                    | ✓                 | 165                 | ✓                  | ✓                    | present      |
+| 6sense                                     | ✓                 | ✓                   | ✓                  |                      | present      |
 | Adobe Analytics                            | ✓                 |                     | ✓                  |                      | present      |
 | Bizible                                    | ✓                 |                     | ✓                  |                      | present      |
-| SpeedCurve                                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| SpeedCurve                                 | ✓                 | ✓                   | ✓                  |                      | present      |
 | Google Tag Manager                         | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
-| LinkedIn Insight Tag                       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| LinkedIn Insight Tag                       | ✓                 | ✓                   | ✓                  |                      | present      |
 | Google Ads                                 | ✓                 |                     | ✓                  |                      | present      |
-| Tealium                                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Tealium                                    | ✓                 | 4.48.0              | ✓                  | 4.48.0               | present      |
 | The Trade Desk                             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Campaign Manager 360                       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Campaign Manager 360                       | ✓                 | ✓                   | ✓                  |                      | present      |
 | TrustArc                                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Adobe Experience Platform Identity Service |                   | ✓                   |                    | ✓                    | present      |
 | Ceros                                      |                   | ✓                   |                    | ✓                    | present      |
-| Coveo                                      |                   | ✓                   |                    | ✓                    | present      |
+| Coveo                                      |                   | ✓                   |                    |                      | present      |
 | Dreamdata                                  |                   | ✓                   |                    | ✓                    | present      |
 | ID5                                        |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph                                 |                   | ✓                   |                    | ✓                    | out of scope |
-| PyScript                                   |                   | ✓                   |                    | ✓                    | unverified   |
-| Python                                     |                   | ✓                   |                    | ✓                    | out of scope |
+| PyScript                                   |                   | ✓                   |                    |                      | unverified   |
+| Python                                     |                   | ✓                   |                    |                      | out of scope |
 
 ### https://esri.com/
 
@@ -4221,8 +4263,8 @@ B2B software marketing sites, test set.
 | React                                      | ✓                 |                     | ✓                  |                      | present      |
 | Preact                                     | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | jQuery                                     | 1.12.4-aem        | 1.12.4              | 1.12.4-aem         | 1.12.4               | present      |
-| core-js                                    | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
-| Hammer.js                                  | 2.0.7             | 2.0.7               | 2.0.7              | 2.0.7                | present      |
+| core-js                                    | 3.32.2            | 3.32.2              | 3.32.2             | 2.5.3                | present      |
+| Hammer.js                                  | 2.0.7             | 2                   | 2.0.7              | 2                    | present      |
 | Monotype Fonts                             | ✓                 |                     | ✓                  |                      | present      |
 | Mouseflow                                  | 19.24             | ✓                   | 19.24              | ✓                    | present      |
 | Marketo                                    | ✓                 | 165                 | ✓                  | 165                  | present      |
@@ -4234,16 +4276,15 @@ B2B software marketing sites, test set.
 | Rollbar                                    | ✓                 |                     | ✓                  |                      | present      |
 | AEM Operational Telemetry                  | ✓                 |                     | ✓                  |                      | present      |
 | Adobe Launch                               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel                             | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
+| Facebook Pixel                             | 2.9.451           | ✓                   | 2.9.451            | 2.9.451              | present      |
 | LinkedIn Insight Tag                       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| AdRoll                                     | ✓                 | 2.0                 | ✓                  | 2.0                  | present      |
+| AdRoll                                     | ✓                 | 2.0                 | ✓                  | ✓                    | present      |
 | Kaltura                                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | OneTrust                                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Adobe Client Data Layer                    |                   | 2.0.2               |                    | 2.0.2                | unverified   |
 | Adobe Experience Platform Identity Service |                   | ✓                   |                    | ✓                    | present      |
-| AdRoll CMP System                          |                   | ✓                   |                    | ✓                    | absent       |
+| AdRoll CMP System                          |                   | ✓                   |                    |                      | absent       |
 | ArcGIS API for JavaScript                  |                   | ✓                   |                    | ✓                    | present      |
-| Fastly                                     |                   | ✓                   |                    | ✓                    | present      |
 | Fathom                                     |                   | ✓                   |                    | ✓                    | unverified   |
 | Instant.page                               |                   | ✓                   |                    | ✓                    | unverified   |
 | Java                                       |                   | ✓                   |                    | ✓                    | out of scope |
@@ -4285,11 +4326,12 @@ B2B software marketing sites, test set.
 | FullStory             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Segment               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Demandbase            | ✓                 | 11.10.1             | ✓                  | 11.10.1              | present      |
+| ZoomInfo              | ✓                 |                     | ✓                  |                      | unverified   |
 | Siteimprove Analytics | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Oracle Eloqua         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | BrightEdge            | ✓                 |                     | ✓                  |                      | present      |
 | Optimizely            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Boomerang             | 1.766.0           | ✓                   | 1.766.0            | ✓                    | present      |
+| Boomerang             | 1.766.0           | 1.766.0             | 1.766.0            | 1.766.0              | present      |
 | Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon Ads            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
@@ -4301,26 +4343,24 @@ B2B software marketing sites, test set.
 | Reddit Pixel          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | X Pixel               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | OpenAI Ads            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Campaign Manager 360  | ✓                 | ✓                   | ✓                  |                      | present      |
-| Spotify Pixel         | ✓                 |                     |                    |                      | present      |
+| Campaign Manager 360  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Yahoo Ads             | ✓                 |                     | ✓                  |                      | present      |
 | Podscribe             | ✓                 |                     | ✓                  |                      | present      |
 | Bombora               | ✓                 |                     | ✓                  |                      | present      |
 | reCAPTCHA             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | OneTrust              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| LivePerson            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Navattic              | ✓                 |                     |                    |                      | present      |
+| LivePerson            | ✓                 | 1.10.0              | ✓                  | 1.10.0               | present      |
 | Qualtrics             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Akamai Bot Manager    |                   | ✓                   |                    | ✓                    | unverified   |
 | Akamai mPulse         |                   | ✓                   |                    | ✓                    | unverified   |
+| Amazon Web Services   |                   | ✓                   |                    |                      | absent       |
 | Amazon Webstore       |                   | ✓                   |                    | ✓                    | absent       |
-| BugSnag               |                   | ✓                   |                    | ✓                    | unverified   |
+| BugSnag               |                   | 4.7.3               |                    | 4.7.3                | unverified   |
 | Nativo                |                   | ✓                   |                    | ✓                    | present      |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | Podsights             |                   | ✓                   |                    | ✓                    | present      |
 | Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
-| ZoomInfo              |                   |                     | ✓                  |                      | unverified   |
-| Amazon Web Services   |                   |                     |                    | ✓                    | absent       |
+| Contentful            |                   |                     | ✓                  |                      | present      |
 
 ### https://anonymised.io/
 
@@ -4351,12 +4391,13 @@ B2B software marketing sites, holdout.
 | React                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Lit                   | 2.8.0             | 2.8.0               | 2.8.0              | 2.8.0                | present      |
 | Instant.page          | 5.1.0             | ✓                   | 5.1.0              | ✓                    | present      |
+| Apollo Client         | 3.14.1            |                     | 3.14.1             |                      | unverified   |
 | Headless UI           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Tailwind              | 3.4.19            | ✓                   | 3.4.19             | ✓                    | present      |
 | Goober                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Font Awesome          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack               | ✓                 |                     | ✓                  |                      | present      |
-| Vercel                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Vercel                | ✓                 |                     | ✓                  | ✓                    | present      |
 | Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Hotjar                | ✓                 |                     | ✓                  |                      | present      |
 | HubSpot Analytics     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -4372,10 +4413,13 @@ B2B software marketing sites, holdout.
 | Osano                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | HubSpot Forms         | ✓                 |                     | ✓                  |                      | present      |
 | Qualtrics             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Apollo                |                   | 3.14.1              |                    | 3.14.1               | unverified   |
 | Emotion               |                   | ✓                   |                    | ✓                    | unverified   |
-| HubSpot Cookie Banner |                   | ✓                   |                    | ✓                    | unverified   |
+| GraphQL               |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                   |                   | ✓                   |                    | ✓                    | out of scope |
+| TypeScript            |                   | ✓                   |                    | ✓                    | unverified   |
+| HubSpot Cookie Banner |                   |                     |                    | ✓                    | unverified   |
 
 ### https://xero.com/
 
@@ -4390,7 +4434,7 @@ B2B software marketing sites, holdout.
 | Turbopack                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack                    | ✓                 |                     | ✓                  |                      | present      |
 | Amazon Web Services        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Amazon S3                  | ✓                 | ✓                   | ✓                  |                      | present      |
+| Amazon S3                  | ✓                 |                     | ✓                  |                      | present      |
 | Akamai                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Stripe                     | ✓                 | 3                   | ✓                  | 3                    | present      |
 | Contentsquare              | ✓                 |                     | ✓                  | ✓                    | present      |
@@ -4403,31 +4447,27 @@ B2B software marketing sites, holdout.
 | Highlight.js               |                   | ✓                   |                    | ✓                    | present      |
 | Open Graph                 |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints             |                   | ✓                   |                    | ✓                    | out of scope |
-| Schema App                 |                   | ✓                   |                    | ✓                    | present      |
+| Schema App                 |                   | 1.98.1              |                    | 1.98.1               | present      |
 | core-js                    |                   |                     | 3.32.2             | 3.32.2               | present      |
-| Google Hosted Libraries    |                   |                     | ✓                  | ✓                    | present      |
-| Google Analytics           |                   |                     | ✓                  | GA4                  | present      |
-| Microsoft Clarity          |                   |                     | 0.8.78             | 0.8.78               | present      |
+| Google Hosted Libraries    |                   |                     | ✓                  |                      | present      |
+| Google Analytics           |                   |                     | ✓                  | ✓                    | present      |
+| Microsoft Clarity          |                   |                     | 0.8.78             |                      | present      |
 | Heap                       |                   |                     | ✓                  |                      | present      |
-| Pendo                      |                   |                     | ✓                  | ✓                    | unverified   |
 | Demandbase                 |                   |                     | ✓                  | 11.10.1              | present      |
 | Unify                      |                   |                     | ✓                  |                      | present      |
 | Salesforce Personalization |                   |                     | ✓                  |                      | present      |
 | Amazon Ads                 |                   |                     | ✓                  | ✓                    | present      |
-| Facebook Pixel             |                   |                     | 2.9.451            | 2.9.451              | present      |
+| Facebook Pixel             |                   |                     | 2.9.451            | ✓                    | present      |
 | TikTok Pixel               |                   |                     | ✓                  | ✓                    | present      |
 | LinkedIn Insight Tag       |                   |                     | ✓                  | ✓                    | present      |
 | Microsoft Advertising      |                   |                     | ✓                  | ✓                    | present      |
 | Google Ads                 |                   |                     | ✓                  |                      | present      |
-| Reddit Pixel               |                   |                     | ✓                  | ✓                    | present      |
+| Reddit Pixel               |                   |                     | ✓                  |                      | present      |
 | OpenAI Ads                 |                   |                     | ✓                  | ✓                    | present      |
-| Campaign Manager 360       |                   |                     | ✓                  | ✓                    | present      |
+| Campaign Manager 360       |                   |                     | ✓                  |                      | present      |
 | Adalyser                   |                   |                     |                    | ✓                    | unverified   |
 | Amazon Webstore            |                   |                     |                    | ✓                    | absent       |
 | ConvertFlow                |                   |                     |                    | ✓                    | present      |
-| jQuery                     |                   |                     |                    | 3.6.1                | unverified   |
-| Salesforce                 |                   |                     |                    | ✓                    | unverified   |
-| Salesforce Data 360        |                   |                     |                    | ✓                    | unverified   |
 
 ### https://onesignal.com/
 
@@ -4440,7 +4480,8 @@ B2B software marketing sites, holdout.
 | jQuery                   | 3.6.0             | 3.6.0               | 3.6.0              | 3.6.0                | present      |
 | core-js                  | 3.47.0            |                     | 3.32.2             |                      | present      |
 | Popper                   | ✓                 | 1.14.7              | ✓                  | 1.14.7               | present      |
-| Swiper                   | 8.4.7             | ✓                   | 8.4.7              | ✓                    | present      |
+| Cloudflare Rocket Loader | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Swiper                   | 8.4.7             | 8.4.7               | 8.4.7              | 8.4.7                | present      |
 | Bootstrap                | 4.6.2             | 4.6.2               | 4.6.2              | 4.6.2                | present      |
 | Google Fonts             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -4448,34 +4489,33 @@ B2B software marketing sites, holdout.
 | cdnjs                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | unpkg                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics         | ✓                 | ✓                   | ✓                  | GA4                  | present      |
+| Google Analytics         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | PostHog                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Microsoft Clarity        | 0.8.78            |                     | 0.8.78             |                      | present      |
 | Marketo                  | ✓                 |                     | ✓                  |                      | present      |
-| Leadfeeder               | ✓                 |                     | ✓                  | ✓                    | present      |
+| Leadfeeder               | ✓                 |                     | ✓                  |                      | present      |
 | Bizible                  | ✓                 |                     | ✓                  |                      | present      |
 | Maze                     | ✓                 |                     | ✓                  |                      | present      |
 | HockeyStack              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sentry                   | ✓                 | 9.6.1               | ✓                  | 9.6.1                | present      |
 | Google Tag Manager       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel           | 2.9.451           |                     | 2.9.451            |                      | present      |
-| LinkedIn Insight Tag     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Microsoft Advertising    | ✓                 |                     | ✓                  | ✓                    | present      |
+| LinkedIn Insight Tag     | ✓                 |                     | ✓                  |                      | present      |
+| Microsoft Advertising    | ✓                 |                     | ✓                  |                      | present      |
 | Google Ads               | ✓                 |                     | ✓                  |                      | present      |
-| Reddit Pixel             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Reddit Pixel             | ✓                 |                     | ✓                  |                      | present      |
 | G2                       | ✓                 |                     | ✓                  |                      | present      |
-| OpenAI Ads               | ✓                 |                     | ✓                  | ✓                    | present      |
+| OpenAI Ads               | ✓                 |                     | ✓                  |                      | present      |
 | Quora Pixel              | ✓                 |                     | ✓                  |                      | present      |
 | Wistia                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| ClickCease               | ✓                 |                     | ✓                  | ✓                    | present      |
+| ClickCease               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Intercom                 | ✓                 |                     | ✓                  |                      | present      |
 | Navattic                 | ✓                 |                     | ✓                  |                      | present      |
 | OneSignal                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Cloudflare Rocket Loader |                   | ✓                   |                    | ✓                    | present      |
+| Amazon Web Services      |                   | ✓                   |                    | ✓                    | present      |
 | Craft CMS                |                   | ✓                   |                    | ✓                    | unverified   |
-| Campaign Manager 360     |                   | ✓                   |                    | ✓                    | absent       |
 | Dreamdata                |                   | ✓                   |                    | ✓                    | present      |
-| Highlight.js             |                   | ✓                   |                    | ✓                    | present      |
+| Highlight.js             |                   | 11.11.1             |                    | 11.11.1              | present      |
 | HTTP/3                   |                   | ✓                   |                    | ✓                    | out of scope |
 | ipdata                   |                   | ✓                   |                    | ✓                    | present      |
 | Lottie                   |                   | ✓                   |                    | ✓                    | unverified   |
@@ -4485,7 +4525,6 @@ B2B software marketing sites, holdout.
 | PWA                      |                   | ✓                   |                    | ✓                    | out of scope |
 | SEOmatic                 |                   | ✓                   |                    | ✓                    | unverified   |
 | Yii                      |                   | ✓                   |                    | ✓                    | unverified   |
-| Amazon Web Services      |                   |                     |                    | ✓                    | present      |
 
 ### https://ladesk.com/
 
@@ -4502,13 +4541,13 @@ B2B software marketing sites, holdout.
 | Amazon CloudFront      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics       | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity      | 0.8.78            | 0.8.78              | 0.8.78             | 0.8.78               | present      |
+| Microsoft Clarity      | 0.8.82-beta       | ✓                   | 0.8.82-beta        | ✓                    | present      |
 | Snowplow               | 3.24.3            |                     | 3.24.3             |                      | present      |
 | Google Tag Manager     | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
 | Facebook Pixel         | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
 | Google Ads             | ✓                 |                     | ✓                  |                      | present      |
 | Capterra               | ✓                 |                     | ✓                  |                      | present      |
-| OpenAI Ads             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| OpenAI Ads             | ✓                 | 0.1.106             | ✓                  | 0.1.106              | present      |
 | Campaign Manager 360   |                   | ✓                   |                    | ✓                    | absent       |
 | HTTP/3                 |                   | ✓                   |                    | ✓                    | out of scope |
 | LiveAgent              |                   | ✓                   |                    | ✓                    | unverified   |
@@ -4525,24 +4564,31 @@ B2B software marketing sites, holdout.
 | -------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | WordPress Multisite  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Yoast SEO            | 28.3              | ✓                   | 28.3               | ✓                    | present      |
+| Yoast SEO            | 28.3              | 28.3                | 28.3               | 28.3                 | present      |
 | jQuery               | 3.4.1             | 3.4.1               | 3.4.1              | 3.4.1                | present      |
 | GSAP                 | 3.12.5            | 3.12.5              | 3.12.5             | 3.12.5               | present      |
 | core-js              | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
-| Swiper               | 11.0.6            | ✓                   | 11.0.6             | ✓                    | present      |
-| Owl Carousel         | 2.3.4             | ✓                   | 2.3.4              | ✓                    | present      |
+| Swiper               | 11.0.6            | 11.0.6              | 11.0.6             | 11.0.6               | present      |
+| Owl Carousel         | 2.3.4             | 2.3.4               | 2.3.4              | 2.3.4                | present      |
 | Bootstrap            | 3.3.7             | 3.3.7               | 3.3.7              | 3.3.7                | present      |
 | Font Awesome         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Webpack              | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudinary           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Parse.ly             | 2.3.0             | ✓                   | 2.3.0              | ✓                    | present      |
+| Parse.ly             | 2.3.0             | 2.3.0               | 2.3.0              | 2.3.0                | present      |
+| Marketo              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| CaliberMind          | ✓                 |                     | ✓                  |                      | present      |
 | Convert              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel       | 2.9.451           | ✓                   | 2.9.451            | ✓                    | present      |
 | LinkedIn Insight Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Ads           | ✓                 |                     | ✓                  |                      | present      |
+| X Pixel              | ✓                 | ✓                   |                    |                      | unverified   |
+| G2                   | ✓                 |                     |                    |                      | unverified   |
+| OpenAI Ads           | ✓                 | 0.1.106             | ✓                  | ✓                    | present      |
 | AdRoll               | ✓                 | 2.0                 | ✓                  | 2.0                  | present      |
 | OneTrust             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Adobe Fonts          |                   | ✓                   |                    | ✓                    | unverified   |
@@ -4553,14 +4599,11 @@ B2B software marketing sites, holdout.
 | MySQL                |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
 | PHP                  |                   | ✓                   |                    | ✓                    | out of scope |
+| Priority Hints       |                   | ✓                   |                    |                      | out of scope |
+| Segment              |                   | ✓                   |                    | ✓                    | unverified   |
 | Signals              |                   | ✓                   |                    | ✓                    | unverified   |
 | unpkg                |                   | ✓                   |                    | ✓                    | unverified   |
 | Video.js             |                   | ✓                   |                    | ✓                    | unverified   |
-| Webpack              |                   |                     | ✓                  |                      | present      |
-| Marketo              |                   |                     | ✓                  |                      | present      |
-| CaliberMind          |                   |                     | ✓                  |                      | present      |
-| Google Ads           |                   |                     | ✓                  |                      | present      |
-| OpenAI Ads           |                   |                     | ✓                  |                      | present      |
 
 ### https://aditude.io/
 
@@ -4605,30 +4648,26 @@ B2B software marketing sites, test set.
 | Zod                        | ✓                 |                     | ✓                  |                      | present      |
 | Tailwind                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Turbopack                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Netlify                    | ✓                 |                     | ✓                  | ✓                    | present      |
+| Netlify                    | ✓                 |                     | ✓                  |                      | present      |
 | jsDelivr                   | ✓                 |                     | ✓                  |                      | present      |
-| Google Analytics           | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity          | 0.8.78            | 0.8.78              | 0.8.78             | 0.8.78               | present      |
+| Google Analytics           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Microsoft Clarity          | 0.8.78            |                     | 0.8.78             |                      | present      |
 | Clay                       | ✓                 |                     | ✓                  |                      | present      |
 | VWO                        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Salesforce Personalization | ✓                 |                     | ✓                  |                      | present      |
 | Google Tag Manager         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel             | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
-| LinkedIn Insight Tag       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Facebook Pixel             | 2.9.451           | ✓                   | 2.9.451            | ✓                    | present      |
+| LinkedIn Insight Tag       | ✓                 |                     | ✓                  |                      | present      |
 | Microsoft Advertising      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Ads                 | ✓                 |                     | ✓                  |                      | present      |
-| Reddit Pixel               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Reddit Pixel               | ✓                 |                     | ✓                  |                      | present      |
 | Yahoo! JAPAN Ads           | ✓                 |                     | ✓                  |                      | present      |
 | OneTrust                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | daisyUI                    |                   | ✓                   |                    | ✓                    | unverified   |
-| Campaign Manager 360       |                   | ✓                   |                    | ✓                    | absent       |
 | Open Graph                 |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints             |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                        |                   | ✓                   |                    | ✓                    | out of scope |
-| Salesforce                 |                   | ✓                   |                    | ✓                    | unverified   |
-| Salesforce Data 360        |                   | ✓                   |                    | ✓                    | present      |
 | Algolia Insights           |                   |                     | ✓                  |                      | present      |
-| Algolia                    |                   |                     |                    | ✓                    | unverified   |
 
 ### https://foursquare.com/
 
@@ -4642,14 +4681,14 @@ B2B software marketing sites, holdout.
 | React               | ✓                 |                     | ✓                  |                      | present      |
 | jQuery              | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
 | GSAP                | 3.11.0            | 3.11.0              | 3.11.0             | 3.11.0               | present      |
-| Lottie              | ✓                 | 5.9.6               | ✓                  | 5.9.6                | present      |
+| Lottie              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Slick               | ✓                 |                     | ✓                  |                      | present      |
 | Select2             | 4.1.0             | ✓                   | 4.1.0              | ✓                    | present      |
 | WordPress VIP       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Fastly              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Nginx               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | HubSpot Analytics   | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
-| Parse.ly            | 2.3.0             | ✓                   | 2.3.0              | ✓                    | present      |
+| Parse.ly            | 2.3.0             | 2.3.0               | 2.3.0              | 2.3.0                | present      |
 | Google Tag Manager  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | HubSpot Forms       | ✓                 |                     | ✓                  |                      | present      |
 | LeanData            |                   | ✓                   |                    | ✓                    | unverified   |
@@ -4658,8 +4697,9 @@ B2B software marketing sites, holdout.
 | PHP                 |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints      |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                 |                   | ✓                   |                    | ✓                    | out of scope |
-| scrollreveal        |                   | ✓                   |                    | ✓                    | unverified   |
-| Varnish             |                   | 1.1                 |                    | 1.1                  | out of scope |
+| scrollreveal        |                   | 4.0.9               |                    | 4.0.9                | unverified   |
+| Varnish             |                   | ✓                   |                    | ✓                    | out of scope |
+| Yoast SEO Premium   |                   | 27.2                |                    | 27.2                 | unverified   |
 
 ### https://algolianet.com/
 
@@ -4675,16 +4715,15 @@ B2B software marketing sites, test set.
 | DOMPurify             | 3.4.12            |                     | 3.4.12             |                      | present      |
 | Marked                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Slick                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Splide                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Splide                | ✓                 | 4.1.4               | ✓                  | 4.1.4                | present      |
 | Tailwind              | 3.4.17            | ✓                   | 3.4.17             | ✓                    | present      |
-| Google Fonts          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack               | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity     | 0.8.78            | 0.8.78              | 0.8.78             | ✓                    | present      |
+| Microsoft Clarity     | 0.8.78            | 0.8.78              | 0.8.78             |                      | present      |
 | Amplitude             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Marketo               | ✓                 | 165                 | ✓                  | 165                  | present      |
+| Marketo               | ✓                 | 165                 | ✓                  | ✓                    | present      |
 | Segment               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Demandbase            | ✓                 | 11.10.1             | ✓                  | 11.10.1              | present      |
 | ZoomInfo              | ✓                 |                     | ✓                  |                      | present      |
@@ -4705,8 +4744,8 @@ B2B software marketing sites, test set.
 | OptinMonster          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Weglot                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | AdRoll CMP System     |                   | ✓                   |                    | ✓                    | absent       |
-| Amazon S3             |                   | ✓                   |                    | ✓                    | absent       |
-| Amazon Web Services   |                   | ✓                   |                    | ✓                    | present      |
+| Amazon S3             |                   | ✓                   |                    |                      | absent       |
+| Amazon Web Services   |                   | ✓                   |                    |                      | present      |
 | Campaign Manager 360  |                   | ✓                   |                    | ✓                    | absent       |
 | Font Awesome          |                   | ✓                   |                    | ✓                    | absent       |
 | Frontify              |                   | ✓                   |                    | ✓                    | unverified   |
@@ -4714,8 +4753,8 @@ B2B software marketing sites, test set.
 | Jahia DX              |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
-| PyScript              |                   | ✓                   |                    | ✓                    | unverified   |
-| Python                |                   | ✓                   |                    | ✓                    | out of scope |
+| PyScript              |                   | ✓                   |                    |                      | unverified   |
+| Python                |                   | ✓                   |                    |                      | out of scope |
 | Social Snowball       |                   | ✓                   |                    | ✓                    | unverified   |
 
 ### https://zoominfo.com/
@@ -4729,10 +4768,11 @@ B2B software marketing sites, test set.
 | React                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | RxJS                  | ✓                 |                     | ✓                  |                      | present      |
 | DOMPurify             | 3.4.3             |                     | 3.4.3              |                      | present      |
+| Apollo Client         | 3.14.1            |                     | 3.14.1             |                      | present      |
 | Radix UI              | ✓                 |                     | ✓                  |                      | present      |
 | Tailwind              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Turbopack             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Cloudflare            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Cloudflare            | ✓                 |                     |                    | ✓                    | present      |
 | Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Dreamdata             | ✓                 |                     |                    | ✓                    | present      |
 | LaunchDarkly          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -4741,9 +4781,11 @@ B2B software marketing sites, test set.
 | Microsoft Advertising | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | OneTrust              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Navattic              | ✓                 |                     | ✓                  |                      | present      |
-| HTTP/3                |                   | ✓                   |                    | ✓                    | out of scope |
+| Apollo                |                   | 3.14.1              |                    | 3.14.1               | unverified   |
+| GraphQL               |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | Segment               |                   | ✓                   |                    | ✓                    | unverified   |
+| TypeScript            |                   | ✓                   |                    | ✓                    | unverified   |
 | core-js               |                   |                     | 3.32.2             | 3.32.2               | present      |
 | Microsoft Clarity     |                   |                     | 0.8.82-beta        | ✓                    | present      |
 | Mixpanel              |                   |                     | ✓                  |                      | present      |
@@ -4763,39 +4805,41 @@ B2B software marketing sites, test set.
 | Quora Pixel           |                   |                     | ✓                  | ✓                    | present      |
 | Clickagy              |                   |                     | ✓                  |                      | present      |
 | Campaign Manager 360  |                   |                     |                    | ✓                    | absent       |
+| HTTP/3                |                   |                     |                    | ✓                    | out of scope |
 | ipify                 |                   |                     |                    | ✓                    | present      |
 | Outbrain              |                   |                     |                    | ✓                    | present      |
 | PyScript              |                   |                     |                    | ✓                    | unverified   |
 | Python                |                   |                     |                    | ✓                    | out of scope |
-| Shopify               |                   |                     |                    | ✓                    | unverified   |
 
 ### https://arcpublishing.com/
 
 B2B software marketing sites, holdout.
 
-| Technology          | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
-| ------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
-| Arc XP              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| React               | 19.2.3            | 19.2.3              | 19.2.3             | 19.2.3               | present      |
-| core-js             | 3.36.1            | 3.36.1              | 2.6.12             | 2.6.12               | present      |
-| Zod                 | ✓                 |                     | ✓                  |                      | present      |
-| hls.js              | 0.14.17           |                     | 0.14.17            |                      | present      |
-| Google Fonts        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack             | ✓                 |                     | ✓                  |                      | present      |
-| Akamai              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| OpenResty           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics    | ✓                 | UA                  | ✓                  | UA                   | present      |
-| Akamai mPulse       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Boomerang           | 1.720.0           | ✓                   | 1.720.0            | ✓                    | present      |
-| Google Tag Manager  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Nativo              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Queryly             | ✓                 | 4                   | ✓                  | 4                    | present      |
-| OneTrust            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| HubSpot Forms       | ✓                 |                     | ✓                  |                      | present      |
-| Amazon Web Services |                   | ✓                   |                    | ✓                    | present      |
-| HubSpot Analytics   |                   | ✓                   |                    | ✓                    | unverified   |
-| Nginx               |                   | ✓                   |                    | ✓                    | absent       |
-| Open Graph          |                   | ✓                   |                    | ✓                    | out of scope |
+| Technology            | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
+| --------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
+| Webflow               | ✓                 | 1.6.0               | ✓                  | 1.6.0                | unverified   |
+| jQuery                | 3.5.1             | 3.5.1               | 3.5.1              | 3.5.1                | unverified   |
+| GSAP                  | 3.15.0            | 3.15.0              | 3.15.0             | 3.15.0               | unverified   |
+| core-js               | 3.0.1             | 3.0.1               | 3.0.1              | 3.0.1                | present      |
+| Goober                | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
+| Webpack               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Cloudflare            | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
+| Google Analytics      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| HubSpot Analytics     | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
+| Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.451            | ✓                    | unverified   |
+| LinkedIn Insight Tag  | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
+| Google Ads            | ✓                 |                     | ✓                  |                      | unverified   |
+| HubSpot Ads           | ✓                 |                     | ✓                  |                      | unverified   |
+| Vidyard               | ✓                 |                     | ✓                  |                      | unverified   |
+| OneTrust              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| HubSpot Cookie Banner | ✓                 |                     | ✓                  |                      | unverified   |
+| HubSpot Forms         | ✓                 |                     | ✓                  |                      | present      |
+| Campaign Manager 360  |                   | ✓                   |                    | ✓                    | unverified   |
+| HTTP/3                |                   | ✓                   |                    | ✓                    | out of scope |
+| Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
+| Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
+| Swiper                |                   | ✓                   |                    | ✓                    | unverified   |
 
 ### https://smartadserver.com/
 
@@ -4805,7 +4849,7 @@ B2B software marketing sites, test set.
 | ------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Webflow            | ✓                 | 1.6.0               | ✓                  | 1.6.0                | present      |
 | jQuery             | 3.5.1             | 3.5.1               | 3.5.1              | 3.5.1                | present      |
-| Swiper             | 8.4.7             | ✓                   | 8.4.7              | ✓                    | present      |
+| Swiper             | 8.4.7             | 11.2.10             | 8.4.7              | 11.2.10              | present      |
 | Google Fonts       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Adobe Fonts        | ✓                 | 1.21.0              | ✓                  | 1.21.0               | present      |
 | Webpack            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -4828,7 +4872,8 @@ B2B software marketing sites, test set.
 | Technology           | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | -------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Lottie               | ✓                 | 5.12.2              | ✓                  | 5.12.2               | present      |
+| WPBakery             | 9.2               |                     | 9.2                |                      | present      |
+| Lottie               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Kinsta               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Fastly               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -4846,7 +4891,7 @@ B2B software marketing sites, test set.
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
 | PHP                  |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
-| Varnish              |                   | 1.1                 |                    | 1.1                  | out of scope |
+| Varnish              |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://elle.com/
 
@@ -4859,18 +4904,19 @@ News and media, test set.
 | Preact               | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | core-js              | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
 | RxJS                 | ✓                 |                     | ✓                  |                      | present      |
+| Jotai                | ✓                 |                     | ✓                  |                      | present      |
 | Tailwind             | 4.2.1             | ✓                   | 4.2.1              | ✓                    | present      |
 | Emotion              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Rspack               | ✓                 |                     | ✓                  |                      | present      |
 | Sign in with Google  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics     | ✓                 | GA4                 | ✓                  | GA4                  | present      |
+| Google Analytics     | ✓                 | ✓                   | ✓                  | GA4                  | present      |
 | Amplitude            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Parse.ly             | 2.3.0             | ✓                   | 2.3.0              | ✓                    | present      |
+| Parse.ly             | 2.3.0             | 2.3.0               | 2.3.0              | 2.3.0                | present      |
 | Comscore             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Optimizely           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | SpeedCurve           | ✓                 | 4.5.3               | ✓                  | 4.5.3                | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
-| Google Publisher Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Prebid.js            | 11.41.0           | 11.41.0             | 11.41.0            | 11.41.0              | present      |
 | Amazon Ads           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel       | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
@@ -4890,7 +4936,7 @@ News and media, test set.
 | Amazon Web Services  |                   | ✓                   |                    | ✓                    | absent       |
 | Bootstrap            |                   | ✓                   |                    | ✓                    | absent       |
 | Campaign Manager 360 |                   | ✓                   |                    | ✓                    | absent       |
-| HTTP/3               |                   | ✓                   |                    | ✓                    | out of scope |
+| HTTP/3               |                   | ✓                   |                    |                      | out of scope |
 | Index Exchange       |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
@@ -4900,7 +4946,7 @@ News and media, test set.
 | Teads                |                   | ✓                   |                    | ✓                    | out of scope |
 | TripleLift           |                   | ✓                   |                    | ✓                    | out of scope |
 | Piano                |                   |                     |                    |                      | present      |
-| Jotai                |                   |                     |                    |                      | present      |
+| Kaltura              |                   |                     |                    | ✓                    | unverified   |
 
 ### https://sportschau.de/
 
@@ -4919,6 +4965,7 @@ News and media, holdout.
 | Cart Functionality |                   | ✓                   |                    | ✓                    | out of scope |
 | Firebase           |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
+| Piano Analytics    |                   | 6.18.1              |                    | 6.18.1               | unverified   |
 | RSS                |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://inmaricopa.com/
@@ -4927,47 +4974,48 @@ News and media, test set.
 
 | Technology                  | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | --------------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
+| WordPress                   | 7.2               | 7.2                 | 7.2                | 7.2                  | present      |
+| Elementor                   | 4.4.4             | 4.4.4               | 4.4.4              | 4.4.4                | present      |
+| Yoast SEO                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| jQuery                      | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
+| jQuery Migrate              | 3.6.0             | 3.6.0               | 3.6.0              | 3.6.0                | present      |
+| core-js                     | 3.46.0            | 3.46.0              | 3.46.0             | 3.46.0               | present      |
+| Flatpickr                   | ✓                 |                     | ✓                  |                      | present      |
+| Dropzone                    | 5.9.3             | 5.9.3               | 5.9.3              | 5.9.3                | present      |
+| IMask                       | ✓                 |                     | ✓                  |                      | present      |
+| jQuery UI                   | 1.14.2            | 1.14.2              | 1.14.2             | 1.14.2               | present      |
+| Swiper                      | 8.4.5             | 8.4.5               | 8.4.5              | 8.4.5                | present      |
+| Facebook SDK for JavaScript | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Font Awesome                | 5.15.3            | ✓                   | 5.15.3             | ✓                    | present      |
 | Cloudflare                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Analytics            | ✓                 | GA4                 | ✓                  | GA4                  | present      |
+| Matomo                      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Tag Manager          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag        | ✓                 |                     | ✓                  |                      | present      |
+| Mediavine                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| YouTube                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Amazon Web Services         |                   | ✓                   |                    | ✓                    | absent       |
+| ElementsKit                 |                   | ✓                   |                    | ✓                    | present      |
+| Formidable Form             |                   | ✓                   |                    | ✓                    | unverified   |
+| Hello Elementor             |                   | 3.5.2               |                    | 3.5.2                | present      |
 | HTTP/3                      |                   | ✓                   |                    | ✓                    | out of scope |
-| WordPress                   |                   |                     | 7.2                | 7.2                  | present      |
+| MySQL                       |                   | ✓                   |                    | ✓                    | out of scope |
+| Open Graph                  |                   | ✓                   |                    | ✓                    | out of scope |
+| PHP                         |                   | ✓                   |                    | ✓                    | out of scope |
+| Priority Hints              |                   | ✓                   |                    | ✓                    | out of scope |
+| RSS                         |                   | ✓                   |                    | ✓                    | out of scope |
+| The Events Calendar         |                   | ✓                   |                    | ✓                    | present      |
+| Yoast SEO Premium           |                   | 29.1                |                    | 29.1                 | unverified   |
 | Cloudflare Web Analytics    |                   |                     |                    |                      | present      |
-| Elementor                   |                   |                     | 4.4.3              | 4.4.3                | present      |
 | Elementor Pro               |                   |                     |                    |                      | present      |
-| ElementsKit                 |                   |                     |                    | ✓                    | present      |
 | Advanced Ads                |                   |                     |                    |                      | present      |
 | Breeze                      |                   |                     |                    |                      | present      |
-| Mediavine                   |                   |                     | ✓                  | ✓                    | present      |
-| Font Awesome                |                   |                     | 5.15.3             | ✓                    | present      |
-| jQuery                      |                   |                     | 3.7.1              | 3.7.1                | present      |
 | Google Hosted Libraries     |                   |                     |                    |                      | present      |
-| The Events Calendar         |                   |                     |                    | ✓                    | present      |
 | Formidable Forms            |                   |                     |                    |                      | present      |
 | Post Views Counter          |                   |                     |                    |                      | present      |
-| Flatpickr                   |                   |                     | ✓                  |                      | present      |
 | intl-tel-input              |                   |                     |                    |                      | present      |
-| Google Tag Manager          |                   |                     | ✓                  | ✓                    | present      |
-| Google Analytics            |                   |                     | ✓                  | GA4                  | present      |
-| Google Publisher Tag        |                   |                     | ✓                  |                      | present      |
-| YouTube                     |                   |                     | ✓                  | ✓                    | present      |
-| Facebook SDK for JavaScript |                   |                     | ✓                  | ✓                    | present      |
 | Google Fonts                |                   |                     |                    |                      | present      |
 | Webpack                     |                   |                     |                    |                      | present      |
-| core-js                     |                   |                     | 3.46.0             | 3.46.0               | present      |
-| Yoast SEO                   |                   |                     | ✓                  | ✓                    | present      |
-| jQuery Migrate              |                   |                     | 3.6.0              | 3.6.0                | present      |
-| Dropzone                    |                   |                     | 5.9.3              | 5.9.3                | present      |
-| IMask                       |                   |                     | ✓                  |                      | present      |
-| jQuery UI                   |                   |                     | 1.14.2             | 1.14.2               | present      |
-| Swiper                      |                   |                     | 8.4.5              | ✓                    | present      |
-| Matomo                      |                   |                     | ✓                  | ✓                    | present      |
-| Amazon Web Services         |                   |                     |                    | ✓                    | absent       |
-| Formidable Form             |                   |                     |                    | ✓                    | unverified   |
-| Hello Elementor             |                   |                     |                    | 3.5.2                | present      |
-| MySQL                       |                   |                     |                    | ✓                    | out of scope |
-| Open Graph                  |                   |                     |                    | ✓                    | out of scope |
-| PHP                         |                   |                     |                    | ✓                    | out of scope |
-| Priority Hints              |                   |                     |                    | ✓                    | out of scope |
-| RSS                         |                   |                     |                    | ✓                    | out of scope |
 
 ### https://jagran.com/
 
@@ -4977,6 +5025,7 @@ News and media, holdout.
 | -------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Next.js              | 15.1.7            | 15.1.7              | 15.1.7             | 15.1.7               | present      |
 | React                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Swiper               | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | Google Fonts         | ✓                 |                     | ✓                  |                      | present      |
 | Webpack              | ✓                 |                     | ✓                  |                      | present      |
 | jsDelivr             | ✓                 |                     | ✓                  | ✓                    | present      |
@@ -4984,9 +5033,10 @@ News and media, holdout.
 | Comscore             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Marfeel              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag | ✓                 |                     | ✓                  | 202612100101         | present      |
 | Criteo               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Ads           | ✓                 |                     | ✓                  |                      | present      |
+| Google AdSense       | ✓                 | ✓                   |                    |                      | unverified   |
 | Lotame               | ✓                 |                     | ✓                  |                      | present      |
 | ID5                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Yahoo ConnectID      | ✓                 |                     | ✓                  |                      | present      |
@@ -4998,7 +5048,7 @@ News and media, holdout.
 | HTTP/3               |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
-| reCAPTCHA            |                   | ✓                   |                    | ✓                    | absent       |
+| reCAPTCHA            |                   |                     |                    | ✓                    | absent       |
 | Snowplow             |                   |                     |                    | ✓                    | unverified   |
 
 ### https://newatlas.com/
@@ -5021,7 +5071,7 @@ News and media, holdout.
 | Cloudflare Web Analytics    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Clicky                      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag        | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Prebid.js                   | 11.39.0           | 11.39.0             | 11.39.0            | 11.39.0              | present      |
 | Amazon Ads                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Taboola                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -5029,7 +5079,7 @@ News and media, holdout.
 | ID5                         | ✓                 | 1.0.104             | ✓                  | 1.0.104              | present      |
 | RTB House                   | ✓                 |                     | ✓                  |                      | present      |
 | Brightcove                  |                   | ✓                   |                    | ✓                    | unverified   |
-| Campaign Manager 360        |                   | ✓                   |                    |                      | absent       |
+| Campaign Manager 360        |                   | ✓                   |                    | ✓                    | absent       |
 | Index Exchange              |                   | ✓                   |                    | ✓                    | out of scope |
 | Loggly                      |                   | ✓                   |                    | ✓                    | present      |
 | Open Graph                  |                   | ✓                   |                    | ✓                    | out of scope |
@@ -5047,57 +5097,54 @@ News and media, holdout.
 | Technology                                 | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------------------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | jQuery                                     | 1.11.3            | 1.11.3              | 1.11.3             | 1.11.3               | present      |
-| core-js                                    | 3.48.0            | 3.48.0              |                    |                      | present      |
+| core-js                                    | 3.48.0            | 3.48.0              | 3.48.0             | 3.48.0               | present      |
 | RequireJS                                  | 2.3.5             | 2.3.5               | 2.3.5              | 2.3.5                | present      |
-| Tailwind                                   | ✓                 | ✓                   |                    |                      | present      |
+| Tailwind                                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack                                    | ✓                 |                     | ✓                  |                      | present      |
-| jsDelivr                                   | ✓                 | ✓                   |                    |                      | present      |
-| Varnish                                    | ✓                 | 1.1                 | ✓                  | 1.1                  | present      |
-| Chartbeat                                  | ✓                 | ✓                   | ✓                  |                      | present      |
-| Comscore                                   | ✓                 |                     |                    |                      | present      |
-| Adobe Analytics                            | 2.17.0            | ✓                   |                    |                      | present      |
-| Google Publisher Tag                       | ✓                 | ✓                   |                    |                      | present      |
-| Prebid.js                                  | 11.39.0           | 11.39.0             |                    |                      | present      |
-| Amazon Ads                                 | ✓                 | ✓                   |                    | ✓                    | present      |
-| Criteo                                     | ✓                 | ✓                   |                    |                      | present      |
-| Tealium                                    | ✓                 |                     | ✓                  |                      | present      |
-| Confiant                                   | ✓                 | ✓                   |                    |                      | present      |
+| jsDelivr                                   | ✓                 |                     | ✓                  |                      | present      |
+| Varnish                                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Chartbeat                                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Comscore                                   | ✓                 |                     | ✓                  |                      | present      |
+| Adobe Analytics                            | 2.17.0            | 2.17.0              | 2.17.0             | 2.17.0               | present      |
+| Google Publisher Tag                       | ✓                 | 202612100101        | ✓                  | ✓                    | present      |
+| Prebid.js                                  | 11.39.0           | 11.39.0             | 11.39.0            | 11.39.0              | present      |
+| Amazon Ads                                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Criteo                                     | ✓                 | ✓                   | ✓                  |                      | present      |
+| Tealium                                    | ✓                 | 4.49.0              | ✓                  | 4.49.0               | present      |
+| Confiant                                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Admiral                                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Lotame                                     | ✓                 |                     |                    |                      | present      |
-| ID5                                        | ✓                 | ✓                   |                    |                      | present      |
-| Yahoo ConnectID                            | ✓                 |                     |                    |                      | present      |
-| LiveIntent                                 | ✓                 | ✓                   |                    |                      | present      |
-| Novatiq                                    | ✓                 |                     |                    |                      | present      |
-| RTB House                                  | ✓                 |                     |                    |                      | present      |
-| PubMatic                                   | ✓                 | ✓                   |                    |                      | present      |
-| OpenX                                      | ✓                 | ✓                   |                    | ✓                    | present      |
-| OneTrust                                   | ✓                 |                     |                    |                      | present      |
-| Funding Choices                            | ✓                 | ✓                   |                    |                      | present      |
-| Ketch                                      | 2.12              | ✓                   | ✓                  | ✓                    | present      |
-| Qualtrics                                  | ✓                 |                     |                    |                      | present      |
-| Adobe Audience Manager                     |                   | ✓                   |                    |                      | unverified   |
-| Adobe Experience Platform Identity Service |                   | ✓                   |                    |                      | present      |
+| Lotame                                     | ✓                 |                     | ✓                  |                      | present      |
+| ID5                                        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Yahoo ConnectID                            | ✓                 |                     | ✓                  |                      | present      |
+| LiveIntent                                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Novatiq                                    | ✓                 |                     | ✓                  |                      | present      |
+| RTB House                                  | ✓                 |                     | ✓                  |                      | present      |
+| PubMatic                                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| OpenX                                      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| OneTrust                                   | ✓                 |                     | ✓                  |                      | present      |
+| Funding Choices                            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Ketch                                      | 2.12              | ✓                   | 2.12               | ✓                    | present      |
+| Qualtrics                                  | ✓                 | ✓                   | ✓                  |                      | present      |
+| Adobe Audience Manager                     |                   | ✓                   |                    | ✓                    | unverified   |
+| Adobe Experience Platform Identity Service |                   | 4.4.1               |                    | 4.4.1                | present      |
 | AppNexus                                   |                   | ✓                   |                    | ✓                    | out of scope |
-| Campaign Manager 360                       |                   | ✓                   |                    |                      | absent       |
+| Campaign Manager 360                       |                   | ✓                   |                    | ✓                    | absent       |
 | Google AdSense                             |                   | ✓                   |                    | ✓                    | present      |
 | Google Tag Manager                         |                   | ✓                   |                    | ✓                    | absent       |
 | GrowthBook                                 |                   | ✓                   |                    | ✓                    | unverified   |
-| Index Exchange                             |                   | ✓                   |                    |                      | out of scope |
-| Infolinks                                  |                   | ✓                   |                    |                      | unverified   |
+| Index Exchange                             |                   | ✓                   |                    | ✓                    | out of scope |
 | Intercom                                   |                   | ✓                   |                    | ✓                    | present      |
 | jQuery Migrate                             |                   | ✓                   |                    | ✓                    | unverified   |
 | LazySizes                                  |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph                                 |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints                             |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                                        |                   | ✓                   |                    | ✓                    | out of scope |
-| reCAPTCHA                                  |                   | ✓                   |                    |                      | absent       |
 | RSS                                        |                   | ✓                   |                    | ✓                    | out of scope |
-| Magnite                                    |                   | ✓                   |                    |                      | out of scope |
-| ServiceNow                                 |                   | ✓                   |                    |                      | unverified   |
-| Snowplow                                   |                   | ✓                   |                    |                      | unverified   |
+| Magnite                                    |                   | ✓                   |                    | ✓                    | out of scope |
+| ServiceNow                                 |                   | ✓                   |                    | ✓                    | unverified   |
 | Taboola                                    |                   | ✓                   |                    | ✓                    | absent       |
-| Teads                                      |                   | ✓                   |                    |                      | out of scope |
-| TripleLift                                 |                   | ✓                   |                    |                      | out of scope |
+| Teads                                      |                   | ✓                   |                    | ✓                    | out of scope |
+| TripleLift                                 |                   |                     |                    | ✓                    | out of scope |
 
 ### https://countryliving.com/
 
@@ -5110,18 +5157,19 @@ News and media, test set.
 | Preact               | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | core-js              | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
 | RxJS                 | ✓                 |                     | ✓                  |                      | present      |
+| Jotai                | ✓                 |                     | ✓                  |                      | unverified   |
 | Tailwind             | 4.2.2             | ✓                   | 4.2.2              | ✓                    | present      |
 | Emotion              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Rspack               | ✓                 |                     | ✓                  |                      | present      |
 | Sign in with Google  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics     | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Amplitude            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Parse.ly             | 2.3.0             | ✓                   | 2.3.0              | ✓                    | present      |
+| Parse.ly             | 2.3.0             | 2.3.0               | 2.3.0              | 2.3.0                | present      |
 | Comscore             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Optimizely           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | SpeedCurve           | ✓                 | 4.5.3               | ✓                  | 4.5.3                | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
-| Google Publisher Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Prebid.js            | 11.41.0           | 11.41.0             | 11.41.0            | 11.41.0              | present      |
 | Amazon Ads           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel       | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
@@ -5138,11 +5186,8 @@ News and media, test set.
 | DataDome             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | OneTrust             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sailthru             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Amazon Web Services  |                   | ✓                   |                    | ✓                    | absent       |
-| Black Book           |                   | ✓                   |                    |                      | unverified   |
 | Bootstrap            |                   | ✓                   |                    | ✓                    | absent       |
 | Campaign Manager 360 |                   | ✓                   |                    | ✓                    | absent       |
-| HTTP/3               |                   | ✓                   |                    | ✓                    | out of scope |
 | Index Exchange       |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
@@ -5152,6 +5197,8 @@ News and media, test set.
 | Magnite              |                   | ✓                   |                    | ✓                    | out of scope |
 | Teads                |                   | ✓                   |                    | ✓                    | out of scope |
 | TripleLift           |                   | ✓                   |                    | ✓                    | out of scope |
+| Amazon Web Services  |                   |                     |                    | ✓                    | absent       |
+| HTTP/3               |                   |                     |                    | ✓                    | out of scope |
 
 ### https://andhrajyothy.com/
 
@@ -5172,7 +5219,7 @@ News and media, holdout.
 | Google Analytics              | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Sentry                        | ✓                 | 6.13.3              | ✓                  | 6.13.3               | present      |
 | Google Tag Manager            | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
-| Google Publisher Tag          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag          | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Criteo                        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google AdSense                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Lotame                        | ✓                 |                     | ✓                  |                      | present      |
@@ -5186,12 +5233,14 @@ News and media, holdout.
 | YouTube                       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Funding Choices               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | AMP                           |                   | ✓                   |                    | ✓                    | out of scope |
+| Bidmatic                      |                   | 1.3.4               |                    |                      | unverified   |
 | Cart Functionality            |                   | ✓                   |                    | ✓                    | out of scope |
 | Campaign Manager 360          |                   | ✓                   |                    | ✓                    | absent       |
 | Open Graph                    |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints                |                   | ✓                   |                    | ✓                    | out of scope |
-| reCAPTCHA                     |                   | ✓                   |                    | ✓                    | absent       |
+| Magnite                       |                   | ✓                   |                    |                      | unverified   |
 | Snowplow                      |                   | ✓                   |                    | ✓                    | unverified   |
+| Video.js                      |                   | ✓                   |                    |                      | unverified   |
 
 ### https://military.com/
 
@@ -5220,7 +5269,7 @@ News and media, test set.
 | Google Reader Revenue Manager | ✓                 |                     | ✓                  |                      | present      |
 | Video.js                      | 8.24.1            | 8.24.1              | 8.24.1             | 8.24.1               | present      |
 | reCAPTCHA                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| ArcSpan                       |                   | ✓                   |                    | ✓                    | absent       |
+| ArcSpan                       |                   | ✓                   |                    |                      | absent       |
 | HTTP/3                        |                   | ✓                   |                    | ✓                    | out of scope |
 | Login with Amazon             |                   | ✓                   |                    | ✓                    | unverified   |
 | MySQL                         |                   | ✓                   |                    | ✓                    | out of scope |
@@ -5241,7 +5290,7 @@ News and media, holdout.
 | Contact Form 7     | 6.1.2             | ✓                   | 6.1.2              | ✓                    | present      |
 | WP Rocket          | 3.24.3            | 3.24.3              | 3.24.3             | 3.24.3               | present      |
 | ElasticPress       | ✓                 |                     | ✓                  |                      | present      |
-| core-js            | 3.51.0            | 3.51.0              | 3.51.0             | 3.51.0               | present      |
+| core-js            | 3.29.1            | 3.29.1              | 3.29.1             | 3.29.1               | present      |
 | web-vitals         | 4                 | ✓                   | 4                  | ✓                    | present      |
 | vanilla-lazyload   | ✓                 |                     | ✓                  |                      | present      |
 | detectIncognito    | ✓                 |                     | ✓                  |                      | present      |
@@ -5263,6 +5312,7 @@ News and media, holdout.
 | PHP                |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints     |                   | ✓                   |                    | ✓                    | out of scope |
 | Teads              |                   | ✓                   |                    | ✓                    | out of scope |
+| Yoast SEO Premium  |                   | 26.9                |                    | 26.9                 | unverified   |
 
 ### https://sbs.com.au/
 
@@ -5285,9 +5335,9 @@ News and media, holdout.
 | Chartbeat               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | New Relic               | 1.281.0           | ✓                   | 1.281.0            | ✓                    | present      |
 | Adobe Launch            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag    | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Facebook Pixel          | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
-| Ad Lightning            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Ad Lightning            | ✓                 | ✓                   | ✓                  |                      | present      |
 | Adobe Client Data Layer |                   | 2.0.2               |                    | 2.0.2                | unverified   |
 | Campaign Manager 360    |                   | ✓                   |                    | ✓                    | absent       |
 | Google Fonts            |                   | ✓                   |                    | ✓                    | absent       |
@@ -5307,57 +5357,57 @@ News and media, holdout.
 | Next.js              | 16.4.6            | 16.4.6              | 16.4.6             | 16.4.6               | present      |
 | Next.js App Router   | ✓                 |                     | ✓                  |                      | present      |
 | React                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Preact               | ✓                 | ✓                   |                    |                      | unverified   |
+| Preact               | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | core-js              | 3.44.0            | 3.44.0              | 3.44.0             | 3.44.0               | present      |
 | Day.js               | ✓                 |                     | ✓                  |                      | present      |
 | Zod                  | ✓                 |                     | ✓                  |                      | present      |
-| Radix UI             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Radix UI             | ✓                 | ✓                   | ✓                  |                      | present      |
 | Tailwind             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Goober               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Lucide               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Turbopack            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Turbopack            | ✓                 | ✓                   | ✓                  |                      | present      |
 | Webpack              | ✓                 |                     | ✓                  |                      | present      |
-| Fastly               | ✓                 |                     | ✓                  | ✓                    | present      |
-| jsDelivr             | ✓                 |                     |                    |                      | present      |
+| Fastly               | ✓                 |                     | ✓                  |                      | present      |
+| jsDelivr             | ✓                 | ✓                   | ✓                  |                      | present      |
 | Google Analytics     | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Comscore             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cxense               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Marfeel              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Datadog              | 7.7.0             | ✓                   | 7.7.0              | ✓                    | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag | ✓                 |                     | ✓                  | ✓                    | present      |
+| Google Publisher Tag | ✓                 | 202612100101        | ✓                  |                      | present      |
 | Prebid.js            | 11.22.0           | 11.22.0             | 11.22.0            | 11.22.0              | present      |
 | Amazon Ads           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Criteo               | ✓                 | ✓                   |                    |                      | present      |
+| Criteo               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | DoubleVerify         | ✓                 |                     | ✓                  |                      | present      |
 | Integral Ad Science  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | LiveRamp             | ✓                 |                     | ✓                  |                      | present      |
 | Blockthrough         | ✓                 |                     | ✓                  |                      | present      |
 | Lotame               | ✓                 |                     | ✓                  |                      | present      |
-| ID5                  | ✓                 | ✓                   |                    |                      | present      |
-| Yahoo ConnectID      | ✓                 |                     |                    |                      | present      |
-| LiveIntent           | ✓                 | ✓                   |                    |                      | present      |
+| ID5                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Yahoo ConnectID      | ✓                 |                     | ✓                  |                      | present      |
+| LiveIntent           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Epsilon              | ✓                 |                     | ✓                  |                      | present      |
-| Novatiq              | ✓                 |                     |                    |                      | present      |
-| RTB House            | ✓                 |                     |                    |                      | present      |
-| PubMatic             | ✓                 | ✓                   |                    |                      | present      |
-| OpenX                | ✓                 | ✓                   |                    |                      | present      |
+| Novatiq              | ✓                 |                     | ✓                  |                      | present      |
+| RTB House            | ✓                 |                     | ✓                  |                      | present      |
+| PubMatic             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| OpenX                | ✓                 |                     | ✓                  |                      | present      |
 | Piano                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| YouTube              | ✓                 |                     |                    |                      | present      |
+| YouTube              | ✓                 |                     | ✓                  |                      | present      |
 | reCAPTCHA            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Ketch                | 2.12              | ✓                   | ✓                  | ✓                    | present      |
+| Ketch                | 2.12              | ✓                   | 2.12               | ✓                    | present      |
 | Contentstack         |                   | ✓                   |                    | ✓                    | unverified   |
 | CUE                  |                   | ✓                   |                    | ✓                    | unverified   |
-| Index Exchange       |                   | ✓                   |                    |                      | out of scope |
+| Campaign Manager 360 |                   | ✓                   |                    |                      | absent       |
+| Index Exchange       |                   | ✓                   |                    | ✓                    | out of scope |
 | Media.net            |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                  |                   | ✓                   |                    | ✓                    | out of scope |
-| Magnite              |                   | ✓                   |                    |                      | out of scope |
-| Taboola              |                   | ✓                   |                    |                      | absent       |
-| TripleLift           |                   | ✓                   |                    |                      | out of scope |
-| Campaign Manager 360 |                   |                     |                    | ✓                    | absent       |
-| Varnish              |                   |                     |                    | 1.1                  | out of scope |
+| Magnite              |                   | ✓                   |                    | ✓                    | out of scope |
+| Snowplow             |                   | ✓                   |                    |                      | unverified   |
+| Taboola              |                   | ✓                   |                    | ✓                    | absent       |
+| TripleLift           |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://nishinippon.co.jp/
 
@@ -5370,6 +5420,7 @@ News and media, test set.
 | WordPress             | ✓                 |                     | ✓                  |                      | present      |
 | React                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | core-js               | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
+| Apollo Client         | 3.11.10           |                     | 3.11.10            |                      | present      |
 | Swiper                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Tailwind              | 3.4.17            | ✓                   | 3.4.17             | ✓                    | present      |
 | styled-components     | 5.3.11            | 5.3.11              | 5.3.11             | 5.3.11               | present      |
@@ -5380,9 +5431,9 @@ News and media, test set.
 | jsDelivr              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Nginx                 | 1.30.7            |                     | 1.30.7             |                      | present      |
 | Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity     | 0.8.78            | 0.8.78              | 0.8.82-beta        | ✓                    | present      |
+| Microsoft Clarity     | 0.8.82-beta       | ✓                   | 0.8.82-beta        | ✓                    | present      |
 | Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag  | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Prebid.js             | 11.21.0           | 11.21.0             | 11.21.0            | 11.21.0              | present      |
 | Amazon Ads            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
@@ -5395,15 +5446,18 @@ News and media, test set.
 | SmartNews Ads         | ✓                 |                     | ✓                  |                      | present      |
 | RTB House             | ✓                 |                     | ✓                  |                      | present      |
 | OpenX                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Cookiebot             | ✓                 | 1                   | ✓                  | 1                    | present      |
+| Cookiebot             | ✓                 | ✓                   | ✓                  | 2.153.0              | present      |
 | AMP                   |                   | ✓                   |                    | ✓                    | out of scope |
+| Apollo                |                   | 3.11.10             |                    | 3.11.10              | unverified   |
 | Cookie Control        |                   | ✓                   |                    | ✓                    | present      |
 | Campaign Manager 360  |                   | ✓                   |                    | ✓                    | absent       |
 | Firebase              |                   | ✓                   |                    | ✓                    | present      |
+| GraphQL               |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
-| reCAPTCHA             |                   | ✓                   |                    | ✓                    | absent       |
 | Snowplow              |                   | ✓                   |                    | ✓                    | unverified   |
+| TypeScript            |                   | ✓                   |                    | ✓                    | unverified   |
+| reCAPTCHA             |                   |                     |                    | ✓                    | absent       |
 
 ### https://irishtimes.com/
 
@@ -5421,7 +5475,7 @@ News and media, test set.
 | Chartbeat            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Comscore             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Permutive            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Nativo               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sophi                | ✓                 |                     | ✓                  |                      | present      |
@@ -5436,13 +5490,13 @@ News and media, test set.
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
 | Xtremepush           |                   | ✓                   |                    | ✓                    | unverified   |
-| Google Analytics     |                   |                     | ✓                  |                      | present      |
-| Facebook Pixel       |                   |                     | 2.9.451            |                      | present      |
-| TikTok Pixel         |                   |                     | ✓                  |                      | present      |
-| LinkedIn Insight Tag |                   |                     | ✓                  |                      | present      |
-| Criteo               |                   |                     | ✓                  |                      | present      |
+| Google Analytics     |                   |                     | ✓                  | ✓                    | present      |
+| Facebook Pixel       |                   |                     | 2.9.451            | ✓                    | present      |
+| TikTok Pixel         |                   |                     | ✓                  | ✓                    | present      |
+| LinkedIn Insight Tag |                   |                     | ✓                  | ✓                    | present      |
+| Criteo               |                   |                     | ✓                  | ✓                    | present      |
 | Google Ads           |                   |                     | ✓                  |                      | present      |
-| X Pixel              |                   |                     | ✓                  |                      | present      |
+| X Pixel              |                   |                     | ✓                  | ✓                    | present      |
 | ID5                  |                   |                     | ✓                  | ✓                    | present      |
 | RTB House            |                   |                     | ✓                  |                      | present      |
 | PubMatic             |                   |                     | ✓                  | ✓                    | present      |
@@ -5456,20 +5510,20 @@ News and media, test set.
 | Technology           | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | -------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Preact               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Preact               | ✓                 |                     | ✓                  |                      | present      |
 | jQuery               | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
 | jQuery Migrate       | 3.4.1             | 3.4.1               | 3.4.1              | 3.4.1                | present      |
 | core-js              | 3.6.5             | 3.6.5               | 3.6.5              | 3.6.5                | present      |
 | Twemoji              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Emotion              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Fonts         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Emotion              | ✓                 |                     | ✓                  | ✓                    | present      |
+| Google Fonts         | ✓                 |                     | ✓                  | ✓                    | present      |
 | Adobe Fonts          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack              | ✓                 |                     | ✓                  |                      | present      |
 | Nginx                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | ip-api               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics     | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity    | 0.8.82-beta       | ✓                   | 0.8.82-beta        | ✓                    | present      |
-| Parse.ly             | 2.3.0             | ✓                   | 2.3.0              | ✓                    | present      |
+| Microsoft Clarity    | 0.8.82-beta       | ✓                   | 0.8.78             | ✓                    | present      |
+| Parse.ly             | 2.3.0             |                     | 2.3.0              | 2.3.0                | present      |
 | IO Technologies      | ✓                 |                     | ✓                  |                      | present      |
 | Convert              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -5484,7 +5538,6 @@ News and media, test set.
 | Audigent             | ✓                 |                     | ✓                  |                      | present      |
 | KickFire             | ✓                 |                     | ✓                  |                      | present      |
 | YouTube              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| AppNexus             |                   | ✓                   |                    | ✓                    | out of scope |
 | Campaign Manager 360 |                   | ✓                   |                    | ✓                    | absent       |
 | FingerprintJS        |                   | ✓                   |                    | ✓                    | unverified   |
 | Hello Bar            |                   | ✓                   |                    | ✓                    | present      |
@@ -5492,13 +5545,12 @@ News and media, test set.
 | Linkedin Insight Tag |                   | ✓                   |                    | ✓                    | absent       |
 | MySQL                |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
-| OpenX                |                   | ✓                   |                    | ✓                    | out of scope |
 | PHP                  |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                  |                   | ✓                   |                    | ✓                    | out of scope |
-| Magnite              |                   | ✓                   |                    | ✓                    | out of scope |
 | Taboola              |                   | ✓                   |                    | ✓                    | present      |
-| Tapad                |                   | ✓                   |                    | ✓                    | out of scope |
+| Yoast SEO Premium    |                   | 22.8                |                    | 22.8                 | unverified   |
+| OpenX                |                   |                     |                    | ✓                    | out of scope |
 
 ### https://purepeople.com/
 
@@ -5506,7 +5558,7 @@ News and media, holdout.
 
 | Technology               | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
-| React                    | ✓                 |                     | ✓                  |                      | present      |
+| React                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | core-js                  | 3.45.1            | 3.45.1              | 3.45.1             | 3.45.1               | present      |
 | Emotion                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts             | ✓                 |                     | ✓                  |                      | present      |
@@ -5516,7 +5568,7 @@ News and media, holdout.
 | Google Cloud             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare Web Analytics | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag     | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Prebid.js                | 11.36.0           | 11.36.0             | 11.36.0            | 11.36.0              | present      |
 | Amazon Ads               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Criteo                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -5540,11 +5592,11 @@ News and media, test set.
 
 | Technology               | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
+| Cloudflare Rocket Loader | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics         | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Google Tag Manager       | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
 | Blogger                  |                   | ✓                   |                    | ✓                    | unverified   |
-| Cloudflare Rocket Loader |                   | ✓                   |                    | ✓                    | present      |
 | HTTP/3                   |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph               |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints           |                   | ✓                   |                    | ✓                    | out of scope |
@@ -5567,29 +5619,31 @@ News and media, test set.
 | Zod                           | ✓                 |                     | ✓                  |                      | present      |
 | Radix UI                      | ✓                 |                     | ✓                  |                      | present      |
 | Tailwind                      | 4.3.0             | ✓                   | 4.3.0              | ✓                    | present      |
+| Heroicons                     | ✓                 |                     | ✓                  |                      | unverified   |
 | Google Fonts                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack                       | ✓                 |                     | ✓                  |                      | present      |
 | Rspack                        | ✓                 |                     | ✓                  |                      | present      |
-| Cloudflare                    | ✓                 |                     | ✓                  | ✓                    | present      |
-| Fastly                        | ✓                 |                     | ✓                  | ✓                    | present      |
-| jsDelivr                      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Cloudflare                    | ✓                 |                     | ✓                  |                      | present      |
+| Fastly                        | ✓                 |                     | ✓                  |                      | present      |
+| jsDelivr                      | ✓                 |                     | ✓                  |                      | present      |
 | Chargebee                     | ✓                 | 2                   | ✓                  | 2                    | present      |
-| Google Analytics              | ✓                 | GA4                 | ✓                  | GA4                  | present      |
+| Google Analytics              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Contentsquare                 | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | Comscore                      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Marfeel                       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | DotMetrics                    | ✓                 |                     | ✓                  |                      | present      |
 | Sentry                        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag          | ✓                 |                     | ✓                  |                      | present      |
 | Prebid.js                     | 11.34.0           | 11.34.0             | 11.34.0            | 11.34.0              | present      |
 | Amazon Ads                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook Pixel                | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
+| Facebook Pixel                | 2.9.451           | ✓                   | 2.9.451            | ✓                    | present      |
 | Criteo                        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Microsoft Advertising         | ✓                 |                     | ✓                  |                      | absent       |
 | Permutive                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | DoubleVerify                  | ✓                 |                     | ✓                  |                      | present      |
 | LiveRamp                      | ✓                 |                     | ✓                  |                      | present      |
-| 33Across                      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| 33Across                      | ✓                 |                     | ✓                  | ✓                    | present      |
 | Admiral                       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Lotame                        | ✓                 |                     | ✓                  |                      | present      |
 | Brandmetrics                  | ✓                 |                     | ✓                  |                      | present      |
@@ -5602,21 +5656,16 @@ News and media, test set.
 | Firework                      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sourcepoint                   | ✓                 |                     | ✓                  |                      | present      |
 | Viafoura                      | ✓                 |                     | ✓                  |                      | present      |
-| Pushly                        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| AppNexus                      |                   | ✓                   |                    | ✓                    | out of scope |
-| Campaign Manager 360          |                   | ✓                   |                    | ✓                    | absent       |
+| Pushly                        | ✓                 | 3.8.1               | ✓                  | 3.8.1                | present      |
 | Font Awesome                  |                   | ✓                   |                    | ✓                    | absent       |
 | Index Exchange                |                   | ✓                   |                    | ✓                    | out of scope |
 | Loadable-Components           |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph                    |                   | ✓                   |                    | ✓                    | out of scope |
-| OpenX                         |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints                |                   | ✓                   |                    | ✓                    | out of scope |
 | PubMatic                      |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                           |                   | ✓                   |                    | ✓                    | out of scope |
 | Magnite                       |                   | ✓                   |                    | ✓                    | out of scope |
-| Smart Ad Server               |                   | ✓                   |                    | ✓                    | out of scope |
 | TripleLift                    |                   | ✓                   |                    | ✓                    | out of scope |
-| Varnish                       |                   |                     |                    | 1.1                  | out of scope |
 
 ### https://morgenpost.de/
 
@@ -5657,21 +5706,21 @@ News and media, holdout.
 | Webpack              | ✓                 |                     | ✓                  |                      | present      |
 | Amazon Web Services  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon CloudFront    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics     | ✓                 | ✓                   | ✓                  | GA4                  | present      |
+| Google Analytics     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Comscore             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Echobox              | ✓                 |                     | ✓                  |                      | present      |
 | Kilkaya              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | VWO                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Datadog              | 7.16.0            | ✓                   | 7.16.0             | ✓                    | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google AdSense       | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | Brandmetrics         | ✓                 |                     | ✓                  |                      | present      |
 | AdSense for Search   | ✓                 |                     | ✓                  |                      | present      |
 | OneTrust             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Funding Choices      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | HTTP/3               |                   | ✓                   |                    | ✓                    | out of scope |
-| MUI                  |                   | ✓                   |                    | ✓                    | unverified   |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
-| Google Publisher Tag |                   |                     | ✓                  | ✓                    | present      |
+| Google Publisher Tag |                   |                     | ✓                  |                      | present      |
 | Prebid.js            |                   |                     | 11.40.0            | 11.40.0              | present      |
 | Criteo               |                   |                     | ✓                  | ✓                    | present      |
 | Permutive            |                   |                     | ✓                  | ✓                    | present      |
@@ -5679,10 +5728,8 @@ News and media, holdout.
 | Xandr                |                   |                     | ✓                  |                      | present      |
 | RTB House            |                   |                     | ✓                  |                      | present      |
 | Adagio               |                   |                     | ✓                  |                      | present      |
-| AppNexus             |                   |                     |                    | ✓                    | out of scope |
-| Campaign Manager 360 |                   |                     |                    | ✓                    | unverified   |
 | Index Exchange       |                   |                     |                    | ✓                    | out of scope |
-| OpenX                |                   |                     |                    | ✓                    | out of scope |
+| MUI                  |                   |                     |                    | ✓                    | unverified   |
 | PubMatic             |                   |                     |                    | ✓                    | out of scope |
 | Magnite              |                   |                     |                    | ✓                    | out of scope |
 | Teads                |                   |                     |                    | ✓                    | out of scope |
@@ -5699,13 +5746,13 @@ News and media, holdout.
 | js-cookie                | ✓                 |                     | ✓                  |                      | present      |
 | Webpack                  | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Varnish                  | ✓                 | 1.1                 | ✓                  | 1.1                  | present      |
+| Varnish                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics         | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Cloudflare Web Analytics | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Marfeel                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sentry                   | ✓                 |                     | ✓                  |                      | present      |
 | Google Tag Manager       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag     | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Microsoft Advertising    | ✓                 |                     | ✓                  |                      | absent       |
 | Google Ads               | ✓                 |                     | ✓                  |                      | present      |
 | YouTube                  | ✓                 |                     | ✓                  |                      | present      |
@@ -5726,7 +5773,7 @@ News and media, test set.
 
 | Technology              | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ----------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
-| core-js                 | 3.44.0            | 3.44.0              |                    |                      | present      |
+| core-js                 | 3.44.0            | 3.44.0              | 3.44.0             | 3.44.0               | present      |
 | Swiper                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -5738,18 +5785,18 @@ News and media, test set.
 | Comscore                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Quantcast               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Akamai mPulse           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Boomerang               | 1.792.0           | ✓                   | 1.792.0            | ✓                    | present      |
+| Boomerang               | 1.792.0           | 1.792.0             | 1.792.0            | 1.792.0              | present      |
 | Google Tag Manager      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Amazon Ads              | ✓                 | ✓                   |                    |                      | present      |
+| Google Publisher Tag    | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
+| Amazon Ads              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Criteo                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Confiant                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Skimlinks               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Lotame                  | ✓                 |                     | ✓                  |                      | present      |
 | ID5                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Yahoo ConnectID         | ✓                 |                     | ✓                  |                      | present      |
-| Audigent                | ✓                 |                     |                    |                      | present      |
-| Epsilon                 | ✓                 |                     |                    |                      | present      |
+| Audigent                | ✓                 |                     | ✓                  |                      | present      |
+| Epsilon                 | ✓                 |                     | ✓                  |                      | present      |
 | RTB House               | ✓                 |                     | ✓                  |                      | present      |
 | AdPushup                | ✓                 |                     | ✓                  |                      | present      |
 | AdRecover               | ✓                 |                     | ✓                  |                      | present      |
@@ -5757,11 +5804,11 @@ News and media, test set.
 | Funding Choices         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | AccuWeather             |                   | ✓                   |                    | ✓                    | unverified   |
 | Amazon Web Services     |                   | ✓                   |                    | ✓                    | present      |
-| Bidmatic                |                   | 1.3.4               |                    |                      | absent       |
-| Conversant Consent Tool |                   | ✓                   |                    |                      | unverified   |
+| Bidmatic                |                   | 1.3.4               |                    | 1.3.4                | absent       |
+| Conversant Consent Tool |                   | ✓                   |                    | ✓                    | unverified   |
 | Campaign Manager 360    |                   | ✓                   |                    | ✓                    | absent       |
 | HTTP/3                  |                   | ✓                   |                    | ✓                    | out of scope |
-| Index Exchange          |                   | ✓                   |                    |                      | out of scope |
+| Index Exchange          |                   | ✓                   |                    | ✓                    | out of scope |
 | Izooto                  |                   | ✓                   |                    | ✓                    | present      |
 | jQuery                  |                   | 3.6.0               |                    | 3.6.0                | present      |
 | jQuery CDN              |                   | ✓                   |                    | ✓                    | present      |
@@ -5773,10 +5820,9 @@ News and media, test set.
 | reCAPTCHA               |                   | ✓                   |                    | ✓                    | absent       |
 | Magnite                 |                   | ✓                   |                    | ✓                    | out of scope |
 | Snowplow                |                   | ✓                   |                    | ✓                    | unverified   |
-| Sovrn                   |                   | ✓                   |                    |                      | out of scope |
+| Sovrn                   |                   | ✓                   |                    | ✓                    | out of scope |
 | Taboola                 |                   | ✓                   |                    | ✓                    | absent       |
 | Teads                   |                   | ✓                   |                    | ✓                    | out of scope |
-| ipify                   |                   |                     |                    | ✓                    | unverified   |
 
 ### https://kurier.at/
 
@@ -5806,6 +5852,7 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, holdout.
 
 | Technology           | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | -------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
+| Vike                 | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
 | Solid                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Preact               | ✓                 |                     | ✓                  |                      | unverified   |
 | core-js              | 3.10.2            | 3.10.2              | 3.10.2             | 3.10.2               | present      |
@@ -5815,13 +5862,12 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, holdout.
 | Auth0                | ✓                 |                     | ✓                  |                      | present      |
 | Snowplow             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Publisher Tag | ✓                 |                     | ✓                  |                      | present      |
-| Tealium              | ✓                 |                     | ✓                  |                      | present      |
+| Tealium              | ✓                 | 4.48.0              | ✓                  | 4.48.0               | present      |
 | SuperNext            | ✓                 |                     | ✓                  |                      | present      |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                  |                   | ✓                   |                    | ✓                    | out of scope |
 | TypeScript           |                   | ✓                   |                    | ✓                    | out of scope |
 | Varify               |                   | ✓                   |                    | ✓                    | present      |
-| Vike                 |                   | ✓                   |                    | ✓                    | unverified   |
 | Vite                 |                   | ✓                   |                    | ✓                    | unverified   |
 | Hotjar               |                   |                     | ✓                  |                      | present      |
 | Prebid.js            |                   |                     | 11.42.0            | 11.42.0              | present      |
@@ -5899,13 +5945,10 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, holdout.
 | Cloudflare Web Analytics | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sentry                   | ✓                 | 6.13.2              | ✓                  | 6.13.2               | present      |
 | Google Tag Manager       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag     | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Criteo                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Magnite                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google AdSense           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Lotame                   | ✓                 |                     | ✓                  |                      | unverified   |
-| ID5                      | ✓                 | ✓                   | ✓                  | ✓                    | unverified   |
-| Yahoo ConnectID          | ✓                 |                     | ✓                  |                      | unverified   |
 | RTB House                | ✓                 |                     | ✓                  |                      | present      |
 | fluct                    | ✓                 |                     | ✓                  |                      | present      |
 | Funding Choices          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -5914,9 +5957,8 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, holdout.
 | Open Graph               |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints           |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                      |                   | ✓                   |                    | ✓                    | out of scope |
-| reCAPTCHA                |                   | ✓                   |                    | ✓                    | absent       |
+| reCAPTCHA                |                   | ✓                   |                    |                      | absent       |
 | RSS                      |                   | ✓                   |                    | ✓                    | out of scope |
-| Snowplow                 |                   | ✓                   |                    | ✓                    | unverified   |
 | Zucks                    |                   | ✓                   |                    | ✓                    | present      |
 
 ### https://value-domain.com/
@@ -5928,19 +5970,18 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, test set.
 | jQuery                   | 3.5.1             | 3.5.1               | 3.5.1              | 3.5.1                | present      |
 | core-js                  | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
 | Slick                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Material Icons           | ✓                 |                     | ✓                  |                      | present      |
 | Google Fonts             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics         | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Cloudflare Web Analytics | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Microsoft Clarity        | 0.8.82-beta       | ✓                   | 0.8.78             | 0.8.78               | present      |
+| Microsoft Clarity        | 0.8.78            | 0.8.78              | 0.8.78             | 0.8.78               | present      |
 | Ahrefs Web Analytics     | ✓                 |                     | ✓                  |                      | present      |
 | Google Tag Manager       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel           | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
 | Google Ads               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | X Pixel                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| OpenAI Ads               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| OpenAI Ads               | ✓                 | 0.1.106             | ✓                  | 0.1.106              | present      |
 | Yahoo! JAPAN Ads         | ✓                 |                     | ✓                  |                      | present      |
 | Campaign Manager 360     |                   | ✓                   |                    | ✓                    | absent       |
 | HTTP/3                   |                   | ✓                   |                    | ✓                    | out of scope |
@@ -5963,13 +6004,13 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, test set.
 | cdnjs                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Nginx                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Varnish              | 7.6               | 1.1                 | 7.6                | 1.1                  | present      |
+| Varnish              | 7.6               | 7.6                 | 7.6                | 7.6                  | present      |
 | Google Analytics     | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity    | 0.8.78            | 0.8.78              | 0.8.82-beta        | ✓                    | present      |
+| Microsoft Clarity    | 0.8.78            | 0.8.78              | 0.8.78             | 0.8.78               | present      |
 | Cxense               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Piano Analytics      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Piano Analytics      | ✓                 | 6.18.1              | ✓                  | 6.18.1               | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Prebid.js            | 11.48.0           | 11.48.0             | 11.48.0            | 11.48.0              | present      |
 | Amazon Ads           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Criteo               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -5982,17 +6023,17 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, test set.
 | AppNexus             |                   | ✓                   |                    | ✓                    | out of scope |
 | Cloudflare           |                   | ✓                   |                    | ✓                    | absent       |
 | core-js              |                   | 2.5.1               |                    | 2.5.1                | present      |
-| CUE                  |                   | ✓                   |                    |                      | unverified   |
+| CUE                  |                   | ✓                   |                    | ✓                    | unverified   |
 | Campaign Manager 360 |                   | ✓                   |                    | ✓                    | absent       |
 | Index Exchange       |                   | ✓                   |                    | ✓                    | out of scope |
 | jQuery CDN           |                   | ✓                   |                    | ✓                    | present      |
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
 | OpenX                |                   | ✓                   |                    | ✓                    | out of scope |
+| Packery              |                   | 2.1.2               |                    | 2.1.2                | unverified   |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
 | PubMatic             |                   | ✓                   |                    | ✓                    | out of scope |
 | reCAPTCHA            |                   | ✓                   |                    | ✓                    | absent       |
 | Taboola              |                   | ✓                   |                    | ✓                    | absent       |
-| Google Fonts         |                   |                     | ✓                  | ✓                    | unverified   |
 | Google AdSense       |                   |                     | ✓                  | ✓                    | present      |
 | AMP                  |                   |                     |                    | ✓                    | out of scope |
 
@@ -6007,7 +6048,7 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, test set.
 | core-js              | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
 | Apache HTTP Server   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics     | ✓                 |                     | ✓                  |                      | absent       |
-| Adobe Analytics      | 2.5.0             | ✓                   | 2.5.0              | ✓                    | present      |
+| Adobe Analytics      | 2.5.0             | 2.5.0               | 2.5.0              | 2.5.0                | present      |
 | VWO                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel       | 2.9.451           | ✓                   | 2.9.451            | ✓                    | present      |
@@ -6015,15 +6056,15 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, test set.
 | Google Ads           | ✓                 |                     | ✓                  | ✓                    | present      |
 | X Pixel              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | The Trade Desk       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Campaign Manager 360 | ✓                 |                     | ✓                  | ✓                    | present      |
+| Campaign Manager 360 | ✓                 |                     | ✓                  |                      | present      |
 | Spotify Pixel        | ✓                 |                     | ✓                  |                      | present      |
 | Yahoo! JAPAN Ads     | ✓                 |                     | ✓                  |                      | present      |
-| FreakOut             |                   | ✓                   |                    | ✓                    | present      |
 | ID5                  |                   | ✓                   |                    | ✓                    | out of scope |
 | Java                 |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
 | ServiceNow           |                   | ✓                   |                    | ✓                    | unverified   |
-| Yahoo Ads            |                   | ✓                   |                    | ✓                    | absent       |
+| FreakOut             |                   |                     |                    | ✓                    | present      |
+| Yahoo Ads            |                   |                     |                    | ✓                    | absent       |
 
 ### https://pensador.com/
 
@@ -6035,7 +6076,7 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, holdout.
 | jQuery                        | 1.12.4            | 1.12.4              | 1.12.4             | 1.12.4               | present      |
 | core-js                       | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
 | Awesomplete                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Facebook SDK for JavaScript   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Facebook SDK for JavaScript   | ✓                 | ✓                   | ✓                  |                      | present      |
 | Google Fonts                  | ✓                 |                     | ✓                  |                      | present      |
 | Webpack                       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr                      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -6044,7 +6085,7 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, holdout.
 | Google Analytics              | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Microsoft Clarity             | 0.8.82-beta       | ✓                   | 0.8.82-beta        | ✓                    | present      |
 | Google Tag Manager            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Publisher Tag          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Publisher Tag          | ✓                 | 202612100101        | ✓                  | 202612100101         | present      |
 | Amazon Ads                    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel                | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
 | Criteo                        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -6056,26 +6097,24 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, holdout.
 | RTB House                     | ✓                 |                     | ✓                  |                      | present      |
 | PubMatic                      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | InsurAds                      | ✓                 |                     | ✓                  |                      | present      |
-| OpenX                         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| OpenX                         | ✓                 |                     | ✓                  |                      | present      |
 | Google Reader Revenue Manager | ✓                 |                     | ✓                  |                      | present      |
 | Funding Choices               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Adform                        |                   | ✓                   |                    | ✓                    | absent       |
-| AppNexus                      |                   | ✓                   |                    | ✓                    | out of scope |
+| Amazon Web Services           |                   | ✓                   |                    | ✓                    | unverified   |
 | Bootstrap                     |                   | 8                   |                    | 8                    | absent       |
 | Campaign Manager 360          |                   | ✓                   |                    | ✓                    | absent       |
 | Index Exchange                |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph                    |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints                |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                           |                   | ✓                   |                    | ✓                    | out of scope |
-| reCAPTCHA                     |                   | ✓                   |                    | ✓                    | absent       |
 | RSS                           |                   | ✓                   |                    | ✓                    | out of scope |
 | Magnite                       |                   | ✓                   |                    | ✓                    | out of scope |
 | Snowplow                      |                   | ✓                   |                    | ✓                    | unverified   |
 | Sovrn                         |                   | ✓                   |                    | ✓                    | out of scope |
 | Substack                      |                   | ✓                   |                    | ✓                    | unverified   |
-| Tapad                         |                   | ✓                   |                    | ✓                    | out of scope |
 | Teads                         |                   | ✓                   |                    | ✓                    | out of scope |
-| Google AdSense                |                   |                     | ✓                  | ✓                    | unverified   |
+| Google AdSense                |                   |                     | ✓                  |                      | unverified   |
 
 ### https://ulisboa.pt/
 
@@ -6093,14 +6132,16 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, test set.
 | ------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Lit                 | 4.2.2             | 3.3.3               |                    |                      | present      |
 | core-js             | 3.17.3            | 3.17.3              |                    |                      | present      |
-| Amazon Web Services | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Amazon CloudFront   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Video.js            | 7.13.4            | ✓                   |                    |                      | present      |
+| Akamai              |                   | ✓                   |                    |                      | unverified   |
+| Akamai Bot Manager  |                   | ✓                   |                    |                      | unverified   |
 | Amazon Ads          |                   | ✓                   |                    |                      | absent       |
+| Amazon Web Services |                   | ✓                   | ✓                  | ✓                    | present      |
 | Cart Functionality  |                   | ✓                   |                    |                      | out of scope |
 | HTTP/3              |                   | ✓                   |                    | ✓                    | out of scope |
 | jQuery              |                   | ✓                   |                    |                      | unverified   |
 | Open Graph          |                   | ✓                   |                    |                      | out of scope |
+| Amazon CloudFront   |                   |                     | ✓                  | ✓                    | present      |
 
 ### https://itmexpo.ru/
 
@@ -6144,7 +6185,6 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, test set.
 | Sentry            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Open Graph        |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA               |                   | ✓                   |                    | ✓                    | out of scope |
-| web-vitals        |                   | ✓                   |                    | ✓                    | unverified   |
 
 ### https://vedomosti.ru/
 
@@ -6159,7 +6199,6 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, test set.
 | Zod                        | ✓                 |                     | ✓                  |                      | present      |
 | IMask                      | ✓                 |                     | ✓                  |                      | present      |
 | Vite                       | ✓                 |                     | ✓                  |                      | present      |
-| Webpack                    | ✓                 |                     | ✓                  |                      | present      |
 | Yandex Metrica             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | LiveInternet               | ✓                 |                     | ✓                  |                      | present      |
 | Top.Mail.Ru                | ✓                 |                     | ✓                  |                      | present      |
@@ -6168,7 +6207,7 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, test set.
 | Yandex Advertising Network | ✓                 |                     | ✓                  |                      | present      |
 | ADFOX                      |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph                 |                   | ✓                   |                    | ✓                    | out of scope |
-| Priority Hints             |                   | ✓                   |                    | ✓                    | out of scope |
+| Priority Hints             |                   | ✓                   |                    |                      | out of scope |
 | RSS                        |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://adtec.ru/
@@ -6234,11 +6273,11 @@ Sites in German, Japanese, Portuguese, Russian and Chinese, holdout.
 | Google Tag Manager | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel     | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
 | X Pixel            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
-| Priority Hints     |                   | ✓                   |                    | ✓                    | out of scope |
 | Redux              |                   | ✓                   |                    | ✓                    | unverified   |
 | RequireJS          |                   | ✓                   |                    | ✓                    | present      |
 | Sentry             |                   | ✓                   |                    | ✓                    | present      |
+| Cart Functionality |                   |                     |                    | ✓                    | out of scope |
+| Open Graph         |                   |                     |                    | ✓                    | out of scope |
 
 ### https://zstaticcdn.com/
 
@@ -6267,7 +6306,7 @@ Small-business sites made with website builders, holdout.
 | Technology            | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | --------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress             | 7.1.5             | 7.1.5               | 7.1.5              | 7.1.5                | present      |
-| Yoast SEO             | 29.1              | ✓                   | 29.1               | ✓                    | present      |
+| Yoast SEO             | 29.1              | 29.1                | 29.1               | 29.1                 | present      |
 | Contact Form 7        | 6.2.6             | 6.2.6               | 6.2.6              | 6.2.6                | present      |
 | WPML                  | 5.4.2             | 5.4.2               | 5.4.2              | 5.4.2                | present      |
 | jQuery                | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
@@ -6324,7 +6363,7 @@ Small-business sites made with website builders, holdout.
 | Wix            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React          | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | GSAP           | 3.5.1             | ✓                   | 3.5.1              | ✓                    | present      |
-| Lodash         | 4.18.1            | 4.18.1              | 4.18.1             | 4.18.1               | present      |
+| Lodash         | 4.18.1            |                     | 4.18.1             |                      | present      |
 | Zod            | ✓                 |                     | ✓                  |                      | present      |
 | Vite           | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -6334,6 +6373,7 @@ Small-business sites made with website builders, holdout.
 | Open Graph     |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints |                   | ✓                   |                    | ✓                    | out of scope |
 | Store Vantage  |                   | ✓                   |                    | ✓                    | unverified   |
+| Wix eCommerce  |                   | ✓                   |                    | ✓                    | unverified   |
 
 ### https://ukrainealarm.com/
 
@@ -6344,10 +6384,8 @@ Small-business sites made with website builders, holdout.
 | Wix                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React              | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | GSAP               | 3.5.1             | ✓                   | 3.5.1              | ✓                    | present      |
-| Lodash             | 4.18.1            | 4.18.1              | 4.18.1             | 4.18.1               | present      |
-| Zod                | ✓                 |                     |                    |                      | present      |
+| Lodash             | 4.18.1            |                     | 4.18.1             |                      | present      |
 | js-xss             | ✓                 |                     | ✓                  |                      | present      |
-| Vite               | ✓                 |                     |                    |                      | present      |
 | Cloudflare         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics   | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Sentry             | ✓                 | 7.120.3             | ✓                  | 7.120.3              | present      |
@@ -6357,7 +6395,9 @@ Small-business sites made with website builders, holdout.
 | Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints     |                   | ✓                   |                    | ✓                    | out of scope |
 | Store Vantage      |                   | ✓                   |                    | ✓                    | unverified   |
-| Wix eCommerce      |                   | ✓                   |                    |                      | unverified   |
+| Wix eCommerce      |                   | ✓                   |                    | ✓                    | unverified   |
+| Zod                |                   |                     | ✓                  |                      | present      |
+| Vite               |                   |                     | ✓                  |                      | present      |
 
 ### https://digimedia.com/
 
@@ -6386,7 +6426,7 @@ Small-business sites made with website builders, test set.
 | -------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Wix                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React                | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
-| Lodash               | 4.17.21           | 4.17.21             | 4.17.21            | 4.17.21              | present      |
+| Lodash               | 4.17.21           |                     | 4.17.21            |                      | present      |
 | Nginx                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sentry               | ✓                 | 7.120.3             | ✓                  | 7.120.3              | present      |
@@ -6410,8 +6450,8 @@ Small-business sites made with website builders, test set.
 | Wix                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React                | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | GSAP                 | 3.5.1             | ✓                   | 3.5.1              | ✓                    | present      |
-| Lodash               | 4.18.1            | 4.18.1              | 4.18.1             | 4.18.1               | present      |
-| Zod                  | ✓                 |                     |                    |                      | present      |
+| Lodash               | 4.18.1            |                     | 4.18.1             |                      | present      |
+| Zod                  | ✓                 |                     | ✓                  |                      | present      |
 | Vite                 | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics     | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
@@ -6435,8 +6475,7 @@ Small-business sites made with website builders, test set.
 | Wix                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React              | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | GSAP               | 3.5.1             | ✓                   | 3.5.1              | ✓                    | present      |
-| Lodash             | 4.18.1            | 4.18.1              | 4.18.1             | 4.18.1               | present      |
-| RequireJS          | 2.3.6             | 2.3.6               | 2.3.6              | 2.3.6                | present      |
+| Lodash             | 4.18.1            |                     | 4.18.1             |                      | present      |
 | js-xss             | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics   | ✓                 | GA4                 | ✓                  | GA4                  | present      |
@@ -6451,7 +6490,7 @@ Small-business sites made with website builders, test set.
 | Priority Hints     |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                |                   | ✓                   |                    | ✓                    | out of scope |
 | Store Vantage      |                   | ✓                   |                    | ✓                    | unverified   |
-| Wix eCommerce      |                   | ✓                   |                    | ✓                    | unverified   |
+| Wix eCommerce      |                   | ✓                   |                    |                      | unverified   |
 
 ### https://ussp.io/
 
@@ -6475,7 +6514,7 @@ Small-business sites made with website builders, test set.
 | Wix                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React              | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | GSAP               | 3.5.1             | ✓                   | 3.5.1              | ✓                    | present      |
-| Lodash             | 4.18.1            | 4.18.1              | 4.18.1             | 4.18.1               | present      |
+| Lodash             | 4.18.1            |                     | 4.18.1             |                      | present      |
 | RequireJS          | 2.3.6             | 2.3.6               | 2.3.6              | 2.3.6                | present      |
 | Zod                | ✓                 |                     | ✓                  |                      | present      |
 | Vite               | ✓                 |                     | ✓                  |                      | present      |
@@ -6495,9 +6534,42 @@ Small-business sites made with website builders, test set.
 
 Small-business sites made with website builders, holdout.
 
-| Technology         | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict |
-| ------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------- |
-| Apache HTTP Server | ✓                 | ✓                   | ✓                  | ✓                    | present |
+| Technology           | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
+| -------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
+| PHP                  | 7.4.33            | 7.4.33              | 7.4.33             | 7.4.33               | present      |
+| WordPress            | 7.2               | 7.2                 | 7.2                | 7.2                  | present      |
+| WordPress Multisite  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Elementor            | 3.25.11           | 3.25.11             | 3.25.11            | 3.25.11              | present      |
+| Yoast SEO            | 28.4              |                     | 28.4               |                      | present      |
+| Contact Form 7       | 6.1.7             | 6.1.7               | 6.1.7              | 6.1.7                | present      |
+| Slider Revolution    | ✓                 | 6.3.9               | ✓                  | 6.3.9                | present      |
+| jQuery               | 3.7.1             | 3.7.1               | 3.7.1              | 3.7.1                | present      |
+| jQuery Migrate       | 3.6.0             | 3.6.0               | 3.6.0              | 3.6.0                | present      |
+| GSAP                 | 3.5.1             | ✓                   | 3.5.1              | ✓                    | present      |
+| core-js              | 3.32.0            | 3.32.0              | 3.32.0             | 3.32.0               | present      |
+| jQuery UI            | 1.14.2            | 1.14.2              | 1.14.2             | 1.14.2               | present      |
+| Swiper               | 8.4.5             |                     | 8.4.5              |                      | present      |
+| Owl Carousel         | 2.3.4             | ✓                   | 2.3.4              | 2.3.4                | present      |
+| Isotope              | 3.0.6             | ✓                   | 3.0.6              | 3.0.6                | present      |
+| Font Awesome         | 5.15.3            |                     | 5.15.3             |                      | present      |
+| Material Icons       | ✓                 |                     | ✓                  |                      | present      |
+| Google Fonts         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Webpack              | ✓                 |                     | ✓                  |                      | present      |
+| GoDaddy              | ✓                 |                     | ✓                  |                      | present      |
+| Apache HTTP Server   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Sign in with Google  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Analytics     | ✓                 | GA4                 | ✓                  | ✓                    | present      |
+| Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| LinkedIn Insight Tag | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Google Ads           | ✓                 | ✓                   |                    | ✓                    | present      |
+| YouTube              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Campaign Manager 360 |                   | ✓                   |                    |                      | unverified   |
+| Masonry              |                   | ✓                   |                    | ✓                    | present      |
+| MySQL                |                   | ✓                   |                    | ✓                    | out of scope |
+| Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
+| Packery              |                   | ✓                   |                    | ✓                    | present      |
+| RSS                  |                   | ✓                   |                    | ✓                    | out of scope |
+| Site Kit             |                   | 1.194.0             |                    | 1.194.0              | present      |
 
 ### https://tradedoubler.com/
 
@@ -6509,33 +6581,30 @@ Small-business sites made with website builders, test set.
 | React                 | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | GSAP                  | 3.5.1             | ✓                   | 3.5.1              | ✓                    | present      |
 | core-js               | 3.32.2            | 3.32.2              | 3.32.2             | 3.32.2               | present      |
-| Lodash                | 4.18.1            | 4.18.1              | 4.18.1             | 4.18.1               | present      |
+| Lodash                | 4.18.1            |                     | 4.18.1             |                      | present      |
 | RequireJS             | 2.3.6             | 2.3.6               | 2.3.6              | 2.3.6                | present      |
-| Zod                   | ✓                 |                     | ✓                  |                      | present      |
 | js-xss                | ✓                 |                     | ✓                  |                      | present      |
 | Vite                  | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity     | 0.8.78            | 0.8.78              | 0.8.78             | 0.8.78               | present      |
+| Microsoft Clarity     | 0.8.78            | ✓                   | 0.8.78             | ✓                    | present      |
 | Sentry                | ✓                 | 7.120.3             | ✓                  | 7.120.3              | present      |
 | Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Facebook Pixel        | 2.9.451           | 2.9.451             | 2.9.451            | 2.9.451              | present      |
 | Microsoft Advertising | ✓                 |                     | ✓                  |                      | absent       |
 | Google Ads            | ✓                 |                     | ✓                  |                      | present      |
 | CookieHub             | ✓                 |                     | ✓                  |                      | present      |
-| Amazon S3             |                   | ✓                   |                    | ✓                    | absent       |
-| Amazon Web Services   |                   | ✓                   |                    | ✓                    | absent       |
 | Bootstrap             |                   | bc41ef3e            |                    | bc41ef3e             | absent       |
 | Campaign Manager 360  |                   | ✓                   |                    | ✓                    | absent       |
 | HTTP/3                |                   | ✓                   |                    | ✓                    | out of scope |
-| jQuery                |                   | ✓                   |                    | ✓                    | present      |
 | Onsen UI              |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                   |                   | ✓                   |                    | ✓                    | out of scope |
 | Store Vantage         |                   | ✓                   |                    | ✓                    | unverified   |
 | Surge                 |                   | ✓                   |                    | ✓                    | unverified   |
-| Wix eCommerce         |                   | ✓                   |                    | ✓                    | unverified   |
+| Wix eCommerce         |                   | ✓                   |                    |                      | unverified   |
+| Zod                   |                   |                     | ✓                  |                      | present      |
 
 ### https://ohmy.bid/
 
@@ -6544,7 +6613,7 @@ Small-business sites made with website builders, holdout.
 | Technology     | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | -------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Tilda          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Swiper         | 14.5.0            | ✓                   | 14.5.0             | ✓                    | present      |
+| Swiper         | 14.5.0            | 14.5.0              | 14.5.0             | 14.5.0               | present      |
 | Google Fonts   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | jsDelivr       | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | unpkg          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -6561,7 +6630,9 @@ Small-business sites made with website builders, holdout.
 | Wix           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React         | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | GSAP          | 3.5.1             | ✓                   | 3.5.1              | ✓                    | present      |
-| Lodash        | 4.18.1            | 4.18.1              | 4.18.1             | 4.18.1               | present      |
+| Lodash        | 4.18.1            |                     | 4.18.1             |                      | present      |
+| Zod           | ✓                 |                     | ✓                  |                      | present      |
+| Vite          | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sentry        | ✓                 | 7.120.3             | ✓                  | 7.120.3              | present      |
 | Bootstrap     |                   | 41ec6039            |                    | 41ec6039             | absent       |
@@ -6570,8 +6641,6 @@ Small-business sites made with website builders, holdout.
 | Open Graph    |                   | ✓                   |                    | ✓                    | out of scope |
 | Store Vantage |                   | ✓                   |                    | ✓                    | unverified   |
 | Wix eCommerce |                   | ✓                   |                    | ✓                    | unverified   |
-| Zod           |                   |                     | ✓                  |                      | present      |
-| Vite          |                   |                     | ✓                  |                      | present      |
 
 ### https://podscribe.com/
 
@@ -6597,7 +6666,7 @@ Small-business sites made with website builders, holdout.
 | Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | LinkedIn Insight Tag  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Ads            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| OpenAI Ads            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| OpenAI Ads            | ✓                 | 0.1.106             | ✓                  | 0.1.106              | present      |
 | HubSpot Ads           | ✓                 |                     | ✓                  |                      | present      |
 | Termly                | ✓                 |                     | ✓                  |                      | present      |
 | HubSpot Cookie Banner | ✓                 |                     | ✓                  |                      | present      |
@@ -6618,7 +6687,8 @@ Small-business sites made with website builders, test set.
 | Wix                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React               | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | GSAP                | 3.5.1             | ✓                   | 3.5.1              | ✓                    | present      |
-| Lodash              | 4.18.1            | 4.18.1              | 4.18.1             | 4.18.1               | present      |
+| Lodash              | 4.18.1            |                     | 4.18.1             |                      | present      |
+| Vite                | ✓                 |                     | ✓                  |                      | unverified   |
 | Cloudflare          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon Web Services | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amazon CloudFront   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -6627,6 +6697,7 @@ Small-business sites made with website builders, test set.
 | Open Graph          |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints      |                   | ✓                   |                    | ✓                    | out of scope |
 | Store Vantage       |                   | ✓                   |                    | ✓                    | unverified   |
+| Wix eCommerce       |                   | ✓                   |                    | ✓                    | unverified   |
 
 ### https://linkplay.com/
 
@@ -6656,25 +6727,25 @@ Small-business sites made with website builders, holdout.
 
 | Technology              | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ----------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
-| Squarespace             | ✓                 | 7                   | ✓                  | 7                    | present      |
-| React                   | ✓                 |                     | ✓                  |                      | present      |
-| jQuery                  | 2.2.0             | 2.2.0               | 2.2.0              | 2.2.0                | present      |
-| core-js                 | 3.26.0            | 3.26.0              | 3.26.0             | 3.26.0               | present      |
-| Modernizr               | 2.8.3             | 2.8.3               | 2.8.3              | 2.8.3                | present      |
-| YUI                     | 3.17.2            | 3.17.2              | 3.17.2             | 3.17.2               | present      |
-| Adobe Fonts             | ✓                 | 1.21.0              | ✓                  | 1.21.0               | present      |
-| Webpack                 | ✓                 |                     | ✓                  |                      | present      |
-| Rspack                  | ✓                 |                     | ✓                  |                      | present      |
-| cdnjs                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Hosted Libraries | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics        | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Sentry                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Tag Manager      | ✓                 | ✓                   | ✓                  | ✓                    | absent       |
-| Cloudflare              |                   | ✓                   |                    | ✓                    | absent       |
-| Open Graph              |                   | ✓                   |                    | ✓                    | out of scope |
-| Priority Hints          |                   | ✓                   |                    | ✓                    | out of scope |
-| RSS                     |                   | ✓                   |                    | ✓                    | out of scope |
-| Squarespace Commerce    |                   | 7                   |                    | 7                    | present      |
+| Squarespace             | ✓                 | 7                   |                    | ✓                    | present      |
+| React                   | ✓                 |                     |                    |                      | present      |
+| jQuery                  | 2.2.0             | 2.2.0               |                    |                      | present      |
+| core-js                 | 3.26.0            | 3.26.0              |                    |                      | present      |
+| Modernizr               | 2.8.3             | 2.8.3               |                    |                      | present      |
+| YUI                     | 3.17.2            | 3.17.2              |                    |                      | present      |
+| Adobe Fonts             | ✓                 | 1.21.0              |                    |                      | present      |
+| Webpack                 | ✓                 |                     |                    |                      | present      |
+| Rspack                  | ✓                 |                     |                    |                      | present      |
+| cdnjs                   | ✓                 | ✓                   |                    |                      | present      |
+| Google Hosted Libraries | ✓                 | ✓                   |                    |                      | present      |
+| Google Analytics        | ✓                 | GA4                 |                    |                      | present      |
+| Sentry                  | ✓                 | ✓                   |                    |                      | present      |
+| Google Tag Manager      | ✓                 | ✓                   |                    |                      | absent       |
+| Cloudflare              |                   | ✓                   |                    |                      | absent       |
+| Open Graph              |                   | ✓                   |                    |                      | out of scope |
+| Priority Hints          |                   | ✓                   |                    |                      | out of scope |
+| RSS                     |                   | ✓                   |                    |                      | out of scope |
+| Squarespace Commerce    |                   | 7                   |                    |                      | present      |
 
 ### https://mysterium.network/
 
@@ -6685,7 +6756,8 @@ Small-business sites made with website builders, test set.
 | Wix                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | React              | 18.3.1            | 18.3.1              | 18.3.1             | 18.3.1               | present      |
 | GSAP               | 3.5.1             | ✓                   | 3.5.1              | ✓                    | present      |
-| Lodash             | 4.18.1            | 4.18.1              | 4.18.1             | 4.18.1               | present      |
+| Lodash             | 4.18.1            |                     | 4.18.1             |                      | present      |
+| Zod                | ✓                 |                     | ✓                  |                      | present      |
 | Vite               | ✓                 |                     | ✓                  |                      | present      |
 | Cloudflare         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Sentry             | ✓                 | 7.120.3             | ✓                  | 7.120.3              | present      |
@@ -6698,7 +6770,6 @@ Small-business sites made with website builders, test set.
 | RSS                |                   | ✓                   |                    | ✓                    | out of scope |
 | Store Vantage      |                   | ✓                   |                    | ✓                    | unverified   |
 | Wix eCommerce      |                   | ✓                   |                    | ✓                    | unverified   |
-| Zod                |                   |                     | ✓                  |                      | present      |
 | Google Analytics   |                   |                     | ✓                  | ✓                    | present      |
 | Google Tag Manager |                   |                     | ✓                  | ✓                    | absent       |
 
@@ -6708,9 +6779,9 @@ Small-business sites made with website builders, test set.
 
 | Technology               | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
+| Cloudflare Rocket Loader | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare Web Analytics | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Cloudflare Rocket Loader |                   | ✓                   |                    | ✓                    | present      |
 | HTTP/3                   |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://dsiglobal.com/
@@ -6725,7 +6796,7 @@ Small-business sites made with website builders, holdout.
 | jQuery                  | 3.5.1             | 3.5.1               | 3.5.1              | 3.5.1                | present      |
 | GSAP                    | 3.15.0            | 3.15.0              | 3.15.0             | 3.15.0               | present      |
 | core-js                 | 3.0.1             | 3.0.1               | 3.0.1              | 3.0.1                | present      |
-| Swiper                  | 14.2.0            | ✓                   | 14.2.0             | ✓                    | present      |
+| Swiper                  | 14.2.0            | ✓                   | 14.2.0             | 14.2.0               | present      |
 | Goober                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Google Fonts            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Webpack                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -6783,7 +6854,8 @@ Developer and documentation sites, test set.
 | Docusaurus           | 3.9.2             | 3.9.2               | 3.9.2              | 3.9.2                | present      |
 | React                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | core-js              | 3.25.5            | 3.25.5              | 3.25.5             | 3.25.5               | present      |
-| Lodash               | 4.17.21           | 4.17.21             | 4.17.21            | 4.17.21              | present      |
+| Lodash               | 4.17.21           |                     | 4.17.21            |                      | present      |
+| Apollo Client        | 3.13.8            |                     | 3.13.8             |                      | present      |
 | Emotion              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Font Awesome         | 6.7.2             |                     | 6.7.2              |                      | present      |
 | Google Fonts         | ✓                 |                     | ✓                  |                      | present      |
@@ -6792,11 +6864,13 @@ Developer and documentation sites, test set.
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Algolia              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Algolia DocSearch    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Apollo               |                   | 3.13.8              |                    | 3.13.8               | unverified   |
 | Contentful           |                   | ✓                   |                    | ✓                    | present      |
 | Google Cloud         |                   | ✓                   |                    | ✓                    | present      |
+| GraphQL              |                   | ✓                   |                    | ✓                    | unverified   |
 | Linkedin Insight Tag |                   | ✓                   |                    | ✓                    | absent       |
 | Open Graph           |                   | ✓                   |                    | ✓                    | out of scope |
-| Apollo Client        |                   |                     |                    |                      | present      |
+| TypeScript           |                   | ✓                   |                    | ✓                    | unverified   |
 
 ### https://perl.com/
 
@@ -6805,7 +6879,7 @@ Developer and documentation sites, holdout.
 | Technology         | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Hugo               | 0.161.1           | 0.161.1             | 0.161.1            | 0.161.1              | present      |
-| Bootstrap          | 3.2.0             |                     | 3.2.0              |                      | present      |
+| Bootstrap          | 3.2.0             | ✓                   | 3.2.0              | ✓                    | present      |
 | Fastly             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Nginx              | 1.30.7            | 1.30.7              | 1.30.7             | 1.30.7               | present      |
 | Google Analytics   | ✓                 | GA4                 | ✓                  | GA4                  | present      |
@@ -6813,7 +6887,7 @@ Developer and documentation sites, holdout.
 | HTTP/3             |                   | ✓                   |                    | ✓                    | out of scope |
 | Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                |                   | ✓                   |                    | ✓                    | out of scope |
-| Varnish            |                   | 1.1                 |                    | 1.1                  | out of scope |
+| Varnish            |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://netbird.io/
 
@@ -6840,7 +6914,7 @@ Developer and documentation sites, test set.
 | Priority Hints       |                   | ✓                   |                    | ✓                    | out of scope |
 | Webpack              |                   |                     | ✓                  |                      | present      |
 | Google Analytics     |                   |                     | ✓                  | ✓                    | present      |
-| Microsoft Clarity    |                   |                     | 0.8.78             |                      | present      |
+| Microsoft Clarity    |                   |                     | 0.8.82-beta        |                      | present      |
 | Matomo               |                   |                     | ✓                  | ✓                    | present      |
 | Hotjar               |                   |                     | ✓                  |                      | present      |
 | HubSpot Analytics    |                   |                     | ✓                  |                      | absent       |
@@ -6869,7 +6943,7 @@ Developer and documentation sites, test set.
 | Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                |                   | ✓                   |                    | ✓                    | out of scope |
 | Ruby               |                   | ✓                   |                    | ✓                    | out of scope |
-| Varnish            |                   | 1.1                 |                    | 1.1                  | out of scope |
+| Varnish            |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://adobe.io/
 
@@ -6892,45 +6966,25 @@ Developer and documentation sites, holdout.
 
 Developer and documentation sites, holdout.
 
-| Technology            | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
-| --------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
-| Next.js               | 15.5.29           | 15.5.29             | 15.5.29            | 15.5.29              | present      |
-| Next.js App Router    | ✓                 |                     | ✓                  |                      | present      |
-| React                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Lit                   | 3.3.2             |                     | 3.3.2              | 2.7.4                | present      |
-| core-js               | 3.0.1             |                     | 3.0.1              |                      | present      |
-| Swiper                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Tailwind              | 3.4.19            |                     | 3.4.19             |                      | present      |
-| Goober                | ✓                 |                     | ✓                  | ✓                    | present      |
-| Lucide                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Adobe Fonts           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Webpack               | ✓                 |                     | ✓                  |                      | present      |
-| Google Cloud          | ✓                 |                     | ✓                  |                      | present      |
-| Google Analytics      | ✓                 |                     | ✓                  | ✓                    | present      |
-| PostHog               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Microsoft Clarity     | 0.8.82-beta       |                     | 0.8.82-beta        |                      | present      |
-| Snowplow              | 3.24.3            |                     | 3.24.3             |                      | present      |
-| HubSpot Analytics     | ✓                 |                     | ✓                  | ✓                    | present      |
-| Amplitude             | ✓                 |                     | ✓                  |                      | present      |
-| Google Tag Manager    | ✓                 |                     | ✓                  | ✓                    | present      |
-| Facebook Pixel        | 2.9.451           |                     | 2.9.451            |                      | present      |
-| LinkedIn Insight Tag  | ✓                 |                     | ✓                  | ✓                    | present      |
-| Microsoft Advertising | ✓                 |                     | ✓                  | ✓                    | present      |
-| Google Ads            | ✓                 |                     | ✓                  |                      | present      |
-| Reddit Pixel          | ✓                 |                     | ✓                  |                      | present      |
-| X Pixel               | ✓                 |                     | ✓                  | ✓                    | present      |
-| G2                    | ✓                 |                     | ✓                  |                      | present      |
-| Capterra              | ✓                 |                     | ✓                  |                      | present      |
-| OpenAI Ads            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Quora Pixel           | ✓                 |                     | ✓                  | ✓                    | present      |
-| HubSpot Ads           | ✓                 |                     | ✓                  |                      | present      |
-| HubSpot Cookie Banner | ✓                 |                     | ✓                  |                      | present      |
-| HubSpot Forms         | ✓                 |                     | ✓                  |                      | present      |
-| HTTP/3                |                   | ✓                   |                    | ✓                    | out of scope |
-| IPinfo                |                   | ✓                   |                    | ✓                    | present      |
-| Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
-| Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
-| PWA                   |                   | ✓                   |                    | ✓                    | out of scope |
+| Technology         | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
+| ------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
+| Next.js            | 15.5.29           | 15.5.29             | 15.5.29            | 15.5.29              | present      |
+| Next.js App Router | ✓                 |                     | ✓                  |                      | present      |
+| React              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Swiper             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Tailwind           | 3.4.19            |                     | 3.4.19             |                      | present      |
+| Lucide             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Iconify            | ✓                 |                     | ✓                  |                      | unverified   |
+| Adobe Fonts        | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Webpack            | ✓                 |                     | ✓                  |                      | present      |
+| Google Cloud       | ✓                 |                     | ✓                  |                      | present      |
+| PostHog            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Amplitude          | ✓                 |                     | ✓                  |                      | present      |
+| OpenAI Ads         | ✓                 | 0.1.106             | ✓                  | 0.1.106              | present      |
+| IPinfo             |                   | ✓                   |                    | ✓                    | present      |
+| Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
+| Priority Hints     |                   | ✓                   |                    | ✓                    | out of scope |
+| PWA                |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://gitbook.io/
 
@@ -6943,9 +6997,9 @@ Developer and documentation sites, holdout.
 | Motion                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | RxJS                  | ✓                 |                     | ✓                  |                      | present      |
 | Google Fonts          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Cloudflare            | ✓                 |                     | ✓                  | ✓                    | present      |
+| Cloudflare            | ✓                 |                     | ✓                  |                      | present      |
 | Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Microsoft Clarity     | 0.8.78            | 0.8.78              | 0.8.82-beta        | ✓                    | present      |
+| Microsoft Clarity     | 0.8.82-beta       | ✓                   | 0.8.78             | 0.8.78               | present      |
 | HubSpot Analytics     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Amplitude             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Leadfeeder            | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -6959,7 +7013,6 @@ Developer and documentation sites, holdout.
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
 | Campaign Manager 360  |                   |                     |                    | ✓                    | absent       |
-| HTTP/3                |                   |                     |                    | ✓                    | out of scope |
 
 ### https://videojs.com/
 
@@ -6969,7 +7022,7 @@ Developer and documentation sites, holdout.
 | ----------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Astro             | 7.4.0             | 7.4.0               | 7.4.0              | 7.4.0                | present      |
 | React             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Base UI           | ✓                 | ✓                   | ✓                  |                      | present      |
+| Base UI           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Tailwind          | 4.3.3             | ✓                   | 4.3.3              | ✓                    | present      |
 | Vite              | ✓                 |                     | ✓                  |                      | present      |
 | Rolldown          | ✓                 |                     | ✓                  |                      | present      |
@@ -7013,10 +7066,9 @@ Developer and documentation sites, test set.
 | Radix UI           | ✓                 |                     | ✓                  |                      | present      |
 | Panda CSS          | ✓                 |                     | ✓                  |                      | present      |
 | Turbopack          | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Cloudflare         | ✓                 | ✓                   | ✓                  |                      | present      |
+| Cloudflare         | ✓                 |                     | ✓                  |                      | present      |
 | Sentry             | ✓                 |                     | ✓                  |                      | present      |
 | hCaptcha           | ✓                 | 1                   | ✓                  | 1                    | present      |
-| HTTP/3             |                   | ✓                   |                    |                      | out of scope |
 | Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints     |                   | ✓                   |                    | ✓                    | out of scope |
 | PWA                |                   | ✓                   |                    | ✓                    | out of scope |
@@ -7064,23 +7116,27 @@ Developer and documentation sites, holdout.
 | Radix UI              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Tailwind              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Turbopack             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Vercel                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics      | ✓                 | GA4                 | ✓                  | GA4                  | present      |
-| Vercel Analytics      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Vercel                | ✓                 | ✓                   | ✓                  |                      | present      |
+| Google Analytics      | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Vercel Analytics      | ✓                 | ✓                   | ✓                  |                      | present      |
+| HubSpot Analytics     | ✓                 | ✓                   |                    |                      | unverified   |
 | Heap                  | ✓                 | 4.23.12             | ✓                  | 4.23.12              | present      |
 | FullStory             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Contentsquare         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Contentsquare         | ✓                 | ✓                   | ✓                  | 15.292.0             | present      |
+| Clay                  | ✓                 |                     |                    |                      | unverified   |
 | Sentry                | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Vercel Speed Insights | ✓                 |                     | ✓                  |                      | present      |
 | Statuspage            | ✓                 |                     | ✓                  |                      | present      |
 | Google Tag Manager    | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| LinkedIn Insight Tag  | ✓                 |                     |                    |                      | unverified   |
 | Google Ads            | ✓                 |                     | ✓                  |                      | present      |
+| HubSpot Ads           | ✓                 |                     |                    |                      | unverified   |
 | Algolia               | ✓                 |                     | ✓                  |                      | present      |
 | Algolia DocSearch     | ✓                 |                     | ✓                  |                      | present      |
 | Mux                   | ✓                 |                     | ✓                  |                      | present      |
 | CookieYes             | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| HubSpot Cookie Banner | ✓                 |                     |                    |                      | unverified   |
 | Amazon Web Services   |                   | ✓                   |                    | ✓                    | absent       |
-| Campaign Manager 360  |                   | ✓                   |                    | ✓                    | absent       |
 | Open Graph            |                   | ✓                   |                    | ✓                    | out of scope |
 | Priority Hints        |                   | ✓                   |                    | ✓                    | out of scope |
 | RSS                   |                   | ✓                   |                    | ✓                    | out of scope |
@@ -7097,12 +7153,11 @@ Developer and documentation sites, holdout.
 | styled-components  | 5.3.11            | 5.3.11              | 5.3.11             | 5.3.11               | present      |
 | Webpack            | ✓                 |                     | ✓                  |                      | present      |
 | Google Cloud       | ✓                 |                     | ✓                  |                      | present      |
-| Envoy              | ✓                 | ✓                   | ✓                  |                      | present      |
+| Envoy              | ✓                 |                     | ✓                  |                      | present      |
 | Google Analytics   | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Sentry             | ✓                 |                     | ✓                  |                      | present      |
 | Google Tag Manager | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | OneTrust           | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| HTTP/3             |                   | ✓                   |                    |                      | out of scope |
 | RSS                |                   | ✓                   |                    | ✓                    | out of scope |
 
 ### https://alchemy.com/
@@ -7119,8 +7174,8 @@ Developer and documentation sites, test set.
 | Tailwind                   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Phosphor Icons             | ✓                 |                     | ✓                  |                      | present      |
 | Turbopack                  | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Vercel                     | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Cloudflare                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
+| Vercel                     | ✓                 |                     | ✓                  | ✓                    | present      |
+| Cloudflare                 | ✓                 |                     | ✓                  | ✓                    | present      |
 | Google Analytics           | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Heap                       | ✓                 | 4.21.0              | ✓                  | 4.21.0               | present      |
 | Contentsquare              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
@@ -7158,10 +7213,10 @@ Developer and documentation sites, test set.
 | ------------------------ | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | Lit                      | 3.1.2             | 2.1.2               | 3.1.2              | 2.1.2                | present      |
 | jQuery                   | 1.11.2            | 1.11.2              | 1.11.2             | 1.11.2               | present      |
+| Cloudflare Rocket Loader | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Font Awesome             | ✓                 | 4.4.0               | ✓                  | 4.4.0                | present      |
 | Cloudflare               | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Cloudflare Web Analytics | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Cloudflare Rocket Loader |                   | ✓                   |                    | ✓                    | present      |
 | HTTP/3                   |                   | ✓                   |                    | ✓                    | out of scope |
 | Lottie                   |                   | ✓                   |                    | ✓                    | unverified   |
 | Open Graph               |                   | ✓                   |                    | ✓                    | out of scope |
@@ -7175,7 +7230,7 @@ Developer and documentation sites, holdout.
 | Bootstrap          | 4.4.1             |                     | 4.4.1              |                      | present      |
 | Font Awesome       | 5.0.6             | ✓                   | 5.0.6              | ✓                    | present      |
 | Nginx              | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Varnish            | 9.0               | ✓                   | 9.0                | ✓                    | present      |
+| Varnish            | 9.0               | 9.0                 | 9.0                | 9.0                  | present      |
 | Google Analytics   | ✓                 | GA4                 | ✓                  | GA4                  | present      |
 | Google Tag Manager | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Open Graph         |                   | ✓                   |                    | ✓                    | out of scope |
@@ -7190,7 +7245,7 @@ Developer and documentation sites, test set.
 | Google Code Prettify | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Material Icons       | ✓                 |                     | ✓                  |                      | present      |
 | Google Fonts         | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Google Analytics     | ✓                 | GA4                 | ✓                  | GA4                  | present      |
+| Google Analytics     | ✓                 | ✓                   | ✓                  | GA4                  | present      |
 | Google Tag Manager   | ✓                 | ✓                   | ✓                  | ✓                    | present      |
 | Django               |                   | ✓                   |                    | ✓                    | unverified   |
 | Google Cloud         |                   | ✓                   |                    | ✓                    | present      |
@@ -7217,7 +7272,7 @@ Developer and documentation sites, holdout.
 | Technology                | Prisharp, refused | Wappalyzer, refused | Prisharp, accepted | Wappalyzer, accepted | Verdict      |
 | ------------------------- | ----------------- | ------------------- | ------------------ | -------------------- | ------------ |
 | WordPress                 | ✓                 | ✓                   | ✓                  | ✓                    | present      |
-| Yoast SEO                 | 29.0              | ✓                   | 29.0               | ✓                    | present      |
+| Yoast SEO                 | 29.0              | 29.0                | 29.0               | 29.0                 | present      |
 | WP Rocket                 | 3.24.3            | 3.24.3              | 3.24.3             | 3.24.3               | present      |
 | WPML                      | 4.9.7             | 4.9.7               | 4.9.7              | 4.9.7                | present      |
 | vanilla-lazyload          | ✓                 |                     | ✓                  |                      | present      |

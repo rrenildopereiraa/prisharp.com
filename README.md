@@ -8,7 +8,7 @@ Each one is detected only from evidence it alone leaves, and the popup shows tha
 
 <!-- technologies:start -->
 
-Prisharp detects 989 technologies in 44 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
+Prisharp detects 994 technologies in 44 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
 
 | Category                                                                       | Technologies |
 | ------------------------------------------------------------------------------ | ------------ |
@@ -17,12 +17,12 @@ Prisharp detects 989 technologies in 44 categories. Open one to see them all on 
 | [Server framework](https://prisharp.com/docs/technologies/#server-framework)   | 7            |
 | [Language](https://prisharp.com/docs/technologies/#language)                   | 1            |
 | [Website builder](https://prisharp.com/docs/technologies/#website-builder)     | 9            |
-| [CMS](https://prisharp.com/docs/technologies/#cms)                             | 30           |
+| [CMS](https://prisharp.com/docs/technologies/#cms)                             | 31           |
 | [E-commerce](https://prisharp.com/docs/technologies/#e-commerce)               | 16           |
-| [WordPress plugin](https://prisharp.com/docs/technologies/#wordpress-plugin)   | 15           |
+| [WordPress plugin](https://prisharp.com/docs/technologies/#wordpress-plugin)   | 17           |
 | [AI builder](https://prisharp.com/docs/technologies/#ai-builder)               | 5            |
 | [UI framework](https://prisharp.com/docs/technologies/#ui-framework)           | 20           |
-| [JS library](https://prisharp.com/docs/technologies/#js-library)               | 97           |
+| [JS library](https://prisharp.com/docs/technologies/#js-library)               | 99           |
 | [UI widget](https://prisharp.com/docs/technologies/#ui-widget)                 | 52           |
 | [Code editor](https://prisharp.com/docs/technologies/#code-editor)             | 8            |
 | [Component library](https://prisharp.com/docs/technologies/#component-library) | 31           |

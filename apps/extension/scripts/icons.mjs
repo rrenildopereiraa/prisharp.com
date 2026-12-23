@@ -14,6 +14,7 @@ const simple = await import("simple-icons");
 const marks = {
 	iconify: "siIconify",
 	stencil: "siStencil",
+	"apollo-client": "siApollographql",
 	polymer: "siPolymerproject",
 	echarts: "siApacheecharts",
 	ionicons: "siIonic",
@@ -616,6 +617,8 @@ const icons = {
 //   without the wordmark, in the panel's ink. TanStack Query shows TanStack's.
 //   Recharts, visx, XRegExp and React Three Fiber have no icon of their own,
 //   so each is its initial, in the panel's ink.
+// - Gravity Forms, WPBakery: the mark of the logo each one's site shows,
+//   without the wordmark.
 const local = {
 	"js-cookie": true,
 	"vanilla-lazyload": true,
@@ -1234,6 +1237,8 @@ const local = {
 	"react-three-fiber": true,
 	visx: true,
 	xregexp: true,
+	gravityforms: false,
+	wpbakery: false,
 };
 
 const render = (name) => {

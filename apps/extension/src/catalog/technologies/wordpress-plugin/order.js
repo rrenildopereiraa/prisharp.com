@@ -15,4 +15,6 @@ export default [
 	"elasticpress",
 	"searchwp",
 	"ivory-search",
+	"gravity-forms",
+	"wpbakery",
 ];
