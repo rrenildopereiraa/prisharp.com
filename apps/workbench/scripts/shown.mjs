@@ -102,3 +102,9 @@ export function shown(sites) {
 		]),
 	};
 }
+
+/** The file's text, a site to a line, so a new crawl changes only its lines. */
+export const written = ({ technologies, sites }) =>
+	`{"technologies":${JSON.stringify(technologies)},"sites":[\n${sites
+		.map((site) => JSON.stringify(site))
+		.join(",\n")}\n]}\n`;

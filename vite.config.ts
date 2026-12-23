@@ -12,6 +12,7 @@ export default defineConfig({
 			"apps/extension/src/catalog/icons.js",
 			"apps/extension/src/catalog/catalog.js",
 			"apps/web/src/components/ui/**",
+			"apps/workbench/crawl/shown.json",
 		],
 	},
 	lint: {

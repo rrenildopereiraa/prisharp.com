@@ -69,10 +69,10 @@ function Source() {
 				Tranco list
 			</a>
 			, a public ranking, on {VISITED}, and of {number(crawl.sample.sites)}{" "}
-			smaller sites drawn at random from lower in it. The shares are of the
-			sites that opened, and addresses that lead to the same site count once.
-			Only the home page was read, so a technology used on a site's other pages
-			is not counted.
+			smaller sites drawn at random from lower in it, on {day(crawl.sample.to)}.
+			The shares are of the sites that opened, and addresses that lead to the
+			same site count once. Only the home page was read, so a technology used on
+			a site's other pages is not counted.
 		</Text>
 	);
 }

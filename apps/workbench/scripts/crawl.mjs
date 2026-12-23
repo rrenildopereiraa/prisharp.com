@@ -67,7 +67,7 @@ import { collect } from "extension/collect";
 import { detect, probes } from "extension/detect";
 import { categories, technologies } from "extension/technologies";
 import { claims, rank, unclaimed, verdict } from "./candidates.mjs";
-import { once, shown, siteOf, unnamed } from "./shown.mjs";
+import { once, shown, siteOf, unnamed, written } from "./shown.mjs";
 
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));
 const json = (path) => JSON.parse(readFileSync(at(path), "utf8"));
@@ -755,7 +755,7 @@ async function report(id) {
 	);
 	writeFileSync(at(REPORT), lines.join("\n"));
 	writeFileSync(at(COUNTS), `${JSON.stringify(data, null, "\t")}\n`);
-	writeFileSync(at(SHOWN), `${JSON.stringify(shown(topTable.sites))}\n`);
+	writeFileSync(at(SHOWN), written(shown(topTable.sites)));
 	console.log(
 		`Wrote ${[REPORT, COUNTS, SHOWN].map((path) => path.slice(3)).join(", ")}.`,
 	);

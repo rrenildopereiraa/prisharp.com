@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { once, shown, siteOf, unnamed } from "../scripts/shown.mjs";
+import { once, shown, siteOf, unnamed, written } from "../scripts/shown.mjs";
 
 const page = (url, html = "") => ({ host: "list.example", url, html });
 
@@ -79,4 +79,13 @@ test("several addresses of one site count once, in the best place", () => {
 			[null, "example", 4, [0, 1]],
 		],
 	});
+});
+
+test("the file has a site to a line, and reads back the same", () => {
+	const data = {
+		technologies: ["lit"],
+		sites: [["a.example", "example", 1, [0]]],
+	};
+	assert.deepEqual(JSON.parse(written(data)), data);
+	assert.equal(written(data).split("\n").length, 4);
 });
