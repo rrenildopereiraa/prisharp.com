@@ -8,7 +8,6 @@ import {
 	type ReactNode,
 } from "react";
 import { IconArrowRight } from "@tabler/icons-react";
-import { createRoot } from "react-dom/client";
 import { SkeletonSuspense, SkulletProvider } from "skullet/react";
 import { count } from "virtual:catalog";
 import { Band } from "@/components/band";
@@ -16,6 +15,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import Badge from "@/components/ui/badge";
 import { TooltipProvider } from "@/components/tooltip";
+import { mount } from "@/mount";
 import { DarkContext, useDark } from "@/theme";
 import { Browsers } from "./browsers";
 import { How } from "./how";
@@ -23,6 +23,7 @@ import { RECENT, useCategory } from "./category";
 import { PAGE_ICONS } from "./icons";
 import { CategoryIndex } from "./index-list";
 import { DocLink, follow, GoContext, PAGES, type Page } from "./layout";
+import { Names } from "./names";
 import { Permissions } from "./permissions";
 import { SKELETON } from "./skeleton";
 import { TechnologiesShape } from "./shape";
@@ -46,7 +47,9 @@ const VIEWS: Record<Page, { lead: string; view: () => ReactNode }> = {
 	},
 	"/docs/technologies/": {
 		lead: "Everything Prisharp detects. Pick one to see the evidence it looks for.",
-		view: () => <Technologies />,
+		// the HTML the build writes names every technology, since the list itself
+		// only shows one category at a time
+		view: () => (import.meta.env.SSR ? <Names /> : <Technologies />),
 	},
 	"/docs/permissions/": {
 		lead: "What Prisharp asks your browser for, and why.",
@@ -121,7 +124,8 @@ function Docs() {
 	const next = PAGES[index + 1];
 	// the technologies page is headed by the category it shows
 	const category = useCategory();
-	const heading = current === TECHNOLOGIES ? category : title;
+	const heading =
+		current === TECHNOLOGIES && !import.meta.env.SSR ? category : title;
 	const lead =
 		heading === RECENT
 			? "In the dev build, and in the stores with the next release. Pick one to see the evidence it looks for."
@@ -203,7 +207,7 @@ function Docs() {
 	);
 }
 
-createRoot(document.getElementById("root") as HTMLElement).render(
+export const page = mount(
 	<StrictMode>
 		<SkulletProvider mode="system" theme={SKELETON}>
 			<TooltipProvider>
