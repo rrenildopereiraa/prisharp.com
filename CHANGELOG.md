@@ -57,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- On a computer, the site's drawers follow the page's lines. They start at the column's right-hand line where there is room beside it, and their title sits level with the header.
 - The site's drawers slide in and out. They appeared and vanished with no movement. Pulled past its edge, a drawer no longer shows the page behind it. The page clears as a drawer is dragged away, and a quick flick closes it at the speed of the flick.
 - Baidu Tongji is also found from `h.js`, the earlier name of its script.
 - TanStack Start shows only on sites that leave its own global, `__TSS_START_OPTIONS__`. A site that uses TanStack Router alone, such as monkeytype.com, no longer shows Start as well.

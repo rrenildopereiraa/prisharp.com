@@ -1,5 +1,6 @@
 import { IconArrowUpRight } from "@tabler/icons-react";
 import type { ReactNode } from "react";
+import { FRAMED, FRAMED_BAR, useLines } from "@/components/frame";
 import { EvidenceItem, GREY } from "@/components/panel";
 import Drawer from "@/components/ui/drawer";
 import type { Found } from "@/demo";
@@ -27,6 +28,7 @@ export function EvidenceDrawer({
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 }) {
+	useLines(container, open);
 	const site = new URL(tech.website).hostname.replace(/^www\./, "");
 	const count = tech.evidence.length;
 	return (
@@ -38,9 +40,10 @@ export function EvidenceDrawer({
 			shape="none"
 			showClose
 			title={`How Prisharp spots ${tech.name}`}
-			popupClassName={phone ? undefined : "w:112 max-w:100%"}
+			popupClassName={phone ? undefined : FRAMED}
+			bar={phone ? undefined : FRAMED_BAR}
 		>
-			<div className="d:f fd:c g:6 pt:3">
+			<div className={`d:f fd:c g:6 ${phone ? "pt:3" : ""}`}>
 				<div className="d:f ai:c g:4">
 					{logo}
 					<div className="d:f fd:c g:1 min-w:0">

@@ -188,6 +188,11 @@ export interface DrawerProps {
   /** Extra classes on the panel itself, such as a wider `w:` for a side drawer. */
   popupClassName?: string;
   /**
+   * Puts the title and the close button in a bar with a line under it, above
+   * what scrolls. The string is extra classes for it, such as a height.
+   */
+  bar?: string;
+  /**
    * The focus outline. `true` draws it, `false` removes it, and a string of
    * Stylecent utilities restyles it on every focusable part of the component,
    * which is more than `className` reaches. Removing it outright and putting
@@ -219,6 +224,7 @@ export default function DrawerBase({
   animated = true,
   className,
   popupClassName,
+  bar,
   focus = true,
   container,
   open: controlledOpen,
@@ -256,6 +262,32 @@ export default function DrawerBase({
   ]
     .filter(Boolean)
     .join(" ");
+
+  const heading = (
+    <Drawer.Title
+      className={`m:0 tw:b c:label fs:md fw:500 ${showClose && bar === undefined ? "pr:10" : ""}`}
+    >
+      {title}
+    </Drawer.Title>
+  );
+  const close = showClose && (
+    <Drawer.Close
+                render={
+                  <Button
+                    // alone, it is above the scrolling content, which comes later and would cover it
+                    className={merge(
+                      outline,
+                      bar === undefined ? "p:a r:4 t:4 zi:10" : "fs:0",
+                      "d:f ai:c jc:c w:7 h:7 p:0 bw:1 bg:raised bs-o:key bc:rim c:label h:bg:well",
+                      RADIUS.item[shape],
+                    )}
+                  />
+                }
+                aria-label="Close"
+              >
+                <IconX aria-hidden className="w:4 h:4" />
+              </Drawer.Close>
+  );
 
   const grip = vertical && handle && (
     <div
@@ -339,29 +371,18 @@ export default function DrawerBase({
             <Surface flyout={flyout} className={merge(SURFACE, "f:1 min-w:0 min-h:0 o:h", RADIUS.popup[shape])}>
             {side === "bottom" && <div className="pt:3">{grip}</div>}
 
-            {showClose && (
-              <Drawer.Close
-                render={
-                  <Button
-                    // above the scrolling content, which comes later and would cover it
-                    className={merge(
-                      outline,
-                      "d:f p:a r:4 t:4 zi:10 ai:c jc:c w:7 h:7 p:0 bw:1 bg:raised bs-o:key bc:rim c:label h:bg:well",
-                      RADIUS.item[shape],
-                    )}
-                  />
-                }
-                aria-label="Close"
-              >
-                <IconX aria-hidden className="w:4 h:4" />
-              </Drawer.Close>
+            {bar === undefined ? (
+              close
+            ) : (
+              <div className={merge("d:f ai:c jc:sb g:3 fs:0 px:6 py:3 bbw:1 bbc:line", bar)}>
+                {heading}
+                {close}
+              </div>
             )}
 
             <Scroll className="f:1">
             <Drawer.Content className="d:f fd:c g:3 p:6">
-              <Drawer.Title className={`m:0 tw:b c:label fs:md fw:500 ${showClose ? "pr:10" : ""}`}>
-                {title}
-              </Drawer.Title>
+              {bar === undefined && heading}
 
               {description && (
                 <Drawer.Description className="m:0 tw:p c:hint fs:sm lh:4">

@@ -2,6 +2,7 @@ import { createContext, useContext, useDeferredValue, useState } from "react";
 import { IconSearch } from "@tabler/icons-react";
 import { Skeleton } from "skullet/react";
 import { siteLists, tools } from "virtual:catalog/pages";
+import { FRAMED_BAR, FRAMED_LIST, useLines } from "@/components/frame";
 import { Logo } from "@/components/logo";
 import Button from "@/components/ui/button";
 import Drawer from "@/components/ui/drawer";
@@ -168,6 +169,7 @@ export function SiteDrawer({
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 }) {
+	useLines(container, open);
 	return (
 		<Drawer
 			container={container}
@@ -176,6 +178,8 @@ export function SiteDrawer({
 			side="right"
 			shape="none"
 			showClose
+			popupClassName={FRAMED_LIST}
+			bar={FRAMED_BAR}
 			title={list?.title ?? ""}
 			description={`Found on their home pages on ${visited}.`}
 		>
