@@ -9,7 +9,7 @@ import { Logo, LogosContext } from "./logo";
 // a raised card with a lit rim
 const CARD = "bg:raised bw:1 bc:rim bs-o:key";
 const TAG = "d:if ai:c h:6 px:2 fw:500 ws:nw";
-const GREY = `${TAG} bg:label/5 c:hint`;
+export const GREY = `${TAG} bg:label/5 c:hint`;
 
 // the logos are pictures of the product, not text to select
 function Mark({ tech, size }: { tech: Found; size: string }) {
@@ -34,7 +34,7 @@ function Mark({ tech, size }: { tech: Found; size: string }) {
 }
 
 /** A match on a card of its own: its kind, then what matched, as code. */
-function EvidenceItem({ kind, text, value }: Evidence) {
+export function EvidenceItem({ kind, text, value }: Evidence) {
 	return (
 		<li className={`d:f fd:c g:2 p:3 ${CARD}`}>
 			<span className="c:hint wb:ba">

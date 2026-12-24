@@ -213,9 +213,6 @@
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
 }
-[role="dialog"]:has([data-sitelist]) {
-	width: min(100vw, 560px);
-}
 /* these two icons are black on a white square, which the row takes the place of */
 [data-company="openai.com"],
 [data-company="bbc.com"] {

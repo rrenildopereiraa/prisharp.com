@@ -46,20 +46,29 @@ const PLACEMENTS: Record<Side, string> = {
 const TRAVEL: Record<Side, { swipe: string; offstage: string }> = {
   bottom: {
     swipe: "tty:var(--drawer-swipe-movement-y)",
-    offstage: "opening:tty:full closing:tty:full",
+    offstage: "opening:tty:100% closing:tty:100%",
   },
   top: {
     swipe: "tty:var(--drawer-swipe-movement-y)",
-    offstage: "opening:tty:-full closing:tty:-full",
+    offstage: "opening:tty:-100% closing:tty:-100%",
   },
   left: {
     swipe: "ttx:var(--drawer-swipe-movement-x)",
-    offstage: "opening:ttx:-full closing:ttx:-full",
+    offstage: "opening:ttx:-100% closing:ttx:-100%",
   },
   right: {
     swipe: "ttx:var(--drawer-swipe-movement-x)",
-    offstage: "opening:ttx:full closing:ttx:full",
+    offstage: "opening:ttx:100% closing:ttx:100%",
   },
+};
+
+// its surface goes on past the edge it sits on, so a pull away from that edge
+// never shows the page behind it
+const BLEEDS: Record<Side, string> = {
+  bottom: "p:a t:100% l:0 r:0 h:dvh bg:raised",
+  top: "p:a b:100% l:0 r:0 h:dvh bg:raised",
+  left: "p:a r:100% t:0 b:0 w:dvw bg:raised",
+  right: "p:a l:100% t:0 b:0 w:dvw bg:raised",
 };
 
 // only the edge that faces the page is rounded
@@ -176,6 +185,13 @@ export interface DrawerProps {
    * component's own class for the same utility.
    */
   className?: string;
+  /** Extra classes on the panel itself, such as a wider `w:` for a side drawer. */
+  popupClassName?: string;
+  /**
+   * Puts the title and the close button in a bar with a line under it, above
+   * what scrolls. The string is extra classes for it, such as a height.
+   */
+  bar?: string;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of
    * Stylecent utilities restyles it on every focusable part of the component,
@@ -207,6 +223,8 @@ export default function DrawerBase({
   shape: shapeProp,
   animated = true,
   className,
+  popupClassName,
+  bar,
   focus = true,
   container,
   open: controlledOpen,
@@ -239,11 +257,37 @@ export default function DrawerBase({
     // with a drawer open inside it, it steps back: smaller, its edge showing above the front one
     vertical ? `nested:s:95 ${side === "bottom" ? "tor:t" : "tor:b"}` : "",
     animated
-      ? `${TRAVEL[side].offstage} ${vertical ? "tp:a" : "tp:t"} tdu:300 ttf:out-quart closing:tdu:200 closing:ttf:eo swiping:tp:none @prm:tp:none`
+      ? `${TRAVEL[side].offstage} ${vertical ? "tp:a" : "tp:t"} tdu:300 ttf:out-quart closing:tdu:calc(300ms*var(--drawer-swipe-strength,1)) closing:ttf:eo swiping:tp:none @prm:tp:none`
       : "",
   ]
     .filter(Boolean)
     .join(" ");
+
+  const heading = (
+    <Drawer.Title
+      className={`m:0 tw:b c:label fs:md fw:500 ${showClose && bar === undefined ? "pr:10" : ""}`}
+    >
+      {title}
+    </Drawer.Title>
+  );
+  const close = showClose && (
+    <Drawer.Close
+                render={
+                  <Button
+                    // alone, it is above the scrolling content, which comes later and would cover it
+                    className={merge(
+                      outline,
+                      bar === undefined ? "p:a r:4 t:4 zi:10" : "fs:0",
+                      "d:f ai:c jc:c w:7 h:7 p:0 bw:1 bg:raised bs-o:key bc:rim c:label h:bg:well",
+                      RADIUS.item[shape],
+                    )}
+                  />
+                }
+                aria-label="Close"
+              >
+                <IconX aria-hidden className="w:4 h:4" />
+              </Drawer.Close>
+  );
 
   const grip = vertical && handle && (
     <div
@@ -308,41 +352,37 @@ export default function DrawerBase({
               ? "tp:o tdu:300 ttf:out-quart opening:o:0 closing:o:0 closing:tdu:200 closing:ttf:eo swiping:tp:none @prm:tp:none"
               : ""
           }`}
+          // it clears as the drawer is dragged away; opening & closing, the classes fade it
+          style={({ transitionStatus }) =>
+            transitionStatus
+              ? undefined
+              : { opacity: "calc(1 - var(--drawer-swipe-progress, 0))" }
+          }
         />
         )}
         {/* a drawer that leaves the page usable lets clicks through everywhere but itself */}
         <Drawer.Viewport className={merge(VIEWPORTS[side], modal === true ? "" : "pe:none")}>
           <Drawer.Popup
-            className={popupClasses}
+            className={merge(popupClasses, popupClassName)}
             // the snap offset and the nested lift ride on translate, so they add to the swipe's transform
             style={vertical ? { translate: `0 ${LIFT[side]}` } : undefined}
           >
+            {!flyout && <div aria-hidden className={BLEEDS[side]} />}
             <Surface flyout={flyout} className={merge(SURFACE, "f:1 min-w:0 min-h:0 o:h", RADIUS.popup[shape])}>
             {side === "bottom" && <div className="pt:3">{grip}</div>}
 
-            {showClose && (
-              <Drawer.Close
-                render={
-                  <Button
-                    // above the scrolling content, which comes later and would cover it
-                    className={merge(
-                      outline,
-                      "d:f p:a r:4 t:4 zi:10 ai:c jc:c w:7 h:7 p:0 bw:1 bg:raised bs-o:key bc:rim c:label h:bg:well",
-                      RADIUS.item[shape],
-                    )}
-                  />
-                }
-                aria-label="Close"
-              >
-                <IconX aria-hidden className="w:4 h:4" />
-              </Drawer.Close>
+            {bar === undefined ? (
+              close
+            ) : (
+              <div className={merge("d:f ai:c jc:sb g:3 fs:0 px:6 py:3 bbw:1 bbc:line", bar)}>
+                {heading}
+                {close}
+              </div>
             )}
 
             <Scroll className="f:1">
             <Drawer.Content className="d:f fd:c g:3 p:6">
-              <Drawer.Title className={`m:0 tw:b c:label fs:md fw:500 ${showClose ? "pr:10" : ""}`}>
-                {title}
-              </Drawer.Title>
+              {bar === undefined && heading}
 
               {description && (
                 <Drawer.Description className="m:0 tw:p c:hint fs:sm lh:4">

@@ -49,6 +49,10 @@ declare module "virtual:catalog/all" {
 		/** The address of its own page, if it has one: /technologies/next-js/. */
 		page?: string;
 	})[];
+	/** The categories, in the order the popup lists them. */
+	export const categories: string[];
+	/** Loads one category's logo files, by file name, in the order of `categories`. */
+	export const logoLoaders: (() => Promise<Record<string, string>>)[];
 }
 
 /** The technologies with a page of their own, most used first. */

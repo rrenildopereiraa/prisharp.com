@@ -275,14 +275,10 @@ function landing() {
 function docs() {
 	const added = shippedIn();
 	const store = releases(readFileSync(CHANGELOG, "utf8")).at(-1);
-	const loader = (name: string | number) =>
-		`() => import(${JSON.stringify(`${LOGOS}${name}`)}).then((m) => m.logos)`;
-	const loaders = categories.map((_, index) => loader(index));
 	return [
 		`export const catalog = ${JSON.stringify(entries(true).map((tech) => ({ ...tech, since: added.get(tech.id), page: hasPage(tech.id) ? addressOf(tech.name) : undefined })))};`,
 		`export const store = ${JSON.stringify(store)};`,
-		`export const categories = ${JSON.stringify(categories)};`,
-		`export const logoLoaders = [${loaders.join(", ")}];`,
+		...LOADERS,
 		`export const recentLogos = ${loader(RECENT)};`,
 	].join("\n");
 }
@@ -461,6 +457,15 @@ const RECENT = "recent";
 const MODULES = [CATALOG, ALL, DOCS, TECH_PAGES];
 const FOLDERS = [LOGOS, NUMBERS, SITES];
 
+/** Code that loads one list's logos, by the category's place or by name. */
+const loader = (name: string | number) =>
+	`() => import(${JSON.stringify(`${LOGOS}${name}`)}).then((m) => m.logos)`;
+/** The categories in the popup's order, and what loads each one's logos. */
+const LOADERS = [
+	`export const categories = ${JSON.stringify(categories)};`,
+	`export const logoLoaders = [${categories.map((_, index) => loader(index)).join(", ")}];`,
+];
+
 const catalog = (): Plugin => ({
 	name: "prisharp-catalog",
 	// the build writes each technology's page from one HTML file; the dev server
@@ -480,7 +485,10 @@ const catalog = (): Plugin => ({
 	load(id) {
 		if (id === `\0${CATALOG}`) return landing();
 		if (id === `\0${ALL}`) {
-			return `export const catalog = ${JSON.stringify(entries().map((tech) => ({ ...tech, page: hasPage(tech.id) ? addressOf(tech.name) : undefined })))};`;
+			return [
+				`export const catalog = ${JSON.stringify(entries().map((tech) => ({ ...tech, page: hasPage(tech.id) ? addressOf(tech.name) : undefined })))};`,
+				...LOADERS,
+			].join("\n");
 		}
 		if (id === `\0${DOCS}`) return docs();
 		if (id === `\0${TECH_PAGES}`) return techPages();

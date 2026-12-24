@@ -34,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The site's search is a field in the header, in place of a dialog and of the Technologies page's own search. It finishes the name being typed in grey, for technologies, categories and the docs' pages, with its logo. Tab, the right arrow or Enter opens it, the up and down arrows go through the other matches, and ⌘K (Ctrl+K on Windows and Linux) goes to the field.
+- On the site's Technologies page, a click on a technology opens its evidence in a drawer: from the right, or from the bottom on a phone. The list takes the space the evidence had, with three columns on a wide screen.
 - The popup has a new design: raised cards with square corners and the blue accent. The list is grouped into Code, Content, Hosting, Features, Analytics, Marketing and Protection. A group shows how many technologies it holds and its first five logos, and a click opens it, two technologies to a row. Groups start open when they all fit without scrolling. The site's address leads, with the Prisharp logo on the right and the settings at the foot. Each piece of evidence is on its own card, and site checks have a ticked or an empty box. The settings are switches, and rows of square radios that show every choice at once.
 - The site's buttons, search field and the version choice in "Add Prisharp" have the look of the popup's new switches and radios: a lit edge, a soft gradient, and a blue glow on the main action. The version choice is a pair of square radios.
 - The count on the toolbar icon is always on, in a blue circle in the upper right of the Prisharp mark, up to 99+. A page no extension may read, such as the Chrome Web Store, shows a red cross and opens no popup. A blank tab or one of the browser's own pages shows the mark alone and opens nothing. Prisharp now asks for access to every site when it is installed, and for `storage`, to keep each tab's count until the browser closes.
@@ -55,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- On a computer, the site's drawers follow the page's lines. They start at the column's right-hand line where there is room beside it, and their title sits level with the header.
+- The site's drawers slide in and out. They appeared and vanished with no movement. Pulled past its edge, a drawer no longer shows the page behind it. The page clears as a drawer is dragged away, and a quick flick closes it at the speed of the flick.
 - Baidu Tongji is also found from `h.js`, the earlier name of its script.
 - TanStack Start shows only on sites that leave its own global, `__TSS_START_OPTIONS__`. A site that uses TanStack Router alone, such as monkeytype.com, no longer shows Start as well.
 - Statsig no longer shows on shops that only load Affirm's pay-over-time widget, which carries a Statsig client of its own.

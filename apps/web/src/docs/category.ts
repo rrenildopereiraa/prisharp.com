@@ -40,8 +40,3 @@ export function useCategory() {
 	}, []);
 	return category;
 }
-
-/** Shows a category: its `#` in the address, which every reader follows. */
-export const show = (name: string) => {
-	location.hash = slug(name);
-};
