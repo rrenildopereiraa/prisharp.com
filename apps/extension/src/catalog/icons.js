@@ -669,6 +669,7 @@ export const icons = {
 	"xregexp": true,
 	"gravityforms": false,
 	"wpbakery": false,
+	"ariakit": false,
 	"stencil": false,
 	"apollo-client": true,
 	"polymer": false,

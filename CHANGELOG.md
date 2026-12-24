@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Monitoring: Better Stack
   - Authentication: Better Auth
   - Video player: Media Chrome
+  - Component library: Ariakit
 
 ### Changed
 

@@ -4,6 +4,7 @@ export default [
 	"base-ui",
 	"radix",
 	"headlessui",
+	"ariakit",
 	"shadcn",
 	"mui",
 	"chakra-ui",

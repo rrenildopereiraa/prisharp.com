@@ -12,6 +12,7 @@ const simple = await import("simple-icons");
 // Icon name, then its Simple Icons mark, drawn in the brand's own color. The
 // marks share one 24px grid, so they sit alike in the popup's boxes.
 const marks = {
+	ariakit: "siAriakit",
 	stencil: "siStencil",
 	"apollo-client": "siApollographql",
 	polymer: "siPolymerproject",

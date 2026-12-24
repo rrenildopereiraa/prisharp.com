@@ -287,3 +287,23 @@ test("one HS* global, or HubSpot's hs- classes, are not Preline", () => {
 		),
 	);
 });
+
+test("Ariakit shows from its code beside one of its dialogs, not from WordPress's own script", () => {
+	const script = scripts(
+		'function O(e){return"__ariakit-dialog-snapshot-".concat(e)}',
+	);
+	const attrPrefix = ["data-dialog"];
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	assert.deepEqual(found({ script, attrPrefix }), ["React", "Ariakit"]);
+	// its code with none of its dialogs, or a dialog named the same way
+	assert.deepEqual(found({ script }), []);
+	assert.deepEqual(found({ attrPrefix }), []);
+	// WordPress and its Gutenberg plugin ship Ariakit in their own script
+	for (const resource of [
+		"https://example.com/wp-includes/js/dist/components.min.js?ver=9b75",
+		"https://example.com/wp-content/plugins/gutenberg/build/components/index.min.js",
+	]) {
+		const all = found({ script, attrPrefix, resources: [resource] });
+		assert.ok(!all.includes("Ariakit"), all.join(", "));
+	}
+});
