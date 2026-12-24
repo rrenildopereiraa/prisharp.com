@@ -340,13 +340,13 @@ function Swap({
     <span className="d:ig ji:c o:h">
       <span
         aria-hidden={swapped || undefined}
-        className={`gcs:1 grs:1 ${motion} ${swapped ? "o:0 tty:-full" : ""}`}
+        className={`gcs:1 grs:1 ${motion} ${swapped ? "o:0 tty:-100%" : ""}`}
       >
         {first}
       </span>
       <span
         aria-hidden={!swapped || undefined}
-        className={`gcs:1 grs:1 ${motion} ${swapped ? "" : "o:0 tty:full"}`}
+        className={`gcs:1 grs:1 ${motion} ${swapped ? "" : "o:0 tty:100%"}`}
       >
         {second}
       </span>
