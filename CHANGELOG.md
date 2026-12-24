@@ -58,6 +58,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The evidence for a technology found from a mark on an element, such as React, no longer ends in the word "undefined" when the element's tag is short.
 - On a computer, the site's drawers follow the page's lines. They start at the column's right-hand line where there is room beside it, and their title sits level with the header.
 - The site's drawers slide in and out. They appeared and vanished with no movement. Pulled past its edge, a drawer no longer shows the page behind it. The page clears as a drawer is dragged away, and a quick flick closes it at the speed of the flick.
 - Baidu Tongji is also found from `h.js`, the earlier name of its script.

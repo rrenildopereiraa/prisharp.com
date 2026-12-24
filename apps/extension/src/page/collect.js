@@ -103,7 +103,8 @@ export async function collect(probes) {
 	const quote = (element, needle) => {
 		const text = tag(element);
 		const index = needle ? text.indexOf(needle) : -1;
-		if (index === -1) return { before: "", match: flat(text).slice(0, 80) };
+		if (index === -1)
+			return { before: "", match: flat(text).slice(0, 80), after: "" };
 		// an attribute's name stands for its whole `name="value"`
 		const rest = text.slice(index + needle.length);
 		const close = rest.startsWith('="') ? rest.indexOf('"', 2) : -1;
