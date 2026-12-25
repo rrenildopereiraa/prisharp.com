@@ -27,9 +27,7 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { PAGES, saved } from "./crawl.mjs";
 
-const STORE = fileURLToPath(
-	new URL("../../../../pricrawl/", import.meta.url),
-);
+const STORE = fileURLToPath(new URL("../../../../pricrawl/", import.meta.url));
 const REMOTE = "https://github.com/rrenildopereiraa/pricrawl";
 const INDEX = join(STORE, "pieces.json");
 // plain JSON in one piece: about 14 to 1 under xz, so about 40 MB packed
