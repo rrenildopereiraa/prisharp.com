@@ -166,9 +166,12 @@ test("catalog.js is what pnpm catalog writes from the technologies' files", () =
 });
 
 test("each technology is a file of its own, named by its id, in its category's folder", async () => {
-	for (const tech of technologies) {
-		const file = `${TECHNOLOGIES}/${folder(tech.category)}/${tech.id}.js`;
-		const { default: entry } = await import(file);
-		assert.deepEqual(entry, tech, file);
-	}
+	// opened together: one after another, 995 files took close to the time limit
+	await Promise.all(
+		technologies.map(async (tech) => {
+			const file = `${TECHNOLOGIES}/${folder(tech.category)}/${tech.id}.js`;
+			const { default: entry } = await import(file);
+			assert.deepEqual(entry, tech, file);
+		}),
+	);
 });
