@@ -7,12 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-25
+
+Prisharp now detects 995 technologies, 39 more than 1.5.0, in a popup with a new design. It asks for access to every site when it is installed, for the count on its icon, so the browser may ask people who already have it to accept that before it runs again.
+
 ### Added
 
 - A Language category. PHP shows when the server names it in its `x-powered-by` header, with the version it gives, marked "What the server reports", since a header can be out of date. PHP is not shown behind a WordPress site that doesn't say so.
 - The text of every page on prisharp.com is in the HTML it sends, so it can be read without JavaScript. The technologies page names all of them there. The site also has a `sitemap.xml` and an `llms.txt`.
 - A page on prisharp.com for each of the 50 technologies that show on the most top sites, under [prisharp.com/technologies](https://prisharp.com/technologies/): what it is, the evidence Prisharp looks for, and charts of how many sites use it: next to others of its kind, by how popular the site is, by domain ending, and with which other tools. A click on a number lists the sites behind it, and "Something wrong?" reports a mistake. The counts come from home pages opened on 13 December 2026, and addresses that lead to the same site count once.
-- The small crosses where the lines of the site's frame meet are gone.
 - 81 logos now match the ones the projects use today, such as Netlify, Bootstrap, WooCommerce, Okta and Statamic, or have all their colors, such as Angular, Firebase and Google Maps.
 - A "Recently added" list on the site's Technologies page, first in the menu. It holds the technologies in the dev build that no release has yet, each with its category.
 - The theme of a WordPress site or a Shopify store. It shows as a tag on WordPress's or Shopify's page in the popup, with the files or the setting it was read from. A child theme also names its parent, a theme named after the site it is on is marked "Custom theme", and a Shopify theme shows its version. 50 WordPress themes show under their proper names, such as "Hello Elementor"; others show the name of their folder. The copied evidence and Markdown include the theme.
@@ -35,11 +38,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The privacy page and the docs' list of permissions also say that what was found on a tab is kept with that page's address, until the tab loads another page or closes, or the browser closes.
+- The store screenshots show the new popup.
 - The site's search is a field in the header, in place of a dialog and of the Technologies page's own search. It finishes the name being typed in grey, for technologies, categories and the docs' pages, with its logo. Tab, the right arrow or Enter opens it, the up and down arrows go through the other matches, and ⌘K (Ctrl+K on Windows and Linux) goes to the field.
 - On the site's Technologies page, a click on a technology opens its evidence in a drawer: from the right, or from the bottom on a phone. The list takes the space the evidence had, with three columns on a wide screen.
 - The popup has a new design: raised cards with square corners and the blue accent. The list is grouped into Code, Content, Hosting, Features, Analytics, Marketing and Protection. A group shows how many technologies it holds and its first five logos, and a click opens it, two technologies to a row. Groups start open when they all fit without scrolling. The site's address leads, with the Prisharp logo on the right and the settings at the foot. Each piece of evidence is on its own card, and site checks have a ticked or an empty box. The settings are switches, and rows of square radios that show every choice at once.
 - The site's buttons, search field and the version choice in "Add Prisharp" have the look of the popup's new switches and radios: a lit edge, a soft gradient, and a blue glow on the main action. The version choice is a pair of square radios.
 - The count on the toolbar icon is always on, in a blue circle in the upper right of the Prisharp mark, up to 99+. A page no extension may read, such as the Chrome Web Store, shows a red cross and opens no popup. A blank tab or one of the browser's own pages shows the mark alone and opens nothing. Prisharp now asks for access to every site when it is installed, and for `storage`, to keep each tab's count until the browser closes.
+- The popup's text is set in Outfit. The Prisharp logotype stays in Instrument Serif, and code quoted as evidence stays in Geist Mono.
+- Long technology names in the popup wrap onto a second line instead of being cut short with "…", in the list and on a technology's page.
 - Material Symbols shows as its own icon set, from the classes its icons are drawn with. Material Icons shows only for the Material Icons font, no longer for Material Symbols.
 - Copy as Markdown writes one line per technology, its category then its name, without brand groups.
 - The head-to-head with Wappalyzer scores each tool's precision, recall and version accuracy, overall and per category, against verdicts that each quote the file, header or global they rest on. A technology both tools find no longer counts as right without a check, and findings not checked yet are listed by name. The rules are in `bench/DEFINITIONS.md`.
@@ -49,12 +56,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- The small crosses where the lines of the site's frame meet are gone.
 - The Group by menu: the list is always in the same groups.
 - The popup's close button. A click outside the popup or Escape on the list closes it.
 - The "Count on the toolbar icon" setting, since the count is always on.
-
-- The popup's text is set in Outfit. The Prisharp logotype stays in Instrument Serif, and code quoted as evidence stays in Geist Mono.
-- Long technology names in the popup wrap onto a second line instead of being cut short with "…", in the list and on a technology's page.
 
 ### Fixed
 

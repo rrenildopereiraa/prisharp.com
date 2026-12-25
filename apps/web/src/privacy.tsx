@@ -7,7 +7,7 @@ import { REPO } from "@/links";
 import { mount } from "@/mount";
 import "./styles.css";
 
-const UPDATED = "December 17, 2026";
+const UPDATED = "December 25, 2026";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
 	return (
@@ -99,16 +99,17 @@ function Privacy() {
 							<Text>
 								Nothing. The logos in the popup ship inside the extension, so it
 								asks no other server for them. What it found on a tab is kept in
-								the browser's memory until that tab loads another page or the
-								browser closes.
+								the browser's memory, with that page's address, until that tab
+								loads another page or closes, or the browser closes.
 							</Text>
 						</Section>
 
 						<Section title="What it does not do">
 							<Text>
-								It does not collect personal information, browsing history, form
-								data or passwords. It does not sell or share data, because it
-								has none to share.
+								It does not look for personal information, form data or
+								passwords, and it keeps no history of the pages you visit. It
+								does not sell or share data: nothing it reads leaves your
+								browser.
 							</Text>
 						</Section>
 
