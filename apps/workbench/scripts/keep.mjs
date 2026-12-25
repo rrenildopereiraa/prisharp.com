@@ -1,5 +1,5 @@
 // Keeps the saved crawl between sessions, in the private repository
-// rrenildopereiraa/prisharp-crawl, cloned next to this one.
+// rrenildopereiraa/pricrawl, cloned next to this one.
 //
 //   pnpm crawl:keep       pack the saved sites not yet kept, then commit and push
 //   pnpm crawl:restore    clone the repository if it's missing, pull, and unpack
@@ -28,9 +28,9 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { PAGES, saved } from "./crawl.mjs";
 
 const STORE = fileURLToPath(
-	new URL("../../../../prisharp-crawl/", import.meta.url),
+	new URL("../../../../pricrawl/", import.meta.url),
 );
-const REMOTE = "https://github.com/rrenildopereiraa/prisharp-crawl";
+const REMOTE = "https://github.com/rrenildopereiraa/pricrawl";
 const INDEX = join(STORE, "pieces.json");
 // plain JSON in one piece: about 14 to 1 under xz, so about 40 MB packed
 const PIECE = 550_000_000;
