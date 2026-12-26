@@ -2,7 +2,7 @@
 
 How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco list [N2V3W](https://tranco-list.eu/list/N2V3W), show each technology, and below, how many of a sample of smaller sites from the same list. Written by `pnpm crawl --report` from the pages `pnpm crawl` saved; see [`scripts/crawl.mjs`](../scripts/crawl.mjs).
 
-7888 of 10000 addresses opened, and led to 7379 different sites. Each site is counted once. Many of the top addresses are servers with no page of their own, such as CDNs and APIs. Only counts are written here; [`shown.json`](shown.json) has the sites that show each technology, without the names of adult and gambling sites, and `pnpm crawl --report <id>` lists those of one, with the evidence.
+7888 of 10000 addresses opened, and led to 7379 different sites. Each site is counted once. Many of the top addresses are servers with no page of their own, such as CDNs and APIs. Only counts are written here. [`pages.json`](pages.json) has the numbers prisharp.com's technology pages draw, with up to 10 example sites for a technology, and `pnpm crawl --report <id>` lists the saved sites that show one, with the evidence.
 
 - [Top sites](#top-sites)
 - [Smaller sites](#smaller-sites)

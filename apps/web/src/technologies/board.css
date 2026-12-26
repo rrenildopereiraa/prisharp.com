@@ -180,29 +180,7 @@
 	}
 }
 
-/* what opens the sites behind it */
-[data-sites] {
-	appearance: none;
-	margin: 0;
-	border: 0;
-	font: inherit;
-	text-align: left;
-	cursor: pointer;
-}
-[data-sites]:not([data-lit], [data-light], [data-empty]) {
-	background: none;
-	color: inherit;
-}
-[data-endings] > [data-sites] {
-	padding: 0;
-}
-[data-endings] > [data-sites] {
-	margin: -10px;
-	padding: 10px;
-}
-[data-endings] > [data-sites]:hover {
-	background: light-dark(#f3f4f9, #1d212c);
-}
+/* what opens the sites named for a technology */
 [data-more] {
 	color: light-dark(#2b44ff, #8394ff);
 	text-decoration: underline;

@@ -88,14 +88,6 @@ declare module "virtual:catalog/pages" {
 		string,
 		() => Promise<{ page: import("./technologies/numbers").Drawn }>
 	>;
-	/** Loads the sites behind them, in the order of the crawl's list. */
-	export const siteLists: Record<
-		string,
-		() => Promise<{
-			ids: string[];
-			sites: import("./technologies/numbers").SiteRow[];
-		}>
-	>;
 }
 
 /** The docs' list: every technology with all of its evidence. */

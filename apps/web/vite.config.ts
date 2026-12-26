@@ -13,8 +13,7 @@ import { marquee, typed } from "./src/slices";
 import { slug } from "./src/slug";
 import { ABOUT } from "./src/technologies/about";
 import { lines } from "./src/technologies/colors";
-import { COMPANIES } from "./src/technologies/companies";
-import { named, numbers, read, rows } from "./src/technologies/numbers";
+import { named, type Pages } from "./src/technologies/numbers";
 import { examples } from "./src/technologies/pattern";
 import { CHANGELOG, releases, SINCE, type Since } from "./scripts/since";
 
@@ -287,8 +286,9 @@ function docs() {
 const COUNTS = fileURLToPath(
 	new URL("../workbench/crawl/counts.json", import.meta.url),
 );
-const SHOWN = fileURLToPath(
-	new URL("../workbench/crawl/shown.json", import.meta.url),
+/** Each page's numbers and example sites, written by `pnpm pages` there. */
+const NUMBERED = fileURLToPath(
+	new URL("../workbench/crawl/pages.json", import.meta.url),
 );
 const RANKING = fileURLToPath(
 	new URL("../workbench/crawl/sites.json", import.meta.url),
@@ -330,10 +330,6 @@ function traces(id: string) {
 	);
 }
 
-/**
- * The numbers each page draws, out of what every site of the crawl showed.
- * Worked out once: each page's module and its list of sites read them.
- */
 const COLORS = fileURLToPath(
 	new URL("./src/technologies/colors.json", import.meta.url),
 );
@@ -356,22 +352,21 @@ function lineColors(id: string, peers: string[]) {
 	return Object.fromEntries(order.map((peer, at) => [peer, colors[at]]));
 }
 
-let measured: ReturnType<typeof measure> | undefined;
-function measure() {
-	const sites = read(JSON.parse(readFileSync(SHOWN, "utf8")));
-	const pages = new Map(
-		Object.keys(ABOUT).map((id) => [
-			id,
-			numbers(id, sites, technologies, Object.keys(COMPANIES)),
-		]),
-	);
-	return { sites, pages };
-}
+let numbered: Pages | undefined;
+/** What a page draws: its numbers, and the sites named for each of its lines. */
 const numbersOf = (id: string) => {
-	measured ??= measure();
-	const page = measured.pages.get(id);
-	if (!page) throw new Error(`${id} has no page`);
-	return { page, sites: measured.sites };
+	numbered ??= JSON.parse(readFileSync(NUMBERED, "utf8")) as Pages;
+	const { pages, examples } = numbered;
+	const page = Object.hasOwn(pages, id) ? pages[id] : undefined;
+	if (!page) {
+		throw new Error(`${id} has no numbers: run pnpm pages in apps/workbench`);
+	}
+	return {
+		page,
+		examples: Object.fromEntries(
+			page.peers.map((peer) => [peer.id, examples[peer.id]]),
+		),
+	};
 };
 
 /** The technologies with a page of their own, with their counts, most used first. */
@@ -420,17 +415,6 @@ function techPages() {
 		`export const logos = ${logos};`,
 		`export const tools = ${JSON.stringify(tools)};`,
 		`export const numbers = ${loaders(NUMBERS)};`,
-		`export const siteLists = ${loaders(SITES)};`,
-	].join("\n");
-}
-
-/** One page's sites, loaded when it opens a list of them. */
-function siteList(id: string) {
-	const { page, sites } = numbersOf(id);
-	const list = rows(page, sites);
-	return [
-		`export const ids = ${JSON.stringify(list.ids)};`,
-		`export const sites = ${JSON.stringify(list.sites)};`,
 	].join("\n");
 }
 
@@ -451,11 +435,10 @@ const ALL = `${CATALOG}/all`;
 const DOCS = `${CATALOG}/docs`;
 const TECH_PAGES = `${CATALOG}/pages`;
 const NUMBERS = `${TECH_PAGES}/numbers/`;
-const SITES = `${TECH_PAGES}/sites/`;
 const LOGOS = `${DOCS}/logos/`;
 const RECENT = "recent";
 const MODULES = [CATALOG, ALL, DOCS, TECH_PAGES];
-const FOLDERS = [LOGOS, NUMBERS, SITES];
+const FOLDERS = [LOGOS, NUMBERS];
 
 /** Code that loads one list's logos, by the category's place or by name. */
 const loader = (name: string | number) =>
@@ -493,15 +476,12 @@ const catalog = (): Plugin => ({
 		if (id === `\0${DOCS}`) return docs();
 		if (id === `\0${TECH_PAGES}`) return techPages();
 		if (id.startsWith(`\0${NUMBERS}`)) {
-			const { page } = numbersOf(id.slice(NUMBERS.length + 1));
+			const { page, examples } = numbersOf(id.slice(NUMBERS.length + 1));
 			const colors = lineColors(
 				id.slice(NUMBERS.length + 1),
 				page.peers.map((peer) => peer.id),
 			);
-			return `export const page = ${JSON.stringify({ ...page, colors })};`;
-		}
-		if (id.startsWith(`\0${SITES}`)) {
-			return siteList(id.slice(SITES.length + 1));
+			return `export const page = ${JSON.stringify({ ...page, colors, examples })};`;
 		}
 		if (id.startsWith(`\0${LOGOS}`)) {
 			return listLogos(id.slice(LOGOS.length + 1));

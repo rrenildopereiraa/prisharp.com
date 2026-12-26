@@ -1,4 +1,4 @@
-import { useContext, useRef, useState, type ReactNode } from "react";
+import { useContext, useState, type ReactNode } from "react";
 import {
 	IconArrowRight,
 	IconArrowUpRight,
@@ -12,18 +12,11 @@ import Button from "@/components/ui/button";
 import { slug } from "@/docs/category";
 import { Code, LINK } from "@/docs/layout";
 import { DarkContext } from "@/theme";
-import { Board, everySite, Mark } from "./board";
+import { Board, Mark } from "./board";
 import { day, INDEX } from "./head";
 import type { Drawn } from "./numbers";
 import { reportOf } from "./report";
-import {
-	FOCUS,
-	Open,
-	SiteDrawer,
-	sitesOfPage,
-	type List,
-	type Site,
-} from "./sites";
+import { FOCUS, Open, SiteDrawer, type List } from "./sites";
 import { number, percent } from "./words";
 
 const VISITED = day(crawl.sites.to);
@@ -155,21 +148,8 @@ export function Technology({ tech, page }: { tech: TechPage; page: Drawn }) {
 	const dark = useContext(DarkContext);
 	const [list, setList] = useState<List | null>(null);
 	const [shown, setShown] = useState(false);
-	const [rows, setRows] = useState<{ ids: string[]; sites: Site[] } | null>(
-		null,
-	);
 	const [host, setHost] = useState<HTMLElement | null>(null);
-	const asked = useRef(false);
-	const load = () => {
-		if (asked.current) return;
-		asked.current = true;
-		sitesOfPage(tech.id).then(setRows, () => {
-			// asked again by the next list that opens
-			asked.current = false;
-		});
-	};
 	const open = (next: List) => {
-		load();
 		setList(next);
 		setShown(true);
 	};
@@ -212,9 +192,16 @@ export function Technology({ tech, page }: { tech: TechPage; page: Drawn }) {
 									<Button
 										shape="none"
 										className={BUTTON}
-										onClick={() => open(everySite(tech, page))}
+										onClick={() =>
+											open({
+												name: tech.name,
+												count: page.count,
+												sites: page.examples[tech.id],
+											})
+										}
 									>
-										See all {number(page.count)} sites
+										See {page.examples[tech.id].length} of {number(page.count)}{" "}
+										sites
 									</Button>
 									<Button
 										shape="none"
@@ -273,8 +260,6 @@ export function Technology({ tech, page }: { tech: TechPage; page: Drawn }) {
 				{host && (
 					<SiteDrawer
 						list={list}
-						rows={rows}
-						name={tech.name}
 						visited={VISITED}
 						container={host}
 						open={shown}

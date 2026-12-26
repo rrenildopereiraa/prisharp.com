@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New technologies:
   - Component library: coss ui
 
+### Changed
+
+- A technology's page on prisharp.com names its 10 most visited sites, where it listed every one. The numbers and charts are the same, and those for a part of its sites, such as a domain ending, no longer open a list.
+
 ## [1.6.0] - 2026-12-25
 
 Prisharp now detects 995 technologies, 39 more than 1.5.0, in a popup with a new design. It asks for access to every site when it is installed, for the count on its icon, so the browser may ask people who already have it to accept that before it runs again.

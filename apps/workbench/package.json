@@ -12,6 +12,7 @@
 		"look": "node scripts/look.mjs",
 		"colors": "node scripts/colors.mjs",
 		"crawl": "node scripts/crawl.mjs",
+		"pages": "node scripts/pages.mjs",
 		"crawl:keep": "node scripts/keep.mjs",
 		"crawl:restore": "node scripts/keep.mjs --restore"
 	},

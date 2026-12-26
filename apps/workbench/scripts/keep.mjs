@@ -2,6 +2,7 @@
 // prisharp/crawl, cloned next to this one.
 //
 //   pnpm crawl:keep       pack the saved sites not yet kept, then commit and push
+//                         them, with shown.json when a report changed it
 //   pnpm crawl:restore    clone the repository if it's missing, pull, and unpack
 //                         every kept site not on this machine
 //
@@ -23,11 +24,10 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { PAGES, saved } from "./crawl.mjs";
+import { STORE } from "./shown.mjs";
 
-const STORE = fileURLToPath(new URL("../../../../crawl/", import.meta.url));
 const REMOTE = "https://github.com/prisharp/crawl";
 const INDEX = join(STORE, "pieces.json");
 // plain JSON in one piece: about 14 to 1 under xz, so about 40 MB packed
@@ -105,7 +105,21 @@ function keep() {
 		}
 	}
 	rmSync(work, { recursive: true, force: true });
-	if (unpushed) push();
+	if (keepShown() || unpushed) push();
+}
+
+/** Commits the list of which site shows which technology, if a report changed it. */
+function keepShown() {
+	const changed = execFileSync(
+		"git",
+		["-C", STORE, "status", "--porcelain", "shown.json"],
+		{ encoding: "utf8" },
+	).trim();
+	if (!changed) return false;
+	git("add", "shown.json");
+	git("commit", "-q", "-m", "Which technologies each site shows");
+	console.log("shown.json kept.");
+	return true;
 }
 
 function push() {
