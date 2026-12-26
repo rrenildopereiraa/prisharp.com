@@ -366,15 +366,15 @@ The first stable release, on the [Chrome Web Store](https://prisharp.com/chrome)
 
 ### Added
 
-- Detection of 124 technologies across 19 categories, listed in the [README](https://github.com/rrenildopereiraa/prisharp#technologies).
+- Detection of 124 technologies across 19 categories, listed in the [README](https://github.com/prisharp/prisharp.com#technologies).
 - Evidence for every result: the global, header, script, stylesheet or element that gave it away, and its version when the page shows it.
 - A popup drawn like Chrome's own site information panel, in light and dark, with a toolbar icon that follows the browser's theme.
 - Runs only when clicked, on that tab only, with no host permissions.
 - prisharp.com, and a [privacy policy](https://prisharp.com/privacy/).
 
-[Unreleased]: https://github.com/rrenildopereiraa/prisharp/compare/v1.4.0...HEAD
-[1.4.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.3.0...v1.4.0
-[1.3.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.2.0...v1.3.0
-[1.2.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/rrenildopereiraa/prisharp/releases/tag/v1.0.0
+[Unreleased]: https://github.com/prisharp/prisharp.com/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/prisharp/prisharp.com/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/prisharp/prisharp.com/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/prisharp/prisharp.com/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/prisharp/prisharp.com/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/prisharp/prisharp.com/releases/tag/v1.0.0

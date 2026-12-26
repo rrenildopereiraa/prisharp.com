@@ -19,7 +19,7 @@ The browser comes from Playwright, a dev dependency of this app only.
 
 `pnpm crawl` visits the top 10,000 sites of a public ranking, the Tranco list kept in [`crawl/sites.json`](crawl/sites.json), once each, as an ordinary browser would. For each it saves what the page loaded to `node_modules/.cache/crawl`, never committed: its files, headers, the text of its scripts and stylesheets, its HTML, and the names of its globals, classes, attributes and element keys. A full crawl takes about five hours and stops and resumes where it left off; `pnpm crawl --retry` visits again the sites that didn't open. `pnpm crawl --list sample` visits instead the 1,000 smaller sites in [`crawl/sample.json`](crawl/sample.json), drawn at random from ranks 100,001 to 1,000,000 of the same list by `pnpm crawl --draw <csv>`.
 
-The saved crawl is kept between sessions in a private repository, `pricrawl`, cloned next to this one: `pnpm crawl:keep` packs the saved sites not yet kept and pushes them, and `pnpm crawl:restore` unpacks every kept site not on this machine. The search, `--unknown`, `--check` and `--report <id>` never read the benchmark's holdout sites.
+The saved crawl is kept between sessions in a private repository, [`prisharp/crawl`](https://github.com/prisharp/crawl), cloned next to this one: `pnpm crawl:keep` packs the saved sites not yet kept and pushes them, and `pnpm crawl:restore` unpacks every kept site not on this machine. The search, `--unknown`, `--check` and `--report <id>` never read the benchmark's holdout sites.
 
 - `pnpm crawl --search 'js\.driftt\.com'` lists the saved sites where a regex matches, with the text around it. `--in resources,scripts` looks only in those fields, and `--list sample` only in the smaller sites, or `--list sites` in the top 10,000.
 - `pnpm crawl --report <id>` runs the catalog on every saved site, offline, and lists the sites that show one technology, with the evidence. It reads each page as saved, so a technology added after the crawl is checked without visiting any site again.
@@ -48,7 +48,7 @@ A new technology passes `pnpm crawl --check` before it's added. In each batch, 1
 scripts/
   crawl.mjs       visit, search, report on and check against the saved crawl
   candidates.mjs  what the saved sites load that no technology claims, and the checks
-  keep.mjs        pack and restore the saved crawl in pricrawl
+  keep.mjs        pack and restore the saved crawl in prisharp/crawl
   bench.mjs       the head-to-head with Wappalyzer
   pick.mjs        the candidate sites for each of the benchmark's groups
   look.mjs        what each later look at a page adds
