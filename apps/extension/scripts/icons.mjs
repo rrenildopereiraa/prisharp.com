@@ -575,6 +575,8 @@ const inked = { "react-router": "#121212", posthog: "#000" };
 //   so each is its initial, in the panel's ink.
 // - Gravity Forms, WPBakery: the mark of the logo each one's site shows,
 //   without the wordmark.
+// - coss ui: the icon coss.com serves, its black tile in the panel's ink in
+//   the dark theme.
 // - Checked against each project's own website on 23 December 2026, whose icon
 //   each of these is: Adyen, Apache, Astro, Auth0, BuySellAds, Caddy,
 //   Contentstack, daisyUI, Dynatrace, Elastic, Elementor, Google Maps, GSAP,
@@ -1253,6 +1255,7 @@ const local = {
 	xregexp: true,
 	gravityforms: false,
 	wpbakery: false,
+	"coss-ui": true,
 };
 
 const render = (name) => {

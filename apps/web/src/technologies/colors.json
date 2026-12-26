@@ -222,6 +222,8 @@
 	"coralogix": ["#46f3a5"],
 	"core-js-dark": ["#e3e3e3"],
 	"core-js": ["#1f1f1f"],
+	"coss-ui-dark": ["#dfdfdf"],
+	"coss-ui": ["#1b1b1b"],
 	"coveo": ["#ffea41", "#41c2ff", "#51efda"],
 	"craftcms": ["#e5422b"],
 	"crazyegg": ["#8bbb29"],

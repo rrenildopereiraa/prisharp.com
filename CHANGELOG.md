@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- New technologies:
+  - Component library: coss ui
+
 ## [1.6.0] - 2026-12-25
 
 Prisharp now detects 995 technologies, 39 more than 1.5.0, in a popup with a new design. It asks for access to every site when it is installed, for the count on its icon, so the browser may ask people who already have it to accept that before it runs again.
