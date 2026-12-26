@@ -24,7 +24,7 @@ The saved crawl is kept between sessions in a private repository, [`prisharp/cra
 - `pnpm crawl --search 'js\.driftt\.com'` lists the saved sites where a regex matches, with the text around it. `--in resources,scripts` looks only in those fields, and `--list sample` only in the smaller sites, or `--list sites` in the top 10,000.
 - `pnpm crawl --report <id>` runs the catalog on every saved site, offline, and lists the sites that show one technology, with the evidence. It reads each page as saved, so a technology added after the crawl is checked without visiting any site again.
 - `pnpm colors` reads the colors of every logo in the extension and writes them to `apps/web/src/technologies/colors.json`, for the charts on prisharp.com. Run it after a logo is added or changed.
-- `pnpm crawl --report` writes how many sites show each technology to [`crawl/README.md`](crawl/README.md), the same counts to `crawl/counts.json`, and the sites that show each to `crawl/shown.json`. The technology pages on prisharp.com are built from the last two. Each site is counted once, though several addresses can lead to it, and adult and gambling sites are counted but not named. One that shows on far more sites than it could is a false positive to look at.
+- `pnpm crawl --report` writes how many sites show each technology to [`crawl/README.md`](crawl/README.md), the same counts to `crawl/counts.json`, and to [`crawl/pages.json`](crawl/pages.json) the numbers each technology page on prisharp.com draws, with the 10 most visited sites as examples, or half of a technology's sites when it has fewer than 20. The pages are built from the last two. Which site shows which technology goes to `shown.json` in the private `prisharp/crawl`, never here; `pnpm crawl:keep` pushes it. `pnpm pages` writes `crawl/pages.json` again from that list, without reading the saved sites, after a technology gets a page or a company is added to the pages' table. Each site is counted once, though several addresses can lead to it, and adult and gambling sites are counted but not named. One that shows on far more sites than it could is a false positive to look at.
 
 ## Add technologies from the crawl
 
@@ -48,6 +48,8 @@ A new technology passes `pnpm crawl --check` before it's added. In each batch, 1
 scripts/
   crawl.mjs       visit, search, report on and check against the saved crawl
   candidates.mjs  what the saved sites load that no technology claims, and the checks
+  shown.mjs       which site shows which technology, and which sites aren't named
+  pages.mjs       what the technology pages need from that list
   keep.mjs        pack and restore the saved crawl in prisharp/crawl
   bench.mjs       the head-to-head with Wappalyzer
   pick.mjs        the candidate sites for each of the benchmark's groups

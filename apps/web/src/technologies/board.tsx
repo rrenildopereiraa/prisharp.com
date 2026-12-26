@@ -21,7 +21,7 @@ import { Logo, LogosContext } from "@/components/logo";
 import Button from "@/components/ui/button";
 import { COMPANIES } from "./companies";
 import type { Drawn, Point } from "./numbers";
-import { FOCUS, useOpen } from "./sites";
+import { FOCUS, tenOf, useOpen } from "./sites";
 import * as words from "./words";
 import { number, one, percent, sitesOf, type Heading } from "./words";
 import "./board.css";
@@ -223,8 +223,9 @@ function Ranking() {
 						type="button"
 						onClick={() =>
 							open({
-								title: `${f.name}: ${sitesOf(f.count)}`,
-								of: (site) => site.has(f.id),
+								name: f.name,
+								count: f.count,
+								sites: page.examples[f.id],
 							})
 						}
 						onPointerEnter={() => setHover(i)}
@@ -262,19 +263,7 @@ function Ranking() {
 					viewBox={`0 0 ${W} ${H}`}
 					role="img"
 					aria-label={`Share of sites using each ${one(tech.category)}, from the most visited site to the 10,000th`}
-					className="p:r d:b w:100% h:auto us:none c:p"
-					onClick={(e) => {
-						const i = near(e);
-						if (i === null) return;
-						const [mid, on] = bands(self)[i];
-						open({
-							title: `${tech.name}, sites ${number(mid - 499)} to ${number(mid + 500)}: ${sitesOf(on)}`,
-							of: (site) =>
-								site.has(tech.id) &&
-								site.rank > mid - 500 &&
-								site.rank <= mid + 500,
-						});
-					}}
+					className="p:r d:b w:100% h:auto us:none"
 					onPointerMove={(e) => setAt(near(e))}
 					onPointerLeave={() => setAt(null)}
 				>
@@ -408,9 +397,6 @@ function Ranking() {
 									<b className="pl:5 fw:500">{v.toFixed(1)}%</b>
 								</p>
 							))}
-						<p className="m:0 mt:2 c:accent">
-							Click to see the {tech.name} sites
-						</p>
 					</div>
 				)}
 			</div>
@@ -420,26 +406,13 @@ function Ranking() {
 
 /** Its share of each domain ending, a hundred squares each. */
 function Endings() {
-	const open = useOpen();
-	const { tech, page } = useBoard();
+	const { page } = useBoard();
 	return (
 		<div data-endings className="p:5">
 			{page.endings.map((e) => {
 				const v = Math.round((100 * e.on) / e.sites);
 				return (
-					<button
-						key={e.end}
-						type="button"
-						data-sites
-						className={FOCUS}
-						onClick={() =>
-							open({
-								title: `${tech.name} on .${e.end}: ${sitesOf(e.on)}`,
-								of: (site) =>
-									site.has(tech.id) && site.host.endsWith(`.${e.end}`),
-							})
-						}
-					>
+					<div key={e.end}>
 						<span className="d:f ai:b jc:sb mb:2 ff:sans fs:xl lh:1">
 							<span>.{e.end}</span>
 							<span className="c:hint">{percent(e.on, e.sites)}</span>
@@ -457,10 +430,8 @@ function Endings() {
 								),
 							)}
 						</div>
-						<span data-more className="d:b mt:2 fs:xs">
-							{sitesOf(e.on)}
-						</span>
-					</button>
+						<span className="d:b mt:2 fs:xs c:hint">{sitesOf(e.on)}</span>
+					</div>
 				);
 			})}
 		</div>
@@ -475,53 +446,29 @@ const LOOKS = [
 
 /** How its sites divide by what is built on it, each block as big as its share. */
 function Split() {
-	const open = useOpen();
-	const { tech, page } = useBoard();
+	const { page } = useBoard();
 	const parts = page.split ?? [];
-	const [first] = parts;
 	const only = parts.find((part) => part.kind === "only");
 	const said = {
-		with: (id: string) => ({ name: nameOf(id), of: [id], not: [] as string[] }),
-		other: (id: string) => ({
-			name: `Other ${nameOf(id)}`,
-			of: [id],
-			not: [first.id],
-		}),
-		only: (id: string) => ({
-			name: `Only ${nameOf(id)}`,
-			of: [id],
-			not: [first.id],
-		}),
-		not: (id: string) =>
-			only
-				? { name: "Neither", of: [], not: [id, only.id] }
-				: { name: `Not ${nameOf(id)}`, of: [], not: [id] },
+		with: (id: string) => nameOf(id),
+		other: (id: string) => `Other ${nameOf(id)}`,
+		only: (id: string) => `Only ${nameOf(id)}`,
+		not: (id: string) => (only ? "Neither" : `Not ${nameOf(id)}`),
 	};
 	return (
 		<div className="d:f fd:c g:1 fg:1 min-h:80 p:5">
 			{parts.map((part, i) => {
 				const { look, c } = LOOKS[i === parts.length - 1 ? 2 : i];
-				const { name, of, not } = said[part.kind](part.id);
+				const name = said[part.kind](part.id);
 				return (
-					<button
-						type="button"
+					<div
 						key={name}
 						{...look}
-						data-sites
 						data-pop=""
-						onClick={() =>
-							open({
-								title: `${name}: ${sitesOf(part.count)}`,
-								of: (site) =>
-									site.has(tech.id) &&
-									of.every((id) => site.has(id)) &&
-									!not.some((id) => site.has(id)),
-							})
-						}
 						style={
 							{ flex: `${part.count} 1 0`, "--i": i * 12 } as CSSProperties
 						}
-						className={`d:f jc:sb ai:fs min-h:14 px:4 py:3 ${c} ${FOCUS}`}
+						className={`d:f jc:sb ai:fs min-h:14 px:4 py:3 ${c}`}
 					>
 						<span className="ff:sans fs:3xl lh:1">
 							{percent(part.count, page.count)}
@@ -530,7 +477,7 @@ function Split() {
 							{name}
 							<span className="d:b fs:xs">{sitesOf(part.count)}</span>
 						</span>
-					</button>
+					</div>
 				);
 			})}
 		</div>
@@ -591,38 +538,24 @@ function Sizes() {
 }
 
 function Also() {
-	const open = useOpen();
-	const { tech, page } = useBoard();
+	const { page } = useBoard();
 	return (
 		<ul className="m:0 p:0 sst:none d:g @c:sm:gtc:2">
 			{page.also.map((t) => (
 				<li key={t.id} className="bbw:1 bbc:line @c:sm:brw:1 @c:sm:brc:line">
-					<button
-						type="button"
-						data-sites
-						data-row
-						className={`d:f ai:c g:4 w:100% px:5 py:4 ${FOCUS}`}
-						onClick={() =>
-							open({
-								title: `${tech.name} and ${nameOf(t.id)}: ${sitesOf(t.count)}`,
-								of: (site) => site.has(tech.id) && site.has(t.id),
-							})
-						}
-					>
+					<div className="d:f ai:c g:4 px:5 py:4">
 						<Mark id={t.id} className="w:9 h:9" />
 						<div className="fg:1 min-w:0">
 							<p className="d:f ai:b fw:w g:2 m:0 mb:2">
 								<span className="fs:sm">{nameOf(t.id)}</span>
-								<span data-more className="fg:1 fs:xs">
-									{sitesOf(t.count)}
-								</span>
+								<span className="fg:1 fs:xs c:hint">{sitesOf(t.count)}</span>
 								<span className="ff:sans fs:xl lh:1">
 									{percent(t.count, page.count)}
 								</span>
 							</p>
 							<Ticks share={t.count / page.count} />
 						</div>
-					</button>
+					</div>
 				</li>
 			))}
 		</ul>
@@ -696,14 +629,14 @@ function Companies() {
 	);
 }
 
-/** The most visited sites that use it, and the way to all of them. */
+/** The most visited sites that use it. */
 function First() {
-	const open = useOpen();
 	const { tech, page } = useBoard();
+	const sites = page.examples[tech.id];
 	return (
 		<>
 			<ol data-who className="m:0 p:0 sst:none">
-				{page.first.map(([host, rank]) => (
+				{sites.map(([host, rank]) => (
 					<li
 						key={host}
 						data-row
@@ -721,25 +654,10 @@ function First() {
 					</li>
 				))}
 			</ol>
-			<div className="p:5">
-				<Button
-					shape="none"
-					variant="secondary"
-					className="h:10 px:4 fs:sm us:none"
-					onClick={() => open(everySite(tech, page))}
-				>
-					See all {number(page.count)} sites
-				</Button>
-			</div>
+			<p className="m:0 p:5 fs:sm c:hint">{tenOf(sites.length, page.count)}</p>
 		</>
 	);
 }
-
-/** The list of every site that shows it. */
-export const everySite = (tech: TechPage, page: Drawn) => ({
-	title: `${tech.name}: ${sitesOf(page.count)}`,
-	of: (site: { has: (id: string) => boolean }) => site.has(tech.id),
-});
 
 type Kind =
 	| "ranking"
@@ -804,7 +722,16 @@ export function Board({ tech, page }: { tech: TechPage; page: Drawn }) {
 	const known = page.known.map((host) => COMPANIES[host]);
 	const draw: Record<Kind, [heading: () => Heading, body: ReactNode]> = {
 		ranking: [() => words.ranking(tech, page, nameOf), <Ranking />],
-		first: [() => words.first(tech, page, known), <First />],
+		first: [
+			() =>
+				words.first(
+					tech,
+					page,
+					known,
+					page.examples[tech.id].map(([host]) => host),
+				),
+			<First />,
+		],
 		endings: [() => words.endings(tech, page), <Endings />],
 		split: [() => words.split(tech, page, nameOf), <Split />],
 		sizes: [
@@ -823,8 +750,8 @@ export function Board({ tech, page }: { tech: TechPage; page: Drawn }) {
 		<Current value={{ tech, page }}>
 			<div className="d:f ai:c jc:sb g:4 mb:4 min-h:8 fs:sm c:hint lh:5">
 				<span>
-					Click a number to see the sites behind it. Drag a tile by its title to
-					move it.
+					Click an underlined number to see some of its sites. Drag a tile by
+					its title to move it.
 				</span>
 				{tiles.join() !== start.join() && (
 					<Button

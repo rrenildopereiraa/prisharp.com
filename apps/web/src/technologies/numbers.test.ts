@@ -1,12 +1,15 @@
-import {
-	numbers as loaders,
-	pages,
-	siteLists,
-	tools,
-} from "virtual:catalog/pages";
+import { numbers as loaders, pages, tools } from "virtual:catalog/pages";
 import { expect, it } from "vite-plus/test";
 import { COMPANIES } from "./companies";
-import { named, numbers, read, rows, type Shown } from "./numbers";
+import {
+	examples,
+	MOST_EXAMPLES,
+	named,
+	numbers,
+	pagesOf,
+	read,
+	type Shown,
+} from "./numbers";
 import { reportOf } from "./report";
 import * as words from "./words";
 
@@ -40,11 +43,6 @@ it("counts a technology's sites, its place and what is built on it", () => {
 	]);
 	// what is built on it is shown there, not among the tools beside it
 	expect(page.also).toEqual([{ id: "tags", count: 3 }]);
-	// a site that isn't named is counted, and left out of the names
-	expect(page.first).toEqual([
-		["a.com", 1],
-		["b.com", 2],
-	]);
 });
 
 it("gives a part of another no place of its own", () => {
@@ -53,20 +51,32 @@ it("gives a part of another no place of its own", () => {
 	expect(page.part).toEqual({ of: "nextjs", count: 2 });
 });
 
-it("lists the sites behind the numbers, unnamed ones by their ending", () => {
-	const page = numbers("react", sites, LIST);
-	const list = rows(page, sites);
-	expect(list.ids).toEqual(named(page));
-	expect(list.sites.map(([host]) => host)).toEqual([
-		"a.com",
-		"b.com",
-		".org",
-		"d.org",
+it("names the most visited sites, never more than half or than ten", () => {
+	const shows = (count: number, unnamed = 0) =>
+		read({
+			technologies: ["react"],
+			sites: Array.from({ length: count }, (_, at) => [
+				at < unnamed ? null : `${at}.com`,
+				"com",
+				at + 1,
+				[0],
+			]),
+		});
+	expect(examples("react", shows(40))).toHaveLength(MOST_EXAMPLES);
+	expect(examples("react", shows(8))).toHaveLength(4);
+	expect(examples("react", shows(1))).toEqual([]);
+	// a site that isn't named is counted, and left out of the names
+	expect(examples("react", shows(4, 1))).toEqual([
+		["1.com", 2],
+		["2.com", 3],
 	]);
-	const at = list.ids.indexOf("vue");
-	expect(list.sites.map(([, , bits]) => (bits >> at) & 1)).toEqual([
-		0, 0, 0, 1,
-	]);
+});
+
+it("keeps examples for each line of a page's chart", () => {
+	const { pages, examples } = pagesOf(["react"], sites, LIST, []);
+	expect(Object.keys(pages)).toEqual(["react"]);
+	expect(Object.keys(examples)).toEqual(["react", "vue"]);
+	expect(examples.react).toEqual([["a.com", 1]]);
 });
 
 it("says how many without saying more than the numbers", () => {
@@ -87,7 +97,12 @@ it("writes the headings of every page from its own numbers", async () => {
 		const known = page.known.map((host) => COMPANIES[host]);
 		const headings = [
 			words.ranking(tech, page, name),
-			words.first(tech, page, known),
+			words.first(
+				tech,
+				page,
+				known,
+				page.examples[tech.id].map(([host]) => host),
+			),
 			words.endings(tech, page),
 			words.also(tech, page, name),
 			...(page.split ? [words.split(tech, page, name)] : []),
@@ -103,12 +118,14 @@ it("writes the headings of every page from its own numbers", async () => {
 	}
 });
 
-it("opens as many sites as the number says", async () => {
-	const { page } = await loaders.react();
-	const { ids, sites } = await siteLists.react();
-	const at = ids.indexOf("react");
-	const shown = sites.filter(([, , bits]) => Math.floor(bits / 2 ** at) % 2);
-	expect(shown).toHaveLength(page.count);
+it("has examples for every line of every page's chart", async () => {
+	for (const tech of pages) {
+		const { page } = await loaders[tech.id]();
+		for (const { id, count } of page.peers) {
+			expect(page.examples[id].length, id).toBeGreaterThan(0);
+			expect(page.examples[id].length, id).toBeLessThanOrEqual(count / 2);
+		}
+	}
 });
 
 it("fills the technology in on the report form", () => {

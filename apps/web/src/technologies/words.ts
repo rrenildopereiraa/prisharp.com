@@ -96,7 +96,12 @@ export function ranking(tech: Tech, page: Numbers, name: Name): Heading {
 	};
 }
 
-export function first(tech: Tech, page: Numbers, known: string[]): Heading {
+export function first(
+	tech: Tech,
+	page: Numbers,
+	known: string[],
+	examples: string[],
+): Heading {
 	const note = `The most visited sites that use ${tech.name}`;
 	if (page.top100 >= 8) {
 		return {
@@ -108,7 +113,7 @@ export function first(tech: Tech, page: Numbers, known: string[]): Heading {
 		};
 	}
 	// the names people know, else the best placed sites
-	const names = known.length >= 3 ? known : page.first.map(([host]) => host);
+	const names = known.length >= 3 ? known : examples;
 	return {
 		title: `${names[0]}, ${names[1]} and ${names[2]} use ${tech.name}`,
 		mark: [tech.name],

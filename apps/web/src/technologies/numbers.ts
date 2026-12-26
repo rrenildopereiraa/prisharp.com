@@ -1,9 +1,10 @@
 /**
  * What a technology's page counts, out of what each site of the crawl showed.
- * Vite works it out while it builds, so a page carries its own numbers only.
+ * `pnpm pages`, in apps/workbench, works it out from the private list of sites
+ * and writes it to crawl/pages.json, which the site is built from.
  */
 
-/** crawl/shown.json: each site's name, ending, place on the list and finds. */
+/** The private shown.json: each site's name, ending, place on the list and finds. */
 export type Shown = {
 	technologies: string[];
 	sites: [host: string | null, ending: string, rank: number, on: number[]][];
@@ -43,16 +44,29 @@ export type Numbers = {
 	endings: { end: string; on: number; sites: number }[];
 	/** What its sites use most often besides it. */
 	also: { id: string; count: number }[];
-	/** The best placed sites that show it. */
-	first: [host: string, rank: number][];
 	/** The best placed well-known companies that use it, for a heading. */
 	known: string[];
 	/** Well-known companies that use it, and which tools each uses with it. */
 	companies?: { tools: string[]; sites: { host: string; on: boolean[] }[] };
 };
 
-/** The numbers as a page gets them, with the color of each line of its chart. */
-export type Drawn = Numbers & { colors: Record<string, string> };
+/** One of the sites named for a technology, and its place on the list. */
+export type Example = [host: string, rank: number];
+
+/** crawl/pages.json: each page's numbers, and the sites named for a technology. */
+export type Pages = {
+	pages: Record<string, Numbers>;
+	examples: Record<string, Example[]>;
+};
+
+/**
+ * The numbers as a page gets them, with the color of each line of its chart and
+ * the sites named for each.
+ */
+export type Drawn = Numbers & {
+	colors: Record<string, string>;
+	examples: Record<string, Example[]>;
+};
 
 /** Categories whose tools say how a site is made, for the companies' table. */
 const MAKING = new Set([
@@ -254,10 +268,6 @@ export function numbers(
 		split,
 		endings,
 		also,
-		first: mine
-			.filter((site) => site.host !== null)
-			.slice(0, 24)
-			.map((site) => [site.host as string, site.rank]),
 		known: [...everyone]
 			.sort((a, b) => a.rank - b.rank)
 			.slice(0, 3)
@@ -286,27 +296,39 @@ export const named = (page: Numbers) => [
 	]),
 ];
 
-/**
- * The sites behind a page's numbers, for the lists they open: each one's name,
- * its place, and which of `ids` it shows, a bit for each. One that isn't named
- * is its ending alone, with the dot.
- */
-export type SiteRow = [host: string, rank: number, on: number];
+/** The most sites named for a technology. */
+export const MOST_EXAMPLES = 10;
 
-export function rows(page: Numbers, sites: Site[]) {
-	const ids = named(page);
-	const peers = page.peers.map((peer) => peer.id);
+/**
+ * The sites named for a technology: the most visited that show it, and never
+ * more than half of them, so a rare one's few sites aren't all given away.
+ */
+export function examples(id: string, sites: Site[]): Example[] {
+	const mine = sites.filter((site) => site.on.has(id));
+	return mine
+		.filter((site) => site.host !== null)
+		.slice(0, Math.min(MOST_EXAMPLES, Math.floor(mine.length / 2)))
+		.map((site) => [site.host as string, site.rank]);
+}
+
+/** What crawl/pages.json holds, for the technologies with a page. */
+export function pagesOf(
+	ids: string[],
+	sites: Site[],
+	list: Known[],
+	companies: string[],
+): Pages {
+	const pages = Object.fromEntries(
+		ids.map((id) => [id, numbers(id, sites, list, companies)]),
+	);
+	// a chart's lines each open their own technology's examples
+	const lines = Object.values(pages).flatMap(({ peers }) =>
+		peers.map((peer) => peer.id),
+	);
 	return {
-		ids,
-		sites: sites
-			.filter((site) => peers.some((peer) => site.on.has(peer)))
-			.map((site): SiteRow => [
-				site.host ?? `.${site.ending}`,
-				site.rank,
-				ids.reduce(
-					(bits, id, at) => (site.on.has(id) ? bits + 2 ** at : bits),
-					0,
-				),
-			]),
+		pages,
+		examples: Object.fromEntries(
+			[...new Set(lines)].sort().map((id) => [id, examples(id, sites)]),
+		),
 	};
 }

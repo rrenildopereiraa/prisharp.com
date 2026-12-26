@@ -1,6 +1,16 @@
 // Which site showed which technology, for the technology pages on prisharp.com:
 // each site once, though several addresses of the list can lead to it, and
-// without the names of adult and gambling sites.
+// without the names of adult and gambling sites. The list is private: it's kept
+// in prisharp/crawl, and `pages.mjs` takes what the pages need from it.
+
+import { fileURLToPath } from "node:url";
+
+/** Where the private repository prisharp/crawl is cloned, next to this one. */
+export const STORE = fileURLToPath(
+	new URL("../../../../crawl/", import.meta.url),
+);
+/** Which site shows which technology, kept there and never here. */
+export const SHOWN = `${STORE}shown.json`;
 
 /** Parts of an address that name an adult or a gambling site. */
 const ADDRESS = new RegExp(

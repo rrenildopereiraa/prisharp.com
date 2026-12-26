@@ -16,8 +16,10 @@
 //                                 --list sites only the top sites; both otherwise
 //   pnpm crawl --report           run the catalog on every saved site, offline, and
 //                                 write how many sites show each technology, to
-//                                 crawl/README.md and crawl/counts.json, and
-//                                 which ones, to crawl/shown.json
+//                                 crawl/README.md and crawl/counts.json, what
+//                                 prisharp.com's pages need, to crawl/pages.json,
+//                                 and which site shows which, to shown.json in
+//                                 the private prisharp/crawl
 //   pnpm crawl --report <id>      the sites that show one technology, with evidence
 //   pnpm crawl --unknown          list what the saved sites load that no technology
 //                                 claims, on 2 or more sites, most sites first:
@@ -67,7 +69,15 @@ import { collect } from "extension/collect";
 import { detect, probes } from "extension/detect";
 import { categories, technologies } from "extension/technologies";
 import { claims, rank, unclaimed, verdict } from "./candidates.mjs";
-import { once, shown, siteOf, unnamed, written } from "./shown.mjs";
+import {
+	once,
+	SHOWN,
+	shown,
+	siteOf,
+	STORE,
+	unnamed,
+	written,
+} from "./shown.mjs";
 
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));
 const json = (path) => JSON.parse(readFileSync(at(path), "utf8"));
@@ -78,7 +88,6 @@ const SAMPLE = "../crawl/sample.json";
 const LISTS = { sites: SITES, sample: SAMPLE };
 const REPORT = "../crawl/README.md";
 const COUNTS = "../crawl/counts.json";
-const SHOWN = "../crawl/shown.json";
 const USER_AGENT =
 	"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
@@ -644,6 +653,12 @@ async function reportShare(hosts, id) {
 }
 
 async function report(id) {
+	// said before the sites are read, which takes minutes
+	if (!id && !existsSync(STORE)) {
+		throw new Error(
+			`${STORE} is missing: run pnpm crawl:restore, which needs access to prisharp/crawl`,
+		);
+	}
 	const here = new Set(saved());
 	const hidden = id ? holdout() : new Set();
 	const hosts = [...new Set([...listed(SITES), ...listed(SAMPLE)])].filter(
@@ -708,7 +723,7 @@ async function report(id) {
 		"",
 		`How many of the sites in [\`sites.json\`](sites.json), the top ${listed(SITES).length} of Tranco list [${list}](${url}), show each technology, and below, how many of a sample of smaller sites from the same list. Written by \`pnpm crawl --report\` from the pages \`pnpm crawl\` saved; see [\`scripts/crawl.mjs\`](../scripts/crawl.mjs).`,
 		"",
-		`${topTable.answered} of ${top.length} addresses opened, and led to ${topTable.opened} different sites. Each site is counted once. Many of the top addresses are servers with no page of their own, such as CDNs and APIs. Only counts are written here; [\`shown.json\`](shown.json) has the sites that show each technology, without the names of adult and gambling sites, and \`pnpm crawl --report <id>\` lists those of one, with the evidence.`,
+		`${topTable.answered} of ${top.length} addresses opened, and led to ${topTable.opened} different sites. Each site is counted once. Many of the top addresses are servers with no page of their own, such as CDNs and APIs. Only counts are written here. [\`pages.json\`](pages.json) has the numbers prisharp.com's technology pages draw, with up to 10 example sites for a technology, and \`pnpm crawl --report <id>\` lists the saved sites that show one, with the evidence.`,
 		"",
 	];
 	// the same counts for a program to read, as prisharp.com does
@@ -755,9 +770,13 @@ async function report(id) {
 	);
 	writeFileSync(at(REPORT), lines.join("\n"));
 	writeFileSync(at(COUNTS), `${JSON.stringify(data, null, "\t")}\n`);
-	writeFileSync(at(SHOWN), written(shown(topTable.sites)));
+	const which = shown(topTable.sites);
+	writeFileSync(SHOWN, written(which));
+	// loaded here, as only a full report needs the site's own code
+	const { writePages } = await import("./pages.mjs");
+	writePages(which);
 	console.log(
-		`Wrote ${[REPORT, COUNTS, SHOWN].map((path) => path.slice(3)).join(", ")}.`,
+		`Wrote ${[REPORT, COUNTS].map((path) => path.slice(3)).join(", ")}, crawl/pages.json and ${SHOWN}. Run pnpm crawl:keep to push the last one.`,
 	);
 }
 
