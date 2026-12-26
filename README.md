@@ -4,7 +4,7 @@ See the tech behind any site, in one click. Prisharp is a browser extension for 
 
 ## Technologies
 
-Each one is detected only from evidence it alone leaves, and the popup shows that evidence. Missing one? [Request it](https://github.com/rrenildopereiraa/prisharp/issues/new?template=technology.yml), or add it yourself as [`apps/extension`](apps/extension#add-a-technology) explains.
+Each one is detected only from evidence it alone leaves, and the popup shows that evidence. Missing one? [Request it](https://github.com/prisharp/prisharp.com/issues/new?template=technology.yml), or add it yourself as [`apps/extension`](apps/extension#add-a-technology) explains.
 
 <!-- technologies:start -->
 

@@ -1,6 +1,6 @@
-export const REPO = "https://github.com/rrenildopereiraa/prisharp.com";
+export const REPO = "https://github.com/prisharp/prisharp.com";
 
-export const GITHUB = "https://github.com/rrenildopereiraa";
+export const GITHUB = "https://github.com/prisharp";
 
 /** The extension on the Chrome Web Store. Opera, Brave, Arc and Helium
  * install from it too. */
