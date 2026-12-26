@@ -6,6 +6,7 @@ export default [
 	"headlessui",
 	"ariakit",
 	"shadcn",
+	"coss-ui",
 	"mui",
 	"chakra-ui",
 	"mantine",

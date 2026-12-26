@@ -103,6 +103,46 @@ test("shadcn/ui shows from its own slots, or a button slot and its theme", () =>
 	}
 });
 
+test("coss ui shows from its buttons, its slots or its code", () => {
+	const css = "--tw-shadow:0 0 #0000";
+	for (const overrides of [
+		{ dom: { "[class*='data-[slot=button-loading-indicator]']|": true } },
+		{
+			dom: {
+				"[data-slot='card-frame'], [data-slot='toast-viewport-anchored'], [data-slot='toast-portal-anchored']|": true,
+			},
+		},
+		{
+			script: scripts(
+				'(0,l.jsx)(s,{className:"absolute","data-slot":"button-loading-indicator"})',
+			),
+		},
+	]) {
+		const found = names(detect(page({ css, ...overrides }), technologies));
+		for (const name of ["coss ui", "Base UI", "React"]) {
+			assert.ok(found.includes(name), `${name} in ${found.join(", ")}`);
+		}
+	}
+});
+
+test("slot names other kits write too are not coss ui", () => {
+	const found = names(
+		detect(
+			page({
+				css: "--tw-shadow:0 0 #0000",
+				script: scripts(
+					'(0,t.jsx)(P,{"data-slot":"tooltip-positioner"})',
+					'g.jsx("input",{"data-slot":"input-control"})',
+					'(0,r.jsx)(b,{"data-slot":"sheet-panel"})',
+					'(0,r.jsx)(b,{"data-slot":"fullsize-card-frame"})',
+				),
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("coss ui"), found.join(", "));
+});
+
 test("one ant- class is not Ant Design", () => {
 	const found = names(detect(page({ classes: ["ant-btn"] }), technologies));
 	assert.ok(!found.includes("Ant Design"));
